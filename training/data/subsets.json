@@ -1,0 +1,29 @@
+{
+  "phomt_train_subset": {
+    "from": 2977999,
+    "picked": 500000,
+    "seed": 42,
+    "empty_pairs": 0,
+    "sha256_16": {
+      "en.txt": "ffc5d9ae32a8a971",
+      "vi.txt": "fc810be0806270b7",
+      "indices.txt": "0821e67a06966c02"
+    }
+  },
+  "phomt_dev_subset": {
+    "from": 18719,
+    "picked": 1500,
+    "seed": 42,
+    "empty_pairs": 0,
+    "sha256_16": {
+      "en.txt": "f5a183f9d1b73003",
+      "vi.txt": "e7665ecc33f8eeae",
+      "indices.txt": "4d1936af9aef19a4"
+    }
+  },
+  "iwslt_train_pairs": 133317,
+  "e1_pairs": 633317,
+  "batch": 32,
+  "steps_one_epoch_e1": 19792,
+  "train_budget_steps": 20000
+}

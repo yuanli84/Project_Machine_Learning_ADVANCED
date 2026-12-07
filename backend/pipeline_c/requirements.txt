@@ -1,0 +1,9 @@
+faster-whisper>=1.0
+av>=14,<17          # faster-whisper đọc video qua PyAV; av 17+ chưa tương thích
+ctranslate2
+transformers
+sentencepiece
+sacremoses
+pytest
+# chỉ cần khi chạy tools/convert_mt.py (một lần):
+torch

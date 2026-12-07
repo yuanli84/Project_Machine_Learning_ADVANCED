@@ -1,0 +1,132 @@
+"""Cấu hình trung tâm cho Pipeline A. Sửa ở đây, không rải hằng số trong code."""
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MODELS = ROOT / "models"
+
+
+@dataclass
+class AudioCfg:
+    sample_rate: int = 16000
+    chunk_ms: int = 160          # 100–160ms theo sơ đồ
+    denoise: bool = False        # RNNoise: bật sau khi đo WER có/không có
+
+
+@dataclass
+class VadCfg:
+    model: Path = MODELS / "silero_vad.onnx"
+    threshold: float = 0.5       # ngưỡng bắt đầu nói
+    neg_threshold: float = 0.35  # ngưỡng kết thúc (hysteresis)
+    min_silence_ms: int = 400    # im lặng bao lâu thì coi là hết câu
+    min_speech_ms: int = 150     # bỏ tiếng động quá ngắn
+    # VAD giờ chỉ báo "người nói vừa dừng" để chốt câu; luồng ASR chạy liên tục, không bị cắt theo VAD,
+    # nên không cần ép "end" khi nói lâu (câu dài do Segmenter tách). 0 = không giới hạn.
+    max_utterance_s: float = 0
+
+
+@dataclass
+class AsrCfg:
+    # Mặc định dùng model nhỏ để thử nhanh. Model lớn hơn: tools/download_models.py --asr big
+    # (nếu thư mục model lớn có sẵn thì engine tự dùng, xem pick_asr()).
+    dir: Path = MODELS / "sherpa-onnx-streaming-zipformer-en-20M-2023-02-17"
+    suffix: str = "epoch-99-avg-1.int8"   # tên file: encoder-<suffix>.onnx
+    num_threads: int = 2
+    # Timestamp từ Zipformer streaming đến muộn hơn lúc từ thật sự bắt đầu (đo trên test_wavs so với
+    # Whisper: trễ 0,2–0,5 s, trung vị ~0,38 s). Dùng để cắt âm thanh giữa hai câu cho Whisper.
+    lag_s: float = 0.38
+    # Zipformer 20M bỏ mất ~1 s đầu của mỗi luồng mới ("so today i want" → "day i want"). Mồi luồng bằng
+    # 1 s im lặng (số 0) thì nhận đủ. Luồng chỉ được tạo mới khi mở phiên hoặc sau khoảng lặng dài.
+    prime_s: float = 1.0
+    reset_after_s: float = 120    # luồng dài hơn thì tạo luồng mới ở khoảng lặng kế tiếp (giải phóng bộ nhớ)
+    max_stream_s: float = 600     # nói liên tục quá lâu không nghỉ: ép tạo luồng mới
+
+
+BIG_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-2023-06-26",
+                 suffix="epoch-99-avg-1-chunk-16-left-128.int8")
+
+
+def pick_asr(name: str = "auto") -> AsrCfg:
+    """"small" | "big" | "auto" (dùng model lớn nếu đã tải)."""
+    if name == "big" or (name == "auto" and (BIG_ASR.dir / f"encoder-{BIG_ASR.suffix}.onnx").exists()):
+        return BIG_ASR
+    return AsrCfg()
+
+
+@dataclass
+class PunctCfg:
+    """Đặt dấu câu + chữ hoa cho chữ ASR (sherpa-onnx online punct, CNN-BiLSTM, ~7 MB)."""
+    dir: Path = MODELS / "sherpa-onnx-online-punct-en-2024-08-06"
+    model: str = "model.int8.onnx"
+    enabled: bool = True
+
+
+@dataclass
+class SegCfg:
+    """Tách câu ngay khi người nói chưa dừng (VAD chưa báo hết câu)."""
+    right_ctx: int = 2      # dấu chấm chỉ tin được khi đã nghe thêm ít nhất n từ sau nó
+    min_words: int = 3      # câu ngắn hơn thì gộp vào câu sau ("Yes. So ..." → không tách)
+    max_words: int = 24     # câu dài hơn thì cắt mềm: dấu phẩy, rồi từ nối, rồi cắt cứng
+    min_split: int = 8      # không cắt mềm ra mảnh ngắn hơn số từ này
+    # VAD báo dừng xong thì đợi thêm vài chunk rồi mới chốt, để Zipformer kịp nhả các từ cuối
+    # (timestamp của nó trễ ~0,4 s).
+    end_wait_chunks: int = 2
+
+
+@dataclass
+class MtCfg:
+    kind: str = "marian"                   # "marian" | "nllb"
+    ct2_dir: Path = MODELS / "opus-mt-en-vi-ct2"
+    hf_name: str = "Helsinki-NLP/opus-mt-en-vi"   # để lấy tokenizer
+    # Marian opus-mt-en-vi dịch tốt hơn khi có token ngôn ngữ đích ở đầu câu (đo trên 300 câu IWSLT dev:
+    # BLEU ~23,2 → ~27,6; hay giữ được trạng từ thời gian, thuật ngữ mà bản không có token bỏ mất).
+    target_token: str = ">>vie<<"
+    intra_threads: int = 4
+    draft_beam: int = 1                    # bản tạm: nhanh
+    final_beam: int = 4                    # bản chốt: chất lượng
+
+
+@dataclass
+class WhisperCfg:
+    """Lượt hai: nhận dạng lại âm thanh của từng câu đã tách để sửa lỗi nghe nhầm của Zipformer."""
+    model: str = "small.en"                # "off" | "tiny.en" | "base.en" | "small.en" | "medium.en"
+    root: Path = MODELS / "whisper"        # model tự tải về đây ở lần dùng đầu (cần Internet một lần)
+    compute_type: str = "int8"
+    cpu_threads: int = 4
+    beam: int = 1                          # beam 1: nhanh gấp ~2 lần, WER gần như không đổi trên câu ngắn
+    allowed: tuple = ("off", "tiny.en", "base.en", "small.en", "medium.en")
+    # Đưa Whisper thêm `pad_s` âm thanh mỗi bên điểm cắt, rồi chỉ giữ từ có điểm giữa nằm trong câu.
+    # Điểm cắt ước lượng từ timestamp Zipformer lệch ±0,15 s; cắt sát thì Whisper nhận nửa từ của câu bên cạnh.
+    pad_s: float = 0.4
+    # Máy yếu: nếu câu đến nhanh hơn Whisper xử lý, hàng đợi dài dần và bản chốt trễ mãi. Khi còn từ
+    # `max_backlog` câu chờ trở lên thì bỏ lượt hai cho câu cũ nhất (dùng bản Zipformer) để đuổi kịp.
+    max_backlog: int = 3
+
+
+@dataclass
+class PolicyCfg:
+    k: int = 4            # đợi tối thiểu k từ ổn định mới dịch lần đầu
+    step: int = 2         # sau đó cứ thêm >= step từ mới thì dịch lại
+    hold_last: int = 1    # bỏ n từ cuối của partial (ASR hay sửa từ cuối)
+    max_words: int = 40   # an toàn: câu đang mở đã được Segmenter giữ dưới SegCfg.max_words
+    # Ép bản dịch tạm mới bắt đầu bằng phần đã khoá (target_prefix của CTranslate2): phần chữ đậm trên
+    # màn hình không bao giờ bị rút lại. Bản chốt vẫn dịch lại cả câu nên lỗi khoá sớm sẽ được sửa.
+    force_prefix: bool = True
+
+
+@dataclass
+class StabilizerCfg:
+    agree: int = 2        # prefix phải trùng qua N bản dịch liên tiếp mới khoá (LocalAgreement-N)
+
+
+@dataclass
+class Cfg:
+    audio: AudioCfg = field(default_factory=AudioCfg)
+    vad: VadCfg = field(default_factory=VadCfg)
+    asr: AsrCfg = field(default_factory=pick_asr)
+    punct: PunctCfg = field(default_factory=PunctCfg)
+    seg: SegCfg = field(default_factory=SegCfg)
+    mt: MtCfg = field(default_factory=MtCfg)
+    whisper: WhisperCfg = field(default_factory=WhisperCfg)
+    policy: PolicyCfg = field(default_factory=PolicyCfg)
+    stab: StabilizerCfg = field(default_factory=StabilizerCfg)

@@ -1,0 +1,17 @@
+numpy
+scipy
+soxr
+onnxruntime
+sherpa-onnx>=1.10.20       # cần OnlinePunctuation (model đặt dấu câu)
+ctranslate2
+transformers
+sentencepiece
+sacremoses
+faster-whisper             # Whisper chốt câu (lượt hai)
+# chỉ cần khi chạy convert_mt.py:
+torch
+# chỉ Windows, để thu âm thanh hệ thống:
+pyaudiowpatch; sys_platform == "win32"
+pytest
+# tuỳ chọn: BLEU/chrF trong tools/eval_stream.py
+sacrebleu

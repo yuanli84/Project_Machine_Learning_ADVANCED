@@ -1,0 +1,7 @@
+﻿time,id,changed_vs,model,eval_set,n,bleu,chrf2,comet,note
+2026-11-20 02:46,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev,1553,28.31,47.06,79.66,"Marian gốc, không train"
+2026-11-20 02:46,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev[trung],257,29.33,47.88,82.35,"Marian gốc, không train"
+2026-11-20 02:46,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev[khong_trung],1296,28.13,46.92,79.13,"Marian gốc, không train"
+2026-11-20 02:52,E0,,Helsinki-NLP/opus-mt-en-vi,phomt_dev_1500,1500,27.14,44.58,77.54,"Marian gốc, không train"
+2026-11-20 02:52,E0,,Helsinki-NLP/opus-mt-en-vi,phomt_dev_1500[trung],89,29.92,46.68,83.80,"Marian gốc, không train"
+2026-11-20 02:52,E0,,Helsinki-NLP/opus-mt-en-vi,phomt_dev_1500[khong_trung],1411,27.05,44.51,77.15,"Marian gốc, không train"

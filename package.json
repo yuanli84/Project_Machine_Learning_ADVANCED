@@ -1,0 +1,10 @@
+{
+  "name": "realtime-translator-root",
+  "private": true,
+  "description": "Lệnh tắt ở thư mục gốc: chuyển vào frontend/",
+  "scripts": {
+    "setup": "cd frontend && npm install",
+    "dev:all": "cd frontend && npm run dev:all",
+    "dev": "cd frontend && npm run dev"
+  }
+}

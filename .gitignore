@@ -1,0 +1,28 @@
+# build / phụ thuộc
+node_modules/
+dist/
+release/
+bin/
+obj/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+logs/
+
+# dữ liệu chạy app (SQLite, video tải lên): ở máy, không đưa lên git
+backend/TranslatorApi/data/
+
+# model: tải / convert lại bằng tools/download_models.py, tools/convert_mt.py
+pipeline_a/models/*
+!pipeline_a/models/.gitkeep
+backend/pipeline_c/models/*
+!backend/pipeline_c/models/.gitkeep
+
+# dữ liệu lớn, tạo lại được
+dataset/
+training/data/*/
+training/runs/
+training/.dl/
+pipeline_a/samples/phost/

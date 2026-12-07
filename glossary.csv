@@ -1,0 +1,1193 @@
+﻿# Glossary Anh -> Việt cho Pipeline C (realtime-translator). Nhập ở tab Thuật ngữ > Nhập từ file CSV.
+# Mỗi dòng: vế trái,vế phải. Dòng bắt đầu bằng # bị bỏ qua.
+# - Vế trái không dấu (tiếng Anh): áp trên câu tiếng Anh trước khi dịch. Hai vế giống nhau = giữ nguyên, không dịch.
+# - Vế trái có dấu (tiếng Việt): thay trên bản dịch tiếng Việt.
+# - Vế trái viết hoa chữ đầu chỉ khớp khi chữ trong câu cũng viết hoa (React khác react); từ viết hoa toàn bộ khớp đúng hoa thường (WHO khác Who).
+
+# ===== Thương hiệu, sản phẩm, công nghệ (giữ nguyên tên) =====
+YouTube,YouTube
+Spotify,Spotify
+Netflix,Netflix
+TikTok,TikTok
+Instagram,Instagram
+Facebook,Facebook
+Twitter,Twitter
+WhatsApp,WhatsApp
+Messenger,Messenger
+Facebook Messenger,Facebook Messenger
+Telegram,Telegram
+Zalo,Zalo
+Viber,Viber
+Discord,Discord
+Reddit,Reddit
+Pinterest,Pinterest
+LinkedIn,LinkedIn
+Snapchat,Snapchat
+Tumblr,Tumblr
+Quora,Quora
+Twitch,Twitch
+Threads,Threads
+WeChat,WeChat
+Weibo,Weibo
+Douyin,Douyin
+Line app,Line app
+Signal app,Signal app
+Google,Google
+Gmail,Gmail
+Google Chrome,Google Chrome
+Chrome,Chrome
+Android,Android
+Google Pixel,Google Pixel
+Gemini,Gemini
+Google Maps,Google Maps
+Google Drive,Google Drive
+Google Docs,Google Docs
+Google Sheets,Google Sheets
+Google Translate,Google Translate
+Google Meet,Google Meet
+Google Play,Google Play
+Firebase,Firebase
+Kubernetes,Kubernetes
+TensorFlow,TensorFlow
+Keras,Keras
+PyTorch,PyTorch
+DeepMind,DeepMind
+AlphaGo,AlphaGo
+AlphaFold,AlphaFold
+Microsoft,Microsoft
+Windows,Windows
+Windows 10,Windows 10
+Windows 11,Windows 11
+Microsoft Word,Microsoft Word
+Excel,Excel
+Microsoft Excel,Microsoft Excel
+PowerPoint,PowerPoint
+Outlook,Outlook
+OneDrive,OneDrive
+Microsoft Teams,Microsoft Teams
+Microsoft Edge,Microsoft Edge
+Microsoft Office,Microsoft Office
+Office 365,Office 365
+Azure,Azure
+Bing,Bing
+Copilot,Copilot
+Xbox,Xbox
+Skype,Skype
+GitHub,GitHub
+GitHub Copilot,GitHub Copilot
+Visual Studio,Visual Studio
+Visual Studio Code,Visual Studio Code
+VS Code,VS Code
+LinkedIn Learning,LinkedIn Learning
+Apple,Apple
+iPhone,iPhone
+iPad,iPad
+iPod,iPod
+MacBook,MacBook
+MacBook Pro,MacBook Pro
+MacBook Air,MacBook Air
+iMac,iMac
+Mac mini,Mac mini
+iCloud,iCloud
+iOS,iOS
+iPadOS,iPadOS
+macOS,macOS
+Safari,Safari
+Siri,Siri
+AirPods,AirPods
+Apple Watch,Apple Watch
+FaceTime,FaceTime
+Xcode,Xcode
+App Store,App Store
+Apple Music,Apple Music
+Apple TV,Apple TV
+Vision Pro,Vision Pro
+Amazon,Amazon
+Alexa,Alexa
+Kindle,Kindle
+AWS,AWS
+Amazon Web Services,Amazon Web Services
+eBay,eBay
+Alibaba,Alibaba
+AliExpress,AliExpress
+Taobao,Taobao
+Temu,Temu
+Shein,Shein
+Shopee,Shopee
+Lazada,Lazada
+Tiki,Tiki
+Gojek,Gojek
+Uber,Uber
+Airbnb,Airbnb
+Booking.com,Booking.com
+Agoda,Agoda
+Traveloka,Traveloka
+Expedia,Expedia
+TripAdvisor,TripAdvisor
+MoMo,MoMo
+ZaloPay,ZaloPay
+VNPay,VNPay
+PayPal,PayPal
+Visa,Visa
+Mastercard,Mastercard
+Stripe,Stripe
+Venmo,Venmo
+OpenAI,OpenAI
+ChatGPT,ChatGPT
+GPT-3,GPT-3
+GPT-4,GPT-4
+GPT-4o,GPT-4o
+GPT-5,GPT-5
+Claude,Claude
+Anthropic,Anthropic
+Llama,Llama
+Mistral,Mistral
+DeepSeek,DeepSeek
+Midjourney,Midjourney
+DALL-E,DALL-E
+Stable Diffusion,Stable Diffusion
+Hugging Face,Hugging Face
+HuggingFace,HuggingFace
+Perplexity,Perplexity
+Sora,Sora
+Whisper,Whisper
+Nvidia,Nvidia
+CUDA,CUDA
+AMD,AMD
+Intel,Intel
+Qualcomm,Qualcomm
+Snapdragon,Snapdragon
+ARM,ARM
+TSMC,TSMC
+Samsung,Samsung
+Samsung Galaxy,Samsung Galaxy
+Galaxy S24,Galaxy S24
+Xiaomi,Xiaomi
+Oppo,Oppo
+Vivo,Vivo
+Huawei,Huawei
+Realme,Realme
+OnePlus,OnePlus
+Nokia,Nokia
+Motorola,Motorola
+Sony,Sony
+PlayStation,PlayStation
+PS5,PS5
+Nintendo,Nintendo
+Nintendo Switch,Nintendo Switch
+Lenovo,Lenovo
+Dell,Dell
+HP,HP
+Asus,Asus
+Acer,Acer
+MSI,MSI
+Logitech,Logitech
+Canon,Canon
+Nikon,Nikon
+Fujifilm,Fujifilm
+GoPro,GoPro
+DJI,DJI
+Garmin,Garmin
+Tesla,Tesla
+SpaceX,SpaceX
+Starlink,Starlink
+Neuralink,Neuralink
+Toyota,Toyota
+Honda,Honda
+Hyundai,Hyundai
+Kia,Kia
+Ford,Ford
+BMW,BMW
+Mercedes,Mercedes
+Mercedes-Benz,Mercedes-Benz
+Audi,Audi
+Porsche,Porsche
+Ferrari,Ferrari
+Lamborghini,Lamborghini
+Volkswagen,Volkswagen
+Nissan,Nissan
+Mazda,Mazda
+Volvo,Volvo
+Yamaha,Yamaha
+Suzuki,Suzuki
+Ducati,Ducati
+Harley-Davidson,Harley-Davidson
+VinFast,VinFast
+Vingroup,Vingroup
+Vinhomes,Vinhomes
+Vinamilk,Vinamilk
+Viettel,Viettel
+Vinaphone,Vinaphone
+Mobifone,Mobifone
+FPT,FPT
+VNG,VNG
+Vietcombank,Vietcombank
+Techcombank,Techcombank
+BIDV,BIDV
+VPBank,VPBank
+MB Bank,MB Bank
+Vietnam Airlines,Vietnam Airlines
+VietJet,VietJet
+Vietjet Air,Vietjet Air
+Bamboo Airways,Bamboo Airways
+Highlands Coffee,Highlands Coffee
+The Coffee House,The Coffee House
+Phuc Long,Phuc Long
+Bach Hoa Xanh,Bach Hoa Xanh
+Python,Python
+JavaScript,JavaScript
+TypeScript,TypeScript
+Java,Java
+Kotlin,Kotlin
+Golang,Golang
+Rust,Rust
+PHP,PHP
+Ruby,Ruby
+Ruby on Rails,Ruby on Rails
+Perl,Perl
+Scala,Scala
+Haskell,Haskell
+Elixir,Elixir
+Erlang,Erlang
+Dart,Dart
+Swift,Swift
+Objective-C,Objective-C
+C++,C++
+C#,C#
+.NET,.NET
+ASP.NET,ASP.NET
+Flutter,Flutter
+React,React
+React Native,React Native
+Angular,Angular
+Vue,Vue
+Vue.js,Vue.js
+Svelte,Svelte
+Next.js,Next.js
+Nuxt,Nuxt
+Node.js,Node.js
+Deno,Deno
+Bun,Bun
+Django,Django
+Flask,Flask
+FastAPI,FastAPI
+Laravel,Laravel
+Spring Boot,Spring Boot
+Express.js,Express.js
+jQuery,jQuery
+Bootstrap,Bootstrap
+Tailwind,Tailwind
+Tailwind CSS,Tailwind CSS
+Redux,Redux
+Vite,Vite
+Webpack,Webpack
+npm,npm
+Docker,Docker
+Linux,Linux
+Ubuntu,Ubuntu
+Debian,Debian
+Fedora,Fedora
+CentOS,CentOS
+Arch Linux,Arch Linux
+Git,Git
+GitLab,GitLab
+Bitbucket,Bitbucket
+Jira,Jira
+Trello,Trello
+Asana,Asana
+Notion,Notion
+Figma,Figma
+Canva,Canva
+Photoshop,Photoshop
+Adobe,Adobe
+Adobe Photoshop,Adobe Photoshop
+Adobe Illustrator,Adobe Illustrator
+Premiere Pro,Premiere Pro
+After Effects,After Effects
+Lightroom,Lightroom
+Blender,Blender
+Unity,Unity
+Unreal Engine,Unreal Engine
+Godot,Godot
+AutoCAD,AutoCAD
+SolidWorks,SolidWorks
+MATLAB,MATLAB
+Jupyter,Jupyter
+Jupyter Notebook,Jupyter Notebook
+Google Colab,Google Colab
+Colab,Colab
+Kaggle,Kaggle
+Anaconda,Anaconda
+Conda,Conda
+NumPy,NumPy
+Pandas,Pandas
+Matplotlib,Matplotlib
+Seaborn,Seaborn
+OpenCV,OpenCV
+scikit-learn,scikit-learn
+SciPy,SciPy
+LangChain,LangChain
+LlamaIndex,LlamaIndex
+Ollama,Ollama
+vLLM,vLLM
+ONNX,ONNX
+CTranslate2,CTranslate2
+Postman,Postman
+Vercel,Vercel
+Netlify,Netlify
+Heroku,Heroku
+Cloudflare,Cloudflare
+DigitalOcean,DigitalOcean
+Nginx,Nginx
+Apache,Apache
+Apache Spark,Apache Spark
+Hadoop,Hadoop
+Kafka,Kafka
+MySQL,MySQL
+PostgreSQL,PostgreSQL
+Postgres,Postgres
+MongoDB,MongoDB
+Redis,Redis
+SQLite,SQLite
+Oracle,Oracle
+Elasticsearch,Elasticsearch
+Supabase,Supabase
+Snowflake,Snowflake
+Databricks,Databricks
+Tableau,Tableau
+Power BI,Power BI
+PowerBI,PowerBI
+Salesforce,Salesforce
+Shopify,Shopify
+WordPress,WordPress
+Wix,Wix
+Squarespace,Squarespace
+Slack,Slack
+Dropbox,Dropbox
+Epic Games,Epic Games
+Duolingo,Duolingo
+Coursera,Coursera
+Udemy,Udemy
+edX,edX
+Khan Academy,Khan Academy
+Wikipedia,Wikipedia
+Quizlet,Quizlet
+Grammarly,Grammarly
+Wattpad,Wattpad
+Substack,Substack
+Stack Overflow,Stack Overflow
+LeetCode,LeetCode
+HackerRank,HackerRank
+Codecademy,Codecademy
+freeCodeCamp,freeCodeCamp
+IELTS,IELTS
+TOEIC,TOEIC
+TOEFL,TOEFL
+SAT,SAT
+Coca-Cola,Coca-Cola
+Pepsi,Pepsi
+Starbucks,Starbucks
+McDonald's,McDonald's
+KFC,KFC
+Burger King,Burger King
+Pizza Hut,Pizza Hut
+Domino's,Domino's
+Subway,Subway
+Nike,Nike
+Adidas,Adidas
+Puma,Puma
+Gucci,Gucci
+Louis Vuitton,Louis Vuitton
+Chanel,Chanel
+Dior,Dior
+Prada,Prada
+Hermes,Hermes
+Rolex,Rolex
+Zara,Zara
+H&M,H&M
+Uniqlo,Uniqlo
+IKEA,IKEA
+Walmart,Walmart
+Costco,Costco
+Target,Target
+Lego,Lego
+Disney,Disney
+Pixar,Pixar
+Marvel,Marvel
+DC Comics,DC Comics
+Pokemon,Pokemon
+Minecraft,Minecraft
+Fortnite,Fortnite
+Roblox,Roblox
+Valorant,Valorant
+PUBG,PUBG
+Genshin Impact,Genshin Impact
+Call of Duty,Call of Duty
+GTA,GTA
+Grand Theft Auto,Grand Theft Auto
+Hollywood,Hollywood
+Bollywood,Bollywood
+Oscar,Oscar
+Grammy,Grammy
+Super Bowl,Super Bowl
+Champions League,Champions League
+World Cup,World Cup
+FIFA,FIFA
+NBA,NBA
+NFL,NFL
+UEFA,UEFA
+SEA Games,SEA Games
+Bitcoin,Bitcoin
+Ethereum,Ethereum
+Binance,Binance
+Coinbase,Coinbase
+Dogecoin,Dogecoin
+Solana,Solana
+Tether,Tether
+Wi-Fi,Wi-Fi
+WiFi,WiFi
+Bluetooth,Bluetooth
+USB,USB
+USB-C,USB-C
+HDMI,HDMI
+GPU,GPU
+GPUs,GPU
+CPU,CPU
+CPUs,CPU
+RAM,RAM
+SSD,SSD
+HDD,HDD
+NFC,NFC
+GPS,GPS
+API,API
+APIs,API
+SDK,SDK
+URL,URL
+HTML,HTML
+CSS,CSS
+JSON,JSON
+XML,XML
+HTTP,HTTP
+HTTPS,HTTPS
+SQL,SQL
+NoSQL,NoSQL
+REST API,REST API
+GraphQL,GraphQL
+DevOps,DevOps
+SaaS,SaaS
+IoT,IoT
+VR,VR
+AR,AR
+AI,AI
+LLM,LLM
+LLMs,LLM
+NLP,NLP
+GPT,GPT
+CNN,CNN
+RNN,RNN
+LSTM,LSTM
+GAN,GAN
+BERT,BERT
+RAG,RAG
+OCR,OCR
+ASR,ASR
+TTS,TTS
+PDF,PDF
+JPEG,JPEG
+PNG,PNG
+MP3,MP3
+MP4,MP4
+4K,4K
+5G,5G
+4G,4G
+LTE,LTE
+VPN,VPN
+DNS,DNS
+IP address,IP address
+QR code,QR code
+OTP,OTP
+CEO,CEO
+CTO,CTO
+CFO,CFO
+KPI,KPI
+OKR,OKR
+MVP,MVP
+B2B,B2B
+B2C,B2C
+NASA,NASA
+WHO,WHO
+UNESCO,UNESCO
+UNICEF,UNICEF
+NATO,NATO
+ASEAN,ASEAN
+IMF,IMF
+FBI,FBI
+CIA,CIA
+MIT,MIT
+Harvard,Harvard
+Stanford,Stanford
+Oxford,Oxford
+Cambridge,Cambridge
+Yale,Yale
+Princeton,Princeton
+Berkeley,Berkeley
+Caltech,Caltech
+Carnegie Mellon,Carnegie Mellon
+
+# ===== Người nổi tiếng, nhân vật (giữ nguyên tên) =====
+Elon Musk,Elon Musk
+Musk,Musk
+Mark Zuckerberg,Mark Zuckerberg
+Zuckerberg,Zuckerberg
+Bill Gates,Bill Gates
+Steve Jobs,Steve Jobs
+Jeff Bezos,Jeff Bezos
+Bezos,Bezos
+Sam Altman,Sam Altman
+Altman,Altman
+Jensen Huang,Jensen Huang
+Sundar Pichai,Sundar Pichai
+Satya Nadella,Satya Nadella
+Tim Cook,Tim Cook
+Larry Page,Larry Page
+Sergey Brin,Sergey Brin
+Warren Buffett,Warren Buffett
+Jack Ma,Jack Ma
+Demis Hassabis,Demis Hassabis
+Ilya Sutskever,Ilya Sutskever
+Geoffrey Hinton,Geoffrey Hinton
+Hinton,Hinton
+Yann LeCun,Yann LeCun
+Yoshua Bengio,Yoshua Bengio
+Andrew Ng,Andrew Ng
+Andrej Karpathy,Andrej Karpathy
+Fei-Fei Li,Fei-Fei Li
+Alan Turing,Alan Turing
+Turing,Turing
+Albert Einstein,Albert Einstein
+Einstein,Einstein
+Isaac Newton,Isaac Newton
+Newton,Newton
+Charles Darwin,Charles Darwin
+Darwin,Darwin
+Nikola Tesla,Nikola Tesla
+Stephen Hawking,Stephen Hawking
+Hawking,Hawking
+Marie Curie,Marie Curie
+Galileo,Galileo
+Aristotle,Aristotle
+Plato,Plato
+Socrates,Socrates
+Confucius,Confucius
+Shakespeare,Shakespeare
+Mozart,Mozart
+Beethoven,Beethoven
+Picasso,Picasso
+Van Gogh,Van Gogh
+Leonardo da Vinci,Leonardo da Vinci
+Napoleon,Napoleon
+Abraham Lincoln,Abraham Lincoln
+Lincoln,Lincoln
+George Washington,George Washington
+Martin Luther King,Martin Luther King
+Nelson Mandela,Nelson Mandela
+Gandhi,Gandhi
+Mahatma Gandhi,Mahatma Gandhi
+Barack Obama,Barack Obama
+Obama,Obama
+Donald Trump,Donald Trump
+Trump,Trump
+Joe Biden,Joe Biden
+Biden,Biden
+Kamala Harris,Kamala Harris
+Hillary Clinton,Hillary Clinton
+Vladimir Putin,Vladimir Putin
+Putin,Putin
+Xi Jinping,Xi Jinping
+Volodymyr Zelensky,Volodymyr Zelensky
+Zelensky,Zelensky
+Emmanuel Macron,Emmanuel Macron
+Macron,Macron
+Angela Merkel,Angela Merkel
+Merkel,Merkel
+Narendra Modi,Narendra Modi
+Modi,Modi
+Kim Jong Un,Kim Jong Un
+Taylor Swift,Taylor Swift
+Beyonce,Beyonce
+Rihanna,Rihanna
+Lady Gaga,Lady Gaga
+Ariana Grande,Ariana Grande
+Billie Eilish,Billie Eilish
+Justin Bieber,Justin Bieber
+Ed Sheeran,Ed Sheeran
+Adele,Adele
+Drake,Drake
+Eminem,Eminem
+Michael Jackson,Michael Jackson
+BTS,BTS
+Blackpink,Blackpink
+Jennie,Jennie
+Lisa,Lisa
+Jisoo,Jisoo
+Son Tung M-TP,Son Tung M-TP
+Cristiano Ronaldo,Cristiano Ronaldo
+Ronaldo,Ronaldo
+Lionel Messi,Lionel Messi
+Messi,Messi
+Neymar,Neymar
+Kylian Mbappe,Kylian Mbappe
+Mbappe,Mbappe
+Erling Haaland,Erling Haaland
+Haaland,Haaland
+LeBron James,LeBron James
+Michael Jordan,Michael Jordan
+Kobe Bryant,Kobe Bryant
+Stephen Curry,Stephen Curry
+Roger Federer,Roger Federer
+Rafael Nadal,Rafael Nadal
+Novak Djokovic,Novak Djokovic
+Tiger Woods,Tiger Woods
+Usain Bolt,Usain Bolt
+Leonardo DiCaprio,Leonardo DiCaprio
+Tom Cruise,Tom Cruise
+Tom Hanks,Tom Hanks
+Brad Pitt,Brad Pitt
+Johnny Depp,Johnny Depp
+Keanu Reeves,Keanu Reeves
+Will Smith,Will Smith
+Dwayne Johnson,Dwayne Johnson
+The Rock,The Rock
+Morgan Freeman,Morgan Freeman
+Scarlett Johansson,Scarlett Johansson
+Emma Watson,Emma Watson
+Christopher Nolan,Christopher Nolan
+Steven Spielberg,Steven Spielberg
+Quentin Tarantino,Quentin Tarantino
+MrBeast,MrBeast
+PewDiePie,PewDiePie
+Harry Potter,Harry Potter
+Sherlock Holmes,Sherlock Holmes
+Spider-Man,Spider-Man
+Spiderman,Spiderman
+Iron Man,Iron Man
+Batman,Batman
+Superman,Superman
+Captain America,Captain America
+Thor,Thor
+Hulk,Hulk
+Mickey Mouse,Mickey Mouse
+Pikachu,Pikachu
+Mario,Mario
+Doraemon,Doraemon
+Naruto,Naruto
+Goku,Goku
+
+# ===== Địa danh (tên tiếng Việt chuẩn hoặc giữ nguyên) =====
+Vietnam,Việt Nam
+Viet Nam,Việt Nam
+Hanoi,Hà Nội
+Ha Noi,Hà Nội
+Ho Chi Minh City,Thành phố Hồ Chí Minh
+Saigon,Sài Gòn
+Sai Gon,Sài Gòn
+Da Nang,Đà Nẵng
+Danang,Đà Nẵng
+Hue,Huế
+Hoi An,Hội An
+Ha Long Bay,vịnh Hạ Long
+Halong Bay,vịnh Hạ Long
+Ha Long,Hạ Long
+Nha Trang,Nha Trang
+Da Lat,Đà Lạt
+Dalat,Đà Lạt
+Phu Quoc,Phú Quốc
+Can Tho,Cần Thơ
+Hai Phong,Hải Phòng
+Haiphong,Hải Phòng
+Sapa,Sa Pa
+Sa Pa,Sa Pa
+Ninh Binh,Ninh Bình
+Vung Tau,Vũng Tàu
+Mui Ne,Mũi Né
+Con Dao,Côn Đảo
+Ha Giang,Hà Giang
+Phong Nha,Phong Nha
+Son Doong,Sơn Đoòng
+Quy Nhon,Quy Nhơn
+Mekong Delta,đồng bằng sông Cửu Long
+Mekong River,sông Mê Kông
+Mekong,Mê Kông
+Red River,sông Hồng
+Cu Chi tunnels,địa đạo Củ Chi
+Ben Thanh Market,chợ Bến Thành
+Hoan Kiem Lake,hồ Hoàn Kiếm
+Old Quarter,Phố cổ
+Dien Bien Phu,Điện Biên Phủ
+United States,Hoa Kỳ
+the United States,Hoa Kỳ
+USA,Mỹ
+U.S.,Mỹ
+America,Mỹ
+New York,New York
+New York City,thành phố New York
+Washington,Washington
+Washington D.C.,Washington D.C.
+Los Angeles,Los Angeles
+San Francisco,San Francisco
+Silicon Valley,Thung lũng Silicon
+Chicago,Chicago
+Boston,Boston
+Seattle,Seattle
+Texas,Texas
+California,California
+Florida,Florida
+Hawaii,Hawaii
+Las Vegas,Las Vegas
+Miami,Miami
+Canada,Canada
+Toronto,Toronto
+Vancouver,Vancouver
+Mexico,Mexico
+Brazil,Brazil
+Argentina,Argentina
+Chile,Chile
+Peru,Peru
+Colombia,Colombia
+Cuba,Cuba
+United Kingdom,Vương quốc Anh
+UK,Anh
+Britain,Anh
+England,Anh
+London,London
+Scotland,Scotland
+Ireland,Ireland
+France,Pháp
+Paris,Paris
+Germany,Đức
+Berlin,Berlin
+Munich,Munich
+Italy,Ý
+Rome,Rome
+Milan,Milan
+Venice,Venice
+Spain,Tây Ban Nha
+Madrid,Madrid
+Barcelona,Barcelona
+Portugal,Bồ Đào Nha
+Lisbon,Lisbon
+Netherlands,Hà Lan
+Holland,Hà Lan
+Amsterdam,Amsterdam
+Belgium,Bỉ
+Brussels,Brussels
+Switzerland,Thụy Sĩ
+Austria,Áo
+Vienna,Vienna
+Sweden,Thụy Điển
+Norway,Na Uy
+Finland,Phần Lan
+Denmark,Đan Mạch
+Iceland,Iceland
+Poland,Ba Lan
+Czech Republic,Cộng hòa Séc
+Hungary,Hungary
+Romania,Romania
+Russia,Nga
+Moscow,Moscow
+Ukraine,Ukraine
+Kyiv,Kyiv
+Kiev,Kyiv
+Greece,Hy Lạp
+Athens,Athens
+Europe,châu Âu
+European Union,Liên minh châu Âu
+EU,EU
+Turkey,Thổ Nhĩ Kỳ
+Istanbul,Istanbul
+Egypt,Ai Cập
+Cairo,Cairo
+Israel,Israel
+Jerusalem,Jerusalem
+Palestine,Palestine
+Gaza,Gaza
+Iran,Iran
+Iraq,Iraq
+Syria,Syria
+Saudi Arabia,Ả Rập Xê Út
+Dubai,Dubai
+United Arab Emirates,Các Tiểu vương quốc Ả Rập Thống nhất
+UAE,UAE
+Qatar,Qatar
+Middle East,Trung Đông
+Africa,châu Phi
+South Africa,Nam Phi
+Nigeria,Nigeria
+Kenya,Kenya
+Morocco,Ma-rốc
+Ethiopia,Ethiopia
+India,Ấn Độ
+New Delhi,New Delhi
+Mumbai,Mumbai
+Pakistan,Pakistan
+Bangladesh,Bangladesh
+Sri Lanka,Sri Lanka
+Nepal,Nepal
+China,Trung Quốc
+Beijing,Bắc Kinh
+Shanghai,Thượng Hải
+Shenzhen,Thâm Quyến
+Guangzhou,Quảng Châu
+Hong Kong,Hồng Kông
+Macau,Ma Cao
+Taiwan,Đài Loan
+Taipei,Đài Bắc
+Japan,Nhật Bản
+Tokyo,Tokyo
+Osaka,Osaka
+Kyoto,Kyoto
+Korea,Hàn Quốc
+South Korea,Hàn Quốc
+North Korea,Triều Tiên
+Seoul,Seoul
+Busan,Busan
+Mongolia,Mông Cổ
+Thailand,Thái Lan
+Bangkok,Bangkok
+Singapore,Singapore
+Malaysia,Malaysia
+Kuala Lumpur,Kuala Lumpur
+Indonesia,Indonesia
+Jakarta,Jakarta
+Bali,Bali
+Philippines,Philippines
+Manila,Manila
+Cambodia,Campuchia
+Phnom Penh,Phnom Penh
+Siem Reap,Siem Reap
+Angkor Wat,Angkor Wat
+Laos,Lào
+Vientiane,Viêng Chăn
+Myanmar,Myanmar
+Asia,châu Á
+Southeast Asia,Đông Nam Á
+East Asia,Đông Á
+Australia,Úc
+Sydney,Sydney
+Melbourne,Melbourne
+New Zealand,New Zealand
+Antarctica,Nam Cực
+Arctic,Bắc Cực
+Pacific Ocean,Thái Bình Dương
+Atlantic Ocean,Đại Tây Dương
+Indian Ocean,Ấn Độ Dương
+South China Sea,Biển Đông
+East Sea,Biển Đông
+Mount Everest,đỉnh Everest
+Everest,Everest
+Himalayas,dãy Himalaya
+Amazon rainforest,rừng mưa Amazon
+Sahara,sa mạc Sahara
+Sahara Desert,sa mạc Sahara
+Mediterranean,Địa Trung Hải
+Great Wall of China,Vạn Lý Trường Thành
+Eiffel Tower,tháp Eiffel
+Statue of Liberty,tượng Nữ thần Tự do
+
+# ===== Văn hoá, ẩm thực, địa danh Việt Nam =====
+Tet,Tết
+Lunar New Year,Tết Nguyên đán
+Mid-Autumn Festival,Tết Trung thu
+pho,phở
+banh mi,bánh mì
+bun cha,bún chả
+bun bo Hue,bún bò Huế
+com tam,cơm tấm
+goi cuon,gỏi cuốn
+banh xeo,bánh xèo
+banh chung,bánh chưng
+ca phe sua da,cà phê sữa đá
+egg coffee,cà phê trứng
+nuoc mam,nước mắm
+fish sauce,nước mắm
+bun rieu,bún riêu
+cao lau,cao lầu
+mi Quang,mì Quảng
+ao dai,áo dài
+non la,nón lá
+VND,VNĐ
+Ho Chi Minh,Hồ Chí Minh
+Uncle Ho,Bác Hồ
+
+# ===== Thuật ngữ AI, học máy, công nghệ, Internet =====
+machine learning,học máy
+deep learning,học sâu
+artificial intelligence,trí tuệ nhân tạo
+generative AI,AI tạo sinh
+neural network,mạng nơ-ron
+neural networks,mạng nơ-ron
+deep neural network,mạng nơ-ron sâu
+convolutional neural network,mạng nơ-ron tích chập
+recurrent neural network,mạng nơ-ron hồi quy
+training data,dữ liệu huấn luyện
+training set,tập huấn luyện
+test set,tập kiểm thử
+validation set,tập kiểm định
+dataset,tập dữ liệu
+datasets,tập dữ liệu
+data set,tập dữ liệu
+large language model,mô hình ngôn ngữ lớn
+large language models,mô hình ngôn ngữ lớn
+language model,mô hình ngôn ngữ
+foundation model,mô hình nền tảng
+fine-tuning,tinh chỉnh
+fine tuning,tinh chỉnh
+finetuning,tinh chỉnh
+overfitting,quá khớp
+underfitting,chưa khớp
+gradient descent,hạ gradient
+backpropagation,lan truyền ngược
+learning rate,tốc độ học
+loss function,hàm mất mát
+cost function,hàm chi phí
+activation function,hàm kích hoạt
+batch size,kích thước batch
+epoch,epoch
+epochs,epoch
+hyperparameter,siêu tham số
+hyperparameters,siêu tham số
+inference,suy luận
+prompt engineering,kỹ thuật viết prompt
+tokenizer,tokenizer
+tokenization,tách token
+tokens,token
+embedding,embedding
+embeddings,embedding
+word embedding,word embedding
+vector database,cơ sở dữ liệu vector
+Transformer,Transformer
+Transformers,Transformer
+attention mechanism,cơ chế attention
+self-attention,self-attention
+encoder,bộ mã hóa
+decoder,bộ giải mã
+reinforcement learning,học tăng cường
+supervised learning,học có giám sát
+unsupervised learning,học không giám sát
+self-supervised learning,học tự giám sát
+transfer learning,học chuyển giao
+computer vision,thị giác máy tính
+natural language processing,xử lý ngôn ngữ tự nhiên
+speech recognition,nhận dạng giọng nói
+speech-to-text,chuyển giọng nói thành văn bản
+text-to-speech,chuyển văn bản thành giọng nói
+machine translation,dịch máy
+chatbot,chatbot
+chatbots,chatbot
+object detection,phát hiện vật thể
+image classification,phân loại ảnh
+data science,khoa học dữ liệu
+data scientist,nhà khoa học dữ liệu
+big data,dữ liệu lớn
+data mining,khai phá dữ liệu
+benchmark,benchmark
+benchmarks,benchmark
+hallucination,ảo giác
+open-source model,mô hình mã nguồn mở
+hardware,phần cứng
+smartphone,điện thoại thông minh
+smartphones,điện thoại thông minh
+startup,startup
+startups,startup
+user interface,giao diện người dùng
+user experience,trải nghiệm người dùng
+frontend,frontend
+front-end,front-end
+backend,backend
+back-end,back-end
+full-stack,full-stack
+open source,mã nguồn mở
+source code,mã nguồn
+software developer,lập trình viên
+software engineer,kỹ sư phần mềm
+software engineers,kỹ sư phần mềm
+developer,nhà phát triển
+developers,nhà phát triển
+web developer,lập trình viên web
+debugging,gỡ lỗi
+username,tên người dùng
+login,đăng nhập
+notification,thông báo
+notifications,thông báo
+hashtag,hashtag
+hashtags,hashtag
+livestream,livestream
+live stream,livestream
+podcast,podcast
+podcasts,podcast
+influencer,người có ảnh hưởng
+influencers,người có ảnh hưởng
+content creator,nhà sáng tạo nội dung
+content creators,nhà sáng tạo nội dung
+YouTuber,YouTuber
+YouTubers,YouTuber
+TikToker,TikToker
+vlog,vlog
+vlogger,vlogger
+meme,meme
+memes,meme
+selfie,ảnh selfie
+emoji,emoji
+streamer,streamer
+gamer,game thủ
+gamers,game thủ
+esports,thể thao điện tử
+cybersecurity,an ninh mạng
+malware,phần mềm độc hại
+ransomware,mã độc tống tiền
+encryption,mã hóa
+data breach,rò rỉ dữ liệu
+phishing,lừa đảo trực tuyến
+two-factor authentication,xác thực hai yếu tố
+cryptocurrency,tiền mã hóa
+cryptocurrencies,tiền mã hóa
+crypto,tiền mã hóa
+blockchain,blockchain
+smart contract,hợp đồng thông minh
+processor,bộ xử lý
+semiconductor,chất bán dẫn
+semiconductors,chất bán dẫn
+microchip,vi mạch
+charger,bộ sạc
+headphones,tai nghe
+earbuds,tai nghe
+smartwatch,đồng hồ thông minh
+drone,drone
+drones,drone
+electric vehicle,xe điện
+electric vehicles,xe điện
+electric car,ô tô điện
+self-driving car,xe tự lái
+self-driving cars,xe tự lái
+virtual reality,thực tế ảo
+augmented reality,thực tế tăng cường
+metaverse,vũ trụ ảo
+internet of things,Internet vạn vật
+web browser,trình duyệt web
+browser,trình duyệt
+cloud computing,điện toán đám mây
+app,ứng dụng
+apps,ứng dụng
+inbox,hộp thư đến
+touchscreen,màn hình cảm ứng
+tutorial,hướng dẫn
+tutorials,bài hướng dẫn
+command line,dòng lệnh
+pull request,pull request
+repository,repository
+repo,repo
+right-click,nhấp chuột phải
+double-click,nhấp đúp
+screenshot,ảnh chụp màn hình
+wallpaper,hình nền
+spreadsheet,bảng tính
+e-commerce,thương mại điện tử
+online shopping,mua sắm trực tuyến
+fintech,fintech
+e-wallet,ví điện tử
+QR code payment,thanh toán bằng mã QR
+remote work,làm việc từ xa
+work from home,làm việc tại nhà
+freelancer,người làm tự do
+freelance,tự do
+
+# ===== Câu quen thuộc trên YouTube =====
+like and subscribe,like và đăng ký kênh
+subscribe to my channel,đăng ký kênh của mình
+subscribe to the channel,đăng ký kênh
+subscribe button,nút đăng ký
+like button,nút like
+notification bell,chuông thông báo
+comment section,phần bình luận
+comments below,bình luận bên dưới
+description box,phần mô tả
+
+# ===== Bổ sung =====
+League of Legends,Liên Minh Huyền Thoại
+Olympics,Olympic
+Olympic Games,Thế vận hội Olympic
+Oscars,giải Oscar
+Grammys,giải Grammy
+Premier League,Ngoại hạng Anh
+Zoom meeting,cuộc họp Zoom
+Zoom call,cuộc gọi Zoom
+Zoom meetings,cuộc họp Zoom
+South America,Nam Mỹ
+North America,Bắc Mỹ
+Latin America,Mỹ Latinh
+Central America,Trung Mỹ
+Bank of America,Bank of America
+Hue City,thành phố Huế
+Imperial City,Kinh thành Huế
+Dong Nai,Đồng Nai
+Dong Thap,Đồng Tháp
+Dong Hoi,Đồng Hới
+Vietnamese dong,đồng Việt Nam
+million dong,triệu đồng
+thousand dong,nghìn đồng
+billion dong,tỷ đồng
+Binh Duong,Bình Dương
+Quang Ninh,Quảng Ninh
+Nghe An,Nghệ An
+Thanh Hoa,Thanh Hóa
+Lao Cai,Lào Cai
+Ba Na Hills,Bà Nà Hills
+Golden Bridge,Cầu Vàng
+Jesus,Chúa Giê-su
+Jesus Christ,Chúa Giê-su
+data center,trung tâm dữ liệu
+data centers,trung tâm dữ liệu
+supercomputer,siêu máy tính
+quantum computing,điện toán lượng tử
+quantum computer,máy tính lượng tử
+AI model,mô hình AI
+AI models,mô hình AI
+AI agent,tác tử AI
+AI agents,tác tử AI
+open-source,mã nguồn mở
+deepfake,deepfake
+deepfakes,deepfake
+machine learning engineer,kỹ sư học máy
+data engineer,kỹ sư dữ liệu
+ML,ML
+UI,UI
+UX,UX
+UI/UX,UI/UX
+
+# ===== Sửa lỗi quen của Marian trên bản dịch tiếng Việt =====
+trí thông minh nhân tạo,trí tuệ nhân tạo
+máy học tập,học máy
+Internet của những thứ,Internet vạn vật
+Internet của sự vật,Internet vạn vật
+Internet của vạn vật,Internet vạn vật
+Y-sơ-ra-ên,Israel
+Giê-ru-sa-lem,Jerusalem
+Ðức Chúa Jêsus,Chúa Giê-su
+Chúa Jêsus,Chúa Giê-su
+Jêsus,Giê-su
+Ðức,Đức
+Giê - su,Giê-su
+Hoa Thịnh Đốn,Washington
+Nữu Ước,New York
+Luân Đôn,London
+Ba Lê,Paris
+Mạc Tư Khoa,Moscow
+Úc Đại Lợi,Úc
+Gia Nã Đại,Canada
+Tân Tây Lan,New Zealand
+Phi Luật Tân,Philippines
+Miến Điện,Myanmar
+Tích Lan,Sri Lanka
+Tân Gia Ba,Singapore
+Ba Tây,Brazil
+Á Căn Đình,Argentina

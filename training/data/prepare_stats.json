@@ -1,0 +1,41 @@
+{
+  "e1": {
+    "iwslt": 133317,
+    "phomt": 500000
+  },
+  "e2": {
+    "iwslt": {
+      "before": 133317,
+      "after": 131062,
+      "removed": 2255
+    },
+    "phomt": {
+      "before": 500000,
+      "after": 497902,
+      "removed": 2098
+    }
+  },
+  "e3": {
+    "iwslt": {
+      "before": 131062,
+      "after": 128323,
+      "removed": {
+        "tỉ lệ độ dài bất thường": 2045,
+        "EN = VI": 141,
+        "rỗng": 130,
+        "> 128 token": 256,
+        "lặp": 167
+      }
+    },
+    "phomt": {
+      "before": 497902,
+      "after": 492965,
+      "removed": {
+        "tỉ lệ độ dài bất thường": 4098,
+        "> 128 token": 748,
+        "EN = VI": 73,
+        "lặp": 18
+      }
+    }
+  }
+}
