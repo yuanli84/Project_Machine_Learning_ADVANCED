@@ -6,9 +6,11 @@ using TranslatorApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Hai engine Python chạy song song: Pipeline A (dịch giọng nói trực tiếp) và Pipeline C (dịch video tải lên).
+// Ba engine Python chạy song song: Pipeline A (dịch giọng nói trực tiếp), B (dịch chữ trong ảnh/màn hình/camera)
+// và C (dịch video tải lên).
 builder.Services.Configure<EngineOptions>(builder.Configuration.GetSection("Engine"));
 builder.Services.Configure<VideoEngineOptions>(builder.Configuration.GetSection("VideoEngine"));
+builder.Services.Configure<ImageEngineOptions>(builder.Configuration.GetSection("ImageEngine"));
 builder.Services.AddSingleton<Db>();
 builder.Services.AddSingleton<GlossaryStore>();
 builder.Services.AddSingleton<SettingsStore>();
@@ -17,8 +19,11 @@ builder.Services.AddSingleton<VideoStore>();
 builder.Services.AddSingleton<EngineHost>();
 builder.Services.AddSingleton<VideoEngineHost>();
 builder.Services.AddSingleton<VideoPipeline>();
+builder.Services.AddSingleton<ImageEngineHost>();
+builder.Services.AddSingleton<ImageService>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<EngineHost>());
 builder.Services.AddHostedService(sp => sp.GetRequiredService<VideoEngineHost>());
+builder.Services.AddHostedService(sp => sp.GetRequiredService<ImageEngineHost>());
 builder.Services.AddSignalR();
 // Backend chỉ lắng nghe 127.0.0.1; cho phép origin của Vite dev, Electron (file://, null) gọi vào.
 builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
@@ -29,12 +34,56 @@ builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = null);
 
 var app = builder.Build();
 app.Services.GetRequiredService<VideoPipeline>();    // đăng ký nhận sự kiện của engine ngay khi khởi động
+app.Services.GetRequiredService<ImageService>();
 app.UseCors();
 
 app.MapHub<TranslationHub>("/hub");
 
 app.MapGet("/api/health", (EngineHost h) => Results.Ok(h.State));            // engine Pipeline A
 app.MapGet("/api/video/health", (VideoEngineHost h) => Results.Ok(h.State));  // engine Pipeline C
+app.MapGet("/api/image/health", (ImageEngineHost h) => Results.Ok(h.State));  // engine Pipeline B
+
+// ---- Pipeline B: dịch chữ trong ảnh, đọc màn hình ----
+string[] imageExt = [".png", ".jpg", ".jpeg", ".webp", ".bmp"];
+app.MapGet("/api/image/capabilities", (ImageEngineHost h) => h.Capabilities is { } c ? Results.Ok(c) : Results.Ok(new { }));
+
+// Thân yêu cầu = nội dung ảnh. Trả về {w, h, blocks:[{box:[x0,y0,x1,y1], en, vi, score, lines}], ms}.
+app.MapPost("/api/image/translate", async (HttpRequest req, string? name, string? region, ImageEngineHost h, ImageService s,
+    CancellationToken ct) =>
+{
+    if (!h.State.Ready) return Results.Json(new { error = "Engine ảnh chưa sẵn sàng" }, statusCode: 409);
+    var ext = Path.GetExtension(name ?? "").ToLowerInvariant();
+    if (ext == "") ext = req.ContentType switch { "image/jpeg" => ".jpg", "image/webp" => ".webp", "image/bmp" => ".bmp", _ => ".png" };
+    if (!imageExt.Contains(ext)) return Results.BadRequest(new { error = $"Định dạng '{ext}' chưa được hỗ trợ. Dùng: png, jpg, webp, bmp." });
+    if (req.ContentLength is > 30_000_000) return Results.BadRequest(new { error = "Ảnh quá lớn (tối đa 30 MB)" });
+    try
+    {
+        var r = await s.TranslateAsync(req.Body, ext, region is "subtitle" ? "subtitle" : "full", ct);
+        return Results.Ok(r);
+    }
+    catch (TimeoutException) { return Results.Json(new { error = "Engine xử lý quá lâu" }, statusCode: 504); }
+    catch (Exception e) when (e is InvalidOperationException or ArgumentException)
+    {
+        return Results.Json(new { error = e.Message }, statusCode: 422);
+    }
+});
+
+app.MapPost("/api/screen/start", async (ScreenStartRequest r, ImageEngineHost h, ImageService s) =>
+{
+    if (!h.State.Ready) return Results.Json(new { error = "Engine ảnh chưa sẵn sàng" }, statusCode: 409);
+    if (r.Fps is < 0.2 or > 10) return Results.BadRequest(new { error = "fps phải từ 0.2 đến 10" });
+    object region = r.Region is { ValueKind: JsonValueKind.Array } a && a.GetArrayLength() == 4
+        ? a.EnumerateArray().Select(x => x.GetDouble()).ToArray()
+        : (r.Region is { ValueKind: JsonValueKind.String } str && str.GetString() == "full" ? "full" : "subtitle");
+    await s.StartScreenAsync(r.Monitor, region, r.Fps);
+    return Results.Accepted();
+});
+app.MapPost("/api/screen/stop", async (ImageEngineHost h, ImageService s) =>
+{
+    if (!h.State.Ready) return Results.Json(new { error = "Engine ảnh chưa sẵn sàng" }, statusCode: 409);
+    await s.StopScreenAsync();
+    return Results.Accepted();
+});
 
 // ---- Pipeline A: phiên dịch trực tiếp ----
 app.MapPost("/api/session/start", async (StartRequest r, EngineHost h) =>

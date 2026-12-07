@@ -19,6 +19,8 @@ pipeline_a/models/*
 !pipeline_a/models/.gitkeep
 backend/pipeline_c/models/*
 !backend/pipeline_c/models/.gitkeep
+pipeline_b/models/*
+!pipeline_b/models/.gitkeep
 
 # dữ liệu lớn, tạo lại được
 dataset/
@@ -26,3 +28,5 @@ training/data/*/
 training/runs/
 training/.dl/
 pipeline_a/samples/phost/
+# bộ phụ đề cứng tự sinh: nền lấy từ video người dùng đã tải lên, tạo lại bằng tools/make_hardsub.py
+pipeline_b/samples/hardsub/

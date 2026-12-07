@@ -1,5 +1,6 @@
 import type {
-  Capabilities, EngineState, GlossaryEntry, GlossaryInput, HistoryItem, ProcessRequest, Settings, StartRequest, Video, VideoDetail,
+  Capabilities, EngineState, GlossaryEntry, GlossaryInput, HistoryItem, ImageCaps, ImageRegion, ImageResult, ProcessRequest,
+  ScreenStartRequest, Settings, StartRequest, Video, VideoDetail,
 } from "./types";
 
 export const BASE: string = import.meta.env.VITE_BACKEND_URL ?? "http://127.0.0.1:5050";
@@ -44,6 +45,11 @@ export const api = {
   deleteGlossary: (id: number) => req<void>("DELETE", `/api/glossary/${id}`),
   importGlossary: (items: GlossaryInput[]) =>
     req<{ added: number; skipped: number }>("POST", "/api/glossary/import", items),
+  // Pipeline B: dịch chữ trong ảnh, màn hình, camera
+  imageHealth: () => req<EngineState>("GET", "/api/image/health"),
+  imageCapabilities: () => req<ImageCaps>("GET", "/api/image/capabilities"),
+  screenStart: (r: ScreenStartRequest) => req<void>("POST", "/api/screen/start", r),
+  screenStop: () => req<void>("POST", "/api/screen/stop"),
   // Pipeline C: dịch video tải lên
   videoHealth: () => req<EngineState>("GET", "/api/video/health"),
   capabilities: () => req<Capabilities>("GET", "/api/capabilities"),
@@ -74,4 +80,20 @@ export function uploadVideo(file: File, onProgress: (ratio: number) => void): { 
     xhr.send(file);
   });
   return { done, abort: () => xhr.abort() };
+}
+
+/** Pipeline B: gửi nguyên ảnh (file, ảnh dán, khung camera) và nhận các đoạn chữ đã dịch. */
+export async function translateImage(img: Blob, name: string, region: ImageRegion): Promise<ImageResult> {
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}/api/image/translate?name=${encodeURIComponent(name)}&region=${region}`, {
+      method: "POST", headers: { "content-type": img.type || "application/octet-stream" }, body: img,
+    });
+  } catch {
+    throw new ApiError("Không kết nối được backend. Kiểm tra backend đang chạy ở " + BASE, 0);
+  }
+  let data: unknown = null;
+  try { data = await res.json(); } catch { /* không có nội dung */ }
+  if (!res.ok) throw new ApiError((data as { error?: string } | null)?.error ?? `Lỗi ${res.status}`, res.status);
+  return data as ImageResult;
 }

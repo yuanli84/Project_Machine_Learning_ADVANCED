@@ -7,12 +7,20 @@ có .NET 10 (không có .NET 8), Python, Node.js.
 Ứng dụng dịch Anh → Việt chạy local. Báo cáo đồ án chia 3 pipeline:
 - **Pipeline A**: dịch âm thanh trực tiếp (WASAPI loopback, VAD, ASR streaming, wait-k, Stabilizer). Engine ở `pipeline_a/`
   (xem `pipeline_a/README.md`), tab "Dịch trực tiếp" + cửa sổ overlay.
-- **Pipeline B**: dịch hình ảnh (màn hình, phụ đề cứng, camera bằng OCR). **Chưa làm.**
+- **Pipeline B**: dịch hình ảnh (ảnh tải lên/dán, màn hình, phụ đề cứng, camera) bằng OCR. Engine ở `pipeline_b/`
+  (xem `pipeline_b/README.md`), tab "Dịch hình ảnh"; bản dịch đọc từ màn hình cũng hiện trên overlay.
 - **Pipeline C**: dịch video tải lên, xem kiểu karaoke 8:2. Engine ở `backend/pipeline_c/`, tab "Dịch video".
 
 Ngày 2026-12-07 đã hợp nhất hai thư mục cũ (`realtime-translator` = A, `realtime-translator (1)/realtime-translator` = C)
-thành repo này. Backend chạy **hai** engine song song: `EngineHost` (A, mục `Engine` trong appsettings, sự kiện SignalR `state`)
+thành repo này. Backend chạy **ba** engine song song: `EngineHost` (A, mục `Engine` trong appsettings, sự kiện SignalR `state`),
+`ImageEngineHost` + `ImageService` (B, mục `ImageEngine`, sự kiện `imageState`, `screen`, `GET /api/image/health`)
 và `VideoEngineHost` (C, mục `VideoEngine`, sự kiện `videoState`, `GET /api/video/health`).
+Cả ba `*:Python` trỏ thẳng tới `Python310\python.exe`: shell của người dùng có thể đang bật một virtualenv khác
+(`Backend_Project_Manager`) không có thư viện nào, nên khi chạy lệnh Python thủ công cũng gọi thẳng đường dẫn đó.
+
+Pipeline B: RapidOCR (PP-OCRv4 det đi kèm gói) + rec tiếng Anh `en_PP-OCRv5_mobile_rec` (`pipeline_b/models/ocr/en_v5`,
+tải bằng `tools/download_models.py`). Model rec mặc định của RapidOCR (`ch_v4`) bỏ dấu cách giữa từ tiếng Anh (WER ~30%).
+Đo bằng bộ phụ đề cứng tự sinh `tools/make_hardsub.py` (câu IWSLT tst2012/tst2013 vẽ lên khung hình) và `tools/eval_ocr.py`.
 
 Lưu ý tên gọi: engine nằm ở `backend/pipeline_c/` (trước đây đặt nhầm là `pipeline_b`, đã đổi).
 Sự kiện engine dùng tiền tố `c_*`.

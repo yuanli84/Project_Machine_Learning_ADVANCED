@@ -61,3 +61,12 @@ export interface Cue { idx: number; start: number; end: number; en: string; vi: 
 export interface VideoDetail { video: Video; cues: Cue[] }
 export interface Capabilities { whisper?: string[]; defaultWhisper?: string; mt?: string[] }
 export interface ProcessRequest { whisper?: string; mt?: string }
+
+// ---- Pipeline B: dịch chữ trong ảnh, màn hình, camera ----
+export interface ImageBlock { box: [number, number, number, number]; en: string; vi: string; score: number; lines: string[] }
+export interface ImageResult { w: number; h: number; blocks: ImageBlock[]; ms: Record<string, number> }
+export interface ScreenEvent extends ImageResult { seq: number }
+export interface Monitor { index: number; left: number; top: number; width: number; height: number }
+export interface ImageCaps { monitors?: Monitor[]; regions?: Record<string, number[]> }
+export type ImageRegion = "full" | "subtitle";
+export interface ScreenStartRequest { monitor: number; region: ImageRegion; fps: number }

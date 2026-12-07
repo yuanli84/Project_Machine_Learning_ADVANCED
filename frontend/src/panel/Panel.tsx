@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useEngine } from "../shared/useEngine";
 import type { EngineView, Link } from "../shared/useEngine";
 import { useVideoEngineState } from "../shared/useVideos";
+import { useImageEngine } from "../shared/useImage";
+import { ImageTab } from "./ImageTab";
 import type { EngineState } from "../types";
 import { SessionTab } from "./SessionTab";
 import { VideoTab } from "./VideoTab";
@@ -12,6 +14,7 @@ import { HistoryTab } from "./HistoryTab";
 
 const TABS = [
   { id: "session", label: "Dịch trực tiếp" },   // Pipeline A
+  { id: "image", label: "Dịch hình ảnh" },       // Pipeline B
   { id: "video", label: "Dịch video" },          // Pipeline C
   { id: "glossary", label: "Thuật ngữ" },
   { id: "settings", label: "Cài đặt" },
@@ -30,11 +33,13 @@ function status(link: Link, e: EngineView["state"] | EngineState): { lamp: strin
 export function Panel() {
   const engine = useEngine();
   const video = useVideoEngineState();
+  const image = useImageEngine();
   const [tab, setTab] = useState<TabId>("session");
   const [playing, setPlaying] = useState<number | null>(null);
   const live = status(engine.link, engine.state);
   const vid = status(video.link, video.state);
-  const st = tab === "video" ? vid : live;
+  const img = status(image.link, image.state);
+  const st = tab === "video" ? vid : tab === "image" ? img : live;
 
   if (playing !== null) {
     return <Player id={playing} ready={video.state.ready} onBack={() => setPlaying(null)} />;
@@ -54,11 +59,13 @@ export function Panel() {
         </div>
         <div className="rail-foot">
           <div><span className="lamp" data-s={live.lamp} /> Trực tiếp: {live.text}</div>
+          <div><span className="lamp" data-s={img.lamp} /> Ảnh: {image.state.state === "running" ? "Đang đọc màn hình" : img.text}</div>
           <div><span className="lamp" data-s={vid.lamp} /> Video: {vid.text}</div>
         </div>
       </nav>
       <main className="main" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
         {tab === "session" && <SessionTab engine={engine} />}
+        {tab === "image" && <ImageTab state={image.state} caps={image.caps} screen={image.screen} />}
         {tab === "video" && (
           <>
             {video.state.state === "error" && video.link === "connected" && <div className="alert" role="alert">{video.state.message}</div>}

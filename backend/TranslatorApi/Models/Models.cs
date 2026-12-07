@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace TranslatorApi.Models;
 
 /// <summary>Engine của Pipeline A (dịch giọng nói trực tiếp), cấu hình ở mục "Engine" trong appsettings.json.</summary>
@@ -14,6 +16,15 @@ public sealed class VideoEngineOptions
 {
     public string Python { get; set; } = "python";
     public string Script { get; set; } = "../pipeline_c/engine_server.py";
+    public string[] ExtraArgs { get; set; } = [];
+    public int MaxRestarts { get; set; } = 5;
+}
+
+/// <summary>Engine của Pipeline B (dịch chữ trong ảnh, màn hình, camera), cấu hình ở mục "ImageEngine".</summary>
+public sealed class ImageEngineOptions
+{
+    public string Python { get; set; } = "python";
+    public string Script { get; set; } = "../../pipeline_b/engine_server.py";
     public string[] ExtraArgs { get; set; } = [];
     public int MaxRestarts { get; set; } = 5;
 }
@@ -64,3 +75,7 @@ public sealed record CueRecord(int Idx, double Start, double End, string En, str
 public sealed record VideoDetail(VideoRecord Video, List<CueRecord> Cues);
 public sealed record CueChanged(long VideoId, CueRecord Cue);
 public sealed record ProcessRequest(string? Whisper = null, string? Mt = null);
+
+// ---- Pipeline B: đọc màn hình ----
+/// <summary>region: "subtitle" | "full" | [x0,y0,x1,y1] (tỉ lệ 0..1).</summary>
+public sealed record ScreenStartRequest(int Monitor = 1, JsonElement? Region = null, double Fps = 2);
