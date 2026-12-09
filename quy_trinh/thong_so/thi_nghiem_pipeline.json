@@ -1,0 +1,237 @@
+{
+  "_mo_ta": "Thí nghiệm của từng pipeline, theo thứ tự đã làm. 'lenh' là tham số cho bộ đo của pipeline đó (chạy trong thư mục 'thu_muc'). Chạy lại: python quy_trinh/05_thi_nghiem_pipeline.py --id A6. Mọi quyết định dựa trên tập dev; test chỉ chạy ở bước 06. 'co_dinh_luc_thi_nghiem': tham số ghim lại môi trường lúc làm thí nghiệm (model dịch gốc, beam cũ), vì mặc định của app đã đổi sau khi chọn cấu hình cuối; nhờ vậy chạy lại ra đúng số đã báo cáo. Thí nghiệm có 'dung_cau_hinh_hien_tai' được làm sau khi đã triển khai model mới.",
+  "bo_do": {
+    "A": {
+      "thu_muc": "pipeline_a",
+      "script": "tools/eval_phost_a.py",
+      "du_lieu": "PhoST dev, 10 bài đầu (4.019 từ mẫu)",
+      "chi_so": "WER (chốt và Zipformer), BLEU/chrF++ cấp bài; --fast đo chất lượng, bỏ --fast đo cả độ trễ",
+      "co_dinh_luc_thi_nghiem": [
+        "whisper.beam=1",
+        "mt.ct2_dir=models/opus-mt-en-vi-ct2",
+        "mt.hf_name=Helsinki-NLP/opus-mt-en-vi"
+      ]
+    },
+    "B": {
+      "thu_muc": "pipeline_b",
+      "script": "tools/eval_ocr.py",
+      "du_lieu": "ảnh phụ đề tự sinh: dev (100, dễ), dev_hard (150, khó)",
+      "chi_so": "P/R phát hiện dòng, CER/WER OCR, tỉ lệ gom đúng đoạn, BLEU/chrF++, ms/ảnh",
+      "co_dinh_luc_thi_nghiem": [
+        "mt.kind=marian",
+        "mt.ct2_dir=opus-mt-en-vi-ct2",
+        "mt.hf_name=Helsinki-NLP/opus-mt-en-vi"
+      ]
+    },
+    "C": {
+      "thu_muc": "backend/pipeline_c",
+      "script": "tools/eval_phost.py",
+      "du_lieu": "PhoST dev, 15 bài đầu (447 câu)",
+      "chi_so": "WER, BLEU/chrF++ gióng câu, BLEU cấp bài, lệch thời gian phụ đề, RTF",
+      "co_dinh_luc_thi_nghiem": []
+    }
+  },
+  "thi_nghiem": [
+    {
+      "id": "A-sua-do",
+      "pipeline": "A",
+      "cau_hoi": "Vì sao Whisper (lượt hai) gần như không giảm WER?",
+      "lenh": "--split dev --talks 1 --fast --set whisper.max_backlog=100000",
+      "ket_qua": "Whisper chỉ được gọi 7/33 câu do --fast + max_backlog; sửa bộ đo → WER 17,3% → 6,25%",
+      "quyet_dinh": "bộ đo tự tắt max_backlog khi --fast"
+    },
+    {
+      "id": "R1",
+      "pipeline": "A",
+      "cau_hoi": "Mốc: hệ thống gốc (Zipformer 20M, Whisper beam 1)",
+      "lenh": "--split dev --talks 10 --fast --asr small --set whisper.beam=1",
+      "quyet_dinh": "mốc"
+    },
+    {
+      "id": "R2",
+      "pipeline": "A",
+      "cau_hoi": "Chạy lại R1 có ra cùng số không? (đo độ dao động)",
+      "lenh": "--split dev --talks 10 --fast --asr small --set whisper.beam=1",
+      "quyet_dinh": "giống hệt R1 → phép đo lặp lại được"
+    },
+    {
+      "id": "A1",
+      "pipeline": "A",
+      "cau_hoi": "Lượt hai Whisper đóng góp bao nhiêu?",
+      "lenh": "--split dev --talks 10 --fast --whisper off",
+      "quyet_dinh": "Whisper bắt buộc (tắt: WER 5,2 → 17,0%)"
+    },
+    {
+      "id": "A3",
+      "pipeline": "A",
+      "cau_hoi": "Whisper base.en (nhanh hơn) mất bao nhiêu chất lượng?",
+      "lenh": "--split dev --talks 10 --fast --whisper base.en",
+      "quyet_dinh": "lựa chọn cho máy yếu (Whisper 2,3 s → 1,0 s/câu, WER +0,7)"
+    },
+    {
+      "id": "A4",
+      "pipeline": "A",
+      "cau_hoi": "Đệm âm thanh dài hơn cho Whisper có giúp không?",
+      "lenh": "--split dev --talks 10 --fast --set whisper.pad_s=0.8",
+      "quyet_dinh": "bỏ (lẫn từ câu bên cạnh, BLEU −0,45)"
+    },
+    {
+      "id": "A5",
+      "pipeline": "A",
+      "cau_hoi": "Dịch bản chốt bằng NLLB?",
+      "lenh": "--split dev --talks 10 --fast --final-nllb",
+      "quyet_dinh": "bỏ: NLLB quá chậm trên CPU, bản chốt trễ 56 s",
+      "khong_chay_lai": "app đã gỡ NLLB (chỉ dùng Marian), cờ --final-nllb không còn; số đo lưu trong báo cáo mục 5"
+    },
+    {
+      "id": "R3",
+      "pipeline": "A",
+      "cau_hoi": "Whisper beam 3 với Zipformer 20M?",
+      "lenh": "--split dev --talks 10 --fast --asr small --set whisper.beam=3",
+      "quyet_dinh": "gần như không đổi (+0,11 BLEU)"
+    },
+    {
+      "id": "R5",
+      "pipeline": "A",
+      "cau_hoi": "Zipformer lớn + beam 3?",
+      "lenh": "--split dev --talks 10 --fast --asr big --set whisper.beam=3",
+      "quyet_dinh": "CHỌN (BLEU 30,25 → 30,74; bản tạm WER 18,85 → 17,01%)"
+    },
+    {
+      "id": "R6",
+      "pipeline": "A",
+      "cau_hoi": "Chạy lại R5 (đo độ dao động)",
+      "lenh": "--split dev --talks 10 --fast --asr big --set whisper.beam=3",
+      "quyet_dinh": "lệch ≤ 0,03 BLEU → lặp lại được"
+    },
+    {
+      "id": "A7",
+      "pipeline": "A",
+      "cau_hoi": "Câu dài hơn (30 từ) có giúp Whisper không?",
+      "lenh": "--split dev --talks 10 --fast --asr big --set seg.max_words=30 whisper.beam=1",
+      "quyet_dinh": "có với beam 1, nhưng không cộng thêm khi đã beam 3 (A8, A9)"
+    },
+    {
+      "id": "A8",
+      "pipeline": "A",
+      "cau_hoi": "beam 3 + câu 30 từ",
+      "lenh": "--split dev --talks 10 --fast --asr big --set whisper.beam=3 seg.max_words=30",
+      "quyet_dinh": "không hơn R5 → giữ 24 từ (bản chốt sớm hơn)"
+    },
+    {
+      "id": "A-ten-rieng",
+      "pipeline": "A",
+      "cau_hoi": "Tự giữ tên riêng có lợi ở cả hệ thống không?",
+      "lenh": "--split dev --talks 10 --fast --asr big --set whisper.beam=3 mt.protect_names=true",
+      "quyet_dinh": "bỏ: BLEU 32,24 → 31,88 (giữ nhầm cụm lẽ ra phải dịch)",
+      "dung_cau_hinh_hien_tai": true
+    },
+    {
+      "id": "A-thoi-gian-thuc",
+      "pipeline": "A",
+      "cau_hoi": "Cấu hình chọn có theo kịp khi chạy thật không?",
+      "lenh": "--split dev --talks 3 --asr big --set whisper.beam=3",
+      "quyet_dinh": "bản chốt p50 2,0 s, Whisper theo kịp"
+    },
+    {
+      "id": "B0",
+      "pipeline": "B",
+      "cau_hoi": "Mốc trên ảnh dễ",
+      "lenh": "--split dev --set ocr.upscale=1.0",
+      "quyet_dinh": "mốc; bộ dễ không phân biệt được tham số OCR → tạo bộ khó"
+    },
+    {
+      "id": "B5",
+      "pipeline": "B",
+      "cau_hoi": "Khung chữ rộng hơn (unclip 2,0)?",
+      "lenh": "--split dev_hard --set ocr.unclip_ratio=2.0 ocr.upscale=1.0",
+      "quyet_dinh": "bỏ: tốt trên ảnh dễ nhưng −1,69 BLEU trên ảnh khó"
+    },
+    {
+      "id": "B9",
+      "pipeline": "B",
+      "cau_hoi": "Model đọc chữ en_PP-OCRv3?",
+      "lenh": "--split dev_hard --rec en_v3 --set ocr.upscale=1.0",
+      "quyet_dinh": "bỏ (WER 22,5% so với 9,9% của en_v5)"
+    },
+    {
+      "id": "B10",
+      "pipeline": "B",
+      "cau_hoi": "Model đọc chữ mặc định ch_PP-OCRv4?",
+      "lenh": "--split dev_hard --rec ch_v4 --set ocr.upscale=1.0",
+      "quyet_dinh": "bỏ (WER 53,8%: bỏ dấu cách giữa từ tiếng Anh)"
+    },
+    {
+      "id": "B0-kho",
+      "pipeline": "B",
+      "cau_hoi": "Mốc trên ảnh khó",
+      "lenh": "--split dev_hard --set ocr.upscale=1.0",
+      "quyet_dinh": "mốc (BLEU 27,14, recall 89,9%)"
+    },
+    {
+      "id": "B12",
+      "pipeline": "B",
+      "cau_hoi": "Phóng ảnh ×2 có đọc được chữ nhỏ không?",
+      "lenh": "--split dev_hard --set ocr.upscale=2.0",
+      "quyet_dinh": "tốt hơn (+0,58 BLEU) nhưng chậm gấp đôi mọi ảnh"
+    },
+    {
+      "id": "B13",
+      "pipeline": "B",
+      "cau_hoi": "Chỉ phóng khi chữ nhỏ (tự động)?",
+      "lenh": "--split dev_hard --set ocr.upscale=0",
+      "quyet_dinh": "CHỌN (BLEU 27,96, cao nhất; ảnh chữ to không chậm thêm)"
+    },
+    {
+      "id": "C0",
+      "pipeline": "C",
+      "cau_hoi": "Mốc (Whisper small.en + Marian gốc, không token)",
+      "lenh": "--split dev --talks 15 --set whisper.condition_prev=false mt.target_token=\"\"",
+      "quyet_dinh": "mốc"
+    },
+    {
+      "id": "C1",
+      "pipeline": "C",
+      "cau_hoi": "Whisper dùng câu trước làm ngữ cảnh?",
+      "lenh": "--split dev --talks 15 --set whisper.condition_prev=true mt.target_token=\"\"",
+      "quyet_dinh": "giữ (WER 3,63 → 3,50%, BLEU +0,25)"
+    },
+    {
+      "id": "C2",
+      "pipeline": "C",
+      "cau_hoi": "Whisper medium.en?",
+      "lenh": "--split dev --talks 15 --whisper medium.en --set mt.target_token=\"\"",
+      "quyet_dinh": "bỏ (không hơn, chậm 2–3 lần)"
+    },
+    {
+      "id": "C3",
+      "pipeline": "C",
+      "cau_hoi": "Câu tối đa 20 từ?",
+      "lenh": "--split dev --talks 15 --set sentence.max_words=20 mt.target_token=\"\"",
+      "quyet_dinh": "bỏ (−0,56 BLEU)"
+    },
+    {
+      "id": "C4",
+      "pipeline": "C",
+      "cau_hoi": "Câu tối đa 40 từ?",
+      "lenh": "--split dev --talks 15 --set sentence.max_words=40 mt.target_token=\"\"",
+      "quyet_dinh": "bỏ (không rõ ràng, câu quá dài để đọc)"
+    },
+    {
+      "id": "C5",
+      "pipeline": "C",
+      "cau_hoi": "Dịch bằng NLLB gốc?",
+      "lenh": "--split dev --talks 15 --mt nllb",
+      "quyet_dinh": "tốt hơn Marian gốc (+2,66 BLEU) → dẫn tới thí nghiệm N1",
+      "ghi_chu": "lúc thí nghiệm là NLLB gốc",
+      "khong_chay_lai": "app đã gỡ NLLB (chỉ dùng Marian), '--mt nllb' không còn; số đo lưu trong báo cáo mục 3"
+    },
+    {
+      "id": "C6",
+      "pipeline": "C",
+      "cau_hoi": "Thêm token >>vie<< cho Marian?",
+      "lenh": "--split dev --talks 15 --set mt.target_token=>>vie<<",
+      "quyet_dinh": "giữ (BLEU 24,06 → 27,66)"
+    }
+  ]
+}

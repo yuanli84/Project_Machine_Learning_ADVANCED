@@ -1,0 +1,29 @@
+{
+  "_mo_ta": "Cấu hình cuối đang chạy trong app (đã chọn qua thí nghiệm trên dev, đo trên test ở bước 06). Code đọc các giá trị này từ engine/config.py của từng pipeline; file này để tra cứu nhanh.",
+  "loi_dich": {
+    "pipeline_a": {"model": "Marian finetune E7", "thu_muc": "pipeline_a/models/opus-mt-en-vi-ft-ct2", "tien_to": ">>vie<<",
+                   "beam_ban_tam": 1, "beam_ban_chot": 4, "dinh_dang": "CTranslate2 INT8, CPU"},
+    "pipeline_b": {"model": "Marian finetune E7", "thu_muc": "pipeline_b/models/opus-mt-en-vi-ft-ct2", "tien_to": ">>vie<<", "beam": 4},
+    "pipeline_c": {"model": "Marian finetune E7", "thu_muc": "backend/pipeline_c/models/opus-mt-en-vi-ft-ct2", "tien_to": ">>vie<<", "beam": 4},
+    "ly_do": "app nhỏ bật thường trực: chỉ dùng Marian (75 MB). NLLB-600M (N1) nặng gấp 8, chậm gấp 4–8 lần, chỉ hơn 0,2–1 COMET (BAO_CAO mục 8)"
+  },
+  "pipeline_a": {
+    "asr": "sherpa-onnx-streaming-zipformer-en-2023-06-26 (bản lớn; --asr auto chọn khi đã tải)",
+    "vad": "Silero VAD v5", "dau_cau": "sherpa-onnx-online-punct-en-2024-08-06",
+    "whisper_chot_cau": {"model": "small.en", "beam": 3, "pad_s": 0.4, "max_backlog": 3},
+    "tach_cau": {"max_words": 24, "right_ctx": 2, "min_words": 3},
+    "policy": {"wait_k": 4, "step": 2, "hold_last": 1, "agree": 2, "force_prefix": true},
+    "giu_ten_rieng": false
+  },
+  "pipeline_b": {
+    "ocr_det": "PP-OCRv4 det (đi kèm rapidocr-onnxruntime)", "ocr_rec": "en_PP-OCRv5_mobile_rec",
+    "phong_anh": "tự động: dòng < 22 px thì đọc lại ở ×2", "unclip_ratio": 1.6, "min_score": 0.6,
+    "gom_doan": {"para_gap": 0.9, "para_height_ratio": 1.6}, "chuan_hoa_chu_hoa": true,
+    "doc_man_hinh": {"fps": 2, "vung_phu_de": [0.05, 0.62, 0.95, 0.98], "cong_so_khung": 1.5}
+  },
+  "pipeline_c": {
+    "whisper": {"model": "small.en", "beam": 5, "vad_filter": true, "condition_on_previous_text": true},
+    "tach_cau": {"max_words": 28, "min_split": 10, "pause_s": 1.5},
+    "marian_target_token": ">>vie<<"
+  }
+}

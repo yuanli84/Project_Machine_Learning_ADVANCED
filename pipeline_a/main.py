@@ -24,14 +24,7 @@ def build(a, cfg: Cfg):
     cfg.punct.enabled = not a.no_punct
     vad, asr, mt = SileroVad(cfg.vad), StreamingAsr(cfg.asr), Translator(cfg.mt)
     mt.translate("warm up")                      # tránh tính phí khởi động vào độ trễ
-    mt_final = None
-    if a.final_nllb:
-        import copy
-        c2 = copy.deepcopy(cfg.mt)
-        c2.kind, c2.hf_name = "nllb", "facebook/nllb-200-distilled-600M"
-        c2.ct2_dir = c2.ct2_dir.parent / "nllb-600m-ct2"
-        mt_final = Translator(c2)
-        mt_final.translate("warm up")
+    mt_final = None                              # bản chốt dùng chung Marian (beam 4)
     punct = make_punctuator(cfg.punct)
     refiner = WhisperRefiner(cfg.whisper)
     refiner.load()
@@ -45,8 +38,6 @@ def add_model_args(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--whisper", default=Cfg().whisper.model, choices=list(Cfg().whisper.allowed),
                     help="Whisper chốt câu (lượt hai). off = baseline chỉ có Zipformer")
     ap.add_argument("--no-punct", action="store_true", help="tắt model dấu câu (baseline: chỉ ngắt câu theo VAD)")
-    ap.add_argument("--final-nllb", action="store_true",
-                    help="dùng NLLB cho bản chốt (bản tạm vẫn dùng Marian cho nhanh)")
 
 
 def main() -> None:

@@ -15,7 +15,7 @@ ASP.NET Core (.NET 10) ─ SQLite (thuật ngữ, cài đặt, lịch sử, vide
       ├─ pipeline_a/engine_server.py          Zipformer streaming + VAD → dấu câu → tách câu → wait-k → Marian → Stabilizer
       │                                       └ mỗi câu chốt: Whisper nghe lại → sửa thuật ngữ → Marian beam 4
       ├─ pipeline_b/engine_server.py          (so khung) → PP-OCR det + rec tiếng Anh → gom dòng thành đoạn → Marian (bộ nhớ) → thuật ngữ
-      └─ backend/pipeline_c/engine_server.py  faster-whisper (thời gian từng từ) → gom câu → Marian/NLLB → thuật ngữ
+      └─ backend/pipeline_c/engine_server.py  faster-whisper (thời gian từng từ) → gom câu → Marian → thuật ngữ
 ```
 
 | Thư mục | Nội dung |
@@ -33,16 +33,40 @@ Không có trong git (tải hoặc tạo lại được): `pipeline_a/models/`, 
 `backend/pipeline_c/models/`, `dataset/`,
 `training/data/`, `training/runs/`, `training/.venv/`, `backend/TranslatorApi/data/` (SQLite và video đã tải lên), `node_modules/`.
 
+## Train và test
+
+Toàn bộ quá trình thực nghiệm theo đúng thứ tự (dữ liệu → phân tích → baseline → thí nghiệm → test → phân tích lỗi → triển khai),
+kèm thông số từng thí nghiệm và bảng kết quả: **[quy_trinh/](quy_trinh/README.md)**.
+
+Hai file ở thư mục gốc:
+
+| file | làm gì | chạy bằng |
+|---|---|---|
+| `train.py` | finetune model dịch dùng chung (Marian opus-mt-en-vi), siêu tham số ghi ở đầu file | `training\.venv\Scripts\python train.py` |
+| `test.py` | chấm model dịch hoặc từng pipeline trên tập test | `training\.venv\Scripts\python test.py <mt\|a\|b\|c\|unit>` |
+
+```
+training\.venv\Scripts\python train.py                         # Marian (~25 phút trên RTX 4060) -> training/runs/final_marian/best
+training\.venv\Scripts\python test.py mt --model training/runs/final_marian/best --prefix ">>vie<<"
+training\.venv\Scripts\python test.py a       # Pipeline A trên PhoST test (WER, BLEU, chrF++)
+training\.venv\Scripts\python test.py b       # Pipeline B trên bộ ảnh phụ đề (OCR + dịch)
+training\.venv\Scripts\python test.py c       # Pipeline C trên PhoST test
+training\.venv\Scripts\python test.py unit    # unit test
+```
+`train.py` và `test.py` là lối vào gọn cho người đọc; các thí nghiệm chi tiết (E1–E9, thử NLLB N1–N2 rồi bỏ, ablation từng pipeline) dùng các
+script trong `training/scripts/` và `pipeline_*/tools/`, mô tả trong báo cáo.
+
 ## Kết quả thực nghiệm
 
 Toàn bộ quá trình tối ưu (mỗi thí nghiệm: lý do, tham số, kết quả, giữ hay bỏ) và bảng trước/sau trên tập test nằm ở
-**[BAO_CAO_THUC_NGHIEM.md](BAO_CAO_THUC_NGHIEM.md)**. Cấu hình đang dùng:
+**[BAO_CAO_THUC_NGHIEM.md](BAO_CAO_THUC_NGHIEM.md)**. App nhỏ, bật thường trực, nên cả ba pipeline chỉ dùng **Marian**
+(75 MB, CPU) cho lõi dịch; NLLB-600M đã thử nhưng nặng gấp 8, chậm gấp 4–8 lần mà chỉ hơn rất ít (báo cáo mục 8). Cấu hình đang dùng:
 
 | | nhận dạng / OCR | model dịch |
 |---|---|---|
 | A | Zipformer lớn + Whisper small.en beam 3 | Marian finetune E7 (`models/opus-mt-en-vi-ft-ct2`) |
-| B | PP-OCRv4 det + en_PP-OCRv5 rec, phóng ảnh tự động | NLLB-600M finetune N1 (`models/nllb-600m-ft-ct2`) |
-| C | Whisper small.en, dùng câu trước làm ngữ cảnh | NLLB-600M finetune N1 (chọn Marian trong tab nếu cần nhanh) |
+| B | PP-OCRv4 det + en_PP-OCRv5 rec, phóng ảnh tự động | Marian finetune E7 (`models/opus-mt-en-vi-ft-ct2`) |
+| C | Whisper small.en, dùng câu trước làm ngữ cảnh | Marian finetune E7 (`models/opus-mt-en-vi-ft-ct2`) |
 
 Model finetune tạo bằng `training/` (xem `training/README.md`), đưa vào app bằng `training/scripts/deploy_mt.py`. Không có model
 finetune thì mỗi pipeline tự dùng model gốc.
@@ -62,7 +86,7 @@ python tools/download_models.py              # model đọc chữ tiếng Anh (m
 
 cd ..\backend\pipeline_c
 pip install -r requirements.txt
-python tools\convert_mt.py --kind marian     # model dịch cho Pipeline C (thêm --kind nllb nếu muốn)
+python tools\convert_mt.py --kind marian     # model dịch gốc cho Pipeline C
 
 cd ..\..\frontend
 npm install

@@ -150,12 +150,7 @@ def main() -> None:
     log("ASR:", cfg.asr.dir.name, "| dấu câu:", type(punct).__name__)
     refiner = WhisperRefiner(cfg.whisper)
     _load_whisper(refiner)
-    mt_final = None
-    final_dir = cfg.mt.ct2_dir.parent / "nllb-600m-ct2"
-    if "--final-nllb" in sys.argv and final_dir.exists():
-        import copy
-        c2 = copy.deepcopy(cfg.mt); c2.kind, c2.hf_name, c2.ct2_dir = "nllb", "facebook/nllb-200-distilled-600M", final_dir
-        mt_final = Translator(c2); mt_final.translate("warm up")
+    mt_final = None                          # bản chốt dùng chung Marian với bản tạm (beam 4 thay vì 1)
     glossary = Glossary()
     sess = Session(cfg, asr, vad, mt, mt_final, glossary, punct, refiner)
     emit({"type": "ready"})

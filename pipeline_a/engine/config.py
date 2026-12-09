@@ -80,9 +80,9 @@ _MT_TOK = str(_FT_DIR) if (_FT_DIR / "model.bin").exists() else "Helsinki-NLP/op
 
 @dataclass
 class MtCfg:
-    kind: str = "marian"                   # "marian" | "nllb"
+    kind: str = "marian"
     # Marian đã finetune (E7: IWSLT + PhoMT, nhiễu ASR, train kèm ">>vie<<"; BAO_CAO_THUC_NGHIEM.md mục 2.4) nếu đã triển khai
-    # bằng training/scripts/deploy_mt.py; không thì Marian gốc. A chỉ dùng Marian: NLLB quá chậm cho realtime trên CPU (A5).
+    # bằng training/scripts/deploy_mt.py; không thì Marian gốc. A chỉ dùng Marian: đã thử NLLB nhưng quá chậm cho realtime trên CPU (A5, báo cáo mục 8).
     ct2_dir: Path = _MT_DIR
     hf_name: str = _MT_TOK                  # tokenizer (thư mục model đã triển khai có sẵn tokenizer)
     # Marian opus-mt-en-vi dịch tốt hơn khi có token ngôn ngữ đích ở đầu câu (đo trên 300 câu IWSLT dev:

@@ -7,52 +7,52 @@ Số liệu gốc (JSON, log) nằm ở các đường dẫn ghi cạnh từng m
 ## Tóm tắt (đọc phần này trước)
 
 **Bài toán.** Dịch Anh → Việt chạy hoàn toàn trên máy cá nhân, ba đầu vào: giọng nói trực tiếp (A), chữ trong ảnh/màn hình (B),
-video tải lên (C). Cả ba dùng chung một lõi dịch.
+video tải lên (C). Cả ba dùng chung một lõi dịch. **Yêu cầu sản phẩm:** app nhỏ, người dùng bật thường trực, nên mọi model phải nhẹ
+và chạy tốt trên CPU → lõi dịch chỉ dùng **Marian opus-mt-en-vi (75 triệu tham số, 75 MB)** đã finetune (mục 8).
 
 **Cách làm.** Đo hệ thống ban đầu trên dữ liệu thật (giọng TED trong PhoST cho A, C; ảnh phụ đề tự sinh cho B; IWSLT, PhoMT cho lõi
 dịch), tìm khâu yếu nhất, đặt giả thuyết, làm thí nghiệm **chỉ đổi một yếu tố mỗi lần**, quyết định trên tập dev, cuối cùng chấm
 tập test một lần. Mỗi thay đổi tệ đi cũng được ghi lại cùng lý do.
 
-**Kết quả cuối trên tập test (trước → sau):**
+**Kết quả cuối trên tập test (trước → sau), chỉ dùng Marian:**
 
-| | chỉ số chính | trước | sau | thay đổi | nhờ đâu |
+| | chỉ số | trước | sau | thay đổi | nhờ đâu |
 |---|---|---|---|---|---|
-| Lõi dịch, IWSLT tst2013 (văn nói) | COMET | 86,18 | 86,60 (Marian E7) / 86,78 (NLLB N1) | +0,42 / +0,60 | finetune; NLLB |
-| Lõi dịch, PhoMT test (văn viết) | COMET | 83,69 | 84,18 (E7) / **85,13** (N1) | +0,49 / **+1,44** | finetune; NLLB |
-| Pipeline C (PhoST test, 28 bài) | COMET / BLEU | 77,80 / 27,22 | **83,42 / 30,80** | **+5,62 / +3,58** | token đích, ngữ cảnh Whisper, NLLB finetune |
-| Pipeline B, ảnh khó | BLEU / OCR WER | 29,82 / 13,15% | 30,01 / **10,72%** | +0,19 / −2,4 điểm | phóng ảnh tự động |
-| Pipeline B, ảnh khó | COMET | ≤ 80,40* | **82,06** | ≥ +1,66 | NLLB finetune (+ OCR) |
-| Pipeline B, ảnh thường | COMET | 85,29 | 85,97 | +0,68 | NLLB finetune |
-| Pipeline A (PhoST test, 28 bài) | BLEU / WER | 31,87 / 5,42% | 32,55 / 5,15% | +0,68 / −0,27 | Zipformer lớn, beam 3, Marian E7 |
+| Lõi dịch, IWSLT tst2013 (văn nói) | BLEU / COMET | 36,79 / 86,18 | **37,49 / 86,60** | +0,70 / +0,42 | finetune (E7) |
+| Lõi dịch, PhoMT test (văn viết) | BLEU / COMET | 33,68 / 83,69 | **36,22 / 84,18** | +2,54 / +0,49 | finetune (E7) |
+| Lõi dịch, câu thiếu dấu câu (kiểu ASR) | BLEU (IWSLT dev nhiễu) | 11,48 | **29,33** | ×2,6 | train có nhiễu ASR (E6/E7) |
+| Pipeline C (PhoST test, 28 bài) | BLEU / COMET | 27,22 / 77,80 | **30,80 / 82,09** | **+3,58 / +4,29** | token đích, ngữ cảnh Whisper, Marian E7 |
+| Pipeline B, ảnh khó | BLEU / OCR WER | 29,82 / 13,15% | **32,26 / 10,72%** | +2,44 / −2,4 điểm | phóng ảnh tự động, Marian E7 |
+| Pipeline B, ảnh thường | BLEU / COMET | 34,20 / 85,29 | **36,09 / 85,79** | +1,89 / +0,50 | Marian E7 |
+| Pipeline A (PhoST test, 28 bài) | BLEU / WER | 31,87 / 5,42% | **32,55 / 5,15%** | +0,68 / −0,27 | Zipformer lớn, beam 3, Marian E7 (mức "chất lượng", 8.5) |
 
-(*) Lần chạy B ban đầu không lưu đủ bản dịch để chấm COMET; 80,40 là COMET khi đã có OCR mới nhưng còn Marian gốc, nên COMET ban
-đầu thật sự chỉ có thể thấp hơn. BLEU của B dùng câu IWSLT nên thiên vị Marian (6.1); COMET là chỉ số chính.
-(Lõi dịch: "trước" là Marian gốc **có** token đích — mốc trung thực, xem 2.1b. So với Marian gốc không token như mốc ban đầu trong
-`training/results.csv`, E7 tăng +4,29 COMET IWSLT.)
+"Trước" của lõi dịch là Marian gốc **có** token đích (đúng cách app ban đầu dùng — mốc trung thực, 2.1b). So với Marian gốc
+không token (mốc ngây thơ trong `training/results.csv`), E7 tăng +4,29 COMET IWSLT.
 
 **Những điều học được (cũng là các phát hiện đáng trình bày):**
 1. **Mốc so sánh phải đúng điều kiện triển khai.** Marian gốc thiếu token `>>vie<<` bị thấp hơn thực tế 3,5 BLEU; so với mốc sai,
    finetune trông như +4,3 COMET, so với mốc đúng chỉ +0,4 (2.1b, 2.4). Riêng việc thêm token cho Pipeline C đã cho +3,6 BLEU.
-2. **BLEU và COMET có thể mâu thuẫn.** NLLB có BLEU thấp hơn Marian nhưng COMET cao hơn; phân tích lỗi giải thích vì sao: Marian
-   hay "dịch" cả tên riêng (3,0% câu so với 0,3%), NLLB dịch đúng ý nhưng chọn từ khác bản mẫu (7.2).
-3. **Cải tiến đúng ở một khâu chưa chắc đúng ở cả hệ thống.** Tự giữ tên riêng giảm 58% lỗi tên trên văn bản IWSLT nhưng làm giảm
+2. **Model nhỏ dùng đúng cách đủ tốt cho sản phẩm.** NLLB-600M (đã thử, mục 2.3) chỉ hơn Marian E7 0,18 COMET trên văn nói nhưng
+   nặng gấp 8, chậm gấp 4–8 lần và không chạy realtime được → bỏ, chỉ dùng Marian (mục 8).
+3. **BLEU và COMET có thể mâu thuẫn**; phân tích lỗi giải thích vì sao (Marian hay "dịch" cả tên riêng lạ, 7.2).
+4. **Cải tiến đúng ở một khâu chưa chắc đúng ở cả hệ thống.** Tự giữ tên riêng giảm 58% lỗi tên trên văn bản IWSLT nhưng làm giảm
    BLEU trên giọng thật của A → đã tắt (7.3, 7.5).
-4. **Dev thường lạc quan hơn test.** Nhiều cải tiến thấy trên dev (cấu hình A: +0,5 BLEU; train gấp đôi E8: +0,17 COMET) không lặp
+5. **Dev thường lạc quan hơn test.** Nhiều cải tiến thấy trên dev (cấu hình A: +0,5 BLEU; train gấp đôi E8: +0,17 COMET) không lặp
    lại trên test (6.3, 7.4). Vì vậy test chỉ chạy một lần, ở cuối.
-5. **Kiểm tra chính cách đo.** Đã tìm và sửa 5 lỗi đo: chế độ nhanh của A bỏ qua Whisper (5.2); thí nghiệm A ghi "20M" nhưng chạy
+6. **Kiểm tra chính cách đo.** Đã tìm và sửa 5 lỗi đo: chế độ nhanh của A bỏ qua Whisper (5.2); thí nghiệm A ghi "20M" nhưng chạy
    bản lớn (5.4); ảnh nền B lẫn phụ đề thật (4.3); tham số OCR không có tác dụng (4.4); điểm dev trong lúc train bị xáo thứ tự ở mọi
    lần train (7.3b). Mỗi lỗi đều được tìm ra vì một con số "trông không hợp lý".
-6. **Đánh đổi chất lượng và tốc độ được đo, không đoán.** NLLB chậm hơn Marian ~6 lần trên CPU nên chỉ dùng cho B, C; A giữ Marian.
-   Cấu hình A mới tốt hơn nhưng bản chốt chậm hơn ở 5% câu chậm nhất (2,7 → 6,0 s), có cấu hình nhẹ cho máy yếu (6.3).
+7. **Đánh đổi chất lượng và tài nguyên được đo, không đoán.** A có hai mức cấu hình (chất lượng / nhẹ), số đo ở 8.5.
 
 **Đã thử và bỏ (kèm lý do):** làm sạch dữ liệu theo tỉ lệ độ dài (E3: bỏ nhầm câu dịch thoáng), lr 1e-4 (E5: quên kiến thức gốc),
-Whisper medium (C2: không hơn, chậm 2–3 lần), câu 20 hoặc 40 từ (C3, C4), unclip 2,0 cho OCR (B5: hại trên ảnh khó), dịch bản chốt
-A bằng NLLB (A5: quá chậm), train gấp đôi (E8: không hơn trên văn nói), train NLLB thêm (N2: +0,05 COMET, dưới ngưỡng), ngữ cảnh
-câu trước (E9: không đo được lợi), tự giữ tên riêng (7.5: hại trên giọng thật).
+**NLLB-600M** (N1, N2: tốt hơn một chút nhưng quá nặng cho app thường trực), Whisper medium (C2: không hơn, chậm 2–3 lần), câu 20
+hoặc 40 từ (C3, C4), unclip 2,0 cho OCR (B5: hại trên ảnh khó), train gấp đôi (E8: không hơn trên văn nói), ngữ cảnh câu trước
+(E9: không đo được lợi), tự giữ tên riêng (7.5: hại trên giọng thật).
 
-**Hướng phát triển tiếp (có căn cứ từ kết quả):** cả hai model dịch đã gần bão hoà khi train lâu hơn (E8, N2), nên bước tiếp theo
-nên là **thêm dữ liệu đúng miền** (văn bản train của PhoST, phụ đề phim) thay vì train lâu hơn; một **bộ đo nhất quán đại từ/xưng hô**
-để đánh giá lại ngữ cảnh (E9); và đo B trên ảnh thật (ICDAR 2015, video có phụ đề cứng thật) vì bộ ảnh tự sinh dễ hơn thực tế.
+**Hướng phát triển tiếp (có căn cứ từ kết quả):** Marian đã gần bão hoà khi train lâu hơn (E8), nên bước tiếp theo nên là **thêm dữ
+liệu đúng miền** (văn bản train của PhoST, phụ đề phim) thay vì train lâu hơn; một **bộ đo nhất quán đại từ/xưng hô** để đánh giá lại
+ngữ cảnh (E9); đo B trên ảnh thật (ICDAR 2015, video có phụ đề cứng thật); và thử các model nhỏ chuyên Anh–Việt khác (ví dụ
+VietAI envit5-translation) trong cùng giới hạn dung lượng.
 
 ## 0. Quy tắc thực nghiệm
 
@@ -215,7 +215,7 @@ các Marian (+0,07 so với E0v, +0,13 so với E6), PhoMT giữ mức của E6.
   +0,49 COMET. Nhỏ hơn nhiều so với con số so với mốc không token (+4,3 COMET), vì phần lớn khoảng cách đó là do thiếu token.
 - **NLLB finetune** có COMET cao nhất trên cả hai bộ (+0,60 / +1,44 so với E0v) nhưng chậm hơn ~6 lần trên CPU.
 - **Triển khai** (theo quy tắc đặt trước ở 2.1b): A dùng E7 (realtime); B và C dùng N1 (COMET cao nhất; B được đo cả với E7 ở mục 6.1
-  để so tốc độ).
+  để so tốc độ). **[Đã thay đổi ở mục 8: app chỉ dùng Marian E7 cho cả ba pipeline vì yêu cầu app nhẹ, bật thường trực.]**
 
 Bài học: phải chấm model ở **đúng điều kiện triển khai** (định dạng INT8, cách tiền xử lý câu như app); chấm ở điều kiện khác
 có thể dẫn tới kết luận sai về việc finetune có lợi hay không.
@@ -596,7 +596,7 @@ COMET +0,68. Đổi lại thời gian mỗi ảnh tăng từ ~0,4 s lên ~0,9 s 
 BLEU và COMET **mâu thuẫn**: BLEU xếp E7 nhất (câu thử lấy từ IWSLT tst2013, đúng văn phong E7 được train), COMET xếp N1 nhất, nhất
 là trên ảnh khó (+1,02 so với E7, +1,66 so với Marian gốc): NLLB chịu chữ OCR lỗi tốt hơn. Theo quy tắc ở mục 0 (COMET là chỉ số
 chính) và 2.1b (B lấy model tốt nhất nếu dưới ~2 s/ảnh): **B dùng N1** (tổng p50 < 1 s). E7 là lựa chọn khi cần đọc màn hình nhanh
-trên máy yếu (nhanh gấp ~2,5 lần, COMET kém 0,2–1,0).
+trên máy yếu (nhanh gấp ~2,5 lần, COMET kém 0,2–1,0). **[Đã thay đổi ở mục 8: app chỉ dùng Marian E7 cho cả ba pipeline vì yêu cầu app nhẹ, bật thường trực.]**
 
 Trước = rec en_PP-OCRv5 + Marian gốc có token (cấu hình lúc làm xong B), không phóng ảnh. Phóng ảnh tự động: bộ thường không đổi
 (không ảnh nào bị phóng), bộ khó +1,71 BLEU, đổi lại chậm thêm 128 ms ở trung vị.
@@ -624,7 +624,7 @@ Trước = rec en_PP-OCRv5 + Marian gốc có token (cấu hình lúc làm xong 
 | **NLLB N1 (Sau)** | 30,80 / **50,60** | **83,42** | 34,46 | 0,31 |
 
 Trên giọng thật của C, finetune Marian chỉ thêm +0,15 COMET so với Marian gốc có token (khớp nhận định ở 2.4), còn NLLB N1 hơn
-E7 1,33 COMET với cùng BLEU. Xác nhận chọn N1 cho C là đúng.
+E7 1,33 COMET với cùng BLEU. Xác nhận chọn N1 cho C là đúng. **[Đã thay đổi ở mục 8: app chỉ dùng Marian E7 cho cả ba pipeline vì yêu cầu app nhẹ, bật thường trực.]**
 
 **Tổng cải thiện C: +3,58 BLEU, +4,32 chrF++, +5,62 COMET**; mốc thời gian phụ đề chính xác hơn (lệch đầu câu p90 680 → 440 ms). Chia
 phần: cấu hình pipeline (token + ngữ cảnh Whisper) +4,14 COMET; đổi sang NLLB finetune +1,48 COMET. BLEU chỉ tăng 0,39 ở bước
@@ -808,7 +808,73 @@ nối tiếp trong cùng bài nói) mới có ý nghĩa.
 đếm số lần đổi cách xưng hô trong một bài); (2) cách ghép đơn giản bằng "|||" có thể chưa đủ để model 75M tham số học dùng ngữ cảnh.
 **Quyết định:** không đưa vào app; ghi lại là hướng phát triển cần bộ đo phù hợp hơn.
 
-## 8. Nhật ký
+## 8. Quyết định cuối: chỉ dùng Marian (app nhỏ, bật suốt ngày)
+
+**Yêu cầu sản phẩm:** đây là một app nhỏ, người dùng bật thường trực để dịch bất cứ lúc nào, nên model phải nhẹ (ít RAM, ít CPU,
+khởi động nhanh). Vì vậy **bỏ NLLB-600M khỏi app, cả ba pipeline chỉ dùng Marian** (bản finetune E7). NLLB vẫn được giữ trong báo
+cáo (mục 2.3, N1, N2) như một thí nghiệm so sánh: nó cho biết bỏ NLLB thì mất bao nhiêu chất lượng.
+
+### 8.1 Cái giá của NLLB so với Marian (đo trên máy thử nghiệm)
+
+| | Marian (E7) | NLLB-600M (N1) | NLLB / Marian |
+|---|---|---|---|
+| số tham số | 75 triệu | 600 triệu | ×8 |
+| dung lượng model INT8 | 75 MB | 636 MB | ×8,5 |
+| dịch 1.553 câu IWSLT dev (CPU, beam 4) | 81 s (0,05 s/câu) | 328 s (0,21 s/câu) | ×4 |
+| Pipeline B: thời gian dịch / tổng mỗi ảnh (p50) | 72 / 357 ms | 576 / 858 ms | ×8 / ×2,4 |
+| Pipeline C: RTF (thời gian xử lý / độ dài video) | 0,24 | 0,31 | ×1,3 |
+| Pipeline A: dịch bản chốt realtime | được | **không theo kịp** (trễ tới 56 s, A5) | |
+
+### 8.2 Điểm mạnh của Marian khi CHƯA train
+
+1. **Nhỏ và nhanh** (bảng trên): chạy tốt trên CPU, phù hợp app thường trực.
+2. **Có token đích `>>vie<<` là đã rất mạnh:** IWSLT dev COMET **83,98**, nhỉnh hơn cả NLLB-600M gốc chưa train (83,66). Trên văn nói
+   TED, Marian gốc đúng cách dùng không thua model lớn gấp 8 lần.
+3. **Chép nguyên tên riêng quen thuộc** (Twitter, Google, Paris...): đặc điểm này được dùng làm "chỗ giữ" cho thuật ngữ trong Glossary.
+
+Điểm yếu của Marian gốc (phát hiện qua đo): (a) **rất kém với câu không dấu câu, viết thường** (đúng dạng chữ do nhận dạng giọng
+nói tạo ra): IWSLT dev nhiễu BLEU chỉ **11,48**; (b) kém văn viết: PhoMT dev BLEU 33,63 (có token); (c) hay bỏ ý (1,5% câu) và hay
+"dịch" cả tên riêng lạ (2,6% câu).
+
+### 8.3 Điểm mạnh của Marian SAU khi train (E7)
+
+| | Marian gốc + token | **Marian E7** | thay đổi |
+|---|---|---|---|
+| IWSLT dev nhiễu ASR, BLEU* | 11,48 | **29,33** | **×2,6**: chịu được chữ thiếu dấu câu |
+| IWSLT dev COMET | 83,98 | **84,05** | +0,07 |
+| PhoMT dev BLEU / COMET | 33,63 / 83,17 | **37,35 / 83,67** | +3,72 / +0,50 |
+| IWSLT test BLEU / chrF++ / COMET | 36,79 / 54,58 / 86,18 | **37,49 / 55,46 / 86,60** | +0,70 / +0,88 / +0,42 |
+| PhoMT test BLEU / chrF++ / COMET | 33,68 / 51,71 / 83,69 | **36,22 / 54,04 / 84,18** | +2,54 / +2,33 / +0,49 |
+| câu bị bỏ ý (IWSLT dev) | 1,5% | **0,6%** | −60% |
+| dung lượng, tốc độ | 72 MB | 75 MB | không đổi |
+
+(*) Dòng này đo trên dev nhiễu ở chuỗi E0–E6 (không token): Marian gốc E0 so với E6 (cùng dữ liệu train với E7, E7 thêm token).
+
+**Tóm lại:** finetune giữ nguyên độ nhẹ của Marian, cải thiện rõ nhất ở chỗ app cần: **chịu được đầu vào lỗi từ nhận dạng giọng
+nói/OCR** (BLEU ×2,6 trên câu nhiễu), văn viết (+2,5 BLEU test), bớt bỏ ý; văn nói sạch chỉ nhích nhẹ vì Marian gốc vốn đã tốt.
+**Khoảng cách còn lại so với NLLB** (COMET, test): IWSLT 86,60 so với 86,78 (−0,18), PhoMT 84,18 so với 85,13 (−0,95). Đổi lại nhẹ
+hơn 8 lần, nhanh hơn 4–8 lần.
+
+### 8.4 Cấu hình tối ưu từng pipeline khi chỉ dùng Marian
+
+| pipeline | cấu hình chọn | kết quả trên test (Marian E7) | so với ban đầu |
+|---|---|---|---|
+| **B** (ảnh, màn hình, camera) | PP-OCRv4 det + **en_PP-OCRv5 rec**, **phóng ảnh tự động** khi chữ < 22 px, gom dòng thành đoạn, chuẩn hoá chữ VIẾT HOA, bộ nhớ bản dịch, Marian E7 + token, beam 4 | ảnh thường: BLEU **36,09**, COMET 85,79, 357 ms/ảnh; ảnh khó: BLEU **32,26**, COMET **81,04**, OCR WER 10,72%, 419 ms/ảnh | ảnh thường BLEU 34,20 → 36,09 (+1,89); ảnh khó BLEU 29,82 → 32,26 (+2,44), OCR WER 13,15 → 10,72% |
+| **C** (video tải lên) | Whisper small.en (beam 5, **dùng câu trước làm ngữ cảnh**), câu ≤ 28 từ, Marian E7 + **token `>>vie<<`**, beam 4 | WER 4,43%, BLEU câu **30,80**, chrF++ 50,29, COMET **82,09**, BLEU bài 34,59, lệch đầu câu p90 440 ms, RTF 0,24 | BLEU 27,22 → 30,80 (+3,58), COMET 77,80 → 82,09 (**+4,29**), lệch thời gian p90 680 → 440 ms |
+| **A** (giọng nói trực tiếp) | xem 8.5 (hai mức: chất lượng / nhẹ) | | |
+
+Phần lớn cải thiện của C đến từ **cấu hình** (token đích + ngữ cảnh Whisper: +4,14 COMET), finetune Marian thêm +0,15. Của B chia đều
+cho OCR (phóng ảnh tự động) và model dịch.
+
+**Model Whisper của C:** chỉ giữ **small.en** (464 MB, mặc định) và cho chọn thêm **base.en** (~140 MB, tải khi cần) cho máy yếu.
+Đã xoá large-v3 (2,9 GB) và medium.en (1,5 GB) khỏi app: thí nghiệm C2 cho thấy medium.en không tốt hơn small.en trên PhoST dev
+mà chậm gấp 2–3 lần trên CPU; large-v3 còn chậm hơn nữa. Tiết kiệm 4,4 GB ổ đĩa.
+
+### 8.5 Pipeline A: chọn giữa chất lượng và độ nhẹ
+
+_Đang đo cấu hình nhẹ (Zipformer 20M) trên PhoST test; điền khi có số._
+
+## 9. Nhật ký
 
 - 2026-12-07: hợp nhất A + C vào một repo; hoàn thiện A (mục 5.1); làm B (mục 4).
 - 2026-12-08: tải PhoST, FLEURS, Zipformer lớn, NLLB-600M; cắt clip PhoST; baseline C trên PhoST test (mục 3.1);

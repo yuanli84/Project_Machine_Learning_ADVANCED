@@ -1,4 +1,4 @@
-"""Dịch EN→VI bằng CTranslate2 INT8 (cùng lõi Marian/NLLB với Pipeline A và C), thêm bộ nhớ bản dịch.
+"""Dịch EN→VI bằng CTranslate2 INT8 (cùng lõi Marian với Pipeline A và C), thêm bộ nhớ bản dịch.
 
 Chữ trên màn hình/phụ đề cứng lặp lại qua nhiều khung, và OCR có thể đọc lệch 1–2 ký tự giữa các khung.
 Nhớ bản dịch theo đoạn chữ (khớp gần đúng) giúp không dịch lại và bản dịch trên màn hình không nhảy.
@@ -30,13 +30,8 @@ class Translator:
         self.cfg = cfg
         self.ct2 = ctranslate2.Translator(str(find_mt_dir(cfg)), device="cpu", compute_type="int8",
                                           inter_threads=1, intra_threads=cfg.intra_threads)
-        if cfg.kind == "nllb":
-            self.tok = AutoTokenizer.from_pretrained(cfg.hf_name, src_lang="eng_Latn")
-            self._prefix = ["vie_Latn"]
-        else:
-            self.tok = AutoTokenizer.from_pretrained(cfg.hf_name)
-            self._prefix = None
-        tt = cfg.target_token if cfg.kind == "marian" else ""
+        self.tok = AutoTokenizer.from_pretrained(cfg.hf_name)
+        tt = cfg.target_token
         self._lang = tt if tt and tt in self.tok.get_vocab() else ""
 
     def translate_batch(self, texts: list[str]) -> list[str]:
@@ -48,11 +43,10 @@ class Translator:
             if self._lang:
                 s = self._lang + " " + s
             srcs.append(self.tok.convert_ids_to_tokens(self.tok.encode(s)))
-        res = self.ct2.translate_batch(srcs, target_prefix=[self._prefix] * len(srcs) if self._prefix else None,
-                                       beam_size=self.cfg.beam, max_decoding_length=256, repetition_penalty=1.1)
+        res = self.ct2.translate_batch(srcs, beam_size=self.cfg.beam, max_decoding_length=256, repetition_penalty=1.1)
         out = []
         for t, r in zip(texts, res):
-            toks = r.hypotheses[0][1:] if self._prefix else r.hypotheses[0]
+            toks = r.hypotheses[0]
             vi = self.tok.decode(self.tok.convert_tokens_to_ids(toks), skip_special_tokens=True).strip()
             added_dot = prepare(t).endswith(".") and not t.rstrip().endswith(_END)
             if added_dot and vi.endswith("."):

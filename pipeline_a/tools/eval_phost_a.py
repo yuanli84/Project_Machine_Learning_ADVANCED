@@ -106,7 +106,7 @@ def main() -> None:
     avg = lambda xs: round(sum(xs) / len(xs), 1) if xs else None
     res = {
         "label": a.label, "split": a.split, "talks": len(per), "fast": a.fast, "set": a.set,
-        "config": cfg_used, "final_nllb": a.final_nllb,
+        "config": cfg_used,
         "wer": round(100 * errs / max(1, refw), 2), "wer_zipformer": round(100 * errs_z / max(1, refw), 2),
         "sub_del_ins": [sub, dele, ins], "ref_words": refw,
         "bleu": round(sacrebleu.corpus_bleu(hyp_vi, [ref_vi]).score, 2),

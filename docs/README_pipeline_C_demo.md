@@ -10,7 +10,7 @@ Electron + React ── thư viện video, trình xem 8:2 với phụ đề song
       │  REST (tải video, xuất .srt)  +  SignalR (tiến độ, từng câu vừa dịch xong)
 ASP.NET Core (.NET 10) ─ SQLite (video, câu phụ đề, thuật ngữ), hàng đợi, quản lý và tự khởi động lại engine
       │  stdin/stdout, mỗi dòng một JSON
-Engine Python ───── faster-whisper (thời gian từng từ) → gom từ thành câu → Marian/NLLB (CTranslate2) → thuật ngữ
+Engine Python ───── faster-whisper (thời gian từng từ) → gom từ thành câu → Marian (CTranslate2) → thuật ngữ
 ```
 
 | Thư mục | Nội dung |
@@ -26,7 +26,6 @@ Cần: Python 3.10+, .NET 10 SDK, Node.js 20+.
 cd backend\pipeline_c
 pip install -r requirements.txt
 python tools\convert_mt.py --kind marian     # tải và convert model dịch (bắt buộc)
-python tools\convert_mt.py --kind nllb       # tuỳ chọn: chậm hơn, thường dịch tốt hơn
 
 cd ..\..\frontend
 npm install

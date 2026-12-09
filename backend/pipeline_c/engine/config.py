@@ -6,23 +6,23 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "models"
 
 
+# Chỉ dùng Marian (75M tham số, ~72 MB INT8) để app nhẹ, bật được suốt ngày. Dùng bản đã finetune (E7: train kèm ">>vie<<",
+# có nhiễu ASR; BAO_CAO_THUC_NGHIEM.md mục 2.4, 9) nếu đã triển khai bằng training/scripts/deploy_mt.py, không thì Marian gốc.
+_FT = MODELS / "opus-mt-en-vi-ft-ct2"
+_HAS_FT = (_FT / "model.bin").exists()
+
+
 @dataclass
 class MtCfg:
-    kind: str = "marian"                   # "marian" | "nllb"
-    ct2_dir: Path = MODELS / "opus-mt-en-vi-ct2"
-    hf_name: str = "Helsinki-NLP/opus-mt-en-vi"   # để lấy tokenizer
+    kind: str = "marian"
+    ct2_dir: Path = _FT if _HAS_FT else MODELS / "opus-mt-en-vi-ct2"
+    hf_name: str = str(_FT) if _HAS_FT else "Helsinki-NLP/opus-mt-en-vi"   # tokenizer (thư mục model triển khai có sẵn)
     intra_threads: int = 4
     beam: int = 4
     # Token đích của Marian opus-mt-en-vi, thêm vào đầu câu nguồn (Pipeline A/B đã dùng). Đo bằng ct2_check.py trên IWSLT dev:
     # Marian gốc 28,40 → 31,88 BLEU; trên PhoST dev (thí nghiệm C6) BLEU câu 24,06 → 27,66. "" = không thêm.
     target_token: str = ">>vie<<"
 
-
-# NLLB: dùng bản đã finetune (N1, training/runs/N1, tokenizer đi kèm thư mục) nếu đã triển khai, không thì bản gốc.
-# N1 so với NLLB gốc trên dev: COMET IWSLT 83,66 → 84,41, PhoMT 84,07 → 84,45 (BAO_CAO_THUC_NGHIEM.md mục 2.3).
-_NLLB_FT = MODELS / "nllb-600m-ft-ct2"
-NLLB = (MtCfg(kind="nllb", ct2_dir=_NLLB_FT, hf_name=str(_NLLB_FT)) if (_NLLB_FT / "model.bin").exists()
-        else MtCfg(kind="nllb", ct2_dir=MODELS / "nllb-600m-ct2", hf_name="facebook/nllb-200-distilled-600M"))
 
 
 @dataclass
@@ -32,7 +32,8 @@ class WhisperCfg:
     device: str = "cpu"
     compute_type: str = "int8"
     beam: int = 5
-    allowed: tuple = ("tiny.en", "base.en", "small.en", "medium.en", "large-v3")
+    # App nhẹ: chỉ small.en (mặc định, tốt nhất theo C0/C2: medium.en không hơn mà chậm 2–3 lần) và base.en (nhanh, cho máy yếu).
+    allowed: tuple = ("base.en", "small.en")
     default: str = "small.en"
     # Đưa câu vừa nhận dạng làm ngữ cảnh cho đoạn sau: tên riêng và văn phong nhất quán hơn, nhưng dễ lặp chữ khi nhạc nền.
     condition_prev: bool = True             # thí nghiệm C1 trên PhoST dev: WER 3,63 → 3,50%, BLEU câu +0,25

@@ -96,7 +96,7 @@ class OfflineRunner:
                  emit: Callable[[dict], None], sentence: SentenceCfg | None = None):
         self.cfg = cfg
         self.sentence = sentence or SentenceCfg()
-        self.translators = translators       # {"marian": Translator, "nllb": Translator (nếu có)}
+        self.translators = translators       # {"marian": Translator}
         self.post = post                     # glossary.translate(câu EN, hàm dịch) -> câu VI
         self.emit = emit
         self._models: dict = {}

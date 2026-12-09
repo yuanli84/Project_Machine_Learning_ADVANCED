@@ -1,0 +1,49 @@
+﻿nhan,tap,so_anh,rec,tham_so_doi,cau_hinh,precision,recall,f1,cer,wer,gom_dung_%,bleu,chrf++,comet,ocr_p50_ms,tong_p50_ms,tong_p95_ms,tran_bleu,file
+dải phụ đề + chuẩn hoá hoa,dev,20,,,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,5.79,42.99,100.0,25.42,44.42,,682,967,1464,31.31,eval-hardsub-dev-20261207-233046.json
+dải phụ đề + chuẩn hoá hoa,dev,100,ch_v4,,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,4.51,31.53,100.0,27.87,46.68,,541,768,1162,30.59,eval-hardsub-dev-20261207-233316.json
+dải phụ đề + chuẩn hoá hoa,dev,100,en_v3,,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.94,7.1,100.0,29.54,48.31,,457,767,1184,30.59,eval-hardsub-dev-20261207-233447.json
+dải phụ đề + chuẩn hoá hoa,dev,100,en_v5,,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.33,1.77,100.0,30.11,48.9,,459,765,1241,30.59,eval-hardsub-dev-20261207-233618.json
+B0 baseline,dev,100,en_v5,,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.33,1.77,100.0,30.29,49.1,,492,1050,2591,30.59,eval-hardsub-dev-20261208-231944.json
+B1 det cạnh 736,dev,100,en_v5,ocr.det_limit_side=736,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.33,1.77,100.0,30.29,49.1,,541,1100,2378,30.59,eval-hardsub-dev-20261208-232213.json
+B2 det cạnh 1280,dev,100,en_v5,ocr.det_limit_side=1280,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.33,1.77,100.0,30.29,49.1,,482,1066,2346,30.59,eval-hardsub-dev-20261208-232426.json
+B3 min_score 0.5,dev,100,en_v5,ocr.min_score=0.5,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.33,1.77,100.0,30.29,49.1,,516,1029,2990,30.59,eval-hardsub-dev-20261208-232646.json
+B4 min_score 0.75,dev,100,en_v5,ocr.min_score=0.75,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.33,1.77,100.0,30.29,49.1,,451,1055,2700,30.59,eval-hardsub-dev-20261208-232908.json
+B5 unclip 2.0,dev,100,en_v5,ocr.unclip_ratio=2.0,dải phụ đề + chuẩn hoá hoa,98.25,98.25,98.25,0.2,0.89,100.0,30.36,49.14,,469,1085,1804,30.59,eval-hardsub-dev-20261208-233126.json
+B6 para_gap 0.6,dev,100,en_v5,layout.para_gap=0.6,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.33,1.77,97.0,29.93,48.8,,537,1039,2801,30.59,eval-hardsub-dev-20261208-233351.json
+B7 dịch beam 1,dev,100,en_v5,mt.beam=1,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.33,1.77,100.0,28.14,47.72,,573,1050,2377,28.85,eval-hardsub-dev-20261208-233608.json
+B0v2 baseline (dev v2 dễ),dev,100,en_v5,,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.26,1.21,100.0,29.56,48.6,,498,956,2319,30.59,eval-hardsub-dev-20261209-005431.json
+B13 phóng tự động (dev v2 dễ),dev,100,en_v5,ocr.upscale=0,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.26,1.21,100.0,29.56,48.6,,420,832,1230,30.59,eval-hardsub-dev-20261209-005613.json
+B0,dev,100,en_v5,ocr.upscale=1.0,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.26,1.21,100.0,27.74,47.35,,278,806,1285,28.47,eval-hardsub-dev-20261210-010937.json
+B0,dev,100,en_v5,mt.kind=marian mt.ct2_dir=opus-mt-en-vi-ct2 mt.hf_name=Helsinki-NLP/opus-mt-en-vi ocr.upscale=1.0,dải phụ đề + chuẩn hoá hoa,100.0,100.0,100.0,0.26,1.21,100.0,29.56,48.6,,271,343,605,30.59,eval-hardsub-dev-20261210-011051.json
+B0 baseline,dev_hard,150,en_v5,,dải phụ đề + chuẩn hoá hoa,88.95,89.89,89.42,5.99,9.94,96.0,27.14,44.96,,468,1070,2041,32.06,eval-hardsub-dev_hard-20261208-234303.json
+B1 det cạnh 736,dev_hard,150,en_v5,ocr.det_limit_side=736,dải phụ đề + chuẩn hoá hoa,88.95,89.89,89.42,5.99,9.94,96.0,27.14,44.96,,473,975,2084,32.06,eval-hardsub-dev_hard-20261208-234613.json
+B2 det cạnh 1280,dev_hard,150,en_v5,ocr.det_limit_side=1280,dải phụ đề + chuẩn hoá hoa,88.95,89.89,89.42,5.99,9.94,96.0,27.14,44.96,,471,972,1903,32.06,eval-hardsub-dev_hard-20261208-234921.json
+B2b det cạnh 1600,dev_hard,150,en_v5,ocr.det_limit_side=1600,dải phụ đề + chuẩn hoá hoa,88.95,89.89,89.42,5.99,9.94,96.0,27.14,44.96,,494,1069,2611,32.06,eval-hardsub-dev_hard-20261208-235301.json
+B3 min_score 0.5,dev_hard,150,en_v5,ocr.min_score=0.5,dải phụ đề + chuẩn hoá hoa,88.48,89.89,89.18,6.08,9.99,96.0,27.14,44.96,,478,1021,1895,32.06,eval-hardsub-dev_hard-20261208-235615.json
+B4 min_score 0.75,dev_hard,150,en_v5,ocr.min_score=0.75,dải phụ đề + chuẩn hoá hoa,89.42,89.89,89.66,6.1,9.94,95.33,27.12,44.96,,473,1013,1961,32.06,eval-hardsub-dev_hard-20261208-235924.json
+B5 unclip 2.0,dev_hard,150,en_v5,ocr.unclip_ratio=2.0,dải phụ đề + chuẩn hoá hoa,74.07,74.47,74.27,7.37,12.58,95.33,25.45,42.79,,449,1035,2069,32.06,eval-hardsub-dev_hard-20261209-000236.json
+B8 box_thresh 0.4,dev_hard,150,en_v5,ocr.box_thresh=0.4,dải phụ đề + chuẩn hoá hoa,88.95,89.89,89.42,5.99,9.94,96.0,27.14,44.96,,493,1056,2326,32.06,eval-hardsub-dev_hard-20261209-000556.json
+B9 rec en_v3,dev_hard,150,en_v3,,dải phụ đề + chuẩn hoá hoa,91.4,90.43,90.91,9.7,22.46,96.0,24.16,41.98,,459,976,1837,32.06,eval-hardsub-dev_hard-20261209-000858.json
+B10 rec ch_v4,dev_hard,150,ch_v4,,dải phụ đề + chuẩn hoá hoa,91.35,89.89,90.62,15.05,53.76,95.33,19.63,37.35,,533,1103,2778,32.06,eval-hardsub-dev_hard-20261209-001234.json
+B11 phóng ảnh x1.5,dev_hard,150,en_v5,ocr.upscale=1.5,dải phụ đề + chuẩn hoá hoa,91.79,95.21,93.47,3.38,7.74,97.33,27.85,45.86,,924,1525,3221,32.06,eval-hardsub-dev_hard-20261209-001836.json
+B12 phóng ảnh x2,dev_hard,150,en_v5,ocr.upscale=2.0,dải phụ đề + chuẩn hoá hoa,93.33,96.81,95.04,2.73,6.86,98.0,27.72,45.88,,925,1410,2886,32.06,eval-hardsub-dev_hard-20261209-002251.json
+B13 phóng tự động (dòng <22px thì x2),dev_hard,150,en_v5,ocr.upscale=0,dải phụ đề + chuẩn hoá hoa,89.64,92.02,90.81,3.03,7.47,97.33,27.96,46.0,,549,1031,2817,32.06,eval-hardsub-dev_hard-20261209-005220.json
+en_v5,test,200,en_v5,,"cả khung, không chuẩn hoá",77.38,99.73,87.14,5.41,5.98,79.0,32.79,49.69,,740,1022,1490,35.15,eval-hardsub-test-20261207-234605.json
+en_v5,test,200,en_v5,,cả khung + chuẩn hoá hoa,77.38,99.73,87.14,5.41,5.98,79.0,33.81,50.99,,453,898,1456,35.15,eval-hardsub-test-20261207-234605.json
+en_v5,test,200,en_v5,,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,0.27,1.44,99.5,33.85,51.33,,325,479,801,35.15,eval-hardsub-test-20261207-234605.json
+ch_v4 baseline,test,200,ch_v4,,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,4.29,32.7,99.5,29.94,47.5,,518,751,2069,35.15,eval-hardsub-test-20261207-234933.json
+en_v3,test,200,en_v3,,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,0.77,5.62,99.5,33.18,50.82,,482,755,1143,35.15,eval-hardsub-test-20261207-235228.json
+TRƯỚC: cấu hình ban đầu (test v2),test,200,en_v5,ocr.upscale=1.0,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,0.36,1.83,99.0,34.2,51.58,,289,385,634,35.15,eval-hardsub-test-20261209-025126.json
+"GIỮA: cấu hình B mới (phóng tự động), Marian gốc (test v2)",test,200,en_v5,,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,0.36,1.83,99.0,34.2,51.58,,299,388,648,35.15,eval-hardsub-test-20261209-064116.json
+SAU: B mới + NLLB finetune N1 (test v2),test,200,en_v5,,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,0.36,1.83,99.0,32.63,50.88,,280,911,1441,33.66,eval-hardsub-test-20261209-133540.json
+SAU-E7: B mới + Marian E7 (test v2),test,200,en_v5,mt.kind=marian mt.ct2_dir=opus-mt-en-vi-ft-ct2 mt.hf_name=models/opus-mt-en-vi-ft-ct2,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,0.36,1.83,99.0,36.09,53.16,,271,350,569,36.97,eval-hardsub-test-20261209-134114.json
+COMET-giữa: Marian gốc + token (test),test,200,en_v5,mt.kind=marian mt.ct2_dir=opus-mt-en-vi-ct2 mt.hf_name=Helsinki-NLP/opus-mt-en-vi,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,0.36,1.83,99.0,34.2,51.58,85.29,279,355,596,35.15,eval-hardsub-test-20261209-144505.json
+COMET-N1 (test),test,200,en_v5,,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,0.36,1.83,99.0,32.63,50.88,85.97,268,858,1300,33.66,eval-hardsub-test-20261209-144841.json
+COMET-E7 (test),test,200,en_v5,mt.kind=marian mt.ct2_dir=opus-mt-en-vi-ft-ct2 mt.hf_name=models/opus-mt-en-vi-ft-ct2,dải phụ đề + chuẩn hoá hoa,100.0,99.73,99.86,0.36,1.83,99.0,36.09,53.16,85.79,280,357,619,36.97,eval-hardsub-test-20261209-145005.json
+TRƯỚC: cấu hình ban đầu (test_hard v2),test_hard,200,en_v5,ocr.upscale=1.0,dải phụ đề + chuẩn hoá hoa,85.17,84.53,84.85,8.32,13.15,94.0,29.82,46.53,,286,363,606,35.15,eval-hardsub-test_hard-20261209-025256.json
+"GIỮA: cấu hình B mới (phóng tự động), Marian gốc (test_hard v2)",test_hard,200,en_v5,,dải phụ đề + chuẩn hoá hoa,87.23,90.19,88.68,5.48,10.72,96.0,31.53,48.15,,386,491,1412,35.15,eval-hardsub-test_hard-20261209-064333.json
+SAU: B mới + NLLB finetune N1 (test_hard v2),test_hard,200,en_v5,,dải phụ đề + chuẩn hoá hoa,87.23,90.19,88.68,5.48,10.72,96.0,30.01,47.83,,324,984,1904,33.66,eval-hardsub-test_hard-20261209-133951.json
+SAU-E7: B mới + Marian E7 (test_hard v2),test_hard,200,en_v5,mt.kind=marian mt.ct2_dir=opus-mt-en-vi-ft-ct2 mt.hf_name=models/opus-mt-en-vi-ft-ct2,dải phụ đề + chuẩn hoá hoa,87.23,90.19,88.68,5.48,10.72,96.0,32.26,49.17,,336,420,1239,36.97,eval-hardsub-test_hard-20261209-134313.json
+COMET-giữa: Marian gốc + token (test_hard),test_hard,200,en_v5,mt.kind=marian mt.ct2_dir=opus-mt-en-vi-ct2 mt.hf_name=Helsinki-NLP/opus-mt-en-vi,dải phụ đề + chuẩn hoá hoa,87.23,90.19,88.68,5.48,10.72,96.0,31.53,48.15,80.4,338,417,1238,35.15,eval-hardsub-test_hard-20261209-145203.json
+COMET-N1 (test_hard),test_hard,200,en_v5,,dải phụ đề + chuẩn hoá hoa,87.23,90.19,88.68,5.48,10.72,96.0,30.01,47.83,82.06,330,974,1867,33.66,eval-hardsub-test_hard-20261209-145609.json
+COMET-E7 (test_hard),test_hard,200,en_v5,mt.kind=marian mt.ct2_dir=opus-mt-en-vi-ft-ct2 mt.hf_name=models/opus-mt-en-vi-ft-ct2,dải phụ đề + chuẩn hoá hoa,87.23,90.19,88.68,5.48,10.72,96.0,32.26,49.17,81.04,342,419,1249,36.97,eval-hardsub-test_hard-20261209-145808.json

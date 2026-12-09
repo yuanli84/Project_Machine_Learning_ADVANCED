@@ -4,13 +4,10 @@ import { useVideos } from "../shared/useVideos";
 import type { Video } from "../types";
 
 const WHISPER_NOTE: Record<string, string> = {
-  "tiny.en": "nhanh nhất, kém chính xác",
-  "base.en": "nhanh",
-  "small.en": "cân bằng (khuyên dùng)",
-  "medium.en": "chính xác hơn, chậm",
-  "large-v3": "chính xác nhất, rất chậm trên CPU",
+  "base.en": "nhanh, cho máy yếu",
+  "small.en": "chính xác (khuyên dùng)",
 };
-const MT_LABEL: Record<string, string> = { marian: "Marian (nhanh hơn)", nllb: "NLLB-200 đã finetune (khuyên dùng, tốt hơn)" };
+const MT_LABEL: Record<string, string> = { marian: "Marian (đã finetune)" };
 
 const load = (k: string, d: string) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const save = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* bỏ qua */ } };
@@ -38,8 +35,7 @@ export function VideoTab({ ready, onOpen }: { ready: boolean; onOpen: (id: numbe
   const whisperList = caps.whisper ?? [];
   const mtList = caps.mt ?? ["marian"];
   const [whisper, setWhisper] = useState(() => load("whisper", ""));
-  // Mặc định NLLB: COMET trên PhoST test 83,42 so với 82,09 của Marian finetune (BAO_CAO_THUC_NGHIEM.md 6.2).
-  const [mt, setMt] = useState(() => load("mt", "nllb"));
+  const [mt, setMt] = useState(() => load("mt", "marian"));
   const [error, setError] = useState("");
   const [up, setUp] = useState<{ name: string; ratio: number } | null>(null);
   const [drag, setDrag] = useState(false);
@@ -47,7 +43,7 @@ export function VideoTab({ ready, onOpen }: { ready: boolean; onOpen: (id: numbe
   const fileRef = useRef<HTMLInputElement>(null);
 
   const effWhisper = whisperList.includes(whisper) ? whisper : (caps.defaultWhisper ?? whisperList[0] ?? "");
-  const effMt = mtList.includes(mt) ? mt : mtList.includes("nllb") ? "nllb" : "marian";
+  const effMt = mtList.includes(mt) ? mt : "marian";
 
   useEffect(() => () => abortRef.current?.(), []);
 
@@ -91,7 +87,7 @@ export function VideoTab({ ready, onOpen }: { ready: boolean; onOpen: (id: numbe
             </select>
           </label>
           <label className="field">Model dịch
-            <select className="input" value={effMt} onChange={(e) => { setMt(e.target.value); save("mt", e.target.value); }}>
+            <select className="input" value={effMt} disabled={mtList.length <= 1} onChange={(e) => { setMt(e.target.value); save("mt", e.target.value); }}>
               {mtList.map((m) => <option key={m} value={m}>{MT_LABEL[m] ?? m}</option>)}
             </select>
           </label>

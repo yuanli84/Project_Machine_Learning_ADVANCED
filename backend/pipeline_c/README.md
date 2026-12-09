@@ -3,7 +3,7 @@
 ```
 video/âm thanh → faster-whisper (word timestamps, VAD lọc im lặng, beam 5)
    → SentenceBuilder: gom từ thành câu theo dấu câu / khoảng lặng / độ dài
-   → Marian hoặc NLLB (CTranslate2 INT8, beam 4) → thuật ngữ → sự kiện c_cue / c_vi
+   → Marian opus-mt-en-vi finetune E7 (CTranslate2 INT8, beam 4, token >>vie<<) → thuật ngữ → sự kiện c_cue / c_vi
 ```
 
 Whisper hay cắt segment giữa câu ("...the squalid quarter" | "of the brothels."). Dịch theo segment thì model dịch
@@ -21,7 +21,7 @@ nhận hai mảnh vụn, nên ta gom lại thành câu hoàn chỉnh trước r�
 
 ```
 pip install -r requirements.txt
-python tools/convert_mt.py --kind marian
+python tools/convert_mt.py --kind marian     # Marian gốc; bản finetune E7: training/scripts/deploy_mt.py --to c
 python main.py video.mp4 --whisper small.en --mt marian --srt both
 python -m pytest tests
 ```
@@ -32,7 +32,7 @@ Lưu ý: `av` phải `<17` (bản mới hơn chưa tương thích faster-whisper
 
 ```
 cd ..\..\pipeline_a && python tools/fetch_phost.py --split test --talks 0     # cắt clip (một lần)
-cd ..\backend\pipeline_c && python tools/eval_phost.py [--mt nllb] [--whisper base.en] [--split dev]
+cd ..\backend\pipeline_c && python tools/eval_phost.py [--whisper base.en] [--split dev]
 ```
 Âm thanh mỗi bài được đưa vào như một video. Câu máy tạo ra được gán vào câu mẫu trùng thời gian nhiều nhất, rồi chấm từng
 cặp. BLEU cấp bài ghép cả bài, nên không phụ thuộc cách tách câu. "Trần" là dịch thẳng câu chép lời mẫu bằng cùng model.

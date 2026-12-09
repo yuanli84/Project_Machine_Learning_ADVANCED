@@ -79,7 +79,7 @@ class Engine:
     def __init__(self, cfg: Cfg, asr, vad, translator, on_event: Callable[[Event], None],
                  metrics: Metrics | None = None, final_translator=None, glossary=None,
                  punct=None, refiner=None):
-        # Bản tạm cần nhanh (Marian), bản chốt cần chất lượng (có thể là NLLB).
+        # Bản tạm và bản chốt cùng dùng Marian: bản tạm beam 1 (nhanh), bản chốt beam 4.
         self.cfg, self.asr, self.vad, self.mt = cfg, asr, vad, translator
         self.mt_final = final_translator or translator
         if glossary is None:
@@ -172,7 +172,7 @@ class Engine:
             self._base = keep
 
     def _keep(self, text: str) -> list[str]:
-        """Tên riêng cần giữ nguyên khi dịch câu này (chỉ với Marian; NLLB hiếm khi dịch nhầm tên riêng)."""
+        """Tên riêng cần giữ nguyên khi dịch câu này (mặc định tắt, xem config MtCfg.protect_names)."""
         if not getattr(self.cfg.mt, "protect_names", False) or self.cfg.mt.kind != "marian":
             return []
         from .names import names_to_keep

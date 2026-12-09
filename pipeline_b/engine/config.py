@@ -55,18 +55,18 @@ class GateCfg:
     force_every: int = 10                  # dù không đổi, cứ 10 khung OCR lại một lần (phòng khi bỏ sót)
 
 
-# Model dịch của B: NLLB-600M đã finetune (N1) nếu đã triển khai — COMET cao nhất trên dev và test (BAO_CAO_THUC_NGHIEM.md
-# mục 2.3–2.4), ~0,25 s/đoạn trên CPU, vẫn trong ngưỡng 2 s/ảnh; không thì Marian gốc + ">>vie<<".
-_NLLB_FT = MODELS / "nllb-600m-ft-ct2"
-_USE_NLLB = (_NLLB_FT / "model.bin").exists()
+# Model dịch của B: Marian đã finetune (E7, train kèm ">>vie<<") nếu đã triển khai, không thì Marian gốc + ">>vie<<".
+# Chỉ dùng Marian để app nhẹ: ~72 MB, dịch ~0,07 s/ảnh (NLLB-600M: ~0,6 s, COMET chỉ hơn 0,2 trên ảnh thường; báo cáo mục 8).
+_FT = MODELS / "opus-mt-en-vi-ft-ct2"
+_HAS_FT = (_FT / "model.bin").exists()
 
 
 @dataclass
 class MtCfg:
-    kind: str = "nllb" if _USE_NLLB else "marian"      # "marian" | "nllb"
-    ct2_dir: Path = _NLLB_FT if _USE_NLLB else MODELS / "opus-mt-en-vi-ct2"
-    hf_name: str = str(_NLLB_FT) if _USE_NLLB else "Helsinki-NLP/opus-mt-en-vi"
-    target_token: str = ">>vie<<"                      # chỉ dùng với Marian
+    kind: str = "marian"
+    ct2_dir: Path = _FT if _HAS_FT else MODELS / "opus-mt-en-vi-ct2"
+    hf_name: str = str(_FT) if _HAS_FT else "Helsinki-NLP/opus-mt-en-vi"
+    target_token: str = ">>vie<<"
     intra_threads: int = 4
     beam: int = 4
     cache_size: int = 2000                 # nhớ bản dịch của các đoạn đã gặp (phụ đề lặp lại qua nhiều khung)

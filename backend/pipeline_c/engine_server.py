@@ -9,7 +9,7 @@ Lệnh vào:
   {"cmd":"shutdown"}
 
 Sự kiện ra:
-  {"type":"ready","capabilities":{"whisper":[..],"defaultWhisper":"small.en","mt":["marian","nllb"]}}
+  {"type":"ready","capabilities":{"whisper":[..],"defaultWhisper":"small.en","mt":["marian"]}}
   {"type":"status","state":"idle|error","message":"..."}
   {"type":"c_progress","job":1,"phase":"loading|transcribing","done":giây,"total":giây}
   {"type":"c_cue","job":1,"idx":0,"start":0.0,"end":4.9,"en":".."}     câu tiếng Anh vừa nhận dạng xong
@@ -33,7 +33,7 @@ def log(*a) -> None:
     print("[engine]", *a, file=sys.stderr, flush=True)
 
 
-from engine.config import Cfg, NLLB
+from engine.config import Cfg
 from engine.translate import Translator
 from engine.glossary import Glossary
 from engine.offline import OfflineRunner
@@ -69,9 +69,7 @@ class Jobs:
 def load_translators(cfg: Cfg) -> dict[str, Translator]:
     if not cfg.mt.ct2_dir.exists():
         raise FileNotFoundError(f"Chưa có model dịch ở {cfg.mt.ct2_dir}. Chạy: python tools/convert_mt.py --kind marian")
-    out = {"marian": Translator(cfg.mt)}
-    if NLLB.ct2_dir.exists():                 # NLLB tuỳ chọn: chậm hơn nhưng thường dịch tốt hơn
-        out["nllb"] = Translator(NLLB)
+    out = {"marian": Translator(cfg.mt)}      # chỉ Marian: app nhẹ (đã thử NLLB-600M, bỏ vì nặng; báo cáo mục 8)
     for t in out.values():
         t.translate("warm up")
     return out

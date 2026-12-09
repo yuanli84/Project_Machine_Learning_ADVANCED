@@ -1,0 +1,19 @@
+﻿id,tap,so_cau,bleu,chrf++,comet,so_voi,ghi_chu,thoi_diem
+E0,iwslt_test,1268,32.69,50.80,82.31,,test (chấm một lần),2026-12-09 02:36
+E0,phomt_test,19151,26.99,45.02,77.50,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42),2026-12-09 02:43
+E1,iwslt_test,1268,36.91,54.67,86.35,,test (chấm một lần),2026-12-09 02:44
+E1,phomt_test,19151,36.46,53.88,84.12,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42),2026-12-09 02:49
+E2,iwslt_test,1268,36.50,54.50,86.20,,test (chấm một lần),2026-12-09 02:50
+E2,phomt_test,19151,36.37,54.08,83.96,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42),2026-12-09 02:54
+E6,iwslt_test,1268,37.13,55.21,86.55,,test (chấm một lần),2026-12-09 02:55
+E6,phomt_test,19151,36.00,53.77,83.96,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42),2026-12-09 03:00
+N0,iwslt_test,1268,34.20,52.82,86.25,,test (chấm một lần),2026-12-09 06:06
+N0,phomt_test,19151,37.09,54.62,84.59,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42),2026-12-09 06:39
+N1,iwslt_test,1268,35.17,53.84,86.78,,test (chấm một lần),2026-12-09 11:19
+N1,phomt_test,19151,37.93,55.44,85.13,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42),2026-12-09 12:39
+E0v,iwslt_test,1268,36.79,54.58,86.18,,test (chấm một lần),2026-12-09 13:15
+E0v,phomt_test,19151,33.68,51.71,83.69,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42),2026-12-09 13:19
+E7,iwslt_test,1268,37.49,55.46,86.60,,test (chấm một lần),2026-12-09 13:21
+E7,phomt_test,19151,36.22,54.04,84.18,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42),2026-12-09 13:25
+E8,iwslt_test,1268,37.21,55.19,86.56,,test (chấm một lần),2026-12-09 16:32
+E8,phomt_test,19151,37.04,54.56,84.29,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42),2026-12-09 16:36

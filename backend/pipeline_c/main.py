@@ -1,7 +1,7 @@
 """Chạy Pipeline C ở chế độ console (không cần backend/giao diện), tiện để đánh giá.
 
   python main.py video.mp4                         # in từng câu EN + VI, ghi video.vi.srt bên cạnh
-  python main.py video.mp4 --whisper base.en --mt nllb --srt both
+  python main.py video.mp4 --whisper base.en --srt both
 """
 import argparse, sys, threading
 from pathlib import Path
@@ -21,7 +21,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
     ap.add_argument("--whisper", default=cfg.whisper.default, choices=cfg.whisper.allowed)
-    ap.add_argument("--mt", default="marian", choices=["marian", "nllb"])
+    ap.add_argument("--mt", default="marian", choices=["marian"])
     ap.add_argument("--srt", default="vi", choices=["en", "vi", "both", "none"])
     a = ap.parse_args()
 

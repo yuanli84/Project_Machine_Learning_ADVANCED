@@ -4,7 +4,7 @@ Chuẩn bị clip (một lần): cd pipeline_a && python tools/fetch_phost.py --
   → pipeline_a/samples/phost/test/<id>.wav, <id>.segments.json (thời điểm, câu EN, câu VI của từng câu mẫu)
 
   python tools/eval_phost.py                                   # mọi bài trong phần test, Whisper small.en + Marian
-  python tools/eval_phost.py --talks 5 --whisper base.en --mt nllb
+  python tools/eval_phost.py --talks 5 --whisper base.en
   python tools/eval_phost.py --split dev                       # chỉnh tham số trên dev, test chỉ chạy để báo cáo
 
 Chỉ số:
@@ -66,7 +66,7 @@ def main() -> None:
     ap.add_argument("--data", default=str(SAMPLES))
     ap.add_argument("--talks", type=int, default=0, help="số bài (0 = tất cả)")
     ap.add_argument("--whisper", default=cfg.whisper.default, choices=cfg.whisper.allowed)
-    ap.add_argument("--mt", default="marian", choices=["marian", "nllb"])
+    ap.add_argument("--mt", default="marian", choices=["marian"])
     ap.add_argument("--label", default="")
     ap.add_argument("--set", nargs="*", default=[], help="khu.tham_so=giá_trị trong engine/config.py, vd. sentence.max_words=20")
     a = ap.parse_args()

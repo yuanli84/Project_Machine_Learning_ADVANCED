@@ -58,6 +58,6 @@ def test_runner_reports_errors_instead_of_crashing():
     ev = []
     r = OfflineRunner(WhisperCfg(), {"marian": object()}, lambda s, f: f(s), ev.append)
     r.run(1, "x.mp4", "khong-co", "marian", threading.Event())
-    r.run(2, "x.mp4", "small.en", "nllb", threading.Event())
+    r.run(2, "x.mp4", "small.en", "model-chua-co", threading.Event())
     assert [e["type"] for e in ev] == ["c_error", "c_error"]
     assert "không hợp lệ" in ev[0]["message"] and "convert_mt" in ev[1]["message"]

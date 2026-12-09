@@ -22,7 +22,7 @@
 | Đặt dấu câu + chữ hoa | `engine/punct.py` | model ~7 MB, ~10 ms/lần |
 | Tách câu nhiều tín hiệu | `engine/segmenter.py` | dấu câu, khoảng lặng, câu quá dài (dấu phẩy, từ nối, cắt cứng) |
 | Policy wait-k, Stabilizer (LocalAgreement-2) | `engine/policy.py`, `engine/stabilizer.py` | bản tạm ép giữ phần đã khoá (`target_prefix`) |
-| Dịch CTranslate2 INT8 (Marian / NLLB) | `engine/translate.py` | Marian có token `>>vie<<` |
+| Dịch CTranslate2 INT8 (Marian) | `engine/translate.py` | Marian có token `>>vie<<` |
 | Whisper chốt câu (lượt hai) | `engine/refine.py` | gióng hàng với Zipformer để lấy đúng từ của câu |
 | Glossary | `engine/glossary.py` | giữ chỗ thuật ngữ khi dịch, sửa thuật ngữ nghe nhầm, gợi ý cho Whisper |
 | Bộ đo | `tools/eval_stream.py` | WER, tách câu, độ nhấp nháy, độ trễ, BLEU/chrF |
@@ -75,7 +75,7 @@ bù lại bản chốt khác phần đậm cuối của bản tạm nhiều hơn
 ```
 pip install -r requirements.txt
 python tools/download_models.py            # VAD, ASR 20M, dấu câu, Whisper small.en (--asr big: thêm ASR lớn)
-python tools/convert_mt.py --kind marian   # cần torch; thêm --kind nllb nếu muốn
+python tools/convert_mt.py --kind marian   # cần torch
 python main.py --wav samples/test_long.wav --show-src     # thử bằng file
 python main.py --loopback                                # Windows: dịch tiếng đang phát
 python -m pytest tests
