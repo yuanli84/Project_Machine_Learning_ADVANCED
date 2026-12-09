@@ -23,6 +23,12 @@ CTX_SEP = " ||| "   # E7: "câu trước ||| câu hiện tại"
 
 
 def load(model_path: str):
+    if "nllb" in str(model_path).lower() or (Path(model_path) / "sentencepiece.bpe.model").exists():
+        from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+        tok = AutoTokenizer.from_pretrained(model_path, src_lang="eng_Latn", tgt_lang="vie_Latn")
+        model = AutoModelForSeq2SeqLM.from_pretrained(model_path, torch_dtype=torch.float16).to("cuda").eval()
+        model.generation_config.forced_bos_token_id = tok.convert_tokens_to_ids("vie_Latn")
+        return tok, model
     from transformers import MarianMTModel, MarianTokenizer
     tok = MarianTokenizer.from_pretrained(model_path)
     model = MarianMTModel.from_pretrained(model_path).to("cuda").eval()
@@ -82,6 +88,7 @@ def main() -> None:
     ap.add_argument("--noisy", action="store_true", help="thêm bản dev nhiễu kiểu ASR (E6)")
     ap.add_argument("--context", action="store_true", help="đưa câu trước làm ngữ cảnh (E7)")
     ap.add_argument("--note", default="")
+    ap.add_argument("--src-prefix", default="", help='thêm vào đầu mỗi câu nguồn, vd. ">>vie<<" (token đích của Marian, app A/B dùng)')
     ap.add_argument("--comet-max", type=int, default=0, help="chỉ chấm COMET trên tập con cố định N câu (seed 42)")
     a = ap.parse_args()
 
@@ -97,6 +104,8 @@ def main() -> None:
         inp = [noisy(s) for s in src] if is_noisy else src
         if a.context:
             inp = with_context(inp)
+        if a.src_prefix:
+            inp = [a.src_prefix + " " + s for s in inp]
         hyp = translate(tok, model, inp)
         write_lines(run_dir / f"hyp_{label}.txt", hyp)
         bleu, chrf = scores(hyp, ref)

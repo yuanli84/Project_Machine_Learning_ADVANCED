@@ -122,7 +122,8 @@ class OfflineRunner:
             except Exception as e:
                 raise RuntimeError(f"Không nạp được Whisper '{whisper}' (lần đầu cần Internet để tải model): {e}") from e
             segments, info = model.transcribe(path, language="en", beam_size=self.cfg.beam, word_timestamps=True,
-                                              vad_filter=True, condition_on_previous_text=False)
+                                              vad_filter=self.cfg.vad_filter,
+                                              condition_on_previous_text=self.cfg.condition_prev)
             total = float(info.duration or 0)
             self.emit({"type": "c_progress", "job": job, "phase": "transcribing", "done": 0, "total": total})
             sc = self.sentence

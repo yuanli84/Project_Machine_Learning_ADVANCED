@@ -73,15 +73,26 @@ class SegCfg:
     end_wait_chunks: int = 2
 
 
+_FT_DIR = MODELS / "opus-mt-en-vi-ft-ct2"
+_MT_DIR = _FT_DIR if (_FT_DIR / "model.bin").exists() else MODELS / "opus-mt-en-vi-ct2"
+_MT_TOK = str(_FT_DIR) if (_FT_DIR / "model.bin").exists() else "Helsinki-NLP/opus-mt-en-vi"
+
+
 @dataclass
 class MtCfg:
     kind: str = "marian"                   # "marian" | "nllb"
-    ct2_dir: Path = MODELS / "opus-mt-en-vi-ct2"
-    hf_name: str = "Helsinki-NLP/opus-mt-en-vi"   # để lấy tokenizer
+    # Marian đã finetune (E7: IWSLT + PhoMT, nhiễu ASR, train kèm ">>vie<<"; BAO_CAO_THUC_NGHIEM.md mục 2.4) nếu đã triển khai
+    # bằng training/scripts/deploy_mt.py; không thì Marian gốc. A chỉ dùng Marian: NLLB quá chậm cho realtime trên CPU (A5).
+    ct2_dir: Path = _MT_DIR
+    hf_name: str = _MT_TOK                  # tokenizer (thư mục model đã triển khai có sẵn tokenizer)
     # Marian opus-mt-en-vi dịch tốt hơn khi có token ngôn ngữ đích ở đầu câu (đo trên 300 câu IWSLT dev:
     # BLEU ~23,2 → ~27,6; hay giữ được trạng từ thời gian, thuật ngữ mà bản không có token bỏ mất).
     target_token: str = ">>vie<<"
     intra_threads: int = 4
+    # Tự giữ nguyên tên riêng khi dịch bản chốt (engine/names.py). TẮT mặc định: trên IWSLT dev giảm lỗi tên riêng 3,09 → 1,29%
+    # mà không hại BLEU/COMET, nhưng trên giọng thật (PhoST dev, cả pipeline A) BLEU 32,24 → 31,88 vì giữ nhầm cụm lẽ ra phải dịch
+    # ("King Babur", "Tinkering School"); BAO_CAO_THUC_NGHIEM.md mục 7.5.
+    protect_names: bool = False
     draft_beam: int = 1                    # bản tạm: nhanh
     final_beam: int = 4                    # bản chốt: chất lượng
 
@@ -93,7 +104,8 @@ class WhisperCfg:
     root: Path = MODELS / "whisper"        # model tự tải về đây ở lần dùng đầu (cần Internet một lần)
     compute_type: str = "int8"
     cpu_threads: int = 4
-    beam: int = 1                          # beam 1: nhanh gấp ~2 lần, WER gần như không đổi trên câu ngắn
+    # beam 3 (thí nghiệm A6 trên PhoST dev): WER 5,21 → 4,64%, BLEU +0,65 so với beam 1; beam 1 chỉ đủ tốt trên giọng đọc máy.
+    beam: int = 3
     allowed: tuple = ("off", "tiny.en", "base.en", "small.en", "medium.en")
     # Đưa Whisper thêm `pad_s` âm thanh mỗi bên điểm cắt, rồi chỉ giữ từ có điểm giữa nằm trong câu.
     # Điểm cắt ước lượng từ timestamp Zipformer lệch ±0,15 s; cắt sát thì Whisper nhận nửa từ của câu bên cạnh.

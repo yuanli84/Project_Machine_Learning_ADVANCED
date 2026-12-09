@@ -118,10 +118,15 @@ class Glossary:
             text = " ".join(words[:i] + [rep + tail] + words[j:])
         return text
 
-    def translate(self, text: str, translate: Callable[[str], str]) -> str:
-        """Dịch một câu tiếng Anh có áp thuật ngữ trên câu nguồn, rồi áp các mục thay thế lên bản tiếng Việt."""
+    def translate(self, text: str, translate: Callable[[str], str], keep: list[str] | tuple = ()) -> str:
+        """Dịch một câu tiếng Anh có áp thuật ngữ trên câu nguồn, rồi áp các mục thay thế lên bản tiếng Việt.
+        `keep`: tên riêng cần giữ nguyên chỉ cho câu này (engine/names.py), thêm sau thuật ngữ của người dùng."""
         with self._lock:
             source = self._source
+        if keep:
+            user = {p.pattern for p, _ in source}
+            extra = [(_source_pattern(k), k) for k in keep]
+            source = source + [(p, d) for p, d in extra if p.pattern not in user]
         found, taken = [], []
         for pat, dst in source:                      # mục dài trước; bỏ mục nằm chồng lên mục dài hơn đã chọn
             spans = [m.span() for m in pat.finditer(text)

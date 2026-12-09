@@ -16,7 +16,13 @@ class OcrCfg:
     rec: str = "en_v5"
     rec_model: Path | None = None          # đặt đường dẫn để dùng model rec khác (vd. bản đã finetune), bỏ qua `rec`
     rec_keys: Path | None = None           # bảng ký tự đi kèm rec_model (nếu model không tự chứa)
-    det_limit_side: int = 960              # cạnh dài tối đa khi phát hiện vùng chữ (nhỏ hơn = nhanh hơn, dễ sót chữ nhỏ)
+    # Kích thước ảnh khi tìm chữ: RapidOCR 1.4.4 (limit_type "max") tự chọn 960/1500/2000 theo cạnh dài của ảnh và bỏ qua
+    # giá trị đặt vào (đã kiểm chứng: đặt 736 hay 1600 cho kết quả giống hệt), nên không còn là tham số ở đây.
+    # Phóng ảnh trước khi OCR: 0 = tự động (mặc định, chọn qua thí nghiệm B13 trên dev_hard: BLEU 27,14 → 27,96, OCR p50
+    # 468 → 549 ms; bộ dễ không đổi), 1.0 = giữ nguyên, 2.0 = luôn phóng ×2 (đọc chữ nhỏ tốt nhưng chậm gấp đôi mọi ảnh).
+    upscale: float = 0.0
+    small_text_px: float = 22.0            # upscale = 0 (tự động): dòng thấp hơn mức này thì đọc lại ở ×auto_factor
+    auto_factor: float = 2.0
     box_thresh: float = 0.5                # ngưỡng giữ một vùng chữ phát hiện được
     unclip_ratio: float = 1.6
     min_score: float = 0.6                 # bỏ dòng nhận dạng có độ tin cậy thấp hơn
@@ -49,12 +55,18 @@ class GateCfg:
     force_every: int = 10                  # dù không đổi, cứ 10 khung OCR lại một lần (phòng khi bỏ sót)
 
 
+# Model dịch của B: NLLB-600M đã finetune (N1) nếu đã triển khai — COMET cao nhất trên dev và test (BAO_CAO_THUC_NGHIEM.md
+# mục 2.3–2.4), ~0,25 s/đoạn trên CPU, vẫn trong ngưỡng 2 s/ảnh; không thì Marian gốc + ">>vie<<".
+_NLLB_FT = MODELS / "nllb-600m-ft-ct2"
+_USE_NLLB = (_NLLB_FT / "model.bin").exists()
+
+
 @dataclass
 class MtCfg:
-    kind: str = "marian"                   # "marian" | "nllb"
-    ct2_dir: Path = MODELS / "opus-mt-en-vi-ct2"
-    hf_name: str = "Helsinki-NLP/opus-mt-en-vi"
-    target_token: str = ">>vie<<"
+    kind: str = "nllb" if _USE_NLLB else "marian"      # "marian" | "nllb"
+    ct2_dir: Path = _NLLB_FT if _USE_NLLB else MODELS / "opus-mt-en-vi-ct2"
+    hf_name: str = str(_NLLB_FT) if _USE_NLLB else "Helsinki-NLP/opus-mt-en-vi"
+    target_token: str = ">>vie<<"                      # chỉ dùng với Marian
     intra_threads: int = 4
     beam: int = 4
     cache_size: int = 2000                 # nhớ bản dịch của các đoạn đã gặp (phụ đề lặp lại qua nhiều khung)
@@ -84,9 +96,11 @@ class Cfg:
 
 def find_mt_dir(cfg: MtCfg) -> Path:
     """Model dịch của B; nếu chưa convert riêng thì dùng chung bản của Pipeline A hoặc C (cùng một model)."""
-    for d in (cfg.ct2_dir,
-              ROOT.parent / "pipeline_a" / "models" / cfg.ct2_dir.name,
-              ROOT.parent / "backend" / "pipeline_c" / "models" / cfg.ct2_dir.name):
+    base = Path(cfg.ct2_dir)
+    if not base.is_absolute():
+        base = MODELS / base
+    for d in (base, ROOT.parent / "pipeline_a" / "models" / base.name,
+              ROOT.parent / "backend" / "pipeline_c" / "models" / base.name):
         if (d / "model.bin").exists():
             return d
-    raise FileNotFoundError(f"Chưa có model dịch {cfg.ct2_dir.name}. Chạy: python tools/convert_mt.py --kind {cfg.kind}")
+    raise FileNotFoundError(f"Chưa có model dịch {base.name}. Chạy: python tools/convert_mt.py --kind {cfg.kind}")

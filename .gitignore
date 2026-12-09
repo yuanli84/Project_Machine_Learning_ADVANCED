@@ -30,3 +30,4 @@ training/.dl/
 pipeline_a/samples/phost/
 # bộ phụ đề cứng tự sinh: nền lấy từ video người dùng đã tải lên, tạo lại bằng tools/make_hardsub.py
 pipeline_b/samples/hardsub/
+pipeline_b/samples/hardsub_v1/

@@ -5,3 +5,168 @@
 2026-11-20 02:52,E0,,Helsinki-NLP/opus-mt-en-vi,phomt_dev_1500,1500,27.14,44.58,77.54,"Marian gốc, không train"
 2026-11-20 02:52,E0,,Helsinki-NLP/opus-mt-en-vi,phomt_dev_1500[trung],89,29.92,46.68,83.80,"Marian gốc, không train"
 2026-11-20 02:52,E0,,Helsinki-NLP/opus-mt-en-vi,phomt_dev_1500[khong_trung],1411,27.05,44.51,77.15,"Marian gốc, không train"
+2026-12-08 22:58,E1,E0,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,iwslt_dev,1553,31.42,50.38,83.92,"train mù: IWSLT + PhoMT 500k, không lọc; 633317 cặp; lr 5e-05; 10000 bước; 22.7 phút"
+2026-12-08 22:58,E1,E0,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,iwslt_dev[trung],257,33.49,51.50,85.89,"train mù: IWSLT + PhoMT 500k, không lọc; 633317 cặp; lr 5e-05; 10000 bước; 22.7 phút"
+2026-12-08 22:58,E1,E0,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,iwslt_dev[khong_trung],1296,31.05,50.18,83.53,"train mù: IWSLT + PhoMT 500k, không lọc; 633317 cặp; lr 5e-05; 10000 bước; 22.7 phút"
+2026-12-08 23:04,E1,E0,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,phomt_dev_1500,1500,37.71,54.47,83.86,"train mù: IWSLT + PhoMT 500k, không lọc; 633317 cặp; lr 5e-05; 10000 bước; 22.7 phút"
+2026-12-08 23:04,E1,E0,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,phomt_dev_1500[trung],89,33.12,50.18,86.99,"train mù: IWSLT + PhoMT 500k, không lọc; 633317 cặp; lr 5e-05; 10000 bước; 22.7 phút"
+2026-12-08 23:04,E1,E0,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,phomt_dev_1500[khong_trung],1411,37.85,54.62,83.66,"train mù: IWSLT + PhoMT 500k, không lọc; 633317 cặp; lr 5e-05; 10000 bước; 22.7 phút"
+2026-12-08 23:33,E2,E1,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,iwslt_dev,1553,31.19,50.43,83.82,bỏ câu trùng dev/test; 628964 cặp; lr 5e-05; 10000 bước; 25.2 phút
+2026-12-08 23:33,E2,E1,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,iwslt_dev[trung],257,32.75,51.62,85.93,bỏ câu trùng dev/test; 628964 cặp; lr 5e-05; 10000 bước; 25.2 phút
+2026-12-08 23:33,E2,E1,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,iwslt_dev[khong_trung],1296,30.91,50.22,83.40,bỏ câu trùng dev/test; 628964 cặp; lr 5e-05; 10000 bước; 25.2 phút
+2026-12-08 23:40,E2,E1,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,phomt_dev_1500,1500,37.73,54.54,83.90,bỏ câu trùng dev/test; 628964 cặp; lr 5e-05; 10000 bước; 25.2 phút
+2026-12-08 23:40,E2,E1,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,phomt_dev_1500[trung],89,34.48,51.16,87.42,bỏ câu trùng dev/test; 628964 cặp; lr 5e-05; 10000 bước; 25.2 phút
+2026-12-08 23:40,E2,E1,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,phomt_dev_1500[khong_trung],1411,37.84,54.66,83.68,bỏ câu trùng dev/test; 628964 cặp; lr 5e-05; 10000 bước; 25.2 phút
+2026-12-09 00:19,E3,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E3\best,iwslt_dev,1553,30.94,50.15,83.71,"làm sạch: lặp, EN=VI, >128 token, tỉ lệ độ dài; 621288 cặp; lr 5e-05; 10000 bước; 34.0 phút"
+2026-12-09 00:19,E3,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E3\best,iwslt_dev[trung],257,32.74,51.37,85.96,"làm sạch: lặp, EN=VI, >128 token, tỉ lệ độ dài; 621288 cặp; lr 5e-05; 10000 bước; 34.0 phút"
+2026-12-09 00:19,E3,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E3\best,iwslt_dev[khong_trung],1296,30.63,49.93,83.27,"làm sạch: lặp, EN=VI, >128 token, tỉ lệ độ dài; 621288 cặp; lr 5e-05; 10000 bước; 34.0 phút"
+2026-12-09 00:20,E3,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E3\best,phomt_dev_1500,1500,37.41,53.90,83.53,"làm sạch: lặp, EN=VI, >128 token, tỉ lệ độ dài; 621288 cặp; lr 5e-05; 10000 bước; 34.0 phút"
+2026-12-09 00:20,E3,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E3\best,phomt_dev_1500[trung],89,34.29,50.44,86.11,"làm sạch: lặp, EN=VI, >128 token, tỉ lệ độ dài; 621288 cặp; lr 5e-05; 10000 bước; 34.0 phút"
+2026-12-09 00:20,E3,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E3\best,phomt_dev_1500[khong_trung],1411,37.52,54.02,83.37,"làm sạch: lặp, EN=VI, >128 token, tỉ lệ độ dài; 621288 cặp; lr 5e-05; 10000 bước; 34.0 phút"
+2026-12-09 00:53,E4a,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,iwslt_dev,1553,31.28,50.72,83.99,lặp IWSLT 3 lần; 891088 cặp; lr 5e-05; 10000 bước; 26.7 phút
+2026-12-09 00:53,E4a,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,iwslt_dev[trung],257,33.14,51.78,85.78,lặp IWSLT 3 lần; 891088 cặp; lr 5e-05; 10000 bước; 26.7 phút
+2026-12-09 00:53,E4a,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,iwslt_dev[khong_trung],1296,30.95,50.53,83.64,lặp IWSLT 3 lần; 891088 cặp; lr 5e-05; 10000 bước; 26.7 phút
+2026-12-09 00:54,E4a,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,phomt_dev_1500,1500,37.31,54.13,83.69,lặp IWSLT 3 lần; 891088 cặp; lr 5e-05; 10000 bước; 26.7 phút
+2026-12-09 00:54,E4a,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,phomt_dev_1500[trung],89,35.46,51.54,87.14,lặp IWSLT 3 lần; 891088 cặp; lr 5e-05; 10000 bước; 26.7 phút
+2026-12-09 00:54,E4a,E2,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,phomt_dev_1500[khong_trung],1411,37.37,54.21,83.47,lặp IWSLT 3 lần; 891088 cặp; lr 5e-05; 10000 bước; 26.7 phút
+2026-12-09 01:07,E4c,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4c\best,iwslt_dev,1553,31.37,50.83,84.08,"hai giai đoạn: từ E4a, train tiếp chỉ IWSLT, lr 1e-5, 4.000 bước (~1 epoch IWSLT); 131062 cặp; lr 1e-05; 4000 bước; 10.4 phút"
+2026-12-09 01:07,E4c,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4c\best,iwslt_dev[trung],257,33.52,52.06,86.02,"hai giai đoạn: từ E4a, train tiếp chỉ IWSLT, lr 1e-5, 4.000 bước (~1 epoch IWSLT); 131062 cặp; lr 1e-05; 4000 bước; 10.4 phút"
+2026-12-09 01:07,E4c,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4c\best,iwslt_dev[khong_trung],1296,31.00,50.61,83.69,"hai giai đoạn: từ E4a, train tiếp chỉ IWSLT, lr 1e-5, 4.000 bước (~1 epoch IWSLT); 131062 cặp; lr 1e-05; 4000 bước; 10.4 phút"
+2026-12-09 01:08,E4c,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4c\best,phomt_dev_1500,1500,36.73,54.02,83.61,"hai giai đoạn: từ E4a, train tiếp chỉ IWSLT, lr 1e-5, 4.000 bước (~1 epoch IWSLT); 131062 cặp; lr 1e-05; 4000 bước; 10.4 phút"
+2026-12-09 01:08,E4c,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4c\best,phomt_dev_1500[trung],89,35.25,51.56,87.35,"hai giai đoạn: từ E4a, train tiếp chỉ IWSLT, lr 1e-5, 4.000 bước (~1 epoch IWSLT); 131062 cặp; lr 1e-05; 4000 bước; 10.4 phút"
+2026-12-09 01:08,E4c,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4c\best,phomt_dev_1500[khong_trung],1411,36.78,54.11,83.37,"hai giai đoạn: từ E4a, train tiếp chỉ IWSLT, lr 1e-5, 4.000 bước (~1 epoch IWSLT); 131062 cặp; lr 1e-05; 4000 bước; 10.4 phút"
+2026-12-09 01:39,E5,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E5\best,iwslt_dev,1553,31.15,50.46,83.69,như E4a nhưng lr 1e-4; 891088 cặp; lr 0.0001; 10000 bước; 25.5 phút
+2026-12-09 01:39,E5,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E5\best,iwslt_dev[trung],257,33.12,51.61,85.53,như E4a nhưng lr 1e-4; 891088 cặp; lr 0.0001; 10000 bước; 25.5 phút
+2026-12-09 01:39,E5,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E5\best,iwslt_dev[khong_trung],1296,30.81,50.26,83.33,như E4a nhưng lr 1e-4; 891088 cặp; lr 0.0001; 10000 bước; 25.5 phút
+2026-12-09 01:40,E5,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E5\best,phomt_dev_1500,1500,37.48,54.24,83.67,như E4a nhưng lr 1e-4; 891088 cặp; lr 0.0001; 10000 bước; 25.5 phút
+2026-12-09 01:40,E5,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E5\best,phomt_dev_1500[trung],89,33.06,50.22,86.97,như E4a nhưng lr 1e-4; 891088 cặp; lr 0.0001; 10000 bước; 25.5 phút
+2026-12-09 01:40,E5,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E5\best,phomt_dev_1500[khong_trung],1411,37.63,54.38,83.46,như E4a nhưng lr 1e-4; 891088 cặp; lr 0.0001; 10000 bước; 25.5 phút
+2026-12-09 02:06,E6,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev,1553,31.46,50.60,83.92,"thêm nhiễu ASR (viết thường, bỏ dấu câu) cho 30% câu EN; 891088 cặp; lr 5e-05; 10000 bước; 22.1 phút"
+2026-12-09 02:06,E6,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev[trung],257,32.76,51.58,86.30,"thêm nhiễu ASR (viết thường, bỏ dấu câu) cho 30% câu EN; 891088 cặp; lr 5e-05; 10000 bước; 22.1 phút"
+2026-12-09 02:06,E6,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev[khong_trung],1296,31.22,50.42,83.45,"thêm nhiễu ASR (viết thường, bỏ dấu câu) cho 30% câu EN; 891088 cặp; lr 5e-05; 10000 bước; 22.1 phút"
+2026-12-09 02:07,E6,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,phomt_dev_1500,1500,37.21,54.10,83.55,"thêm nhiễu ASR (viết thường, bỏ dấu câu) cho 30% câu EN; 891088 cặp; lr 5e-05; 10000 bước; 22.1 phút"
+2026-12-09 02:07,E6,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,phomt_dev_1500[trung],89,34.30,50.69,87.28,"thêm nhiễu ASR (viết thường, bỏ dấu câu) cho 30% câu EN; 891088 cặp; lr 5e-05; 10000 bước; 22.1 phút"
+2026-12-09 02:07,E6,E4a,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,phomt_dev_1500[khong_trung],1411,37.30,54.22,83.31,"thêm nhiễu ASR (viết thường, bỏ dấu câu) cho 30% câu EN; 891088 cặp; lr 5e-05; 10000 bước; 22.1 phút"
+2026-12-09 02:08,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev,1553,28.31,47.06,,dev nhiễu ASR
+2026-12-09 02:08,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev[trung],257,29.33,47.88,,dev nhiễu ASR
+2026-12-09 02:08,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev[khong_trung],1296,28.13,46.92,,dev nhiễu ASR
+2026-12-09 02:33,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev_noisy,1553,11.48,33.84,,dev nhiễu ASR
+2026-12-09 02:34,E4a,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,iwslt_dev,1553,31.28,50.72,,dev nhiễu ASR
+2026-12-09 02:34,E4a,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,iwslt_dev[trung],257,33.14,51.78,,dev nhiễu ASR
+2026-12-09 02:34,E4a,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,iwslt_dev[khong_trung],1296,30.95,50.53,,dev nhiễu ASR
+2026-12-09 02:34,E4a,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E4a\best,iwslt_dev_noisy,1553,25.80,46.49,,dev nhiễu ASR
+2026-12-09 02:34,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev,1553,31.46,50.60,,dev nhiễu ASR
+2026-12-09 02:34,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev[trung],257,32.76,51.58,,dev nhiễu ASR
+2026-12-09 02:34,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev[khong_trung],1296,31.22,50.42,,dev nhiễu ASR
+2026-12-09 02:35,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev_noisy,1553,29.33,48.80,,dev nhiễu ASR
+2026-12-09 02:36,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_test,1268,32.69,50.80,82.31,test (chấm một lần)
+2026-12-09 02:36,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_test[trung],217,33.91,51.61,83.79,test (chấm một lần)
+2026-12-09 02:36,E0,,Helsinki-NLP/opus-mt-en-vi,iwslt_test[khong_trung],1051,32.46,50.65,82.00,test (chấm một lần)
+2026-12-09 02:43,E0,,Helsinki-NLP/opus-mt-en-vi,phomt_test,19151,26.99,45.02,77.50,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 02:43,E0,,Helsinki-NLP/opus-mt-en-vi,phomt_test[trung],1633,33.19,50.73,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 02:43,E0,,Helsinki-NLP/opus-mt-en-vi,phomt_test[khong_trung],17518,26.31,44.47,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 02:44,E1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,iwslt_test,1268,36.91,54.67,86.35,test (chấm một lần)
+2026-12-09 02:44,E1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,iwslt_test[trung],217,37.10,55.12,87.30,test (chấm một lần)
+2026-12-09 02:44,E1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,iwslt_test[khong_trung],1051,36.79,54.59,86.15,test (chấm một lần)
+2026-12-09 02:49,E1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,phomt_test,19151,36.46,53.88,84.12,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 02:49,E1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,phomt_test[trung],1633,37.90,55.26,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 02:49,E1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E1\best,phomt_test[khong_trung],17518,36.25,53.74,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 02:50,E2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,iwslt_test,1268,36.50,54.50,86.20,test (chấm một lần)
+2026-12-09 02:50,E2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,iwslt_test[trung],217,36.22,54.65,87.10,test (chấm một lần)
+2026-12-09 02:50,E2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,iwslt_test[khong_trung],1051,36.55,54.48,86.01,test (chấm một lần)
+2026-12-09 02:54,E2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,phomt_test,19151,36.37,54.08,83.96,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 02:54,E2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,phomt_test[trung],1633,37.59,55.15,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 02:54,E2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E2\best,phomt_test[khong_trung],17518,36.20,53.97,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 02:55,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_test,1268,37.13,55.21,86.55,test (chấm một lần)
+2026-12-09 02:55,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_test[trung],217,37.33,55.70,87.04,test (chấm một lần)
+2026-12-09 02:55,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_test[khong_trung],1051,37.09,55.12,86.44,test (chấm một lần)
+2026-12-09 03:00,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,phomt_test,19151,36.00,53.77,83.96,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 03:00,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,phomt_test[trung],1633,37.50,55.22,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 03:00,E6,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,phomt_test[khong_trung],17518,35.80,53.63,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 05:25,N0,,facebook/nllb-200-distilled-600M,iwslt_dev,1553,28.91,48.33,83.66,"NLLB-600M gốc, không train"
+2026-12-09 05:25,N0,,facebook/nllb-200-distilled-600M,iwslt_dev[trung],257,29.99,48.91,85.60,"NLLB-600M gốc, không train"
+2026-12-09 05:25,N0,,facebook/nllb-200-distilled-600M,iwslt_dev[khong_trung],1296,28.71,48.22,83.27,"NLLB-600M gốc, không train"
+2026-12-09 05:29,N0,,facebook/nllb-200-distilled-600M,phomt_dev_1500,1500,38.68,55.03,84.07,"NLLB-600M gốc, không train"
+2026-12-09 05:29,N0,,facebook/nllb-200-distilled-600M,phomt_dev_1500[trung],89,33.52,49.59,86.51,"NLLB-600M gốc, không train"
+2026-12-09 05:29,N0,,facebook/nllb-200-distilled-600M,phomt_dev_1500[khong_trung],1411,38.85,55.21,83.92,"NLLB-600M gốc, không train"
+2026-12-09 05:30,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,iwslt_dev,1553,29.78,49.39,84.41,NLLB finetune trên dữ liệu E6; 80.3 phút
+2026-12-09 05:30,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,iwslt_dev[trung],257,31.76,50.43,86.44,NLLB finetune trên dữ liệu E6; 80.3 phút
+2026-12-09 05:30,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,iwslt_dev[khong_trung],1296,29.43,49.21,84.01,NLLB finetune trên dữ liệu E6; 80.3 phút
+2026-12-09 05:35,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,phomt_dev_1500,1500,39.16,56.00,84.45,NLLB finetune trên dữ liệu E6; 80.3 phút
+2026-12-09 05:35,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,phomt_dev_1500[trung],89,35.77,51.17,87.10,NLLB finetune trên dữ liệu E6; 80.3 phút
+2026-12-09 05:35,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,phomt_dev_1500[khong_trung],1411,39.28,56.17,84.28,NLLB finetune trên dữ liệu E6; 80.3 phút
+2026-12-09 06:06,N0,,facebook/nllb-200-distilled-600M,iwslt_test,1268,34.20,52.82,86.25,test (chấm một lần)
+2026-12-09 06:06,N0,,facebook/nllb-200-distilled-600M,iwslt_test[trung],217,33.73,52.91,86.65,test (chấm một lần)
+2026-12-09 06:06,N0,,facebook/nllb-200-distilled-600M,iwslt_test[khong_trung],1051,34.17,52.80,86.17,test (chấm một lần)
+2026-12-09 06:39,N0,,facebook/nllb-200-distilled-600M,phomt_test,19151,37.09,54.62,84.59,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 06:39,N0,,facebook/nllb-200-distilled-600M,phomt_test[trung],1633,35.47,53.58,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 06:39,N0,,facebook/nllb-200-distilled-600M,phomt_test[khong_trung],17518,37.17,54.72,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 06:40,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,iwslt_test,1268,35.17,53.84,86.78,test (chấm một lần)
+2026-12-09 06:40,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,iwslt_test[trung],217,35.08,53.97,87.21,test (chấm một lần)
+2026-12-09 06:40,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,iwslt_test[khong_trung],1051,35.19,53.82,86.70,test (chấm một lần)
+2026-12-09 11:19,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,iwslt_test,1268,35.17,53.84,86.78,test (chấm một lần)
+2026-12-09 11:19,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,iwslt_test[trung],217,35.08,53.97,87.21,test (chấm một lần)
+2026-12-09 11:19,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,iwslt_test[khong_trung],1051,35.19,53.82,86.70,test (chấm một lần)
+2026-12-09 12:39,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,phomt_test,19151,37.93,55.44,85.13,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 12:39,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,phomt_test[trung],1633,36.41,54.49,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 12:39,N1,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N1\best,phomt_test[khong_trung],17518,38.01,55.53,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 12:41,E0v,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev,1553,31.93,50.62,83.98,Marian gốc + >>vie<< (như app A/B)
+2026-12-09 12:41,E0v,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev[trung],257,33.45,51.92,86.01,Marian gốc + >>vie<< (như app A/B)
+2026-12-09 12:41,E0v,,Helsinki-NLP/opus-mt-en-vi,iwslt_dev[khong_trung],1296,31.66,50.39,83.57,Marian gốc + >>vie<< (như app A/B)
+2026-12-09 12:42,E0v,,Helsinki-NLP/opus-mt-en-vi,phomt_dev_1500,1500,33.63,51.18,83.17,Marian gốc + >>vie<< (như app A/B)
+2026-12-09 12:42,E0v,,Helsinki-NLP/opus-mt-en-vi,phomt_dev_1500[trung],89,35.25,51.03,86.57,Marian gốc + >>vie<< (như app A/B)
+2026-12-09 12:42,E0v,,Helsinki-NLP/opus-mt-en-vi,phomt_dev_1500[khong_trung],1411,33.57,51.19,82.95,Marian gốc + >>vie<< (như app A/B)
+2026-12-09 12:43,E6v,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev,1553,30.22,49.84,82.34,E6 + >>vie<< (model chưa thấy token khi train)
+2026-12-09 12:43,E6v,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev[trung],257,31.32,50.61,84.98,E6 + >>vie<< (model chưa thấy token khi train)
+2026-12-09 12:43,E6v,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,iwslt_dev[khong_trung],1296,30.02,49.70,81.82,E6 + >>vie<< (model chưa thấy token khi train)
+2026-12-09 12:43,E6v,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,phomt_dev_1500,1500,34.58,52.83,80.78,E6 + >>vie<< (model chưa thấy token khi train)
+2026-12-09 12:43,E6v,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,phomt_dev_1500[trung],89,31.01,48.74,83.87,E6 + >>vie<< (model chưa thấy token khi train)
+2026-12-09 12:43,E6v,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E6\best,phomt_dev_1500[khong_trung],1411,34.70,52.97,80.59,E6 + >>vie<< (model chưa thấy token khi train)
+2026-12-09 13:13,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,iwslt_dev,1553,31.48,50.76,84.05,như E6 nhưng train và dùng với >>vie<<
+2026-12-09 13:13,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,iwslt_dev[trung],257,32.99,51.68,86.19,như E6 nhưng train và dùng với >>vie<<
+2026-12-09 13:13,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,iwslt_dev[khong_trung],1296,31.21,50.59,83.62,như E6 nhưng train và dùng với >>vie<<
+2026-12-09 13:14,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,phomt_dev_1500,1500,37.35,54.42,83.67,như E6 nhưng train và dùng với >>vie<<
+2026-12-09 13:14,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,phomt_dev_1500[trung],89,33.73,50.78,87.15,như E6 nhưng train và dùng với >>vie<<
+2026-12-09 13:14,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,phomt_dev_1500[khong_trung],1411,37.47,54.54,83.45,như E6 nhưng train và dùng với >>vie<<
+2026-12-09 13:15,E0v,,Helsinki-NLP/opus-mt-en-vi,iwslt_test,1268,36.79,54.58,86.18,test (chấm một lần)
+2026-12-09 13:15,E0v,,Helsinki-NLP/opus-mt-en-vi,iwslt_test[trung],217,37.43,55.32,87.16,test (chấm một lần)
+2026-12-09 13:15,E0v,,Helsinki-NLP/opus-mt-en-vi,iwslt_test[khong_trung],1051,36.60,54.44,85.98,test (chấm một lần)
+2026-12-09 13:19,E0v,,Helsinki-NLP/opus-mt-en-vi,phomt_test,19151,33.68,51.71,83.69,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 13:20,E0v,,Helsinki-NLP/opus-mt-en-vi,phomt_test[trung],1633,37.19,54.79,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 13:20,E0v,,Helsinki-NLP/opus-mt-en-vi,phomt_test[khong_trung],17518,33.25,51.41,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 13:21,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,iwslt_test,1268,37.49,55.46,86.60,test (chấm một lần)
+2026-12-09 13:21,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,iwslt_test[trung],217,37.46,55.68,86.96,test (chấm một lần)
+2026-12-09 13:21,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,iwslt_test[khong_trung],1051,37.49,55.42,86.52,test (chấm một lần)
+2026-12-09 13:25,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,phomt_test,19151,36.22,54.04,84.18,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 13:25,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,phomt_test[trung],1633,37.75,55.39,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 13:25,E7,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E7\best,phomt_test[khong_trung],17518,36.01,53.91,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 16:31,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,iwslt_dev,1553,31.85,51.00,84.22,như E7 nhưng 20.000 bước
+2026-12-09 16:31,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,iwslt_dev[trung],257,33.00,51.70,86.26,như E7 nhưng 20.000 bước
+2026-12-09 16:31,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,iwslt_dev[khong_trung],1296,31.65,50.88,83.82,như E7 nhưng 20.000 bước
+2026-12-09 16:32,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,phomt_dev_1500,1500,38.22,54.88,84.02,như E7 nhưng 20.000 bước
+2026-12-09 16:32,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,phomt_dev_1500[trung],89,33.76,50.87,87.28,như E7 nhưng 20.000 bước
+2026-12-09 16:32,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,phomt_dev_1500[khong_trung],1411,38.37,55.02,83.82,như E7 nhưng 20.000 bước
+2026-12-09 16:32,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,iwslt_test,1268,37.21,55.19,86.56,test (chấm một lần)
+2026-12-09 16:32,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,iwslt_test[trung],217,36.66,55.12,87.45,test (chấm một lần)
+2026-12-09 16:32,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,iwslt_test[khong_trung],1051,37.31,55.21,86.37,test (chấm một lần)
+2026-12-09 16:36,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,phomt_test,19151,37.04,54.56,84.29,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 16:36,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,phomt_test[trung],1633,37.86,55.46,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 16:37,E8,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E8\best,phomt_test[khong_trung],17518,36.90,54.47,,test (chấm một lần); COMET trên 2000 câu chọn ngẫu nhiên (seed 42)
+2026-12-09 17:07,E9,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,iwslt_dev,1553,31.25,50.50,84.03,E9 dịch có ngữ cảnh câu trước
+2026-12-09 17:07,E9,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,iwslt_dev[trung],257,33.25,51.94,86.55,E9 dịch có ngữ cảnh câu trước
+2026-12-09 17:07,E9,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,iwslt_dev[khong_trung],1296,30.89,50.25,83.53,E9 dịch có ngữ cảnh câu trước
+2026-12-09 17:08,E9,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,phomt_dev_1500,1500,35.02,52.81,82.73,E9 dịch có ngữ cảnh câu trước
+2026-12-09 17:08,E9,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,phomt_dev_1500[trung],89,34.72,51.30,86.33,E9 dịch có ngữ cảnh câu trước
+2026-12-09 17:08,E9,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,phomt_dev_1500[khong_trung],1411,35.03,52.86,82.50,E9 dịch có ngữ cảnh câu trước
+2026-12-09 17:09,E9n,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,iwslt_dev,1553,31.70,50.75,83.99,E9 dịch KHÔNG có ngữ cảnh (kiểm tra không tệ đi)
+2026-12-09 17:09,E9n,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,iwslt_dev[trung],257,32.61,51.20,85.94,E9 dịch KHÔNG có ngữ cảnh (kiểm tra không tệ đi)
+2026-12-09 17:09,E9n,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,iwslt_dev[khong_trung],1296,31.55,50.67,83.60,E9 dịch KHÔNG có ngữ cảnh (kiểm tra không tệ đi)
+2026-12-09 17:10,E9n,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,phomt_dev_1500,1500,37.49,54.47,83.71,E9 dịch KHÔNG có ngữ cảnh (kiểm tra không tệ đi)
+2026-12-09 17:10,E9n,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,phomt_dev_1500[trung],89,35.30,51.51,87.27,E9 dịch KHÔNG có ngữ cảnh (kiểm tra không tệ đi)
+2026-12-09 17:10,E9n,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\E9\best,phomt_dev_1500[khong_trung],1411,37.56,54.57,83.49,E9 dịch KHÔNG có ngữ cảnh (kiểm tra không tệ đi)
+2026-12-09 18:49,N2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N2\best,iwslt_dev,1553,29.94,49.56,84.46,"N1 train tiếp 2.000 bước (tổng 4.000), lr 3e-5"
+2026-12-09 18:49,N2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N2\best,iwslt_dev[trung],257,31.67,50.59,86.36,"N1 train tiếp 2.000 bước (tổng 4.000), lr 3e-5"
+2026-12-09 18:49,N2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N2\best,iwslt_dev[khong_trung],1296,29.64,49.37,84.09,"N1 train tiếp 2.000 bước (tổng 4.000), lr 3e-5"
+2026-12-09 18:54,N2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N2\best,phomt_dev_1500,1500,39.66,56.17,84.56,"N1 train tiếp 2.000 bước (tổng 4.000), lr 3e-5"
+2026-12-09 18:54,N2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N2\best,phomt_dev_1500[trung],89,35.77,50.79,87.09,"N1 train tiếp 2.000 bước (tổng 4.000), lr 3e-5"
+2026-12-09 18:54,N2,,F:\Do an hocmaynangcao\Project_Machine_Learning_ADVANCED\training\runs\N2\best,phomt_dev_1500[khong_trung],1411,39.79,56.35,84.40,"N1 train tiếp 2.000 bước (tổng 4.000), lr 3e-5"

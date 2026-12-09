@@ -54,7 +54,26 @@ def video_backgrounds(folder: Path | None, k: int, rng: random.Random) -> list[I
                         break
         except Exception as e:
             print("bỏ qua nền", p.name, e)
-    return out
+    return drop_text_frames(out)
+
+
+def drop_text_frames(frames: list[Image.Image]) -> list[Image.Image]:
+    """Bỏ khung nền đã có chữ sẵn (phụ đề cứng, tiêu đề trong video): chữ đó không có trong đáp án nên sẽ làm sai
+    chỉ số. Dùng chính OCR của pipeline để quét (phát hiện ở bộ v1: nền lấy từ video có phụ đề "You just answer...")."""
+    if not frames:
+        return frames
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from engine.config import OcrCfg
+    from engine.ocr import Ocr
+    ocr = Ocr(OcrCfg(min_score=0.5))
+    keep = []
+    for im in frames:
+        arr = np.asarray(im)[:, :, ::-1].copy()
+        if not any(len(l.text.strip()) >= 2 for l in ocr(arr)):
+            keep.append(im)
+    print(f"nền từ video: giữ {len(keep)}/{len(frames)} khung không có chữ")
+    return keep
 
 
 def synthetic_background(rng: random.Random) -> Image.Image:
@@ -92,12 +111,12 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, font, max_w: float) -> list[str]:
     return lines
 
 
-def render(bg: Image.Image, text: str, rng: random.Random, screen: bool) -> tuple[Image.Image, list[dict], dict]:
+def render(bg: Image.Image, text: str, rng: random.Random, screen: bool, hard: bool = False) -> tuple[Image.Image, list[dict], dict]:
     img = bg.copy()
     d = ImageDraw.Draw(img, "RGBA")
     fonts = [f for f in FONTS if (FONT_DIR / f).exists()] or ["arial.ttf"]
     fname = rng.choice(fonts)
-    size = rng.randint(18, 30) if screen else rng.randint(24, 48)
+    size = (rng.randint(11, 18) if screen else rng.randint(16, 26)) if hard else (rng.randint(18, 30) if screen else rng.randint(24, 48))
     font = ImageFont.truetype(str(FONT_DIR / fname), size)
     max_w = W * (rng.uniform(0.35, 0.6) if screen else rng.uniform(0.6, 0.85))
     lines = wrap(d, text, font, max_w)[:3]
@@ -106,13 +125,13 @@ def render(bg: Image.Image, text: str, rng: random.Random, screen: bool) -> tupl
     widths = [d.textlength(l, font=font) for l in lines]
     block_h = lh * len(lines)
     if screen:
-        style, fill = "plain", tuple(rng.randint(0, 70) for _ in range(3))
+        style, fill = "plain", tuple(rng.randint(0, 120 if hard else 70) for _ in range(3))
         x_left = rng.randint(20, int(W - max(widths) - 20))
         y0 = rng.randint(20, H - block_h - 20)
-        bgc = tuple(rng.randint(215, 255) for _ in range(3))
+        bgc = tuple(rng.randint(160 if hard else 215, 255) for _ in range(3))
         d.rectangle([x_left - 16, y0 - 12, x_left + max(widths) + 16, y0 + block_h + 12], fill=bgc + (255,))
     else:
-        style = rng.choice(["outline", "outline", "box", "shadow", "plain"])
+        style = rng.choice(["outline", "box", "shadow", "plain", "plain"] if hard else ["outline", "outline", "box", "shadow", "plain"])
         fill = rng.choice([(255, 255, 255), (255, 255, 255), (255, 235, 90), (235, 235, 235)])
         y0 = int(H - block_h - rng.uniform(0.04, 0.12) * H)
         if style == "box":
@@ -132,8 +151,11 @@ def render(bg: Image.Image, text: str, rng: random.Random, screen: bool) -> tupl
             d.text((x, y), l, font=font, fill=fill)
         bb = d.textbbox((x, y), l, font=font)
         boxes.append({"text": l, "box": [round(v, 1) for v in bb]})
-    if rng.random() < 0.3:
-        img = img.filter(ImageFilter.GaussianBlur(rng.uniform(0.3, 1.0)))
+    if rng.random() < (0.6 if hard else 0.3):
+        img = img.filter(ImageFilter.GaussianBlur(rng.uniform(0.3, 1.4 if hard else 1.0)))
+    if hard and rng.random() < 0.4:                      # quay video / màn hình độ phân giải thấp rồi phóng lên
+        f = rng.uniform(0.5, 0.75)
+        img = img.resize((int(W * f), int(H * f))).resize((W, H))
     meta = {"font": fname, "size": size, "style": style}
     return img, boxes, meta
 
@@ -142,6 +164,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["dev", "test"], default="test")
     ap.add_argument("--n", type=int, default=200)
+    ap.add_argument("--hard", action="store_true", help="bộ khó: chữ nhỏ, tương phản thấp, mờ, nén mạnh, 50% kiểu màn hình")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--bg-videos", default=str(ROOT.parent / "backend" / "TranslatorApi" / "data" / "videos"))
     ap.add_argument("--out", default=str(ROOT / "samples" / "hardsub"))
@@ -150,16 +173,16 @@ def main() -> None:
     pairs = load_pairs(a.split, a.n, rng)
     vids = video_backgrounds(Path(a.bg_videos) if a.bg_videos else None, 12, rng)
     print(f"{len(pairs)} câu, {len(vids)} nền lấy từ video")
-    out = Path(a.out) / a.split
+    out = Path(a.out) / (a.split + ("_hard" if a.hard else ""))
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "labels.jsonl", "w", encoding="utf-8") as f:
         for i, (en, vi) in enumerate(pairs):
-            screen = rng.random() < 0.15
+            screen = rng.random() < (0.5 if a.hard else 0.15)
             upper = not screen and rng.random() < 0.10
             text = en.upper() if upper else en
             bg = rng.choice(vids) if vids and not screen and rng.random() < 0.6 else synthetic_background(rng)
-            img, lines, meta = render(bg, text, rng, screen)
-            q = rng.randint(45, 92)
+            img, lines, meta = render(bg, text, rng, screen, a.hard)
+            q = rng.randint(25, 70) if a.hard else rng.randint(45, 92)
             buf = io.BytesIO(); img.save(buf, "JPEG", quality=q)
             name = f"{i:04d}.jpg"
             (out / name).write_bytes(buf.getvalue())

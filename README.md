@@ -33,6 +33,20 @@ Không có trong git (tải hoặc tạo lại được): `pipeline_a/models/`, 
 `backend/pipeline_c/models/`, `dataset/`,
 `training/data/`, `training/runs/`, `training/.venv/`, `backend/TranslatorApi/data/` (SQLite và video đã tải lên), `node_modules/`.
 
+## Kết quả thực nghiệm
+
+Toàn bộ quá trình tối ưu (mỗi thí nghiệm: lý do, tham số, kết quả, giữ hay bỏ) và bảng trước/sau trên tập test nằm ở
+**[BAO_CAO_THUC_NGHIEM.md](BAO_CAO_THUC_NGHIEM.md)**. Cấu hình đang dùng:
+
+| | nhận dạng / OCR | model dịch |
+|---|---|---|
+| A | Zipformer lớn + Whisper small.en beam 3 | Marian finetune E7 (`models/opus-mt-en-vi-ft-ct2`) |
+| B | PP-OCRv4 det + en_PP-OCRv5 rec, phóng ảnh tự động | NLLB-600M finetune N1 (`models/nllb-600m-ft-ct2`) |
+| C | Whisper small.en, dùng câu trước làm ngữ cảnh | NLLB-600M finetune N1 (chọn Marian trong tab nếu cần nhanh) |
+
+Model finetune tạo bằng `training/` (xem `training/README.md`), đưa vào app bằng `training/scripts/deploy_mt.py`. Không có model
+finetune thì mỗi pipeline tự dùng model gốc.
+
 ## Cài đặt (làm một lần)
 Cần: Python 3.10+, .NET 10 SDK, Node.js 20+.
 

@@ -35,12 +35,17 @@ class Translator:
         else:
             self.tok = AutoTokenizer.from_pretrained(cfg.hf_name)
             self._prefix = None
+        tt = cfg.target_token if cfg.kind == "marian" else ""
+        self._lang = tt if tt and tt in self.tok.get_vocab() else ""
 
     def translate(self, text: str) -> str:
         text = text.strip()
         if not text:
             return ""
-        src = self.tok.convert_ids_to_tokens(self.tok.encode(prepare(text)))
+        s = prepare(text)
+        if self._lang:
+            s = self._lang + " " + s
+        src = self.tok.convert_ids_to_tokens(self.tok.encode(s))
         res = self.ct2.translate_batch(
             [src],
             target_prefix=self._prefix,

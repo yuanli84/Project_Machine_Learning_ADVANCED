@@ -10,7 +10,7 @@ Chỉ số (theo kế hoạch đánh giá trong docs/hoi_dap_do_an.docx):
 
   python tools/eval_ocr.py --split test
   python tools/eval_ocr.py --split test --ablation          # vùng đọc cả khung / dải phụ đề, có / không chuẩn hoá chữ hoa
-  python tools/eval_ocr.py --split test --limit 50 --det-limit 736
+  python tools/eval_ocr.py --split dev_hard --set ocr.upscale=1.5
 """
 from __future__ import annotations
 import argparse, json, sys, time
@@ -120,8 +120,8 @@ def main() -> None:
     ap.add_argument("--data", default=str(ROOT / "samples" / "hardsub"))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--ablation", action="store_true")
-    ap.add_argument("--det-limit", type=int, default=None)
     ap.add_argument("--label", default="")
+    ap.add_argument("--set", nargs="*", default=[], help="khu.tham_so=giá_trị trong engine/config.py, vd. layout.para_gap=0.6")
     ap.add_argument("--rec", default=None, help="model nhận dạng: ch_v4 | en_v3 | en_v5 (mặc định theo config)")
     a = ap.parse_args()
 
@@ -132,8 +132,17 @@ def main() -> None:
     cfg = Cfg()
     if a.rec:
         cfg.ocr = replace(cfg.ocr, rec=a.rec)
-    if a.det_limit:
-        cfg.ocr = replace(cfg.ocr, det_limit_side=a.det_limit)
+    for it in a.set:
+        k, _, v = it.partition("=")
+        sec, _, name = k.partition(".")
+        obj = getattr(cfg, sec)
+        if not hasattr(obj, name):
+            sys.exit(f"Không có tham số {sec}.{name}")
+        try:
+            val = json.loads(v)
+        except json.JSONDecodeError:
+            val = v
+        setattr(cfg, sec, replace(obj, **{name: val}))
     ocr = Ocr(cfg.ocr)
     ocr(np.full((64, 256, 3), 255, np.uint8))
     tr = Translator(cfg.mt); tr.translate("warm up")
@@ -142,15 +151,18 @@ def main() -> None:
     if a.ablation:
         configs = [("cả khung, không chuẩn hoá", "full", False), ("cả khung + chuẩn hoá hoa", "full", True),
                    ("dải phụ đề + chuẩn hoá hoa", "subtitle", True)]
-    report = {"split": a.split, "n": len(items), "label": a.label, "det_limit": cfg.ocr.det_limit_side,
-              "rec": cfg.ocr.rec, "runs": {}}
+    report = {"split": a.split, "n": len(items), "label": a.label, "upscale": cfg.ocr.upscale,
+              "rec": cfg.ocr.rec, "set": a.set, "runs": {}}
     report["gold"] = gold_bleu(items, CachedTranslator(tr, cfg.mt))
+    report["src"] = [it["en"] for it in items]
+    report["ref"] = [it["vi"] for it in items]
     for name, mode, cn in configs:
         t = time.time()
         res, rows = run(cfg, items, folder, mode, cn, ocr, CachedTranslator(tr, cfg.mt))   # bộ nhớ mới cho mỗi cấu hình
         res["wall_s"] = round(time.time() - t, 1)
         report["runs"][name] = res
         report.setdefault("examples", rows[:40])
+        report.setdefault("hyps", {})[name] = [r["vi"] for r in rows]     # toàn bộ bản dịch, để chấm COMET sau
         print(f"[{name}] {json.dumps(res, ensure_ascii=False)}")
 
     names = list(report["runs"])

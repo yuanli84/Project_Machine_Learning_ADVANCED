@@ -10,7 +10,7 @@ const WHISPER_NOTE: Record<string, string> = {
   "medium.en": "chính xác hơn, chậm",
   "large-v3": "chính xác nhất, rất chậm trên CPU",
 };
-const MT_LABEL: Record<string, string> = { marian: "Marian (nhanh)", nllb: "NLLB-200 (chậm hơn, thường tốt hơn)" };
+const MT_LABEL: Record<string, string> = { marian: "Marian (nhanh hơn)", nllb: "NLLB-200 đã finetune (khuyên dùng, tốt hơn)" };
 
 const load = (k: string, d: string) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const save = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* bỏ qua */ } };
@@ -38,7 +38,8 @@ export function VideoTab({ ready, onOpen }: { ready: boolean; onOpen: (id: numbe
   const whisperList = caps.whisper ?? [];
   const mtList = caps.mt ?? ["marian"];
   const [whisper, setWhisper] = useState(() => load("whisper", ""));
-  const [mt, setMt] = useState(() => load("mt", "marian"));
+  // Mặc định NLLB: COMET trên PhoST test 83,42 so với 82,09 của Marian finetune (BAO_CAO_THUC_NGHIEM.md 6.2).
+  const [mt, setMt] = useState(() => load("mt", "nllb"));
   const [error, setError] = useState("");
   const [up, setUp] = useState<{ name: string; ratio: number } | null>(null);
   const [drag, setDrag] = useState(false);
@@ -46,7 +47,7 @@ export function VideoTab({ ready, onOpen }: { ready: boolean; onOpen: (id: numbe
   const fileRef = useRef<HTMLInputElement>(null);
 
   const effWhisper = whisperList.includes(whisper) ? whisper : (caps.defaultWhisper ?? whisperList[0] ?? "");
-  const effMt = mtList.includes(mt) ? mt : "marian";
+  const effMt = mtList.includes(mt) ? mt : mtList.includes("nllb") ? "nllb" : "marian";
 
   useEffect(() => () => abortRef.current?.(), []);
 

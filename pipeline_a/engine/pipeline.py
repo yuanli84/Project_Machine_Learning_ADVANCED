@@ -69,7 +69,7 @@ class _Sealed:
 
 class _Identity:
     """Glossary rỗng (khi chạy không có backend)."""
-    def translate(self, text, fn): return fn(text)
+    def translate(self, text, fn, keep=()): return fn(text)
     def apply(self, text): return text
     def hotwords(self, context=""): return []
     def correct(self, text): return text
@@ -82,7 +82,10 @@ class Engine:
         # Bản tạm cần nhanh (Marian), bản chốt cần chất lượng (có thể là NLLB).
         self.cfg, self.asr, self.vad, self.mt = cfg, asr, vad, translator
         self.mt_final = final_translator or translator
-        self.gloss = glossary or _Identity()
+        if glossary is None:
+            from .glossary import Glossary
+            glossary = Glossary()              # rỗng, nhưng vẫn giữ chỗ được tên riêng (names.py)
+        self.gloss = glossary
         self.punct = punct or NullPunctuator()
         self.refiner = refiner                    # WhisperRefiner hoặc None
         self.on_event = on_event
@@ -167,6 +170,13 @@ class Engine:
             self._audio(0, 0)                    # gom _pending vào _buf
             self._buf = self._buf[keep - self._base:]
             self._base = keep
+
+    def _keep(self, text: str) -> list[str]:
+        """Tên riêng cần giữ nguyên khi dịch câu này (chỉ với Marian; NLLB hiếm khi dịch nhầm tên riêng)."""
+        if not getattr(self.cfg.mt, "protect_names", False) or self.cfg.mt.kind != "marian":
+            return []
+        from .names import names_to_keep
+        return names_to_keep(text)
 
     def _on_partial(self, t_in: float) -> None:
         allw = self.asr.words()
@@ -306,7 +316,7 @@ class Engine:
 
     def _provisional(self, r: _Sealed) -> None:
         src = self.gloss.correct(r.text)
-        out = self.gloss.translate(src, lambda s: self.mt.translate(s, final=True))
+        out = self.gloss.translate(src, lambda s: self.mt.translate(s, final=True), self._keep(src))
         with self._lock:
             if r.utt <= self._final_done:
                 return                           # bản Whisper đã ra trước: không ghi đè
@@ -343,7 +353,7 @@ class Engine:
             self.m.add("whisper", now() - t0, audio_s=round(len(r.audio) / self.sr, 2))
         src = self.gloss.correct(src)
         t0 = now()
-        out = self.gloss.translate(src, lambda s: self.mt_final.translate(s, final=True)) if src else ""
+        out = self.gloss.translate(src, lambda s: self.mt_final.translate(s, final=True), self._keep(src)) if src else ""
         self.m.add("mt_final", now() - t0, words=len(src.split()))
         self._emit_final(r, out, src, r.reason)
 

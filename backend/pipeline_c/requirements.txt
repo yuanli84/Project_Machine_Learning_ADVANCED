@@ -7,3 +7,6 @@ sacremoses
 pytest
 # chỉ cần khi chạy tools/convert_mt.py (một lần):
 torch
+# đo đạc (tools/eval_phost.py)
+sacrebleu
+jiwer

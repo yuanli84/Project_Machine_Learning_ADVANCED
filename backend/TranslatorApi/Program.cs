@@ -192,7 +192,8 @@ app.MapPost("/api/videos/{id:long}/process", async (long id, ProcessRequest? r, 
     var whisper = string.IsNullOrWhiteSpace(r?.Whisper)
         ? (host.Capabilities is { } cc && cc.TryGetProperty("defaultWhisper", out var dw) ? dw.GetString() : null) ?? "small.en"
         : r!.Whisper!;
-    var mt = string.IsNullOrWhiteSpace(r?.Mt) ? "marian" : r!.Mt!;
+    // Mặc định NLLB nếu engine có (đã finetune, COMET cao nhất trên PhoST test; BAO_CAO_THUC_NGHIEM.md 6.2), không thì Marian.
+    var mt = string.IsNullOrWhiteSpace(r?.Mt) ? (Names("mt").Contains("nllb") ? "nllb" : "marian") : r!.Mt!;
     var okWhisper = Names("whisper"); var okMt = Names("mt");
     if (okWhisper.Length > 0 && !okWhisper.Contains(whisper)) return Results.BadRequest(new { error = $"Model Whisper '{whisper}' không có" });
     if (okMt.Length > 0 && !okMt.Contains(mt)) return Results.BadRequest(new { error = $"Model dịch '{mt}' chưa có. Chạy tools/convert_mt.py --kind {mt}" });

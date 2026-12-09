@@ -22,6 +22,19 @@ Pipeline B: RapidOCR (PP-OCRv4 det đi kèm gói) + rec tiếng Anh `en_PP-OCRv5
 tải bằng `tools/download_models.py`). Model rec mặc định của RapidOCR (`ch_v4`) bỏ dấu cách giữa từ tiếng Anh (WER ~30%).
 Đo bằng bộ phụ đề cứng tự sinh `tools/make_hardsub.py` (câu IWSLT tst2012/tst2013 vẽ lên khung hình) và `tools/eval_ocr.py`.
 
+**Thực nghiệm và cấu hình đã chốt (2026-12-09): đọc `BAO_CAO_THUC_NGHIEM.md` trước khi đổi gì.** Tóm tắt:
+- Lõi dịch: Marian E7 (`training/runs/E7`, train kèm token `>>vie<<`) cho A; NLLB-600M finetune N1 (`training/runs/N1`) cho B và C.
+  Triển khai bằng `training/scripts/deploy_mt.py` vào `models/opus-mt-en-vi-ft-ct2` (A, B) và `models/nllb-600m-ft-ct2` (B, C);
+  config mỗi pipeline tự dùng model finetune nếu thư mục có `model.bin`, không thì model gốc.
+- A: Zipformer lớn (`--asr auto` chọn khi đã tải) + Whisper small.en beam 3. Tự giữ tên riêng (`engine/names.py`) có sẵn nhưng
+  TẮT mặc định: có lợi trên IWSLT văn bản nhưng làm giảm BLEU trên giọng thật PhoST (báo cáo mục 7.5).
+- B: rec en_PP-OCRv5, phóng ảnh tự động (`ocr.upscale = 0`). C: token `>>vie<<` cho Marian, Whisper `condition_prev = True`.
+- Bộ đo: `pipeline_a/tools/eval_phost_a.py`, `pipeline_b/tools/eval_ocr.py`, `backend/pipeline_c/tools/eval_phost.py`,
+  `training/scripts/{evaluate,ct2_check,error_analysis,name_protect}.py`. Quy tắc: chỉnh trên dev, test chạy một lần.
+- Lỗi đã gặp, tránh lặp lại: `--fast` của A phải tắt `max_backlog` (bộ đo đã tự làm); `--asr auto` chọn bản lớn nếu có, muốn
+  20M phải `--asr small`; `group_by_length` làm sai điểm dev trong Trainer (đã sửa bằng SequentialSampler trong train.py);
+  NLLB cần Adafactor + đóng băng embedding + eval batch 8 trên GPU 8 GB; máy ngủ sẽ giết tác vụ nền (chạy tách bằng Start-Process).
+
 Lưu ý tên gọi: engine nằm ở `backend/pipeline_c/` (trước đây đặt nhầm là `pipeline_b`, đã đổi).
 Sự kiện engine dùng tiền tố `c_*`.
 
