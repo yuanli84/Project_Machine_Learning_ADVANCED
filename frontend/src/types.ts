@@ -45,8 +45,17 @@ export const DEFAULT_SETTINGS: Settings = {
   k: 4, step: 2, holdLast: 1, agree: 2, whisper: "small.en", whisperEarly: false, fontSize: 28, opacity: 0.85, showSource: true, saveHistory: false,
 };
 
-export interface GlossaryEntry { id: number; from: string; to: string; enabled: boolean }
-export interface GlossaryInput { from: string; to: string; enabled?: boolean }
+/** topic = "" là glossary chung (luôn áp dụng), khác rỗng là id một chủ đề. */
+export interface GlossaryEntry { id: number; from: string; to: string; enabled: boolean; topic: string }
+export interface GlossaryInput { from: string; to: string; enabled?: boolean; topic?: string }
+
+// ---- Chủ đề và "Chuẩn bị phiên" ----
+export interface TopicInfo { id: string; name: string; description: string; terms: number; active: boolean }
+export interface BriefingTerm { from: string; to: string }
+/** notes chỉ để xem lại, không ảnh hưởng bản dịch. */
+export interface Briefing { terms: BriefingTerm[]; notes: string }
+export interface TermCandidate { term: string; count: number; kind: "acronym" | "name" | "phrase"; suggestion: string | null; known: boolean }
+export interface NoteResult { briefing: Briefing; added: BriefingTerm[]; noteSaved: boolean }
 export interface HistoryItem { id: number; utt: number; source: string; vietnamese: string; at: string }
 export interface StartRequest { source: "loopback" | "wav"; path?: string; realtime?: boolean }
 

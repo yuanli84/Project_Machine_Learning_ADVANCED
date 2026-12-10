@@ -5,6 +5,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Gói thuật ngữ theo chủ đề, nạp vào glossary lần đầu chạy -->
+    <Content Include="Topics\*.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
     <!-- Ghi đè bản native SQLite 2.1.11 (đi kèm Microsoft.Data.Sqlite) có cảnh báo bảo mật NU1903 -->
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />

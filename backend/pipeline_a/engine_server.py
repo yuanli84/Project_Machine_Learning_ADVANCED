@@ -7,6 +7,7 @@ Lệnh vào:
   {"cmd":"start","source":"wav","path":"x.wav","realtime":true}    hoặc dịch một file
   {"cmd":"stop"}
   {"cmd":"glossary","entries":[{"from":"PyTorch","to":"PyTorch"}]}  (backend gửi lại mỗi khi bảng thuật ngữ đổi)
+  {"cmd":"briefing","terms":["PyTorch","ARR"]}                       (từ khoá tiếng Anh của buổi họp, làm gợi ý cho Whisper)
   {"cmd":"config","k":4,"step":2,"holdLast":1,"agree":2,"whisper":"small.en","earlyWhisper":false}
   {"cmd":"shutdown"}
 
@@ -109,6 +110,9 @@ def main() -> None:
             elif cmd == "glossary":
                 pipe.set_glossary(c.get("entries", []))
                 log(f"glossary: {len(c.get('entries', []))} mục, {len(pipe.corrector.hotwords)} hotwords")
+            elif cmd == "briefing":
+                pipe.ctx.set_keywords(c.get("terms", []))
+                log(f"briefing: {len(c.get('terms', []))} từ khoá cho Whisper")
             elif cmd == "config":
                 cfg.apply_settings(c)
                 log(f"config: k={cfg.policy.k} step={cfg.policy.step} hold={cfg.policy.hold_last} "

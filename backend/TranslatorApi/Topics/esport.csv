@@ -1,0 +1,348 @@
+# Gói chủ đề: Thể thao điện tử (esports) và game. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Cộng đồng game Việt dùng nhiều từ tiếng Anh nguyên gốc, nên nhiều mục giữ nguyên để dịch máy không dịch bậy.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+# ---- Chung về thể thao điện tử ----
+esports,thể thao điện tử
+esport,thể thao điện tử
+professional player,tuyển thủ chuyên nghiệp
+pro player,tuyển thủ chuyên nghiệp
+esports athlete,vận động viên thể thao điện tử
+esports organization,tổ chức thể thao điện tử
+roster,đội hình thi đấu
+scrim,trận đấu tập
+scrims,các trận đấu tập
+bootcamp,trại tập huấn
+prize pool,tổng tiền thưởng
+bracket,nhánh đấu
+grand final,chung kết tổng
+world championship,giải vô địch thế giới
+shoutcaster,bình luận viên thể thao điện tử
+caster,bình luận viên
+streamer,streamer
+analyst,chuyên viên phân tích
+patch,bản cập nhật
+meta,meta
+buff,buff
+nerf,nerf
+ranked match,trận xếp hạng
+matchmaking,ghép trận
+ladder,bảng xếp hạng
+lobby,sảnh chờ
+respawn,hồi sinh
+cooldown,thời gian hồi chiêu
+ultimate,chiêu cuối
+loot box,hòm vật phẩm ngẫu nhiên
+microtransaction,giao dịch vi mô
+multiplayer,nhiều người chơi
+battle royale,battle royale
+first-person shooter,game bắn súng góc nhìn thứ nhất
+MOBA,MOBA
+RTS,RTS
+FPS,FPS
+DPS,DPS
+AoE,AoE
+AFK,AFK
+GG,GG
+noob,noob
+smurf,smurf
+hitbox,hitbox
+tick rate,tick rate
+crowd control,khống chế
+# ---- MOBA: Liên Minh Huyền Thoại, Dota 2, Liên Quân ----
+jungler,người đi rừng
+top laner,người đi đường trên
+mid laner,người đi đường giữa
+last hit,last hit
+gank,gank
+carry,carry
+healer,healer
+team fight,giao tranh tổng
+teamfight,giao tranh tổng
+killstreak,chuỗi hạ gục
+minions,lính
+turret,trụ
+Baron Nashor,Baron Nashor
+League of Legends,Liên Minh Huyền Thoại
+Dota 2,Dota 2
+Mobile Legends,Mobile Legends
+Arena of Valor,Liên Quân Mobile
+# ---- FPS và battle royale ----
+headshot,headshot
+spray control,kiểm soát độ giật
+recoil,độ giật
+eco round,vòng eco
+plant the bomb,đặt bom
+defuse,gỡ bom
+Counter-Strike,Counter-Strike
+Valorant,Valorant
+Overwatch,Overwatch
+PUBG,PUBG
+Apex Legends,Apex Legends
+Fortnite,Fortnite
+Free Fire,Free Fire
+Rainbow Six Siege,Rainbow Six Siege
+Rocket League,Rocket League
+StarCraft,StarCraft
+# ---- Nhà phát hành, giải đấu, đội tuyển ----
+Riot Games,Riot Games
+Valve,Valve
+Blizzard,Blizzard
+Tencent,Tencent
+Garena,Garena
+The International,The International
+LCK,LCK
+LPL,LPL
+LEC,LEC
+VCS,VCS
+MSI,MSI
+Faker,Faker
+T1,T1
+Cloud9,Cloud9
+Fnatic,Fnatic
+Team Liquid,Team Liquid
+# ---- Bổ sung: tựa game thi đấu ----
+Dota,Dota
+Counter-Strike 2,Counter-Strike 2
+CS2,CS2
+CS:GO,CS:GO
+Call of Duty,Call of Duty
+Call of Duty Mobile,Call of Duty Mobile
+Warzone,Warzone
+Minecraft,Minecraft
+Genshin Impact,Genshin Impact
+Honor of Kings,Honor of Kings
+Wild Rift,Liên Minh: Tốc Chiến
+Teamfight Tactics,Đấu Trường Chân Lý
+TFT,TFT
+Hearthstone,Hearthstone
+Street Fighter,Street Fighter
+Tekken,Tekken
+Super Smash Bros,Super Smash Bros
+FIFA Online,FIFA Online
+EA Sports FC,EA Sports FC
+Clash Royale,Clash Royale
+PUBG Mobile,PUBG Mobile
+# ---- Bổ sung: nền tảng và thiết bị ----
+Steam,Steam
+Epic Games,Epic Games
+Discord,Discord
+Nintendo,Nintendo
+PlayStation,PlayStation
+Xbox,Xbox
+Nintendo Switch,Nintendo Switch
+gaming PC,máy tính chơi game
+gaming laptop,laptop chơi game
+gaming mouse,chuột chơi game
+mechanical keyboard,bàn phím cơ
+gaming headset,tai nghe chơi game
+refresh rate,tần số quét
+frame rate,tốc độ khung hình
+frames per second,khung hình mỗi giây
+input lag,độ trễ đầu vào
+ping,ping
+lag,lag
+packet loss,mất gói tin
+server,máy chủ
+dedicated server,máy chủ riêng
+# ---- Bổ sung: gian lận và xếp hạng ----
+anti-cheat,chống gian lận
+aimbot,aimbot
+wallhack,wallhack
+boosting,cày thuê
+Elo rating,điểm Elo
+elo,elo
+MMR,MMR
+placement matches,trận xếp hạng đầu mùa
+season reset,làm mới mùa giải
+battle pass,battle pass
+# ---- Bổ sung: MOBA, chiến thuật ----
+character select,chọn nhân vật
+draft pick,giai đoạn chọn tướng
+ban phase,giai đoạn cấm tướng
+pick and ban,cấm và chọn tướng
+laning phase,giai đoạn đi đường
+early game,giai đoạn đầu trận
+mid game,giai đoạn giữa trận
+late game,giai đoạn cuối trận
+objective control,kiểm soát mục tiêu
+vision control,kiểm soát tầm nhìn
+warding,cắm mắt
+roaming,đi hỗ trợ khắp bản đồ
+split push,đẩy đường riêng
+burst damage,sát thương bùng nổ
+sustained damage,sát thương duy trì
+critical strike,đòn chí mạng
+lifesteal,hút máu
+armor penetration,xuyên giáp
+magic resistance,kháng phép
+attack speed,tốc độ đánh
+movement speed,tốc độ di chuyển
+mana,mana
+health points,máu
+knock-up,hất tung
+Nexus,Nexus
+Roshan,Roshan
+Aegis of the Immortal,Aegis of the Immortal
+first blood,máu đầu
+double kill,hạ gục đôi
+triple kill,hạ gục ba
+quadra kill,quadra kill
+penta kill,penta kill
+pentakill,pentakill
+rampage,rampage
+# ---- Bổ sung: FPS ----
+bomb site,điểm đặt bom
+bomb defusal,gỡ bom
+flashbang,lựu đạn choáng
+smoke grenade,lựu đạn khói
+molotov,bom xăng
+sniper,xạ thủ bắn tỉa
+AWP,AWP
+AK-47,AK-47
+rifle,súng trường
+pistol round,vòng súng lục
+force buy,mua ép
+full buy,mua đủ trang bị
+save round,vòng tiết kiệm
+entry fragger,người mở giao tranh
+IGL,chỉ huy đội
+in-game leader,chỉ huy trong game
+lurker,lurker
+site take,chiếm điểm
+retake,tái chiếm điểm
+# ---- Bổ sung: thể thức giải ----
+esports league,giải đấu thể thao điện tử
+franchise league,giải đấu nhượng quyền
+open qualifier,vòng loại mở
+regional qualifier,vòng loại khu vực
+play-ins,vòng play-in
+swiss stage,vòng đấu Thụy Sĩ
+double elimination,loại kép
+single elimination,loại trực tiếp
+round robin,đấu vòng tròn
+best of three,loạt ba ván thắng hai
+best of five,loạt năm ván thắng ba
+Bo3,Bo3
+Bo5,Bo5
+main stage,vòng chính
+finals,vòng chung kết
+champion team,đội vô địch
+runner-up,á quân
+tournament organizer,đơn vị tổ chức giải đấu
+game developer,nhà phát triển game
+substitute player,tuyển thủ dự bị
+benched,bị cho ngồi dự bị
+# ---- Bổ sung: phát sóng và cộng đồng ----
+content creator,nhà sáng tạo nội dung
+live stream,phát trực tiếp
+livestream,phát trực tiếp
+viewership,lượng người xem
+peak viewers,lượng người xem cao nhất
+concurrent viewers,lượng người xem đồng thời
+subscriber,người đăng ký
+sponsorship,tài trợ
+brand partnership,hợp tác thương hiệu
+esports betting,cá cược thể thao điện tử
+fan community,cộng đồng người hâm mộ
+fandom,cộng đồng người hâm mộ
+Olympic Esports Games,Thế vận hội Thể thao điện tử Olympic
+Esports World Cup,Esports World Cup
+# ---- Bổ sung: giải đấu và đội tuyển ----
+Intel Extreme Masters,Intel Extreme Masters
+ESL,ESL
+BLAST,BLAST
+PGL,PGL
+VCT,VCT
+Valorant Champions Tour,Valorant Champions Tour
+DRX,DRX
+G2 Esports,G2 Esports
+Natus Vincere,Natus Vincere
+NAVI,NAVI
+FaZe Clan,FaZe Clan
+Team Secret,Team Secret
+Saigon Buffalo,Saigon Buffalo
+GAM Esports,GAM Esports
+Team Flash,Team Flash
+SBTC Esports,SBTC Esports
+Hanwha Life Esports,Hanwha Life Esports
+JD Gaming,JD Gaming
+Bilibili Gaming,Bilibili Gaming
+# ---- Bổ sung 2: hạng và xếp hạng ----
+Challenger,Thách Đấu
+Grandmaster,Đại Cao Thủ
+Diamond rank,hạng Kim Cương
+Silver rank,hạng Bạc
+Gold rank,hạng Vàng
+Bronze rank,hạng Đồng
+Global Elite,Global Elite
+hard stuck,mắc kẹt ở hạng
+climb the ladder,leo rank
+rank up,lên hạng
+derank,tụt hạng
+tilt,tilt
+tilted,tilt
+# ---- Bổ sung 2: hành vi trong game ----
+toxic player,người chơi độc hại
+griefing,phá game
+throwing,cố tình thua
+feeding,đưa mạng
+inting,đưa mạng
+carry player,người gánh team
+hard carry,gánh team
+support role,vị trí hỗ trợ
+throw the game,đánh mất thế thắng
+choke,gục ngã
+clutch play,pha xử lý quyết định
+stomp,đè bẹp
+stomping,đè bẹp
+curbstomp,áp đảo hoàn toàn
+highlight reel,tổng hợp pha highlight
+play of the game,pha đáng nhớ nhất trận
+POTG,POTG
+# ---- Bổ sung 2: MOBA ----
+bot lane,đường dưới
+top lane,đường trên
+mid lane,đường giữa
+jungle camp,trại rừng
+dragon soul,Linh hồn Rồng
+Elder Dragon,Rồng Cổ
+Rift Herald,Sứ Giả Khe Nứt
+Void Grubs,Ấu Trùng Hư Không
+Summoner's Rift,Summoner's Rift
+Howling Abyss,Howling Abyss
+item build,lên đồ
+rune page,bảng ngọc
+summoner spell,phép bổ trợ
+ultimate ability,chiêu cuối
+skillshot,skillshot
+auto-attack,đánh thường
+last-hitting,last hit
+farming,farm
+farm,farm
+gold lead,dẫn vàng
+tower dive,dive trụ
+base race,đua nhà chính
+# ---- Bổ sung 2: luyện tập và thiết bị ----
+aim training,luyện aim
+crosshair,tâm ngắm
+sensitivity,độ nhạy chuột
+DPI,DPI
+polling rate,tần số báo cáo chuột
+mousepad,bàn di chuột
+peripherals,thiết bị ngoại vi
+gaming chair,ghế chơi game
+overclock,ép xung
+overclocking,ép xung
+bottleneck,nghẽn cổ chai
+graphics card,card đồ họa
+RTX,RTX
+GeForce,GeForce
+Radeon,Radeon
+Intel Core,Intel Core
+Ryzen,Ryzen
+SteelSeries,SteelSeries
+Logitech,Logitech
+Razer,Razer
+HyperX,HyperX
+Corsair,Corsair
+ASUS ROG,ASUS ROG

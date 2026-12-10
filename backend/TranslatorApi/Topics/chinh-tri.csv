@@ -1,0 +1,186 @@
+# Gói chủ đề: Chính trị và thời sự. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+# ---- Chức danh ----
+government,chính phủ
+prime minister,thủ tướng
+president,tổng thống
+vice president,phó tổng thống
+cabinet,nội các
+minister,bộ trưởng
+foreign minister,bộ trưởng ngoại giao
+secretary of state,ngoại trưởng
+defense minister,bộ trưởng quốc phòng
+finance minister,bộ trưởng tài chính
+mayor,thị trưởng
+governor,thống đốc
+senator,thượng nghị sĩ
+congressman,hạ nghị sĩ
+member of parliament,nghị sĩ quốc hội
+lawmaker,nhà lập pháp
+politician,chính trị gia
+press secretary,thư ký báo chí
+# ---- Cơ quan ----
+White House,Nhà Trắng
+Capitol Hill,Đồi Capitol
+Kremlin,Điện Kremlin
+Pentagon,Lầu Năm Góc
+Downing Street,phố Downing
+Congress,Quốc hội Mỹ
+Senate,Thượng viện
+House of Representatives,Hạ viện
+House of Commons,Hạ viện Anh
+House of Lords,Thượng viện Anh
+National Assembly,Quốc hội
+Politburo,Bộ Chính trị
+federal government,chính phủ liên bang
+state government,chính quyền bang
+local government,chính quyền địa phương
+city council,hội đồng thành phố
+# ---- Đảng phái ----
+Communist Party,Đảng Cộng sản
+Democratic Party,Đảng Dân chủ
+Republican Party,Đảng Cộng hòa
+Conservative Party,Đảng Bảo thủ
+Labour Party,Đảng Lao động
+opposition party,đảng đối lập
+ruling party,đảng cầm quyền
+coalition government,chính phủ liên minh
+political party,đảng chính trị
+# ---- Bầu cử ----
+election,cuộc bầu cử
+general election,tổng tuyển cử
+presidential election,bầu cử tổng thống
+midterm elections,bầu cử giữa kỳ
+primary election,bầu cử sơ bộ
+election campaign,chiến dịch tranh cử
+candidate,ứng cử viên
+running mate,liên danh phó tổng thống
+incumbent,người đương nhiệm
+landslide victory,chiến thắng áp đảo
+swing state,bang dao động
+electoral college,đoàn đại cử tri
+ballot,lá phiếu
+polling station,điểm bỏ phiếu
+voter turnout,tỷ lệ cử tri đi bầu
+exit poll,thăm dò cử tri sau bỏ phiếu
+opinion poll,thăm dò dư luận
+approval rating,tỷ lệ ủng hộ
+referendum,cuộc trưng cầu dân ý
+campaign finance,tài chính vận động tranh cử
+# ---- Lập pháp ----
+impeachment,luận tội
+filibuster,hành vi cản trở thông qua dự luật
+veto,quyền phủ quyết
+executive order,sắc lệnh hành pháp
+bipartisan,lưỡng đảng
+partisan,thiên vị đảng phái
+budget bill,dự luật ngân sách
+government shutdown,chính phủ đóng cửa
+debt ceiling,trần nợ công
+lobbying,vận động hành lang
+lobbyist,nhà vận động hành lang
+# ---- Hệ tư tưởng và thể chế ----
+left-wing,cánh tả
+right-wing,cánh hữu
+populism,chủ nghĩa dân túy
+nationalism,chủ nghĩa dân tộc
+socialism,chủ nghĩa xã hội
+capitalism,chủ nghĩa tư bản
+communism,chủ nghĩa cộng sản
+democracy,dân chủ
+authoritarian,độc tài
+dictatorship,chế độ độc tài
+monarchy,chế độ quân chủ
+republic,cộng hòa
+# ---- Chính sách ----
+public policy,chính sách công
+foreign policy,chính sách đối ngoại
+domestic policy,chính sách trong nước
+national security,an ninh quốc gia
+border security,an ninh biên giới
+immigration policy,chính sách nhập cư
+healthcare reform,cải cách y tế
+tax reform,cải cách thuế
+# ---- Ngoại giao ----
+diplomacy,ngoại giao
+diplomat,nhà ngoại giao
+ambassador,đại sứ
+embassy,đại sứ quán
+consulate,lãnh sự quán
+summit,hội nghị thượng đỉnh
+bilateral talks,hội đàm song phương
+multilateral,đa phương
+free trade agreement,hiệp định thương mại tự do
+trade war,chiến tranh thương mại
+economic sanctions,các biện pháp trừng phạt kinh tế
+# ---- Quốc phòng và xung đột ----
+ceasefire,lệnh ngừng bắn
+peace talks,đàm phán hòa bình
+peace treaty,hiệp ước hòa bình
+peacekeeping,gìn giữ hòa bình
+humanitarian aid,viện trợ nhân đạo
+foreign aid,viện trợ nước ngoài
+military aid,viện trợ quân sự
+armed forces,lực lượng vũ trang
+defense budget,ngân sách quốc phòng
+nuclear weapons,vũ khí hạt nhân
+missile,tên lửa
+airstrike,không kích
+drone strike,tấn công bằng máy bay không người lái
+terrorism,khủng bố
+terrorist attack,vụ tấn công khủng bố
+counterterrorism,chống khủng bố
+intelligence agency,cơ quan tình báo
+espionage,hoạt động gián điệp
+cyberattack,tấn công mạng
+# ---- Thông tin và quyền tự do ----
+disinformation,thông tin sai lệch có chủ đích
+misinformation,thông tin sai lệch
+fake news,tin giả
+propaganda,tuyên truyền
+censorship,kiểm duyệt
+freedom of speech,tự do ngôn luận
+freedom of the press,tự do báo chí
+civil rights,quyền dân sự
+# ---- Bất ổn ----
+protest,cuộc biểu tình
+demonstration,cuộc biểu tình
+riot,bạo loạn
+coup,đảo chính
+regime change,thay đổi chế độ
+political asylum,tị nạn chính trị
+refugee crisis,khủng hoảng người tị nạn
+corruption,tham nhũng
+anti-corruption,chống tham nhũng
+# ---- Tổ chức quốc tế ----
+United Nations Security Council,Hội đồng Bảo an Liên Hợp Quốc
+UN General Assembly,Đại hội đồng Liên Hợp Quốc
+NATO,NATO
+European Union,Liên minh châu Âu
+EU,EU
+ASEAN,ASEAN
+G7,G7
+G20,G20
+BRICS,BRICS
+Brexit,Brexit
+# ---- Nhân vật và địa danh thời sự ----
+Donald Trump,Donald Trump
+Barack Obama,Barack Obama
+Vladimir Putin,Vladimir Putin
+Xi Jinping,Tập Cận Bình
+Volodymyr Zelensky,Volodymyr Zelensky
+Narendra Modi,Narendra Modi
+Emmanuel Macron,Emmanuel Macron
+Angela Merkel,Angela Merkel
+Kamala Harris,Kamala Harris
+Washington,Washington
+Beijing,Bắc Kinh
+Moscow,Moscow
+Brussels,Brussels
+Ukraine,Ukraine
+Gaza,Gaza
+Taiwan,Đài Loan
+South China Sea,Biển Đông
+East Sea,Biển Đông
+Korean Peninsula,bán đảo Triều Tiên
+Middle East,Trung Đông

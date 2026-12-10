@@ -1,0 +1,164 @@
+# Gói chủ đề: Du lịch và khách sạn. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+# ---- Chuyến đi và tour ----
+travel agency,công ty du lịch
+tour guide,hướng dẫn viên du lịch
+tourist attraction,điểm tham quan
+sightseeing,tham quan
+itinerary,lịch trình
+package tour,tour trọn gói
+guided tour,tour có hướng dẫn viên
+day trip,chuyến đi trong ngày
+road trip,chuyến đi đường dài bằng ô tô
+backpacking,du lịch bụi
+backpacker,người đi du lịch bụi
+ecotourism,du lịch sinh thái
+cultural tourism,du lịch văn hóa
+adventure travel,du lịch mạo hiểm
+luxury travel,du lịch cao cấp
+budget travel,du lịch tiết kiệm
+solo travel,du lịch một mình
+honeymoon,tuần trăng mật
+vacation rental,nhà cho thuê ngắn hạn
+travel insurance,bảo hiểm du lịch
+travel advisory,cảnh báo du lịch
+travel guide,sách hướng dẫn du lịch
+tourist season,mùa du lịch
+peak season,mùa cao điểm
+off-season,mùa thấp điểm
+souvenir,quà lưu niệm
+# ---- Giấy tờ và sân bay ----
+passport,hộ chiếu
+tourist visa,thị thực du lịch
+visa on arrival,thị thực tại cửa khẩu
+boarding pass,thẻ lên máy bay
+online check-in,làm thủ tục trực tuyến
+check-in counter,quầy làm thủ tục
+carry-on luggage,hành lý xách tay
+checked baggage,hành lý ký gửi
+baggage claim,khu nhận hành lý
+excess baggage,hành lý quá cước
+customs,hải quan
+customs officer,nhân viên hải quan
+layover,thời gian quá cảnh
+stopover,điểm dừng quá cảnh
+connecting flight,chuyến bay nối chuyến
+direct flight,chuyến bay thẳng
+one-way ticket,vé một chiều
+round-trip ticket,vé khứ hồi
+economy class,hạng phổ thông
+business class,hạng thương gia
+first class,hạng nhất
+budget airline,hãng hàng không giá rẻ
+low-cost carrier,hãng hàng không giá rẻ
+flight delay,chuyến bay bị hoãn
+flight cancellation,hủy chuyến bay
+departure gate,cổng khởi hành
+arrival hall,sảnh đến
+duty-free shop,cửa hàng miễn thuế
+airport shuttle,xe đưa đón sân bay
+jet lag,lệch múi giờ
+time zone,múi giờ
+# ---- Phương tiện ----
+cruise ship,tàu du lịch
+ferry,phà
+sleeper train,tàu giường nằm
+high-speed rail,đường sắt tốc độ cao
+car rental,thuê xe
+motorbike rental,thuê xe máy
+ride-hailing,gọi xe công nghệ
+cable car,cáp treo
+# ---- Lưu trú ----
+hotel reservation,đặt phòng khách sạn
+booking confirmation,xác nhận đặt chỗ
+room service,dịch vụ phòng
+front desk,quầy lễ tân
+receptionist,lễ tân
+concierge,nhân viên hướng dẫn khách
+housekeeping,dọn phòng
+single room,phòng đơn
+double room,phòng đôi
+twin room,phòng hai giường đơn
+suite,phòng suite
+ocean view,view biển
+all-inclusive,trọn gói ăn uống
+buffet breakfast,bữa sáng tự chọn
+resort,khu nghỉ dưỡng
+beach resort,khu nghỉ dưỡng biển
+hostel,nhà nghỉ dạng ký túc
+homestay,homestay
+guesthouse,nhà khách
+bed and breakfast,nhà nghỉ kèm bữa sáng
+boutique hotel,khách sạn boutique
+five-star hotel,khách sạn năm sao
+check-out time,giờ trả phòng
+late check-out,trả phòng muộn
+# ---- Hoạt động và địa danh ----
+local cuisine,ẩm thực địa phương
+street food,đồ ăn đường phố
+landmark,địa danh nổi tiếng
+UNESCO World Heritage Site,Di sản Thế giới UNESCO
+national heritage,di sản quốc gia
+museum,bảo tàng
+art gallery,phòng trưng bày nghệ thuật
+theme park,công viên giải trí
+amusement park,công viên giải trí
+water park,công viên nước
+snorkeling,lặn ống thở
+scuba diving,lặn biển có bình khí
+hiking,đi bộ đường dài
+trekking,trekking
+camping,cắm trại
+glamping,glamping
+safari,safari
+hot air balloon,khinh khí cầu
+bungee jumping,nhảy bungee
+zip line,đu dây zipline
+# ---- Công ty và nền tảng ----
+Grab,Grab
+Airbnb,Airbnb
+Booking.com,Booking.com
+TripAdvisor,TripAdvisor
+Expedia,Expedia
+Agoda,Agoda
+Vietnam Airlines,Vietnam Airlines
+Vietjet,Vietjet
+Bamboo Airways,Bamboo Airways
+Singapore Airlines,Singapore Airlines
+Emirates,Emirates
+# ---- Địa danh Việt Nam ----
+Ha Long Bay,Vịnh Hạ Long
+Phu Quoc,Phú Quốc
+Da Nang,Đà Nẵng
+Hoi An,Hội An
+Hue,Huế
+Sapa,Sa Pa
+Da Lat,Đà Lạt
+Nha Trang,Nha Trang
+Ho Chi Minh City,Thành phố Hồ Chí Minh
+Saigon,Sài Gòn
+Hanoi,Hà Nội
+# ---- Địa danh thế giới ----
+Angkor Wat,Angkor Wat
+Eiffel Tower,Tháp Eiffel
+Statue of Liberty,Tượng Nữ thần Tự do
+Great Wall of China,Vạn Lý Trường Thành
+Machu Picchu,Machu Picchu
+Taj Mahal,Taj Mahal
+Colosseum,Đấu trường La Mã
+Grand Canyon,Hẻm núi Grand Canyon
+Niagara Falls,Thác Niagara
+Mount Fuji,núi Phú Sĩ
+Mount Everest,đỉnh Everest
+Times Square,Quảng trường Thời đại
+Buckingham Palace,Cung điện Buckingham
+Louvre,Bảo tàng Louvre
+Disneyland,Disneyland
+Bali,Bali
+Bangkok,Bangkok
+Singapore,Singapore
+Tokyo,Tokyo
+Kyoto,Kyoto
+Seoul,Seoul
+Dubai,Dubai
+New York,New York

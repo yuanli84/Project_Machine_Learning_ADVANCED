@@ -1,0 +1,182 @@
+# Gói chủ đề: Ô tô và giao thông. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+# ---- Xe điện và hybrid ----
+hybrid vehicle,xe hybrid
+plug-in hybrid,xe hybrid sạc ngoài
+battery pack,bộ pin
+range anxiety,nỗi lo hết pin giữa đường
+fast charging,sạc nhanh
+charging port,cổng sạc
+regenerative braking,phanh tái tạo năng lượng
+# ---- Công nghệ hỗ trợ lái ----
+autopilot,hệ thống lái tự động
+self-driving,tự lái
+driver assistance,hỗ trợ người lái
+adaptive cruise control,kiểm soát hành trình thích ứng
+lane departure warning,cảnh báo chệch làn
+blind spot monitoring,cảnh báo điểm mù
+parking sensor,cảm biến đỗ xe
+rearview camera,camera lùi
+infotainment system,hệ thống giải trí trên xe
+touchscreen,màn hình cảm ứng
+head-up display,màn hình hiển thị trên kính lái
+# ---- Nội thất ----
+sunroof,cửa sổ trời
+panoramic roof,trần kính toàn cảnh
+leather seats,ghế da
+heated seats,ghế sưởi
+dashboard,bảng điều khiển
+steering wheel,vô lăng
+gear shift,cần số
+handbrake,phanh tay
+odometer,đồng hồ đo quãng đường
+speedometer,đồng hồ tốc độ
+# ---- An toàn ----
+airbag,túi khí
+seat belt,dây an toàn
+anti-lock braking system,hệ thống chống bó cứng phanh
+ABS,ABS
+traction control,kiểm soát lực kéo
+electronic stability control,cân bằng điện tử
+crash test,thử nghiệm va chạm
+NCAP,NCAP
+safety rating,xếp hạng an toàn
+# ---- Động cơ và nhiên liệu ----
+engine displacement,dung tích động cơ
+horsepower,mã lực
+turbocharger,bộ tăng áp turbo
+supercharger,bộ siêu nạp
+fuel efficiency,hiệu suất nhiên liệu
+fuel consumption,mức tiêu thụ nhiên liệu
+miles per gallon,dặm trên mỗi gallon
+fuel tank,bình xăng
+gas station,trạm xăng
+diesel,dầu diesel
+gasoline,xăng
+unleaded,xăng không chì
+exhaust pipe,ống xả
+catalytic converter,bộ chuyển đổi xúc tác
+engine oil,dầu nhớt động cơ
+coolant,nước làm mát
+spark plug,bugi
+timing belt,dây curoa cam
+# ---- Hộp số và dẫn động ----
+transmission,hộp số
+automatic transmission,hộp số tự động
+manual transmission,hộp số sàn
+continuously variable transmission,hộp số vô cấp
+CVT,CVT
+dual-clutch,ly hợp kép
+clutch,ly hợp
+gearbox,hộp số
+all-wheel drive,dẫn động bốn bánh toàn thời gian
+four-wheel drive,dẫn động bốn bánh
+front-wheel drive,dẫn động cầu trước
+rear-wheel drive,dẫn động cầu sau
+# ---- Khung gầm, bánh xe, thân xe ----
+suspension,hệ thống treo
+shock absorber,giảm xóc
+brake pad,má phanh
+brake disc,đĩa phanh
+tire pressure,áp suất lốp
+spare tire,lốp dự phòng
+alloy wheels,mâm hợp kim
+windshield,kính chắn gió
+windshield wiper,cần gạt nước
+headlight,đèn pha
+taillight,đèn hậu
+turn signal,đèn xi nhan
+trunk,cốp xe
+hood,nắp ca-pô
+bumper,cản xe
+license plate,biển số xe
+car battery,ắc quy ô tô
+# ---- Mua bán và bảo dưỡng ----
+oil change,thay dầu
+recall,triệu hồi xe
+warranty,bảo hành
+test drive,lái thử
+dealership,đại lý xe
+used car,xe cũ
+second-hand car,xe đã qua sử dụng
+brand new car,xe mới nguyên
+car loan,khoản vay mua xe
+leasing,thuê tài chính
+trade-in,đổi xe cũ lấy xe mới
+car insurance,bảo hiểm ô tô
+roadworthy,đủ điều kiện lưu hành
+vehicle inspection,kiểm định xe
+VIN number,số khung
+# ---- Giấy phép và giao thông ----
+registration,đăng ký xe
+driving license,giấy phép lái xe
+driver's license,giấy phép lái xe
+learner's permit,giấy phép lái xe tập
+traffic jam,kẹt xe
+traffic light,đèn giao thông
+speed limit,giới hạn tốc độ
+speeding ticket,phạt quá tốc độ
+drunk driving,lái xe khi say rượu
+hit and run,gây tai nạn rồi bỏ chạy
+road rage,cơn giận trên đường
+toll road,đường thu phí
+highway,đường cao tốc
+expressway,đường cao tốc
+roundabout,vòng xuyến
+pedestrian crossing,vạch qua đường cho người đi bộ
+carpooling,đi chung xe
+ride-sharing,đi chung xe công nghệ
+# ---- Kiểu xe ----
+sedan,xe sedan
+hatchback,xe hatchback
+SUV,SUV
+crossover,xe crossover
+pickup truck,xe bán tải
+minivan,xe minivan
+convertible,xe mui trần
+coupe,xe coupe
+station wagon,xe wagon
+supercar,siêu xe
+hypercar,hyper car
+sports car,xe thể thao
+luxury car,xe sang
+concept car,xe concept
+classic car,xe cổ
+muscle car,muscle car
+off-road,địa hình
+motorcycle,xe mô tô
+scooter,xe tay ga
+electric scooter,xe máy điện
+# ---- Hãng xe ----
+Toyota,Toyota
+Honda,Honda
+Ford,Ford
+Chevrolet,Chevrolet
+Volkswagen,Volkswagen
+BMW,BMW
+Mercedes-Benz,Mercedes-Benz
+Audi,Audi
+Porsche,Porsche
+Lamborghini,Lamborghini
+Ferrari,Ferrari
+Bugatti,Bugatti
+Rolls-Royce,Rolls-Royce
+Bentley,Bentley
+Hyundai,Hyundai
+Kia,Kia
+Mazda,Mazda
+Nissan,Nissan
+Subaru,Subaru
+Lexus,Lexus
+Volvo,Volvo
+Land Rover,Land Rover
+Jeep,Jeep
+VinFast,VinFast
+Tesla,Tesla
+BYD,BYD
+Rivian,Rivian
+General Motors,General Motors
+Stellantis,Stellantis
+Yamaha,Yamaha
+Harley-Davidson,Harley-Davidson
+Ducati,Ducati

@@ -46,3 +46,26 @@ def test_falls_back_when_placeholder_is_lost():
 def test_vietnamese_rule_applies_on_output():
     x = g(("trí thông minh nhân tạo", "trí tuệ nhân tạo"))
     assert x.translate("x", lambda s: "Trí thông minh nhân tạo rất mạnh") == "Trí tuệ nhân tạo rất mạnh"
+
+
+def test_topic_packs_are_well_formed():
+    """Các gói chủ đề (backend/TranslatorApi/Topics/*.csv) đúng định dạng "từ,bản dịch", không trùng, và engine nạp được hết."""
+    from pathlib import Path
+    folder = Path(__file__).resolve().parents[2] / "TranslatorApi" / "Topics"
+    files = sorted(folder.glob("*.csv"))
+    assert len(files) >= 8
+    for f in files:
+        entries, seen = [], set()
+        for line in f.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            left, sep, right = line.partition(",")
+            assert sep and left.strip() and right.strip(), f"{f.name}: dòng lỗi: {line!r}"
+            assert left.lower() not in seen, f"{f.name}: trùng {left!r}"
+            seen.add(left.lower())
+            entries.append({"from": left, "to": right})
+        assert len(entries) >= 40, f.name
+        x = Glossary()
+        x.set_entries(entries)          # dựng hết mẫu regex, không được ném lỗi
+        assert x.translate("central bank", lambda s: s)

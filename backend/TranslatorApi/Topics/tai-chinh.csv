@@ -1,0 +1,260 @@
+# Gói chủ đề: Tài chính và ngân hàng. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+interest rate,lãi suất
+inflation,lạm phát
+deflation,giảm phát
+recession,suy thoái kinh tế
+gross domestic product,tổng sản phẩm quốc nội
+central bank,ngân hàng trung ương
+Federal Reserve,Cục Dự trữ Liên bang Mỹ
+monetary policy,chính sách tiền tệ
+fiscal policy,chính sách tài khóa
+quantitative easing,nới lỏng định lượng
+stock market,thị trường chứng khoán
+stock exchange,sở giao dịch chứng khoán
+bull market,thị trường giá lên
+bear market,thị trường giá xuống
+shareholder,cổ đông
+dividend,cổ tức
+bond,trái phiếu
+bonds,trái phiếu
+equity,vốn chủ sở hữu
+assets,tài sản
+liabilities,nợ phải trả
+balance sheet,bảng cân đối kế toán
+income statement,báo cáo kết quả kinh doanh
+cash flow,dòng tiền
+revenue,doanh thu
+net profit,lợi nhuận ròng
+gross profit,lợi nhuận gộp
+profit margin,biên lợi nhuận
+operating expenses,chi phí hoạt động
+working capital,vốn lưu động
+market capitalization,vốn hóa thị trường
+market cap,vốn hóa thị trường
+initial public offering,phát hành cổ phiếu lần đầu ra công chúng
+venture capital,vốn đầu tư mạo hiểm
+private equity,vốn cổ phần tư nhân
+hedge fund,quỹ đầu cơ
+mutual fund,quỹ tương hỗ
+exchange-traded fund,quỹ hoán đổi danh mục
+portfolio,danh mục đầu tư
+diversification,đa dạng hóa danh mục
+volatility,độ biến động
+liquidity,tính thanh khoản
+mortgage,khoản vay thế chấp
+collateral,tài sản thế chấp
+credit score,điểm tín dụng
+credit card,thẻ tín dụng
+overdraft,thấu chi
+bankruptcy,phá sản
+tax return,tờ khai thuế
+capital gains,lãi vốn
+exchange rate,tỷ giá hối đoái
+cryptocurrency,tiền mã hóa
+audit,kiểm toán
+auditor,kiểm toán viên
+accounting,kế toán
+depreciation,khấu hao
+hedging,phòng ngừa rủi ro
+derivatives,các công cụ phái sinh
+margin call,lệnh gọi ký quỹ
+return on investment,tỷ suất lợi nhuận trên vốn đầu tư
+IPO,IPO
+ROI,ROI
+ETF,ETF
+GDP,GDP
+EBITDA,EBITDA
+Bitcoin,Bitcoin
+# ---- Bổ sung: ngân hàng và tín dụng ----
+commercial bank,ngân hàng thương mại
+investment bank,ngân hàng đầu tư
+retail banking,ngân hàng bán lẻ
+savings account,tài khoản tiết kiệm
+checking account,tài khoản thanh toán
+fixed deposit,tiền gửi có kỳ hạn
+loan,khoản vay
+borrower,bên vay
+lender,bên cho vay
+down payment,khoản trả trước
+installment,trả góp
+credit limit,hạn mức tín dụng
+non-performing loan,nợ xấu
+bad debt,nợ xấu
+debt-to-equity ratio,tỷ lệ nợ trên vốn chủ sở hữu
+financial leverage,đòn bẩy tài chính
+solvency,khả năng thanh toán
+insolvency,mất khả năng thanh toán
+credit rating,xếp hạng tín nhiệm
+credit rating agency,tổ chức xếp hạng tín nhiệm
+anti-money laundering,chống rửa tiền
+know your customer,xác minh danh tính khách hàng
+KYC,KYC
+# ---- Bổ sung: trái phiếu, cổ phiếu, phái sinh ----
+yield,lợi suất
+yield curve,đường cong lợi suất
+treasury bond,trái phiếu kho bạc
+corporate bond,trái phiếu doanh nghiệp
+government bond,trái phiếu chính phủ
+junk bond,trái phiếu rác
+blue-chip stock,cổ phiếu blue-chip
+penny stock,cổ phiếu penny
+stock split,chia tách cổ phiếu
+share buyback,mua lại cổ phiếu
+earnings per share,lợi nhuận trên mỗi cổ phiếu
+price-to-earnings ratio,tỷ lệ giá trên thu nhập
+P/E ratio,chỉ số P/E
+earnings report,báo cáo thu nhập
+earnings call,cuộc họp công bố kết quả kinh doanh
+short selling,bán khống
+long position,vị thế mua
+short position,vị thế bán
+stock options,quyền chọn cổ phiếu
+futures,hợp đồng tương lai
+futures contract,hợp đồng tương lai
+commodity,hàng hóa
+commodities,hàng hóa
+crude oil,dầu thô
+forex,ngoại hối
+foreign exchange,ngoại hối
+# ---- Bổ sung: kinh tế vĩ mô ----
+currency devaluation,phá giá tiền tệ
+devaluation,phá giá tiền tệ
+trade deficit,thâm hụt thương mại
+trade surplus,thặng dư thương mại
+budget deficit,thâm hụt ngân sách
+national debt,nợ quốc gia
+public debt,nợ công
+sovereign debt,nợ có chủ quyền
+stimulus package,gói kích thích kinh tế
+bailout,gói cứu trợ
+austerity,thắt lưng buộc bụng
+unemployment rate,tỷ lệ thất nghiệp
+consumer price index,chỉ số giá tiêu dùng
+CPI,CPI
+purchasing power,sức mua
+cost of living,chi phí sinh hoạt
+disposable income,thu nhập khả dụng
+per capita income,thu nhập bình quân đầu người
+emerging market,thị trường mới nổi
+developed economy,nền kinh tế phát triển
+supply and demand,cung và cầu
+monopoly,độc quyền
+antitrust,chống độc quyền
+money supply,cung tiền
+rate hike,đợt tăng lãi suất
+rate cut,đợt cắt giảm lãi suất
+soft landing,hạ cánh mềm
+stagflation,lạm phát đình trệ
+asset bubble,bong bóng tài sản
+housing bubble,bong bóng bất động sản
+real estate,bất động sản
+property market,thị trường bất động sản
+rental yield,lợi suất cho thuê
+# ---- Bổ sung: thuế, trợ cấp, bảo hiểm, hưu trí ----
+subsidy,trợ cấp
+tariff,thuế quan
+import duty,thuế nhập khẩu
+value-added tax,thuế giá trị gia tăng
+VAT,VAT
+income tax,thuế thu nhập
+corporate tax,thuế doanh nghiệp
+tax evasion,trốn thuế
+tax haven,thiên đường thuế
+retirement fund,quỹ hưu trí
+pension,lương hưu
+pension fund,quỹ lương hưu
+insurance premium,phí bảo hiểm
+life insurance,bảo hiểm nhân thọ
+reinsurance,tái bảo hiểm
+# ---- Bổ sung: công nghệ tài chính và tiền mã hóa ----
+fintech,fintech
+digital wallet,ví điện tử
+mobile payment,thanh toán di động
+peer-to-peer lending,cho vay ngang hàng
+crowdfunding,gọi vốn cộng đồng
+robo-advisor,tư vấn đầu tư tự động
+stablecoin,stablecoin
+blockchain,blockchain
+Ethereum,Ethereum
+decentralized finance,tài chính phi tập trung
+DeFi,DeFi
+NFT,NFT
+# ---- Bổ sung: tổ chức và chỉ số ----
+SEC,Ủy ban Chứng khoán Mỹ
+IMF,Quỹ Tiền tệ Quốc tế
+World Bank,Ngân hàng Thế giới
+European Central Bank,Ngân hàng Trung ương châu Âu
+State Bank of Vietnam,Ngân hàng Nhà nước Việt Nam
+Wall Street,Phố Wall
+Nasdaq,Nasdaq
+Dow Jones,Dow Jones
+S&P 500,S&P 500
+VN-Index,VN-Index
+# ---- Bổ sung 2: tài chính cá nhân ----
+net worth,giá trị tài sản ròng
+wealth management,quản lý tài sản
+financial planning,hoạch định tài chính
+financial advisor,cố vấn tài chính
+emergency fund,quỹ khẩn cấp
+compound interest,lãi kép
+simple interest,lãi đơn
+annual percentage rate,lãi suất phần trăm hằng năm
+APR,APR
+credit union,quỹ tín dụng
+microfinance,tài chính vi mô
+payday loan,khoản vay ngắn hạn lãi cao
+balance transfer,chuyển dư nợ
+direct debit,ghi nợ trực tiếp
+wire transfer,chuyển khoản
+bank statement,sao kê ngân hàng
+ATM,ATM
+SWIFT code,mã SWIFT
+chargeback,hoàn tiền giao dịch
+fraud detection,phát hiện gian lận
+# ---- Bổ sung 2: đầu tư và giao dịch ----
+market maker,nhà tạo lập thị trường
+day trading,giao dịch trong ngày
+swing trading,giao dịch lướt sóng
+technical analysis,phân tích kỹ thuật
+fundamental analysis,phân tích cơ bản
+candlestick chart,biểu đồ nến
+moving average,đường trung bình động
+support level,mức hỗ trợ
+resistance level,mức kháng cự
+all-time high,mức cao nhất mọi thời đại
+market crash,sự sụp đổ thị trường
+stock market crash,sự sụp đổ thị trường chứng khoán
+circuit breaker,cơ chế ngắt mạch
+asset allocation,phân bổ tài sản
+risk tolerance,mức chấp nhận rủi ro
+index fund,quỹ chỉ số
+dollar-cost averaging,đầu tư định kỳ
+bull run,đợt tăng giá mạnh
+# ---- Bổ sung 2: gian lận tài chính ----
+insider trading,giao dịch nội gián
+pump and dump,thổi giá rồi xả hàng
+Ponzi scheme,mô hình Ponzi
+pyramid scheme,mô hình kim tự tháp
+shell company,công ty vỏ bọc
+offshore account,tài khoản nước ngoài
+# ---- Bổ sung 2: tổ chức, ngân hàng, ví điện tử ----
+Fed,Fed
+Jerome Powell,Jerome Powell
+Warren Buffett,Warren Buffett
+Berkshire Hathaway,Berkshire Hathaway
+Goldman Sachs,Goldman Sachs
+JPMorgan,JPMorgan
+Morgan Stanley,Morgan Stanley
+Vietcombank,Vietcombank
+Techcombank,Techcombank
+BIDV,BIDV
+VPBank,VPBank
+MoMo,MoMo
+ZaloPay,ZaloPay
+Visa,Visa
+Mastercard,Mastercard
+PayPal,PayPal
+Stripe,Stripe
+Binance,Binance
+Coinbase,Coinbase

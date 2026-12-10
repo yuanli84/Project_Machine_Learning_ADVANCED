@@ -1,0 +1,272 @@
+# Gói chủ đề: Kinh doanh và quản trị. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+business model,mô hình kinh doanh
+business plan,kế hoạch kinh doanh
+value proposition,đề xuất giá trị
+stakeholder,bên liên quan
+stakeholders,các bên liên quan
+supply chain,chuỗi cung ứng
+logistics,hậu cần
+procurement,thu mua
+inventory,hàng tồn kho
+market share,thị phần
+market research,nghiên cứu thị trường
+target audience,đối tượng mục tiêu
+customer acquisition,thu hút khách hàng
+customer retention,giữ chân khách hàng
+churn rate,tỷ lệ khách hàng rời bỏ
+conversion rate,tỷ lệ chuyển đổi
+brand awareness,mức độ nhận diện thương hiệu
+key performance indicator,chỉ số đo lường hiệu quả chính
+roadmap,lộ trình
+milestone,cột mốc
+deliverable,sản phẩm bàn giao
+deadline,hạn chót
+agenda,chương trình họp
+meeting minutes,biên bản cuộc họp
+quarterly report,báo cáo quý
+annual report,báo cáo thường niên
+fiscal year,năm tài chính
+board of directors,hội đồng quản trị
+chief executive officer,tổng giám đốc điều hành
+human resources,nhân sự
+onboarding,quy trình tiếp nhận nhân sự mới
+headcount,số lượng nhân sự
+outsourcing,thuê ngoài
+merger,sáp nhập
+mergers and acquisitions,mua bán và sáp nhập
+due diligence,thẩm định
+joint venture,liên doanh
+franchise,nhượng quyền thương mại
+entrepreneur,doanh nhân
+competitive advantage,lợi thế cạnh tranh
+economies of scale,lợi thế quy mô
+break-even point,điểm hòa vốn
+overhead,chi phí chung
+pitch deck,bài thuyết trình gọi vốn
+pain point,điểm khó khăn của khách hàng
+go-to-market,chiến lược ra thị trường
+product launch,ra mắt sản phẩm
+sales pipeline,phễu bán hàng
+lead generation,tạo khách hàng tiềm năng
+KPI,KPI
+OKR,OKR
+CEO,CEO
+CFO,CFO
+CTO,CTO
+COO,COO
+B2B,B2B
+B2C,B2C
+SaaS,SaaS
+M&A,M&A
+# ---- Bổ sung: chiến lược và tổ chức ----
+mission statement,tuyên bố sứ mệnh
+vision statement,tuyên bố tầm nhìn
+core values,giá trị cốt lõi
+SWOT analysis,phân tích SWOT
+strategic planning,hoạch định chiến lược
+business strategy,chiến lược kinh doanh
+corporate culture,văn hóa doanh nghiệp
+organizational structure,cơ cấu tổ chức
+middle management,quản lý cấp trung
+senior management,ban lãnh đạo cấp cao
+executive team,ban điều hành
+line manager,quản lý trực tiếp
+team leader,trưởng nhóm
+project manager,quản lý dự án
+product manager,quản lý sản phẩm
+project management,quản lý dự án
+agile methodology,phương pháp agile
+scrum,scrum
+kanban,kanban
+stand-up meeting,họp đứng hằng ngày
+brainstorming,động não
+workshop,hội thảo chuyên đề
+webinar,hội thảo trực tuyến
+keynote,bài phát biểu chính
+networking,kết nối nghề nghiệp
+trade show,hội chợ thương mại
+exhibition,triển lãm
+negotiation,đàm phán
+proposal,đề xuất
+request for proposal,yêu cầu đề xuất
+RFP,RFP
+# ---- Bổ sung: nhân sự ----
+payroll,bảng lương
+severance pay,trợ cấp thôi việc
+layoff,sa thải hàng loạt
+recruitment,tuyển dụng
+job description,mô tả công việc
+performance review,đánh giá hiệu suất
+employee engagement,mức độ gắn kết của nhân viên
+turnover rate,tỷ lệ nghỉ việc
+talent acquisition,thu hút nhân tài
+remote work,làm việc từ xa
+hybrid work,làm việc kết hợp
+work-life balance,cân bằng giữa công việc và cuộc sống
+freelancer,người làm tự do
+contractor,nhà thầu
+subcontractor,nhà thầu phụ
+# ---- Bổ sung: chuỗi cung ứng và bán hàng ----
+purchase order,đơn đặt hàng
+invoice,hóa đơn
+accounts receivable,các khoản phải thu
+accounts payable,các khoản phải trả
+supplier,nhà cung cấp
+vendor,nhà cung cấp
+distributor,nhà phân phối
+wholesale,bán sỉ
+retail,bán lẻ
+e-commerce,thương mại điện tử
+omnichannel,đa kênh
+marketplace,sàn thương mại điện tử
+dropshipping,dropshipping
+fulfillment,xử lý đơn hàng
+last mile delivery,giao hàng chặng cuối
+warehouse,kho hàng
+lead time,thời gian chờ giao hàng
+just-in-time,đúng lúc
+lean manufacturing,sản xuất tinh gọn
+quality control,kiểm soát chất lượng
+quality assurance,đảm bảo chất lượng
+Six Sigma,Six Sigma
+process improvement,cải tiến quy trình
+standard operating procedure,quy trình vận hành chuẩn
+SOP,SOP
+best practice,thực hành tốt nhất
+benchmarking,so sánh chuẩn
+digital transformation,chuyển đổi số
+# ---- Bổ sung: khách hàng và tiếp thị ----
+customer experience,trải nghiệm khách hàng
+customer service,chăm sóc khách hàng
+customer satisfaction,mức độ hài lòng của khách hàng
+net promoter score,chỉ số NPS
+NPS,NPS
+loyalty program,chương trình khách hàng thân thiết
+upselling,bán thêm
+cross-selling,bán chéo
+discount,giảm giá
+pricing strategy,chiến lược giá
+brand identity,nhận diện thương hiệu
+rebranding,đổi thương hiệu
+positioning,định vị
+market segmentation,phân khúc thị trường
+niche market,thị trường ngách
+early adopter,người dùng tiên phong
+minimum viable product,sản phẩm khả thi tối thiểu
+MVP,MVP
+proof of concept,bản thử nghiệm ý tưởng
+scale up,mở rộng quy mô
+# ---- Bổ sung: khởi nghiệp, chỉ số SaaS ----
+seed funding,vốn hạt giống
+Series A,vòng gọi vốn Series A
+angel investor,nhà đầu tư thiên thần
+unicorn startup,công ty khởi nghiệp kỳ lân
+exit strategy,chiến lược thoái vốn
+valuation,định giá
+equity stake,tỷ lệ sở hữu cổ phần
+cap table,bảng cổ phần
+burn rate,tốc độ đốt tiền
+revenue stream,nguồn doanh thu
+recurring revenue,doanh thu định kỳ
+annual recurring revenue,doanh thu định kỳ hằng năm
+monthly recurring revenue,doanh thu định kỳ hằng tháng
+ARR,ARR
+MRR,MRR
+customer lifetime value,giá trị vòng đời khách hàng
+customer acquisition cost,chi phí thu hút khách hàng
+CAC,CAC
+LTV,LTV
+gross margin,biên lợi nhuận gộp
+# ---- Bổ sung: quản trị rủi ro và truyền thông ----
+corporate social responsibility,trách nhiệm xã hội của doanh nghiệp
+CSR,CSR
+conflict of interest,xung đột lợi ích
+code of conduct,quy tắc ứng xử
+whistleblower,người tố giác
+risk management,quản trị rủi ro
+risk assessment,đánh giá rủi ro
+contingency plan,kế hoạch dự phòng
+business continuity,tính liên tục trong hoạt động kinh doanh
+crisis management,quản lý khủng hoảng
+public relations,quan hệ công chúng
+press release,thông cáo báo chí
+spokesperson,người phát ngôn
+shareholders' meeting,đại hội cổ đông
+annual general meeting,đại hội đồng cổ đông thường niên
+# ---- Bổ sung 2: loại hình doanh nghiệp ----
+conglomerate,tập đoàn đa ngành
+multinational corporation,tập đoàn đa quốc gia
+small and medium-sized enterprises,doanh nghiệp vừa và nhỏ
+SMEs,doanh nghiệp vừa và nhỏ
+family business,doanh nghiệp gia đình
+state-owned enterprise,doanh nghiệp nhà nước
+publicly traded company,công ty niêm yết
+privately held company,công ty tư nhân
+limited liability company,công ty trách nhiệm hữu hạn
+sole proprietorship,doanh nghiệp tư nhân
+headquarters,trụ sở chính
+branch office,chi nhánh
+subsidiary,công ty con
+parent company,công ty mẹ
+# ---- Bổ sung 2: logistics ----
+supply chain disruption,gián đoạn chuỗi cung ứng
+global supply chain,chuỗi cung ứng toàn cầu
+customs clearance,thông quan
+freight,vận chuyển hàng hóa
+shipping container,container vận chuyển
+bill of lading,vận đơn
+letter of credit,thư tín dụng
+Incoterms,Incoterms
+FOB,FOB
+back order,đơn hàng chờ giao
+stockout,hết hàng tồn kho
+demand forecasting,dự báo nhu cầu
+capacity planning,hoạch định năng lực
+# ---- Bổ sung 2: chiến lược và quản trị ----
+vertical integration,tích hợp theo chiều dọc
+horizontal integration,tích hợp theo chiều ngang
+market penetration,thâm nhập thị trường
+market leader,doanh nghiệp dẫn đầu thị trường
+disruptive innovation,đổi mới mang tính đột phá
+business intelligence,phân tích kinh doanh
+data-driven decision making,ra quyết định dựa trên dữ liệu
+stakeholder engagement,tương tác với các bên liên quan
+change management,quản lý thay đổi
+organizational change,thay đổi tổ chức
+succession planning,hoạch định người kế nhiệm
+leadership development,phát triển năng lực lãnh đạo
+emotional intelligence,trí tuệ cảm xúc
+delegation,ủy quyền công việc
+micromanagement,quản lý vi mô
+empowerment,trao quyền
+cross-functional team,nhóm liên chức năng
+silo mentality,tư duy cục bộ
+synergy,sức mạnh tổng hợp
+bottom line,lợi nhuận cuối cùng
+top line,doanh thu
+low-hanging fruit,thành quả dễ đạt
+value chain,chuỗi giá trị
+core competency,năng lực cốt lõi
+blue ocean strategy,chiến lược đại dương xanh
+# ---- Bổ sung 2: công ty và công cụ ----
+Harvard Business Review,Harvard Business Review
+McKinsey,McKinsey
+Deloitte,Deloitte
+PwC,PwC
+KPMG,KPMG
+Alibaba,Alibaba
+Shopee,Shopee
+Lazada,Lazada
+Tiki,Tiki
+Shopify,Shopify
+Slack,Slack
+Zoom,Zoom
+Microsoft Teams,Microsoft Teams
+Google Meet,Google Meet
+Trello,Trello
+Jira,Jira
+Asana,Asana
+Notion,Notion
+Excel,Excel
+PowerPoint,PowerPoint

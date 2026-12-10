@@ -17,6 +17,7 @@ public sealed class EngineHost : BackgroundService
     private readonly ILogger<EngineHost> _log;
     private readonly IHubContext<TranslationHub> _hub;
     private readonly GlossaryStore _glossary;
+    private readonly BriefingStore _briefing;
     private readonly SettingsStore _settings;
     private readonly HistoryStore _history;
     private readonly SemaphoreSlim _writeLock = new(1, 1);
@@ -30,11 +31,12 @@ public sealed class EngineHost : BackgroundService
     public JsonElement? LastMetrics => _lastMetrics;
 
     public EngineHost(IOptions<EngineOptions> opt, ILogger<EngineHost> log, IHubContext<TranslationHub> hub,
-        GlossaryStore glossary, SettingsStore settings, HistoryStore history, IHostEnvironment env)
+        GlossaryStore glossary, BriefingStore briefing, SettingsStore settings, HistoryStore history, IHostEnvironment env)
     {
-        _opt = opt.Value; _log = log; _hub = hub; _glossary = glossary; _settings = settings; _history = history; _env = env;
+        _opt = opt.Value; _log = log; _hub = hub; _glossary = glossary; _briefing = briefing; _settings = settings; _history = history; _env = env;
         _glossary.Changed += () => _ = SafeAsync(PushGlossaryAsync);
         _settings.Changed += () => _ = SafeAsync(PushConfigAsync);
+        _briefing.Changed += () => _ = SafeAsync(PushBriefingAsync);
     }
 
     // ---------------- lệnh gửi xuống engine ----------------
@@ -44,7 +46,10 @@ public sealed class EngineHost : BackgroundService
     public Task StopSessionAsync() => SendAsync(new { cmd = "stop" });
 
     private Task PushGlossaryAsync() =>
-        SendAsync(new { cmd = "glossary", entries = _glossary.List().Where(e => e.Enabled).Select(e => new { from = e.From, to = e.To }) });
+        SendAsync(new { cmd = "glossary", entries = _glossary.Effective().Select(e => new { from = e.From, to = e.To }) });
+
+    /// <summary>Từ khoá tiếng Anh của phiên cho Whisper làm gợi ý chính tả (xem pipeline_a/engine/context.py).</summary>
+    private Task PushBriefingAsync() => SendAsync(new { cmd = "briefing", terms = _briefing.WhisperKeywords() });
 
     private Task PushConfigAsync()
     {
@@ -165,6 +170,7 @@ public sealed class EngineHost : BackgroundService
         {
             case "ready":
                 await PushGlossaryAsync();
+                await PushBriefingAsync();
                 await PushConfigAsync();
                 break;
             case "status":

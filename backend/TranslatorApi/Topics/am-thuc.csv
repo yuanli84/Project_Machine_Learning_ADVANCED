@@ -1,0 +1,225 @@
+# Gói chủ đề: Ẩm thực và nấu ăn. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+# ---- Nguyên liệu và gia vị ----
+recipe,công thức nấu ăn
+ingredient,nguyên liệu
+ingredients,các nguyên liệu
+seasoning,gia vị nêm
+spice,gia vị
+fresh herbs,rau thơm tươi
+cooking oil,dầu ăn
+olive oil,dầu ô liu
+fish sauce,nước mắm
+soy sauce,nước tương
+oyster sauce,dầu hào
+hoisin sauce,tương hoisin
+sriracha,sriracha
+chili sauce,tương ớt
+chili pepper,ớt
+lemongrass,sả
+cilantro,ngò rí
+coriander,rau mùi
+basil,húng quế
+mint leaves,lá bạc hà
+garlic,tỏi
+ginger,gừng
+shallot,hành tím
+scallion,hành lá
+green onion,hành lá
+turmeric,nghệ
+cinnamon,quế
+star anise,hoa hồi
+cardamom,bạch đậu khấu
+black pepper,tiêu đen
+sea salt,muối biển
+brown sugar,đường nâu
+powdered sugar,đường bột
+baking soda,muối nở
+baking powder,bột nở
+all-purpose flour,bột mì đa dụng
+rice flour,bột gạo
+glutinous rice,gạo nếp
+jasmine rice,gạo thơm
+rice noodles,bún
+vermicelli,bún
+egg noodles,mì trứng
+tofu,đậu phụ
+tempeh,tempeh
+coconut milk,nước cốt dừa
+coconut water,nước dừa
+heavy cream,kem tươi
+whipped cream,kem đánh bông
+unsalted butter,bơ không muối
+cheddar,phô mai cheddar
+mozzarella,phô mai mozzarella
+parmesan,phô mai parmesan
+yogurt,sữa chua
+# ---- Bánh và món ngọt ----
+sourdough,bánh mì men chua
+brioche,bánh brioche
+croissant,bánh croissant
+baguette,bánh mì baguette
+pancake,bánh pancake
+waffle,bánh waffle
+cupcake,bánh cupcake
+cheesecake,bánh phô mai
+brownie,bánh brownie
+macaron,bánh macaron
+tiramisu,tiramisu
+ice cream,kem
+gelato,kem gelato
+# ---- Kỹ thuật nấu ----
+simmer,đun liu riu
+boil,đun sôi
+stir-fry,xào
+deep-fry,chiên ngập dầu
+pan-fry,chiên chảo
+grill,nướng vỉ
+roast,quay
+bake,nướng lò
+steam,hấp
+braise,om
+marinate,ướp
+marinade,nước ướp
+blanch,chần
+knead,nhào bột
+whisk,đánh trứng
+fold in,trộn nhẹ tay
+preheat the oven,làm nóng lò nướng
+season to taste,nêm nếm vừa ăn
+chopped,thái nhỏ
+minced,băm nhỏ
+diced,thái hạt lựu
+sliced,thái lát
+grated,bào nhỏ
+zest,vỏ chanh bào
+tablespoon,muỗng canh
+teaspoon,muỗng cà phê
+pinch of salt,một nhúm muối
+medium heat,lửa vừa
+low heat,lửa nhỏ
+high heat,lửa lớn
+# ---- Dụng cụ nhà bếp ----
+frying pan,chảo rán
+skillet,chảo gang
+wok,chảo wok
+saucepan,nồi nhỏ
+pressure cooker,nồi áp suất
+rice cooker,nồi cơm điện
+slow cooker,nồi nấu chậm
+air fryer,nồi chiên không dầu
+blender,máy xay sinh tố
+food processor,máy xay thực phẩm
+stand mixer,máy trộn đứng
+cutting board,thớt
+chef's knife,dao đầu bếp
+oven,lò nướng
+microwave,lò vi sóng
+# ---- Nhà hàng và nghề bếp ----
+Michelin star,sao Michelin
+Michelin-starred restaurant,nhà hàng sao Michelin
+head chef,bếp trưởng
+sous chef,bếp phó
+pastry chef,thợ làm bánh
+sommelier,chuyên gia rượu vang
+barista,barista
+bartender,nhân viên pha chế
+fine dining,ẩm thực cao cấp
+fast food,đồ ăn nhanh
+street vendor,người bán hàng rong
+food truck,xe bán đồ ăn lưu động
+farm-to-table,từ trang trại đến bàn ăn
+appetizer,món khai vị
+entree,món chính
+main course,món chính
+side dish,món ăn kèm
+dessert,món tráng miệng
+tasting menu,thực đơn nếm thử
+set menu,thực đơn cố định
+a la carte,gọi món theo thực đơn
+# ---- Dinh dưỡng và an toàn thực phẩm ----
+organic food,thực phẩm hữu cơ
+gluten-free,không chứa gluten
+lactose intolerant,không dung nạp lactose
+vegetarian,người ăn chay
+vegan,thuần chay
+pescatarian,người ăn cá nhưng không ăn thịt
+keto diet,chế độ ăn keto
+intermittent fasting,nhịn ăn gián đoạn
+calorie,calo
+high protein,giàu protein
+carbohydrates,tinh bột
+saturated fat,chất béo bão hòa
+dietary fiber,chất xơ
+food allergy,dị ứng thực phẩm
+food poisoning,ngộ độc thực phẩm
+expiration date,hạn sử dụng
+food safety,an toàn thực phẩm
+leftovers,đồ ăn thừa
+# ---- Vị ----
+umami,umami
+spicy,cay
+sweet and sour,chua ngọt
+crispy,giòn
+savory,mặn
+# ---- Món Việt ----
+pho,phở
+banh mi,bánh mì
+bun cha,bún chả
+bun bo Hue,bún bò Huế
+com tam,cơm tấm
+goi cuon,gỏi cuốn
+summer rolls,gỏi cuốn
+spring rolls,chả giò
+banh xeo,bánh xèo
+cao lau,cao lầu
+mi quang,mì Quảng
+hu tieu,hủ tiếu
+ca phe sua da,cà phê sữa đá
+Vietnamese coffee,cà phê Việt Nam
+egg coffee,cà phê trứng
+# ---- Đồ uống ----
+bubble tea,trà sữa trân châu
+milk tea,trà sữa
+matcha,matcha
+espresso,espresso
+cappuccino,cappuccino
+latte,latte
+cold brew,cà phê ủ lạnh
+# ---- Món các nước ----
+sushi,sushi
+sashimi,sashimi
+ramen,ramen
+tempura,tempura
+kimchi,kimchi
+bibimbap,bibimbap
+pad thai,pad thái
+dim sum,dimsum
+hot pot,lẩu
+barbecue,đồ nướng
+steak,bít tết
+medium rare,tái vừa
+well done,chín kỹ
+pizza,pizza
+pasta,mì Ý
+spaghetti,mì spaghetti
+risotto,risotto
+paella,paella
+tacos,taco
+burrito,burrito
+hamburger,hamburger
+hot dog,bánh mì kẹp xúc xích
+fried chicken,gà rán
+# ---- Thương hiệu và đầu bếp ----
+McDonald's,McDonald's
+KFC,KFC
+Starbucks,Starbucks
+Pizza Hut,Pizza Hut
+Domino's,Domino's
+Subway,Subway
+Highlands Coffee,Highlands Coffee
+Trung Nguyen,Trung Nguyên
+Gordon Ramsay,Gordon Ramsay
+MasterChef,MasterChef
+Anthony Bourdain,Anthony Bourdain
+Jamie Oliver,Jamie Oliver

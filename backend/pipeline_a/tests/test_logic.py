@@ -141,3 +141,24 @@ def test_thread_budget_never_oversubscribes():
         c.split_threads(n)
         assert c.asr.threads + c.mt.threads + c.whisper.threads <= max(n, 3)
         assert min(c.asr.threads, c.mt.threads, c.whisper.threads) >= 1
+
+
+def test_whisper_prompt_has_briefing_keywords_first():
+    from engine.config import ContextCfg
+    c = ContextManager(ContextCfg())
+    c.add("We talked about revenue.", "Chúng tôi nói về doanh thu.")
+    assert c.whisper_prompt() == "We talked about revenue."          # chưa có từ khoá thì như cũ
+    c.set_keywords(["PyTorch", " ARR ", ""])
+    p = c.whisper_prompt()
+    assert p.startswith("Glossary: PyTorch, ARR.")                   # từ khoá đứng trước câu trước đó
+    assert p.endswith("We talked about revenue.")
+    c.clear()                                                         # bắt đầu phiên nghe mới không làm mất từ khoá
+    assert c.whisper_prompt() == "Glossary: PyTorch, ARR."
+
+
+def test_briefing_keywords_are_capped():
+    from engine.config import ContextCfg
+    c = ContextManager(ContextCfg())
+    c.set_keywords([f"term{i:03d}" for i in range(200)])
+    assert len(c.keywords_prompt()) <= 300
+    assert c.keywords_prompt().startswith("Glossary: term000, term001")
