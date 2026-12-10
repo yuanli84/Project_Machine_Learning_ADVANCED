@@ -1,0 +1,16 @@
+numpy
+scipy
+soxr                 # đổi tần số lấy mẫu theo luồng (48 kHz → 16 kHz)
+soundfile            # đọc file wav
+soundcard>=0.4.3     # WASAPI loopback (Windows) / monitor PulseAudio (Linux)
+sherpa-onnx>=1.10    # Silero VAD + Zipformer streaming + model dấu câu (ONNX Runtime, CPU)
+sentencepiece        # tạo bpe.vocab cho hotwords; vocab Marian cho bộ sửa lỗi
+faster-whisper>=1.0  # Whisper chốt câu
+ctranslate2>=4       # chạy Marian INT8
+transformers         # tokenizer Marian
+sacremoses
+pytest
+# tuỳ chọn:
+# pyrnnoise          # khử nhiễu RNNoise (bật PreCfg.rnnoise = True)
+# torch              # chỉ cần lúc chạy tools/convert_mt.py (một lần)
+# piper-tts          # chỉ cần cho tools/make_test_wav.py

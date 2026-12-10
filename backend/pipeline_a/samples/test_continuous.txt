@@ -1,0 +1,10 @@
+Today I want to explain how a speech translation system works.
+First, the audio is captured from the speaker in small chunks.
+Then a voice activity detector decides which parts contain speech.
+A streaming recognizer turns the audio into English words while the person is still talking.
+After that, a policy decides when we have enough words to start translating.
+The translation model produces a draft, and a stabilizer keeps the beginning fixed.
+When the sentence ends, Whisper listens to the audio again to fix recognition errors.
+Finally, the corrected sentence is translated again and shown as the final subtitle.
+Most of the delay comes from waiting for words, not from the models themselves.
+That is why the pipeline design matters as much as the choice of models.

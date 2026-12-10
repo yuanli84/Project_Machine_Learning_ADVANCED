@@ -1,0 +1,5 @@
+Hello everyone, and welcome to today's lecture on machine learning.
+We will talk about neural networks, and how they learn from data.
+First, a model makes a prediction. Then we compare it with the correct answer, and we update the weights using gradient descent.
+This process is repeated many times until the error becomes small.
+Next week, we will use PyTorch to train a small transformer model on GitHub data.
