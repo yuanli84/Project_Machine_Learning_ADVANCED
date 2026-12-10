@@ -1,4 +1,5 @@
 import type {
+  Briefing, NoteResult, TermCandidate, TopicInfo,
   Capabilities, EngineState, GlossaryEntry, GlossaryInput, HistoryItem, ImageCaps, ImageRegion, ImageResult, ProcessRequest,
   ScreenStartRequest, Settings, StartRequest, Video, VideoDetail,
 } from "./types";
@@ -45,6 +46,14 @@ export const api = {
   deleteGlossary: (id: number) => req<void>("DELETE", `/api/glossary/${id}`),
   importGlossary: (items: GlossaryInput[]) =>
     req<{ added: number; skipped: number }>("POST", "/api/glossary/import", items),
+  // Chủ đề (gói thuật ngữ có sẵn) và Chuẩn bị phiên
+  topics: () => req<TopicInfo[]>("GET", "/api/topics"),
+  setActiveTopics: (ids: string[]) => req<TopicInfo[]>("PUT", "/api/topics/active", { ids }),
+  briefing: () => req<Briefing>("GET", "/api/briefing"),
+  saveBriefing: (b: Briefing) => req<Briefing>("PUT", "/api/briefing", b),
+  clearBriefing: () => req<Briefing>("DELETE", "/api/briefing"),
+  briefingNote: (text: string) => req<NoteResult>("POST", "/api/briefing/note", { text }),
+  extractTerms: (text: string) => req<TermCandidate[]>("POST", "/api/briefing/extract", { text }),
   // Pipeline B: dịch chữ trong ảnh, màn hình, camera
   imageHealth: () => req<EngineState>("GET", "/api/image/health"),
   imageCapabilities: () => req<ImageCaps>("GET", "/api/image/capabilities"),

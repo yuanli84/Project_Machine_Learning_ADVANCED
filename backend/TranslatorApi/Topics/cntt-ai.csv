@@ -1,0 +1,246 @@
+# Gói chủ đề: Công nghệ thông tin và AI. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+artificial intelligence,trí tuệ nhân tạo
+machine learning,học máy
+deep learning,học sâu
+reinforcement learning,học tăng cường
+supervised learning,học có giám sát
+unsupervised learning,học không giám sát
+transfer learning,học chuyển giao
+neural network,mạng nơ-ron
+large language model,mô hình ngôn ngữ lớn
+language model,mô hình ngôn ngữ
+attention mechanism,cơ chế chú ý
+training data,dữ liệu huấn luyện
+training set,tập huấn luyện
+test set,tập kiểm tra
+validation set,tập kiểm định
+overfitting,quá khớp
+underfitting,chưa khớp
+gradient descent,hạ gradient
+backpropagation,lan truyền ngược
+loss function,hàm mất mát
+hyperparameter,siêu tham số
+feature engineering,kỹ thuật đặc trưng
+embedding,vector nhúng
+fine-tuning,tinh chỉnh
+hallucination,ảo giác của mô hình
+inference,suy luận
+computer vision,thị giác máy tính
+natural language processing,xử lý ngôn ngữ tự nhiên
+speech recognition,nhận dạng giọng nói
+data science,khoa học dữ liệu
+data scientist,nhà khoa học dữ liệu
+data pipeline,đường ống dữ liệu
+big data,dữ liệu lớn
+database,cơ sở dữ liệu
+algorithm,thuật toán
+software engineer,kỹ sư phần mềm
+source code,mã nguồn
+open source,mã nguồn mở
+version control,quản lý phiên bản
+pull request,pull request
+deployment,triển khai
+microservices,vi dịch vụ
+cloud computing,điện toán đám mây
+cybersecurity,an ninh mạng
+encryption,mã hóa
+firewall,tường lửa
+bandwidth,băng thông
+latency,độ trễ
+throughput,thông lượng
+chatbot,chatbot
+startup,công ty khởi nghiệp
+GPU,GPU
+API,API
+SDK,SDK
+CPU,CPU
+Kubernetes,Kubernetes
+Docker,Docker
+PyTorch,PyTorch
+TensorFlow,TensorFlow
+GitHub,GitHub
+ChatGPT,ChatGPT
+OpenAI,OpenAI
+Anthropic,Anthropic
+Hugging Face,Hugging Face
+blockchain,blockchain
+# ---- Bổ sung: AI tạo sinh, học máy ----
+generative AI,AI tạo sinh
+foundation model,mô hình nền tảng
+diffusion model,mô hình khuếch tán
+prompt engineering,kỹ thuật viết prompt
+retrieval-augmented generation,sinh văn bản có truy xuất
+RAG,RAG
+context window,cửa sổ ngữ cảnh
+token,token
+tokenizer,bộ tách token
+parameters,tham số
+weights,trọng số
+epoch,epoch
+batch size,kích thước batch
+learning rate,tốc độ học
+regularization,điều chuẩn
+activation function,hàm kích hoạt
+convolutional neural network,mạng nơ-ron tích chập
+recurrent neural network,mạng nơ-ron hồi quy
+generative adversarial network,mạng đối nghịch tạo sinh
+decision tree,cây quyết định
+random forest,rừng ngẫu nhiên
+support vector machine,máy vectơ hỗ trợ
+clustering,phân cụm
+classification,phân loại
+regression,hồi quy
+anomaly detection,phát hiện bất thường
+recommendation system,hệ thống gợi ý
+object detection,phát hiện đối tượng
+image segmentation,phân đoạn ảnh
+optical character recognition,nhận dạng ký tự quang học
+OCR,OCR
+text-to-speech,chuyển văn bản thành giọng nói
+speech-to-text,chuyển giọng nói thành văn bản
+machine translation,dịch máy
+sentiment analysis,phân tích cảm xúc
+named entity recognition,nhận dạng thực thể có tên
+knowledge graph,đồ thị tri thức
+vector database,cơ sở dữ liệu vector
+semantic search,tìm kiếm ngữ nghĩa
+confusion matrix,ma trận nhầm lẫn
+benchmark,bộ đo chuẩn
+state of the art,hiện đại nhất
+knowledge distillation,chưng cất tri thức
+quantization,lượng tử hóa
+model compression,nén mô hình
+edge computing,điện toán biên
+edge device,thiết bị biên
+# ---- Bổ sung: kỹ thuật phần mềm và hạ tầng ----
+MLOps,MLOps
+DevOps,DevOps
+continuous integration,tích hợp liên tục
+continuous deployment,triển khai liên tục
+CI/CD,CI/CD
+virtual machine,máy ảo
+serverless,serverless
+load balancer,bộ cân bằng tải
+scalability,khả năng mở rộng
+high availability,tính sẵn sàng cao
+data center,trung tâm dữ liệu
+frontend,frontend
+backend,backend
+full stack,full stack
+framework,framework
+repository,kho mã nguồn
+debugging,gỡ lỗi
+refactoring,tái cấu trúc mã
+unit test,kiểm thử đơn vị
+technical debt,nợ kỹ thuật
+legacy system,hệ thống cũ
+operating system,hệ điều hành
+Linux,Linux
+Python,Python
+JavaScript,JavaScript
+TypeScript,TypeScript
+Rust,Rust
+SQL,SQL
+NoSQL,NoSQL
+JSON,JSON
+REST API,REST API
+# ---- Bổ sung: an ninh mạng ----
+authentication,xác thực
+authorization,phân quyền
+two-factor authentication,xác thực hai yếu tố
+password manager,trình quản lý mật khẩu
+phishing,lừa đảo phishing
+ransomware,mã độc tống tiền
+malware,phần mềm độc hại
+data breach,rò rỉ dữ liệu
+zero-day,lỗ hổng zero-day
+vulnerability,lỗ hổng bảo mật
+penetration testing,kiểm thử xâm nhập
+VPN,VPN
+DDoS,DDoS
+# ---- Bổ sung: công nghệ mới ----
+Internet of Things,Internet vạn vật
+IoT,IoT
+5G,5G
+augmented reality,thực tế tăng cường
+virtual reality,thực tế ảo
+metaverse,metaverse
+digital twin,bản sao số
+autonomous vehicle,xe tự lái
+self-driving car,xe tự lái
+robotic process automation,tự động hóa quy trình bằng robot
+# ---- Bổ sung: công ty và sản phẩm ----
+Nvidia,Nvidia
+Microsoft,Microsoft
+Google,Google
+Meta,Meta
+Gemini,Gemini
+Claude,Claude
+Llama,Llama
+Mistral,Mistral
+Midjourney,Midjourney
+Stable Diffusion,Stable Diffusion
+Copilot,Copilot
+# ---- Bổ sung 2: AI nâng cao ----
+few-shot learning,học với ít mẫu
+zero-shot learning,học không cần mẫu
+chain of thought,chuỗi suy luận
+AI agent,tác tử AI
+agentic AI,AI dạng tác tử
+multimodal,đa phương thức
+artificial general intelligence,trí tuệ nhân tạo tổng quát
+AGI,AGI
+superintelligence,siêu trí tuệ
+AI safety,an toàn AI
+AI alignment,căn chỉnh AI
+explainable AI,AI có thể giải thích
+algorithmic bias,thiên kiến thuật toán
+deepfake,deepfake
+synthetic data,dữ liệu tổng hợp
+data labeling,gán nhãn dữ liệu
+data augmentation,tăng cường dữ liệu
+feature extraction,trích xuất đặc trưng
+dimensionality reduction,giảm chiều dữ liệu
+principal component analysis,phân tích thành phần chính
+k-means,k-means
+gradient boosting,tăng cường gradient
+system prompt,system prompt
+# ---- Bổ sung 2: công cụ và nền tảng ----
+XGBoost,XGBoost
+scikit-learn,scikit-learn
+NumPy,NumPy
+Jupyter Notebook,Jupyter Notebook
+Google Colab,Google Colab
+Kaggle,Kaggle
+arXiv,arXiv
+GPT,GPT
+BERT,BERT
+Whisper,Whisper
+CUDA,CUDA
+TPU,TPU
+AWS,AWS
+Amazon Web Services,Amazon Web Services
+Microsoft Azure,Microsoft Azure
+Google Cloud,Google Cloud
+Terraform,Terraform
+Jenkins,Jenkins
+GitLab,GitLab
+Stack Overflow,Stack Overflow
+open-source community,cộng đồng mã nguồn mở
+# ---- Bổ sung 2: phần cứng và mạng ----
+API key,khóa API
+endpoint,điểm cuối API
+webhook,webhook
+microprocessor,vi xử lý
+motherboard,bo mạch chủ
+RAM,RAM
+SSD,SSD
+hard drive,ổ cứng
+firmware,firmware
+Wi-Fi,Wi-Fi
+router,bộ định tuyến
+IP address,địa chỉ IP
+domain name,tên miền
+web hosting,dịch vụ lưu trữ web
+SSL certificate,chứng chỉ SSL

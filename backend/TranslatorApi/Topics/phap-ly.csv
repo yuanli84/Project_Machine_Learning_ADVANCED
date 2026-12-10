@@ -1,0 +1,248 @@
+# Gói chủ đề: Pháp lý và hợp đồng. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+contract,hợp đồng
+agreement,thỏa thuận
+clause,điều khoản
+liability,trách nhiệm pháp lý
+breach of contract,vi phạm hợp đồng
+terms and conditions,điều khoản và điều kiện
+terms of service,điều khoản dịch vụ
+privacy policy,chính sách quyền riêng tư
+non-disclosure agreement,thỏa thuận bảo mật
+license agreement,hợp đồng cấp phép
+plaintiff,nguyên đơn
+defendant,bị đơn
+prosecutor,công tố viên
+judge,thẩm phán
+jury,bồi thẩm đoàn
+lawsuit,vụ kiện
+class action,vụ kiện tập thể
+appeal,kháng cáo
+verdict,phán quyết
+testimony,lời khai
+witness,nhân chứng
+evidence,bằng chứng
+burden of proof,nghĩa vụ chứng minh
+due process,thủ tục tố tụng hợp pháp
+statute of limitations,thời hiệu khởi kiện
+precedent,tiền lệ pháp
+injunction,lệnh cấm tạm thời
+subpoena,lệnh triệu tập
+guilty,có tội
+not guilty,vô tội
+bail,tiền bảo lãnh tại ngoại
+probation,án treo
+parole,tạm tha
+damages,bồi thường thiệt hại
+settlement,thỏa thuận dàn xếp
+arbitration,trọng tài
+mediation,hòa giải
+jurisdiction,thẩm quyền xét xử
+intellectual property,sở hữu trí tuệ
+copyright,bản quyền
+trademark,nhãn hiệu
+patent,bằng sáng chế
+data protection,bảo vệ dữ liệu
+compliance,tuân thủ
+regulation,quy định
+regulator,cơ quan quản lý
+legislation,pháp luật
+statute,đạo luật
+constitution,hiến pháp
+constitutional amendment,sửa đổi hiến pháp
+Supreme Court,Tòa án Tối cao
+attorney,luật sư
+lawyer,luật sư
+legal counsel,cố vấn pháp lý
+power of attorney,giấy ủy quyền
+notary,công chứng viên
+negligence,sự sơ suất
+fraud,gian lận
+bribery,hối lộ
+money laundering,rửa tiền
+NDA,NDA
+GDPR,GDPR
+# ---- Bổ sung: các ngành luật ----
+civil law,luật dân sự
+criminal law,luật hình sự
+common law,thông luật
+case law,án lệ
+labor law,luật lao động
+tax law,luật thuế
+corporate law,luật doanh nghiệp
+contract law,luật hợp đồng
+family law,luật hôn nhân và gia đình
+real estate law,luật bất động sản
+immigration law,luật nhập cư
+international law,luật quốc tế
+antitrust law,luật chống độc quyền
+human rights,nhân quyền
+rule of law,pháp quyền
+separation of powers,phân quyền
+judicial review,xem xét tư pháp
+legislature,cơ quan lập pháp
+parliament,quốc hội
+draft law,dự thảo luật
+decree,nghị định
+ordinance,pháp lệnh
+law enforcement,cơ quan thực thi pháp luật
+# ---- Bổ sung: tố tụng hình sự ----
+investigation,cuộc điều tra
+indictment,cáo trạng
+arraignment,phiên đọc cáo trạng
+plea bargain,thỏa thuận nhận tội
+plead guilty,nhận tội
+pleaded guilty,đã nhận tội
+convicted,bị kết án
+conviction,bản án kết tội
+acquittal,tuyên trắng án
+acquitted,được tuyên trắng án
+sentencing,tuyên án
+life imprisonment,tù chung thân
+death penalty,án tử hình
+capital punishment,hình phạt tử hình
+misdemeanor,tội nhẹ
+felony,trọng tội
+homicide,giết người
+manslaughter,ngộ sát
+robbery,cướp
+burglary,trộm đột nhập
+theft,trộm cắp
+embezzlement,biển thủ
+extortion,tống tiền
+perjury,khai man
+obstruction of justice,cản trở công lý
+search warrant,lệnh khám xét
+arrest warrant,lệnh bắt giữ
+pretrial detention,tạm giam trước xét xử
+court order,lệnh của tòa án
+deposition,lấy lời khai
+cross-examination,đối chất
+# ---- Bổ sung: dân sự, lao động ----
+defamation,phỉ báng
+libel,phỉ báng bằng văn bản
+slander,phỉ báng bằng lời nói
+harassment,quấy rối
+discrimination,phân biệt đối xử
+wrongful termination,sa thải trái pháp luật
+unfair dismissal,sa thải không công bằng
+employment contract,hợp đồng lao động
+non-compete clause,điều khoản cấm cạnh tranh
+confidentiality,bảo mật
+indemnity,bồi hoàn
+indemnification,bồi hoàn
+force majeure,bất khả kháng
+termination clause,điều khoản chấm dứt hợp đồng
+governing law,luật điều chỉnh
+dispute resolution,giải quyết tranh chấp
+consumer protection,bảo vệ người tiêu dùng
+product liability,trách nhiệm sản phẩm
+# ---- Bổ sung: doanh nghiệp, phá sản ----
+legal entity,pháp nhân
+shareholder agreement,thỏa thuận cổ đông
+articles of incorporation,điều lệ công ty
+incorporation,thành lập doanh nghiệp
+dissolution,giải thể
+liquidation,thanh lý
+insolvency proceedings,thủ tục phá sản
+trustee,người được ủy thác
+# ---- Bổ sung: gia đình, thừa kế, nhà đất ----
+last will and testament,di chúc
+inheritance,thừa kế
+executor,người thi hành di chúc
+legal guardian,người giám hộ hợp pháp
+child custody,quyền nuôi con
+alimony,tiền cấp dưỡng
+divorce,ly hôn
+prenuptial agreement,thỏa thuận tiền hôn nhân
+adoption,nhận con nuôi
+tenant,người thuê nhà
+landlord,chủ nhà
+lease,hợp đồng thuê
+property rights,quyền sở hữu tài sản
+land use right,quyền sử dụng đất
+title deed,giấy chứng nhận quyền sở hữu
+zoning,quy hoạch sử dụng đất
+eminent domain,quyền trưng thu đất
+# ---- Bổ sung: sở hữu trí tuệ ----
+trade secret,bí mật thương mại
+fair use,sử dụng hợp lý
+open source license,giấy phép mã nguồn mở
+infringement,vi phạm quyền
+patent infringement,vi phạm bằng sáng chế
+counterfeit,hàng giả
+piracy,vi phạm bản quyền
+cease and desist,thư yêu cầu ngừng vi phạm
+# ---- Bổ sung: quốc tế và nhập cư ----
+extradition,dẫn độ
+asylum,tị nạn
+refugee,người tị nạn
+visa,thị thực
+work permit,giấy phép lao động
+citizenship,quốc tịch
+naturalization,nhập quốc tịch
+sanctions,các lệnh trừng phạt
+treaty,hiệp ước
+United Nations,Liên Hợp Quốc
+International Court of Justice,Tòa án Công lý Quốc tế
+International Criminal Court,Tòa án Hình sự Quốc tế
+World Trade Organization,Tổ chức Thương mại Thế giới
+WTO,WTO
+# ---- Bổ sung 2: nghề luật ----
+legal aid,trợ giúp pháp lý
+pro bono,pro bono
+bar association,đoàn luật sư
+law firm,công ty luật
+senior partner,luật sư thành viên cấp cao
+paralegal,trợ lý luật sư
+legal advice,tư vấn pháp lý
+legal action,hành động pháp lý
+legal dispute,tranh chấp pháp lý
+legal precedent,tiền lệ pháp lý
+legal loophole,kẽ hở pháp lý
+loophole,kẽ hở pháp luật
+legal framework,khuôn khổ pháp lý
+legal obligation,nghĩa vụ pháp lý
+legal capacity,năng lực pháp lý
+legal representative,người đại diện theo pháp luật
+legal team,đội ngũ pháp lý
+# ---- Bổ sung 2: văn bản và thỏa thuận ----
+binding agreement,thỏa thuận ràng buộc
+binding arbitration,trọng tài ràng buộc
+oral agreement,thỏa thuận miệng
+memorandum of understanding,biên bản ghi nhớ
+MOU,MOU
+letter of intent,thư ý định
+term sheet,bản điều khoản dự kiến
+disclaimer,tuyên bố miễn trừ trách nhiệm
+waiver,văn bản từ bỏ quyền
+affidavit,bản khai có tuyên thệ
+oath,lời tuyên thệ
+# ---- Bổ sung 2: tòa án ----
+contempt of court,khinh thường tòa án
+gag order,lệnh cấm đưa tin
+restraining order,lệnh cấm tiếp cận
+probable cause,căn cứ hợp lý
+reasonable doubt,nghi ngờ hợp lý
+beyond a reasonable doubt,vượt qua mức nghi ngờ hợp lý
+hung jury,bồi thẩm đoàn không thống nhất
+mistrial,vụ xử bị hủy
+retrial,xét xử lại
+appeals court,tòa phúc thẩm
+district court,tòa án quận
+federal court,tòa án liên bang
+magistrate,thẩm phán sơ thẩm
+bailiff,nhân viên tòa án
+court clerk,thư ký tòa án
+public defender,luật sư công
+prosecution,bên công tố
+defense attorney,luật sư bào chữa
+# ---- Bổ sung 2: chứng cứ ----
+key witness,nhân chứng chủ chốt
+expert witness,nhân chứng chuyên môn
+eyewitness,nhân chứng trực tiếp
+forensic evidence,bằng chứng pháp y
+DNA evidence,bằng chứng DNA
+circumstantial evidence,bằng chứng gián tiếp
+inadmissible,không được chấp nhận làm chứng cứ
+hearsay,lời đồn không có giá trị chứng cứ

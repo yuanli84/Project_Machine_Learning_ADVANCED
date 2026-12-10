@@ -25,6 +25,7 @@ class ContextManager:
     def __init__(self, cfg: ContextCfg):
         self.cfg = cfg
         self._items: deque[tuple[str, str]] = deque(maxlen=cfg.size)
+        self._keywords: list[str] = []      # từ khoá của buổi họp (tab "Chuẩn bị phiên"), giữ qua các phiên nghe
         self._lock = threading.Lock()
 
     def clear(self) -> None:
@@ -36,10 +37,30 @@ class ContextManager:
             with self._lock:
                 self._items.append((en.strip(), vi.strip()))
 
+    def set_keywords(self, terms: list[str]) -> None:
+        """Từ khoá tiếng Anh của buổi họp (tên riêng, từ viết tắt, thuật ngữ) do người dùng chuẩn bị trước."""
+        clean = [" ".join(t.split()) for t in terms if t and t.strip()]
+        with self._lock:
+            self._keywords = clean
+
+    def keywords_prompt(self, max_chars: int = 300) -> str:
+        """Đầu initial_prompt cho Whisper: "Glossary: PyTorch, ARR, ...". Whisper hay viết đúng chính tả tên riêng
+        khi đã thấy chúng trong prompt (nghe "pie torch" vẫn viết "PyTorch"). Cắt ở ranh giới từ khoá, không cắt giữa chừng."""
+        with self._lock:
+            kw = list(self._keywords)
+        out, used = [], len("Glossary: .")
+        for t in kw:
+            if used + len(t) + 2 > max_chars:
+                break
+            out.append(t)
+            used += len(t) + 2
+        return f"Glossary: {', '.join(out)}." if out else ""
+
     def whisper_prompt(self, max_chars: int = 220) -> str:
         with self._lock:
             text = " ".join(en for en, _ in list(self._items)[-3:])
-        return text[-max_chars:]
+        head = self.keywords_prompt()
+        return (head + " " + text[-max_chars:]).strip() if head else text[-max_chars:]
 
     def translate(self, en: str, mt: Callable[[str], str]) -> str:
         with self._lock:

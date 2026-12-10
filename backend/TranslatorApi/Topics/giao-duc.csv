@@ -1,0 +1,257 @@
+# Gói chủ đề: Giáo dục và học thuật. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+curriculum,chương trình học
+syllabus,đề cương môn học
+lecture,bài giảng
+lecturer,giảng viên
+professor,giáo sư
+teaching assistant,trợ giảng
+tutor,gia sư
+mentor,người cố vấn
+tuition,học phí
+scholarship,học bổng
+undergraduate,sinh viên đại học
+graduate student,học viên sau đại học
+bachelor's degree,bằng cử nhân
+master's degree,bằng thạc sĩ
+doctorate,bằng tiến sĩ
+PhD,tiến sĩ
+thesis,luận văn
+dissertation,luận án
+literature review,tổng quan tài liệu
+research paper,bài báo nghiên cứu
+peer review,phản biện đồng cấp
+citation,trích dẫn
+plagiarism,đạo văn
+academic integrity,liêm chính học thuật
+enrollment,ghi danh
+admission,tuyển sinh
+semester,học kỳ
+credit hour,tín chỉ
+midterm,thi giữa kỳ
+final exam,thi cuối kỳ
+assignment,bài tập
+homework,bài tập về nhà
+grading,chấm điểm
+rubric,thang đánh giá
+learning outcomes,chuẩn đầu ra
+learning objectives,mục tiêu học tập
+critical thinking,tư duy phản biện
+lifelong learning,học tập suốt đời
+online learning,học trực tuyến
+e-learning,học trực tuyến
+distance learning,đào tạo từ xa
+blended learning,học kết hợp
+pedagogy,phương pháp sư phạm
+kindergarten,mẫu giáo
+primary school,trường tiểu học
+secondary school,trường trung học cơ sở
+high school,trường trung học phổ thông
+higher education,giáo dục đại học
+vocational training,đào tạo nghề
+extracurricular activities,hoạt động ngoại khóa
+internship,thực tập
+GPA,GPA
+STEM,STEM
+# ---- Bổ sung: các cấp học và loại trường ----
+preschool,trường mầm non
+elementary school,trường tiểu học
+middle school,trường trung học cơ sở
+junior high school,trường trung học cơ sở
+senior high school,trường trung học phổ thông
+boarding school,trường nội trú
+public school,trường công lập
+private school,trường tư thục
+international school,trường quốc tế
+homeschooling,học tại nhà
+university,trường đại học
+campus,khuôn viên trường
+dormitory,ký túc xá
+early childhood education,giáo dục mầm non
+special education,giáo dục đặc biệt
+inclusive education,giáo dục hòa nhập
+# ---- Bổ sung: con người trong nhà trường ----
+faculty member,giảng viên
+dean,trưởng khoa
+school principal,hiệu trưởng
+headmaster,hiệu trưởng
+teacher,giáo viên
+homeroom teacher,giáo viên chủ nhiệm
+substitute teacher,giáo viên dạy thay
+classmate,bạn cùng lớp
+alumni,cựu sinh viên
+alumnus,cựu sinh viên
+academic advisor,cố vấn học tập
+thesis supervisor,giảng viên hướng dẫn luận văn
+school counselor,tư vấn học đường
+valedictorian,thủ khoa
+exchange student,sinh viên trao đổi
+international student,sinh viên quốc tế
+gifted student,học sinh năng khiếu
+# ---- Bổ sung: học vụ ----
+graduation ceremony,lễ tốt nghiệp
+diploma,văn bằng
+certificate,chứng chỉ
+academic year,năm học
+school year,năm học
+online course,khóa học trực tuyến
+academic major,chuyên ngành
+double major,hai chuyên ngành
+elective,môn tự chọn
+prerequisite,môn học tiên quyết
+core course,môn học bắt buộc
+lecture hall,giảng đường
+seminar,buổi seminar
+office hours,giờ tiếp sinh viên
+study group,nhóm học tập
+group project,dự án nhóm
+presentation,bài thuyết trình
+attendance,sự chuyên cần
+report card,học bạ
+grade point average,điểm trung bình tích lũy
+honors degree,bằng danh dự
+pass rate,tỷ lệ đỗ
+dropout rate,tỷ lệ bỏ học
+# ---- Bổ sung: thi cử ----
+oral exam,thi vấn đáp
+written exam,thi viết
+multiple choice,trắc nghiệm
+open-book exam,thi được mang tài liệu
+entrance exam,kỳ thi tuyển sinh
+high school graduation exam,kỳ thi tốt nghiệp trung học phổ thông
+standardized test,bài kiểm tra chuẩn hóa
+SAT,SAT
+IELTS,IELTS
+TOEFL,TOEFL
+# ---- Bổ sung: tài chính và du học ----
+financial aid,hỗ trợ tài chính
+student loan,khoản vay sinh viên
+tuition fee,học phí
+study abroad,du học
+gap year,năm gián đoạn học tập
+# ---- Bổ sung: nghiên cứu ----
+research proposal,đề cương nghiên cứu
+research question,câu hỏi nghiên cứu
+research methodology,phương pháp nghiên cứu
+qualitative research,nghiên cứu định tính
+quantitative research,nghiên cứu định lượng
+case study,nghiên cứu điển hình
+survey,khảo sát
+data collection,thu thập dữ liệu
+conference paper,bài báo hội nghị
+journal article,bài báo tạp chí
+impact factor,hệ số ảnh hưởng
+h-index,chỉ số h
+keywords,từ khóa
+bibliography,thư mục tham khảo
+reference list,danh mục tài liệu tham khảo
+footnote,chú thích cuối trang
+appendix,phụ lục
+open access,truy cập mở
+preprint,bản thảo tiền xuất bản
+# ---- Bổ sung: phương pháp dạy và học ----
+curriculum development,phát triển chương trình học
+instructional design,thiết kế giảng dạy
+lesson plan,giáo án
+teaching method,phương pháp giảng dạy
+student-centered learning,học tập lấy người học làm trung tâm
+flipped classroom,lớp học đảo ngược
+project-based learning,học tập dựa trên dự án
+problem-based learning,học tập dựa trên vấn đề
+collaborative learning,học tập hợp tác
+personalized learning,học tập cá nhân hóa
+adaptive learning,học tập thích ứng
+gamification,trò chơi hóa
+massive open online course,khóa học trực tuyến mở đại chúng
+MOOC,MOOC
+learning management system,hệ thống quản lý học tập
+LMS,LMS
+virtual classroom,lớp học ảo
+Google Classroom,Google Classroom
+Coursera,Coursera
+Khan Academy,Khan Academy
+# ---- Bổ sung: năng lực và tâm lý học đường ----
+learning disability,khó khăn trong học tập
+dyslexia,chứng khó đọc
+bullying,bắt nạt học đường
+literacy,khả năng đọc viết
+numeracy,khả năng tính toán
+digital literacy,năng lực số
+soft skills,kỹ năng mềm
+hard skills,kỹ năng chuyên môn
+life skills,kỹ năng sống
+growth mindset,tư duy phát triển
+# ---- Bổ sung: tổ chức và trường nổi tiếng ----
+Ministry of Education and Training,Bộ Giáo dục và Đào tạo
+UNESCO,UNESCO
+Harvard University,Đại học Harvard
+Stanford University,Đại học Stanford
+MIT,MIT
+Oxford,Oxford
+Cambridge,Cambridge
+# ---- Bổ sung 2: lớp học ----
+classroom management,quản lý lớp học
+differentiated instruction,dạy học phân hóa
+formative assessment,đánh giá quá trình
+summative assessment,đánh giá tổng kết
+peer assessment,đánh giá đồng đẳng
+self-assessment,tự đánh giá
+core subjects,các môn chính
+extracurricular,ngoại khóa
+after-school program,chương trình sau giờ học
+summer school,học hè
+summer camp,trại hè
+field trip,chuyến đi thực tế
+parent-teacher meeting,họp phụ huynh
+school uniform,đồng phục học sinh
+school bus,xe buýt trường học
+school lunch,bữa trưa ở trường
+recess,giờ ra chơi
+expulsion,đuổi học
+truancy,trốn học
+# ---- Bổ sung 2: học thuật ----
+tenure,biên chế giảng viên
+tenure-track,lộ trình lên biên chế
+sabbatical,kỳ nghỉ nghiên cứu
+adjunct professor,giảng viên thỉnh giảng
+visiting professor,giáo sư thỉnh giảng
+professor emeritus,giáo sư danh dự
+postdoctoral researcher,nghiên cứu sinh sau tiến sĩ
+postdoc,nghiên cứu sau tiến sĩ
+doctoral candidate,nghiên cứu sinh
+PhD student,nghiên cứu sinh tiến sĩ
+master's student,học viên cao học
+thesis defense,bảo vệ luận văn
+dissertation defense,bảo vệ luận án
+viva,buổi bảo vệ vấn đáp
+research grant,kinh phí nghiên cứu
+principal investigator,chủ nhiệm đề tài
+research assistant,trợ lý nghiên cứu
+laboratory,phòng thí nghiệm
+lab report,báo cáo thí nghiệm
+academic journal,tạp chí khoa học
+# ---- Bổ sung 2: nền tảng học tập và học bổng ----
+Scopus,Scopus
+Web of Science,Web of Science
+Google Scholar,Google Scholar
+ResearchGate,ResearchGate
+Wikipedia,Wikipedia
+Duolingo,Duolingo
+Udemy,Udemy
+edX,edX
+Quizlet,Quizlet
+Moodle,Moodle
+Blackboard,Blackboard
+Erasmus,Erasmus
+Fulbright,Fulbright
+Rhodes Scholarship,học bổng Rhodes
+# ---- Bổ sung 2: trường đại học ----
+Ivy League,Ivy League
+Yale University,Đại học Yale
+Princeton University,Đại học Princeton
+Columbia University,Đại học Columbia
+University of Cambridge,Đại học Cambridge
+University of Oxford,Đại học Oxford
+National University of Singapore,Đại học Quốc gia Singapore
+Hanoi University of Science and Technology,Đại học Bách khoa Hà Nội
+Vietnam National University,Đại học Quốc gia Việt Nam

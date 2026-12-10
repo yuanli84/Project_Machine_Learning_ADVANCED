@@ -1,0 +1,319 @@
+# Gói chủ đề: Khoa học và kỹ thuật. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+hypothesis,giả thuyết
+experiment,thí nghiệm
+control group,nhóm đối chứng
+sample size,cỡ mẫu
+statistical significance,ý nghĩa thống kê
+correlation,tương quan
+causation,quan hệ nhân quả
+standard deviation,độ lệch chuẩn
+variance,phương sai
+probability,xác suất
+regression,hồi quy
+peer-reviewed,được bình duyệt
+quantum computing,điện toán lượng tử
+quantum mechanics,cơ học lượng tử
+theory of relativity,thuyết tương đối
+particle physics,vật lý hạt
+Large Hadron Collider,Máy gia tốc hạt lớn
+black hole,hố đen
+dark matter,vật chất tối
+dark energy,năng lượng tối
+big bang,vụ nổ lớn
+solar system,hệ Mặt Trời
+galaxy,thiên hà
+exoplanet,ngoại hành tinh
+telescope,kính viễn vọng
+space station,trạm vũ trụ
+satellite,vệ tinh
+atom,nguyên tử
+molecule,phân tử
+chemical reaction,phản ứng hóa học
+periodic table,bảng tuần hoàn
+genome,bộ gen
+gene editing,chỉnh sửa gen
+stem cell,tế bào gốc
+evolution,tiến hóa
+natural selection,chọn lọc tự nhiên
+ecosystem,hệ sinh thái
+biodiversity,đa dạng sinh học
+photosynthesis,quang hợp
+nanotechnology,công nghệ nano
+semiconductor,chất bán dẫn
+superconductor,chất siêu dẫn
+mechanical engineering,kỹ thuật cơ khí
+electrical engineering,kỹ thuật điện
+civil engineering,kỹ thuật xây dựng
+robotics,robot học
+sensor,cảm biến
+actuator,cơ cấu chấp hành
+prototype,nguyên mẫu
+DNA,DNA
+RNA,RNA
+mRNA,mRNA
+CRISPR,CRISPR
+NASA,NASA
+CERN,CERN
+# ---- Bổ sung: phương pháp khoa học và thống kê ----
+scientific method,phương pháp khoa học
+scientific theory,lý thuyết khoa học
+data analysis,phân tích dữ liệu
+dependent variable,biến phụ thuộc
+independent variable,biến độc lập
+null hypothesis,giả thuyết không
+p-value,giá trị p
+confidence interval,khoảng tin cậy
+margin of error,sai số
+normal distribution,phân phối chuẩn
+median,trung vị
+outlier,giá trị ngoại lai
+linear regression,hồi quy tuyến tính
+reproducibility,khả năng tái lập
+replication crisis,khủng hoảng tái lập
+# ---- Bổ sung: các ngành khoa học ----
+physics,vật lý học
+chemistry,hóa học
+biology,sinh học
+astronomy,thiên văn học
+geology,địa chất học
+mathematics,toán học
+neuroscience,khoa học thần kinh
+biochemistry,hóa sinh
+microbiology,vi sinh vật học
+genetics,di truyền học
+astrophysics,vật lý thiên văn
+thermodynamics,nhiệt động lực học
+electromagnetism,điện từ học
+# ---- Bổ sung: vật lý và vũ trụ ----
+gravity,trọng lực
+gravitational waves,sóng hấp dẫn
+speed of light,tốc độ ánh sáng
+light-year,năm ánh sáng
+event horizon,chân trời sự kiện
+singularity,điểm kỳ dị
+neutron star,sao neutron
+supernova,siêu tân tinh
+red giant,sao khổng lồ đỏ
+white dwarf,sao lùn trắng
+asteroid,tiểu hành tinh
+comet,sao chổi
+meteorite,thiên thạch
+Milky Way,Dải Ngân Hà
+orbit,quỹ đạo
+spacecraft,tàu vũ trụ
+space probe,tàu thăm dò vũ trụ
+rover,xe tự hành thám hiểm
+lunar landing,cuộc đổ bộ lên Mặt Trăng
+Mars,Sao Hỏa
+Jupiter,Sao Mộc
+Saturn,Sao Thổ
+Venus,Sao Kim
+James Webb Space Telescope,Kính viễn vọng không gian James Webb
+Hubble,Hubble
+SpaceX,SpaceX
+ESA,ESA
+International Space Station,Trạm Vũ trụ Quốc tế
+atomic nucleus,hạt nhân nguyên tử
+nuclear fusion,phản ứng nhiệt hạch
+nuclear fission,phản ứng phân hạch
+radiation,bức xạ
+radioactive,phóng xạ
+isotope,đồng vị
+half-life,chu kỳ bán rã
+antimatter,phản vật chất
+quark,quark
+photon,photon
+boson,boson
+Higgs boson,boson Higgs
+string theory,lý thuyết dây
+chaos theory,lý thuyết hỗn loạn
+quantum entanglement,rối lượng tử
+qubit,qubit
+superposition,chồng chập lượng tử
+wave-particle duality,lưỡng tính sóng hạt
+laser,laser
+fiber optics,sợi quang
+# ---- Bổ sung: vật liệu và hóa học ----
+graphene,graphene
+nanomaterial,vật liệu nano
+alloy,hợp kim
+polymer,polyme
+catalyst,chất xúc tác
+# ---- Bổ sung: sinh học ----
+enzyme,enzyme
+protein,protein
+amino acid,axit amin
+chromosome,nhiễm sắc thể
+mutation,đột biến
+genetic code,mã di truyền
+gene expression,biểu hiện gene
+DNA sequencing,giải trình tự DNA
+Human Genome Project,Dự án Bộ gen Người
+cloning,nhân bản vô tính
+bioinformatics,tin sinh học
+biotechnology,công nghệ sinh học
+synthetic biology,sinh học tổng hợp
+microbiome,hệ vi sinh vật
+organism,sinh vật
+species,loài
+habitat,môi trường sống
+food chain,chuỗi thức ăn
+fossil,hóa thạch
+dinosaur,khủng long
+paleontology,cổ sinh vật học
+# ---- Bổ sung: trái đất và thời tiết ----
+plate tectonics,kiến tạo mảng
+earthquake,động đất
+volcano,núi lửa
+Richter scale,thang Richter
+tsunami,sóng thần
+atmosphere,khí quyển
+meteorology,khí tượng học
+hurricane,bão
+tornado,lốc xoáy
+El Nino,El Nino
+La Nina,La Nina
+# ---- Bổ sung: dụng cụ khoa học ----
+thermometer,nhiệt kế
+microscope,kính hiển vi
+electron microscope,kính hiển vi điện tử
+spectrometer,máy quang phổ
+particle accelerator,máy gia tốc hạt
+supercomputer,siêu máy tính
+# ---- Bổ sung: nhà khoa học và giải thưởng ----
+Isaac Newton,Isaac Newton
+Albert Einstein,Albert Einstein
+Charles Darwin,Charles Darwin
+Marie Curie,Marie Curie
+Stephen Hawking,Stephen Hawking
+Nobel Prize,giải Nobel
+Fields Medal,Huy chương Fields
+# ---- Bổ sung: kỹ thuật ----
+aerospace engineering,kỹ thuật hàng không vũ trụ
+chemical engineering,kỹ thuật hóa học
+biomedical engineering,kỹ thuật y sinh
+software engineering,kỹ thuật phần mềm
+structural engineering,kỹ thuật kết cấu
+materials science,khoa học vật liệu
+fluid dynamics,động lực học chất lưu
+aerodynamics,khí động học
+torque,mô-men xoắn
+voltage,điện áp
+circuit,mạch điện
+transistor,transistor
+microchip,vi mạch
+integrated circuit,mạch tích hợp
+printed circuit board,bảng mạch in
+3D printing,in 3D
+additive manufacturing,sản xuất bồi đắp
+CAD,CAD
+finite element analysis,phân tích phần tử hữu hạn
+load-bearing,chịu lực
+turbine,tua-bin
+internal combustion engine,động cơ đốt trong
+# ---- Bổ sung 2: vũ trụ học và vật lý ----
+big bang theory,thuyết vụ nổ lớn
+cosmic microwave background,bức xạ nền vi sóng vũ trụ
+expanding universe,vũ trụ đang giãn nở
+multiverse,đa vũ trụ
+wormhole,hố sâu
+time dilation,hiện tượng giãn thời gian
+general relativity,thuyết tương đối rộng
+special relativity,thuyết tương đối hẹp
+uncertainty principle,nguyên lý bất định
+Heisenberg,Heisenberg
+Standard Model,Mô hình Chuẩn
+kinetic energy,động năng
+potential energy,thế năng
+conservation of energy,bảo toàn năng lượng
+laws of motion,các định luật chuyển động
+friction,ma sát
+momentum,động lượng
+acceleration,gia tốc
+velocity,vận tốc
+wavelength,bước sóng
+frequency,tần số
+amplitude,biên độ
+electromagnetic spectrum,phổ điện từ
+infrared,hồng ngoại
+ultraviolet,tử ngoại
+magnetic field,từ trường
+electric field,điện trường
+LED,LED
+solar cell,pin mặt trời
+# ---- Bổ sung 2: thiên văn và du hành vũ trụ ----
+habitable zone,vùng có thể sinh sống
+Goldilocks zone,vùng Goldilocks
+astronaut,phi hành gia
+cosmonaut,nhà du hành vũ trụ
+spacewalk,đi bộ ngoài không gian
+launch pad,bệ phóng
+space shuttle,tàu con thoi
+reusable rocket,tên lửa tái sử dụng
+Falcon 9,Falcon 9
+Starship,Starship
+Artemis,Artemis
+Apollo,Apollo
+Voyager,Voyager
+Perseverance,Perseverance
+Mars rover,xe tự hành trên Sao Hỏa
+lunar surface,bề mặt Mặt Trăng
+solar flare,bùng phát Mặt Trời
+sunspot,vết đen Mặt Trời
+solar eclipse,nhật thực
+lunar eclipse,nguyệt thực
+total eclipse,nhật thực toàn phần
+meteor shower,mưa sao băng
+northern lights,cực quang
+aurora borealis,cực quang
+# ---- Bổ sung 2: trái đất ----
+greenhouse effect,hiệu ứng nhà kính
+ozone depletion,suy giảm tầng ôzôn
+carbon cycle,chu trình carbon
+water cycle,chu trình nước
+nitrogen cycle,chu trình nitơ
+# ---- Bổ sung 2: sinh học ----
+food web,lưới thức ăn
+predator,động vật săn mồi
+prey,con mồi
+herbivore,động vật ăn cỏ
+carnivore,động vật ăn thịt
+omnivore,động vật ăn tạp
+mammal,động vật có vú
+reptile,bò sát
+amphibian,lưỡng cư
+invertebrate,động vật không xương sống
+vertebrate,động vật có xương sống
+fungi,nấm
+algae,tảo
+plankton,sinh vật phù du
+coral,san hô
+pollination,thụ phấn
+pollinator,loài thụ phấn
+germination,nảy mầm
+chlorophyll,diệp lục
+cell membrane,màng tế bào
+mitochondria,ty thể
+cell division,phân chia tế bào
+# ---- Bổ sung 2: hóa học ----
+noble gas,khí hiếm
+hydrogen,hydro
+helium,heli
+oxygen,oxy
+nitrogen,nitơ
+sodium,natri
+potassium,kali
+calcium,canxi
+silicon,silic
+Silicon Valley,Thung lũng Silicon
+pH level,độ pH
+chemical compound,hợp chất hóa học
+chemical element,nguyên tố hóa học
+molecular weight,khối lượng phân tử
+Avogadro's number,số Avogadro
+absolute zero,độ không tuyệt đối
+boiling point,điểm sôi
+melting point,điểm nóng chảy
+freezing point,điểm đóng băng
+lithium,lithium

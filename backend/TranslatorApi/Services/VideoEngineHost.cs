@@ -40,7 +40,7 @@ public sealed class VideoEngineHost : BackgroundService
 
     // ---------------- lệnh gửi xuống engine ----------------
     private Task PushGlossaryAsync() =>
-        SendAsync(new { cmd = "glossary", entries = _glossary.List().Where(e => e.Enabled).Select(e => new { from = e.From, to = e.To }) });
+        SendAsync(new { cmd = "glossary", entries = _glossary.Effective().Select(e => new { from = e.From, to = e.To }) });
 
     public Task SendCommandAsync(object msg) => SendAsync(msg);
 

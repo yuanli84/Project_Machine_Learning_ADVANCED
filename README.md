@@ -40,6 +40,20 @@ Không có trong zip (tải hoặc tạo lại được): `backend/pipeline_*/mo
 | Đọc chữ | PP-OCR det + rec tiếng Anh | B |
 | Dịch | Marian `Helsinki-NLP/opus-mt-en-vi` gốc + token `>>vie<<`, CTranslate2 INT8 | A, B, C (dùng chung một bản convert) |
 
+## Chủ đề và Chuẩn bị phiên (xử lý chủ đề lạ)
+
+Marian gốc hay dịch sai thuật ngữ ngoài miền dữ liệu của nó (đo trên máy: "Large Hadron Collider" → "khẩu súng săn lớn", "fine-tuning" → "làm sạch").
+Thay vì sửa model, app đưa đúng thuật ngữ vào đầu vào của nó, ba tầng, tầng cụ thể thắng tầng chung:
+
+1. **Glossary chung** (tab Thuật ngữ): luôn áp dụng.
+2. **Chủ đề có sẵn**: 17 gói trong `backend/TranslatorApi/Topics/*.csv` (CNTT và AI, y tế, tài chính, kinh doanh, pháp lý, giáo dục, khoa học, môi trường, thể thao, thể thao điện tử, du lịch, ẩm thực, giải trí, chính trị, ô tô, bất động sản, mạng xã hội), nạp vào glossary
+   lần chạy đầu. Chọn chủ đề của buổi họp ở ô cuộn "Chủ đề" (tab Dịch trực tiếp hoặc Thuật ngữ); cùng một từ có thể dịch khác nhau theo chủ đề.
+   Thêm chủ đề mới: thêm một dòng trong `Services/Topics.cs` và một file CSV cùng id. Muốn nạp lại gói sau khi sửa file, tăng `SeedVersion` trong
+   `GlossaryStore.cs`. `python tools/audit_topics.py` (trong `backend/pipeline_a`) đo gói sửa được bao nhiêu lỗi của Marian gốc.
+3. **Chuẩn bị phiên** (cột bên phải tab Dịch trực tiếp), như phiên dịch cabin đọc trước bản phác thảo: dán agenda để app bóc tên riêng, từ viết tắt, cụm từ lặp lại
+   (`Services/TermExtractor.cs`, không dùng model), hoặc gõ nhanh `Mr. Minh = ông Minh` ngay lúc họp. Thuật ngữ của phiên có ưu tiên cao nhất và được đưa cho
+   Whisper làm gợi ý chính tả (`ContextManager.keywords_prompt`) và cho Zipformer làm hotwords.
+
 ## Cài đặt (làm một lần)
 Cần: Python 3.10+, .NET 10 SDK, Node.js 20+.
 
@@ -97,7 +111,9 @@ cd backend\pipeline_c && python -m pytest tests
 | `GET /api/video/health`, `GET /api/capabilities` | trạng thái engine Pipeline C; model Whisper và model dịch đang có |
 | `PUT /api/videos?name=`, `GET /api/videos`, `GET/DELETE /api/videos/{id}` | Pipeline C: tải lên, danh sách, chi tiết, xoá |
 | `GET /api/videos/{id}/file`, `POST /api/videos/{id}/process`, `POST /api/videos/{id}/cancel`, `GET /api/videos/{id}/export?lang=` | Pipeline C: phát, dịch, huỷ, xuất `.srt` |
-| `GET/POST /api/glossary`, `PUT/DELETE /api/glossary/{id}`, `POST /api/glossary/import` | thuật ngữ, dùng chung |
+| `GET/POST /api/glossary`, `PUT/DELETE /api/glossary/{id}`, `POST /api/glossary/import` | thuật ngữ, dùng chung (có trường `topic`, rỗng = chung) |
+| `GET /api/topics`, `PUT /api/topics/active` | danh mục chủ đề và chủ đề đang bật |
+| `GET/PUT/DELETE /api/briefing`, `POST /api/briefing/note`, `POST /api/briefing/extract` | Chuẩn bị phiên: thuật ngữ riêng của buổi họp, ô nhập nhanh, bóc thuật ngữ từ văn bản |
 | SignalR `/hub` | A: `state`, `event`, `settings`. B: `imageState`, `screen`, `screenStats`. C: `videoState`, `video`, `cue`, `videoDeleted` |
 
 ## Giới hạn đã biết

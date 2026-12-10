@@ -1,0 +1,385 @@
+# Gói chủ đề: Thể thao (bóng đá, bóng rổ, quần vợt, điền kinh, bơi, võ, đua xe, giải đấu). Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+# ---- Chung ----
+athlete,vận động viên
+coach,huấn luyện viên
+head coach,huấn luyện viên trưởng
+captain,đội trưởng
+referee,trọng tài
+stadium,sân vận động
+spectators,khán giả
+tournament,giải đấu
+championship,chức vô địch
+season,mùa giải
+group stage,vòng bảng
+knockout stage,vòng đấu loại trực tiếp
+playoffs,vòng loại trực tiếp
+quarterfinal,tứ kết
+semifinal,bán kết
+gold medal,huy chương vàng
+silver medal,huy chương bạc
+bronze medal,huy chương đồng
+podium,bục nhận huy chương
+personal best,thành tích cá nhân tốt nhất
+world record,kỷ lục thế giới
+warm-up,khởi động
+training camp,trại huấn luyện
+injury,chấn thương
+hamstring,gân kheo
+doping,doping
+sponsor,nhà tài trợ
+transfer window,kỳ chuyển nhượng
+transfer fee,phí chuyển nhượng
+relegation,xuống hạng
+promotion,lên hạng
+Olympics,Thế vận hội Olympic
+Olympic Games,Thế vận hội Olympic
+Paralympics,Paralympic
+Asian Games,Đại hội Thể thao châu Á
+SEA Games,SEA Games
+# ---- Bóng đá ----
+goalkeeper,thủ môn
+striker,tiền đạo
+midfielder,tiền vệ
+defender,hậu vệ
+penalty kick,quả đá phạt đền
+penalty shootout,loạt sút luân lưu
+free kick,quả đá phạt
+corner kick,quả phạt góc
+throw-in,ném biên
+offside,việt vị
+yellow card,thẻ vàng
+red card,thẻ đỏ
+hat-trick,cú hat-trick
+own goal,bàn phản lưới nhà
+clean sheet,trận không thủng lưới
+extra time,hiệp phụ
+stoppage time,thời gian bù giờ
+halftime,giờ nghỉ giữa hiệp
+goal difference,hiệu số bàn thắng
+VAR,VAR
+World Cup,World Cup
+Premier League,Premier League
+Champions League,Champions League
+La Liga,La Liga
+Serie A,Serie A
+Bundesliga,Bundesliga
+FIFA,FIFA
+UEFA,UEFA
+Ballon d'Or,Quả bóng vàng
+# ---- Bóng rổ, bóng chuyền, cầu lông ----
+slam dunk,cú úp rổ
+three-pointer,cú ném ba điểm
+free throw,ném phạt
+rebound,bóng bật bảng
+assist,kiến tạo
+point guard,hậu vệ dẫn bóng
+shooting guard,hậu vệ ghi điểm
+power forward,tiền đạo cánh
+fast break,phản công nhanh
+buzzer beater,cú ném quyết định ở giây cuối
+triple-double,triple-double
+NBA,NBA
+volleyball,bóng chuyền
+spike,cú đập bóng
+badminton,cầu lông
+shuttlecock,quả cầu lông
+table tennis,bóng bàn
+# ---- Quần vợt, golf ----
+tennis,quần vợt
+backhand,đánh trái tay
+forehand,đánh thuận tay
+break point,điểm break
+tiebreak,loạt tie-break
+unforced error,lỗi không bị ép
+grand slam,Grand Slam
+Wimbledon,Wimbledon
+Roland Garros,Roland Garros
+birdie,birdie
+bogey,bogey
+hole in one,cú hole-in-one
+# ---- Điền kinh, bơi, thể dục ----
+marathon,marathon
+sprint,chạy nước rút
+relay,chạy tiếp sức
+hurdles,chạy vượt rào
+high jump,nhảy cao
+long jump,nhảy xa
+pole vault,nhảy sào
+javelin,ném lao
+shot put,đẩy tạ
+discus,ném đĩa
+freestyle,bơi tự do
+breaststroke,bơi ếch
+backstroke,bơi ngửa
+butterfly,bơi bướm
+gymnastics,thể dục dụng cụ
+weightlifting,cử tạ
+# ---- Võ thuật, đua xe ----
+martial arts,võ thuật
+boxing,quyền anh
+knockout,hạ knock-out
+heavyweight,hạng nặng
+lightweight,hạng nhẹ
+mixed martial arts,võ tổng hợp
+MMA,MMA
+UFC,UFC
+Formula One,Formula 1
+Grand Prix,Grand Prix
+pole position,vị trí xuất phát đầu tiên
+pit stop,pit stop
+Tour de France,Tour de France
+# ---- Bổ sung: các môn thể thao ----
+football,bóng đá
+soccer,bóng đá
+American football,bóng bầu dục Mỹ
+rugby,bóng bầu dục
+cricket,môn cricket
+baseball,bóng chày
+softball,bóng mềm
+hockey,khúc côn cầu
+ice hockey,khúc côn cầu trên băng
+field hockey,khúc côn cầu trên cỏ
+handball,bóng ném
+water polo,bóng nước
+futsal,futsal
+beach volleyball,bóng chuyền bãi biển
+basketball,bóng rổ
+swimming,bơi lội
+diving,nhảy cầu
+rowing,chèo thuyền
+sailing,đua thuyền buồm
+surfing,lướt sóng
+skateboarding,trượt ván
+snowboarding,trượt ván tuyết
+skiing,trượt tuyết
+figure skating,trượt băng nghệ thuật
+speed skating,trượt băng tốc độ
+ice skating,trượt băng
+rock climbing,leo núi thể thao
+sport climbing,leo núi thể thao
+archery,bắn cung
+fencing,đấu kiếm
+judo,judo
+karate,karate
+taekwondo,taekwondo
+wrestling,đấu vật
+sumo,sumo
+kickboxing,kickboxing
+Muay Thai,Muay Thái
+Vovinam,Vovinam
+equestrian,môn cưỡi ngựa
+# ---- Bổ sung: điền kinh ----
+triathlon,ba môn phối hợp
+decathlon,mười môn phối hợp
+heptathlon,bảy môn phối hợp
+cross-country,chạy việt dã
+half marathon,half marathon
+ultramarathon,siêu marathon
+race walking,đi bộ thể thao
+triple jump,nhảy ba bước
+hammer throw,ném búa
+steeplechase,chạy vượt chướng ngại vật
+finish line,vạch đích
+starting line,vạch xuất phát
+starting block,bệ xuất phát
+lap time,thời gian mỗi vòng
+stopwatch,đồng hồ bấm giờ
+# ---- Bổ sung: thể thức giải đấu ----
+qualifying round,vòng loại
+top seed,hạt giống số một
+wild card,suất đặc cách
+walkover,thắng do đối thủ bỏ cuộc
+goalless draw,hòa không bàn thắng
+draw ceremony,lễ bốc thăm
+fixture,lịch thi đấu
+standings,bảng xếp hạng
+league table,bảng xếp hạng giải đấu
+league champions,nhà vô địch giải
+cup final,chung kết cúp
+title race,cuộc đua vô địch
+winning streak,chuỗi trận thắng
+losing streak,chuỗi trận thua
+unbeaten,bất bại
+underdog,đội yếu thế
+comeback,màn ngược dòng
+derby,trận derby
+away game,trận đấu trên sân khách
+home game,trận đấu trên sân nhà
+away goals rule,luật bàn thắng sân khách
+aggregate score,tổng tỷ số hai lượt
+# ---- Bổ sung: giải thưởng và danh hiệu ----
+top scorer,vua phá lưới
+golden boot,Chiếc giày vàng
+Golden Ball,Quả bóng vàng
+Golden Glove,Găng tay vàng
+most valuable player,cầu thủ xuất sắc nhất
+MVP,cầu thủ xuất sắc nhất
+rookie,tân binh
+veteran,cựu binh
+# ---- Bổ sung: bóng đá chi tiết ----
+substitute,cầu thủ dự bị
+substitution,sự thay người
+starting lineup,đội hình xuất phát
+tactical formation,sơ đồ chiến thuật
+ball possession,tỷ lệ kiểm soát bóng
+counterattack,phản công
+high press,pressing tầm cao
+set piece,tình huống cố định
+volley,cú volley
+dribble,rê bóng
+through ball,đường chuyền xuyên tuyến
+long ball,bóng dài
+shot on target,cú sút trúng đích
+penalty area,vòng cấm
+penalty spot,chấm phạt đền
+goal line,đường biên ngang
+touchline,đường biên dọc
+center circle,vòng tròn giữa sân
+kickoff,quả giao bóng
+final whistle,tiếng còi mãn cuộc
+# ---- Bổ sung: giải đấu và đội bóng ----
+FA Cup,FA Cup
+Europa League,Europa League
+Copa America,Copa America
+AFC Asian Cup,Cúp bóng đá châu Á
+V-League,V-League
+AFF Cup,AFF Cup
+Real Madrid,Real Madrid
+Barcelona,Barcelona
+Manchester United,Manchester United
+Manchester City,Manchester City
+Liverpool,Liverpool
+Arsenal,Arsenal
+Chelsea,Chelsea
+Bayern Munich,Bayern Munich
+Juventus,Juventus
+Paris Saint-Germain,Paris Saint-Germain
+# ---- Bổ sung: vận động viên nổi tiếng ----
+Lionel Messi,Lionel Messi
+Messi,Messi
+Cristiano Ronaldo,Cristiano Ronaldo
+Ronaldo,Ronaldo
+Neymar,Neymar
+LeBron James,LeBron James
+Michael Jordan,Michael Jordan
+Stephen Curry,Stephen Curry
+Serena Williams,Serena Williams
+Roger Federer,Roger Federer
+Rafael Nadal,Rafael Nadal
+Novak Djokovic,Novak Djokovic
+Usain Bolt,Usain Bolt
+Michael Phelps,Michael Phelps
+Tiger Woods,Tiger Woods
+Muhammad Ali,Muhammad Ali
+Lewis Hamilton,Lewis Hamilton
+Max Verstappen,Max Verstappen
+# ---- Bổ sung: bóng rổ, bóng bầu dục, quần vợt, golf ----
+Los Angeles Lakers,Los Angeles Lakers
+Lakers,Lakers
+Golden State Warriors,Golden State Warriors
+Chicago Bulls,Chicago Bulls
+Super Bowl,Super Bowl
+NFL,NFL
+MLB,MLB
+NHL,NHL
+IOC,Ủy ban Olympic Quốc tế
+FIBA,FIBA
+ATP,ATP
+WTA,WTA
+Davis Cup,Davis Cup
+US Open,US Open
+Australian Open,Australian Open
+French Open,French Open
+Ryder Cup,Ryder Cup
+# ---- Bổ sung: đua xe ----
+NASCAR,NASCAR
+MotoGP,MotoGP
+Ferrari,Ferrari
+Red Bull Racing,Red Bull Racing
+chequered flag,cờ ca-rô về đích
+safety car,xe an toàn
+lap record,kỷ lục vòng đua
+# ---- Bổ sung: thể lực, chấn thương, đạo đức thể thao ----
+fitness,thể lực
+stamina,sức bền
+endurance,sức bền
+strength training,rèn luyện sức mạnh
+cardio,cardio
+cool-down,thả lỏng
+physiotherapist,nhà vật lý trị liệu
+sports medicine,y học thể thao
+sports psychology,tâm lý học thể thao
+anterior cruciate ligament,dây chằng chéo trước
+ACL,dây chằng chéo trước
+torn ligament,đứt dây chằng
+sprain,bong gân
+fracture,gãy xương
+concussion,chấn động não
+rehab,hồi phục chức năng
+fair play,fair play
+sportsmanship,tinh thần thể thao
+match fixing,dàn xếp tỷ số
+betting,cá cược
+anti-doping,chống doping
+WADA,WADA
+# ---- Bổ sung 2: Thế vận hội và giải lớn ----
+Olympic champion,nhà vô địch Olympic
+Olympic gold medalist,người giành huy chương vàng Olympic
+Olympic Village,Làng Olympic
+opening ceremony,lễ khai mạc
+closing ceremony,lễ bế mạc
+torch relay,rước đuốc
+Olympic torch,ngọn đuốc Olympic
+host city,thành phố đăng cai
+host nation,nước chủ nhà
+Winter Olympics,Thế vận hội mùa đông
+Summer Olympics,Thế vận hội mùa hè
+Youth Olympic Games,Thế vận hội Trẻ
+Commonwealth Games,Đại hội Thể thao Khối thịnh vượng chung
+World Athletics Championships,Giải vô địch điền kinh thế giới
+Diamond League,Diamond League
+Grand Slam tournament,giải Grand Slam
+NBA Finals,Chung kết NBA
+playoff series,loạt trận playoff
+# ---- Bổ sung 2: chuyển nhượng và hợp đồng ----
+salary cap,trần lương
+free agent,cầu thủ tự do
+trade deadline,hạn chót chuyển nhượng
+contract extension,gia hạn hợp đồng
+release clause,điều khoản giải phóng hợp đồng
+loan deal,hợp đồng cho mượn
+on loan,cho mượn
+youth academy,học viện bóng đá trẻ
+scout,tuyển trạch viên
+sports agent,người đại diện cầu thủ
+sporting director,giám đốc thể thao
+club president,chủ tịch câu lạc bộ
+club owner,chủ sở hữu câu lạc bộ
+youth team,đội trẻ
+reserve team,đội dự bị
+national team,đội tuyển quốc gia
+# ---- Bổ sung 2: cổ động viên và trọng tài ----
+fan base,lượng người hâm mộ
+supporters,cổ động viên
+ultras,ultras
+hooligan,cổ động viên quá khích
+stadium atmosphere,không khí sân vận động
+empty stadium,sân vận động không khán giả
+VAR check,kiểm tra VAR
+goal-line technology,công nghệ goal-line
+offside trap,bẫy việt vị
+advantage rule,luật lợi thế
+# ---- Bổ sung 2: danh hiệu cá nhân ----
+overtime,hiệp phụ
+player of the match,cầu thủ xuất sắc nhất trận
+man of the match,cầu thủ xuất sắc nhất trận
+Player of the Year,Cầu thủ xuất sắc nhất năm
+hall of fame,Đại sảnh Danh vọng
+# ---- Bổ sung 2: thể thao Việt Nam ----
+Vietnam national team,đội tuyển Việt Nam
+Vietnam U23,U23 Việt Nam
+SEA Games gold,huy chương vàng SEA Games
+Park Hang-seo,Park Hang-seo
+Quang Hai,Quang Hải
+Nguyen Quang Hai,Nguyễn Quang Hải

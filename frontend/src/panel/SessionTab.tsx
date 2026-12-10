@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, ApiError } from "../api";
 import type { EngineView } from "../shared/useEngine";
 import { CaptionColumn } from "../shared/CaptionColumn";
+import { BriefingPane } from "./BriefingPane";
 import type { OverlayState } from "../types";
 
 const STAGES: { key: string; label: string }[] = [
@@ -61,6 +62,8 @@ export function SessionTab({ engine }: { engine: EngineView }) {
         <p className="muted">Dịch tiếng Anh đang phát trên máy sang tiếng Việt, hiện thành phụ đề nổi.</p>
       </div>
 
+      <div className="session-grid">
+      <div className="session-main">
       <div className="stage">
         <CaptionColumn finals={finals} caption={caption} liveSrc={liveSrc} fontSize={Math.min(settings.fontSize, 26)}
           opacity={settings.opacity} showSource
@@ -159,6 +162,9 @@ export function SessionTab({ engine }: { engine: EngineView }) {
           )}
           <p className="hint">Tính từ lúc engine nhận âm thanh. "Chậm" là mức 95% số lần nhanh hơn.</p>
         </section>
+      </div>
+      </div>
+      <BriefingPane />
       </div>
     </div>
   );

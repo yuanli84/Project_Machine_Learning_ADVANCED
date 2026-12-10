@@ -12,6 +12,7 @@ builder.Services.Configure<EngineOptions>(builder.Configuration.GetSection("Engi
 builder.Services.Configure<VideoEngineOptions>(builder.Configuration.GetSection("VideoEngine"));
 builder.Services.Configure<ImageEngineOptions>(builder.Configuration.GetSection("ImageEngine"));
 builder.Services.AddSingleton<Db>();
+builder.Services.AddSingleton<BriefingStore>();
 builder.Services.AddSingleton<GlossaryStore>();
 builder.Services.AddSingleton<SettingsStore>();
 builder.Services.AddSingleton<HistoryStore>();
@@ -133,6 +134,25 @@ app.MapPost("/api/glossary/import", (List<GlossaryInput> items, GlossaryStore g)
     var (added, skipped) = g.Import(items);
     return Results.Ok(new { added, skipped });
 });
+
+// ---- Chủ đề: gói thuật ngữ có sẵn, bật theo buổi họp. Glossary chung luôn áp dụng ----
+app.MapGet("/api/topics", (GlossaryStore g) => g.TopicList());
+app.MapPut("/api/topics/active", (TopicSelection s, GlossaryStore g) =>
+{
+    g.SetActiveTopics(s.Ids ?? []);
+    return Results.Ok(g.TopicList());
+});
+
+// ---- Chuẩn bị phiên (briefing): thuật ngữ riêng của buổi họp, ưu tiên cao nhất ----
+app.MapGet("/api/briefing", (BriefingStore b) => b.Get());
+app.MapPut("/api/briefing", (Briefing x, BriefingStore b) => Results.Ok(b.Set(x)));
+app.MapDelete("/api/briefing", (BriefingStore b) => Results.Ok(b.Clear()));
+// Dòng gõ trong ô chat: "A = B" thêm thuật ngữ, còn lại là ghi chú.
+app.MapPost("/api/briefing/note", (TextRequest r, BriefingStore b) =>
+    string.IsNullOrWhiteSpace(r.Text) ? Results.BadRequest(new { error = "Chưa nhập gì" }) : Results.Ok(b.AddNote(r.Text)));
+// Bóc ứng viên thuật ngữ từ văn bản (agenda, slide). Chưa lưu gì: người dùng xem, sửa rồi mới thêm.
+app.MapPost("/api/briefing/extract", (TextRequest r, GlossaryStore g) =>
+    string.IsNullOrWhiteSpace(r.Text) ? Results.BadRequest(new { error = "Chưa có văn bản" }) : Results.Ok(TermExtractor.Extract(r.Text, g.Lookup())));
 
 // ---- Pipeline C: dịch video tải lên ----
 string[] allowedExt = [".mp4", ".m4v", ".mkv", ".webm", ".mov", ".avi", ".mp3", ".wav", ".m4a", ".flac", ".ogg"];

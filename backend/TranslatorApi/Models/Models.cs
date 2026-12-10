@@ -32,8 +32,21 @@ public sealed class ImageEngineOptions
 /// <summary>Trạng thái engine: starting | idle | running | error | stopped (engine video: starting | idle | error).</summary>
 public sealed record EngineState(string State, string Message, bool Ready);
 
-public sealed record GlossaryEntry(long Id, string From, string To, bool Enabled);
-public sealed record GlossaryInput(string From, string To, bool Enabled = true);
+/// <summary>Topic = "" là glossary chung (luôn áp dụng); khác rỗng là id một chủ đề (xem Services/Topics.cs).</summary>
+public sealed record GlossaryEntry(long Id, string From, string To, bool Enabled, string Topic = "");
+public sealed record GlossaryInput(string From, string To, bool Enabled = true, string? Topic = null);
+
+// ---- Chủ đề và "Chuẩn bị phiên" (briefing) ----
+public sealed record TopicInfo(string Id, string Name, string Description, int Terms, bool Active);
+public sealed record TopicSelection(string[] Ids);
+/// <summary>Thuật ngữ riêng của buổi họp, ưu tiên cao hơn glossary chủ đề và glossary chung.</summary>
+public sealed record BriefingTerm(string From, string To);
+/// <summary>Notes chỉ để người dùng xem lại, không ảnh hưởng bản dịch.</summary>
+public sealed record Briefing(List<BriefingTerm> Terms, string Notes);
+public sealed record TextRequest(string Text);
+/// <summary>Kind: acronym | name | phrase. Suggestion: bản dịch gợi ý (tên riêng và từ viết tắt gợi ý giữ nguyên). Known: đã có trong glossary đang áp dụng.</summary>
+public sealed record TermCandidate(string Term, int Count, string Kind, string? Suggestion, bool Known);
+public sealed record NoteResult(Briefing Briefing, List<BriefingTerm> Added, bool NoteSaved);
 
 public sealed record AppSettings
 {

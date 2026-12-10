@@ -1,0 +1,285 @@
+# Gói chủ đề: Y tế và sức khỏe. Mỗi dòng "từ tiếng Anh,bản dịch"; hai vế giống nhau = giữ nguyên.
+# Đây là bộ khởi đầu, hãy sửa hoặc thêm trong tab Thuật ngữ theo nhu cầu.
+blood pressure,huyết áp
+heart rate,nhịp tim
+heart attack,nhồi máu cơ tim
+stroke,đột quỵ
+cardiovascular disease,bệnh tim mạch
+diabetes,đái tháo đường
+cholesterol,cholesterol
+chronic disease,bệnh mạn tính
+symptom,triệu chứng
+diagnosis,chẩn đoán
+prognosis,tiên lượng
+treatment,điều trị
+clinical trial,thử nghiệm lâm sàng
+side effect,tác dụng phụ
+dosage,liều lượng
+prescription,đơn thuốc
+antibiotic,kháng sinh
+antibiotics,kháng sinh
+vaccine,vắc-xin
+vaccination,tiêm chủng
+immune system,hệ miễn dịch
+infection,nhiễm trùng
+virus,vi-rút
+bacteria,vi khuẩn
+pandemic,đại dịch
+epidemic,dịch bệnh
+outbreak,đợt bùng phát
+intensive care unit,khoa hồi sức tích cực
+emergency room,phòng cấp cứu
+surgery,phẫu thuật
+anesthesia,gây mê
+chemotherapy,hóa trị
+radiotherapy,xạ trị
+cancer,ung thư
+tumor,khối u
+biopsy,sinh thiết
+CT scan,chụp CT
+MRI,MRI
+X-ray,X-quang
+ultrasound,siêu âm
+blood test,xét nghiệm máu
+primary care,chăm sóc ban đầu
+general practitioner,bác sĩ đa khoa
+nurse,y tá
+pharmacist,dược sĩ
+patient,bệnh nhân
+inpatient,bệnh nhân nội trú
+outpatient,bệnh nhân ngoại trú
+mental health,sức khỏe tâm thần
+depression,trầm cảm
+anxiety disorder,rối loạn lo âu
+insomnia,chứng mất ngủ
+allergy,dị ứng
+asthma,hen suyễn
+inflammation,viêm
+public health,y tế công cộng
+health insurance,bảo hiểm y tế
+life expectancy,tuổi thọ trung bình
+telemedicine,khám chữa bệnh từ xa
+medical record,hồ sơ bệnh án
+informed consent,sự đồng ý sau khi được thông tin đầy đủ
+WHO,Tổ chức Y tế Thế giới
+FDA,FDA
+ICU,ICU
+# ---- Bổ sung: tim mạch, nội tiết, hô hấp ----
+hypertension,tăng huyết áp
+hypotension,hạ huyết áp
+arrhythmia,rối loạn nhịp tim
+heart failure,suy tim
+coronary artery disease,bệnh động mạch vành
+bypass surgery,phẫu thuật bắc cầu
+pacemaker,máy tạo nhịp tim
+anemia,thiếu máu
+type 2 diabetes,đái tháo đường típ 2
+insulin,insulin
+blood sugar,đường huyết
+thyroid,tuyến giáp
+hormone,hormone
+pneumonia,viêm phổi
+bronchitis,viêm phế quản
+tuberculosis,bệnh lao
+COPD,bệnh phổi tắc nghẽn mạn tính
+sleep apnea,ngưng thở khi ngủ
+hepatitis,viêm gan
+cirrhosis,xơ gan
+# ---- Bổ sung: ung thư ----
+leukemia,bệnh bạch cầu
+lymphoma,u lympho
+melanoma,u hắc tố
+breast cancer,ung thư vú
+lung cancer,ung thư phổi
+colorectal cancer,ung thư đại trực tràng
+prostate cancer,ung thư tuyến tiền liệt
+metastasis,di căn
+remission,thuyên giảm
+palliative care,chăm sóc giảm nhẹ
+immunotherapy,liệu pháp miễn dịch
+targeted therapy,liệu pháp nhắm trúng đích
+radiation therapy,xạ trị
+dialysis,chạy thận
+kidney transplant,ghép thận
+organ donor,người hiến tạng
+# ---- Bổ sung: thần kinh và tâm thần ----
+migraine,đau nửa đầu
+epilepsy,động kinh
+seizure,cơn co giật
+dementia,sa sút trí tuệ
+Alzheimer's disease,bệnh Alzheimer
+Parkinson's disease,bệnh Parkinson
+multiple sclerosis,xơ cứng rải rác
+autism,tự kỷ
+ADHD,ADHD
+schizophrenia,tâm thần phân liệt
+bipolar disorder,rối loạn lưỡng cực
+post-traumatic stress disorder,rối loạn căng thẳng sau sang chấn
+PTSD,PTSD
+eating disorder,rối loạn ăn uống
+# ---- Bổ sung: dinh dưỡng, sản nhi ----
+obesity,béo phì
+body mass index,chỉ số khối cơ thể
+BMI,BMI
+malnutrition,suy dinh dưỡng
+vitamin deficiency,thiếu vitamin
+dietary supplement,thực phẩm bổ sung
+menopause,mãn kinh
+pregnancy,thai kỳ
+prenatal care,chăm sóc trước sinh
+cesarean section,mổ lấy thai
+newborn,trẻ sơ sinh
+# ---- Bổ sung: chuyên khoa và nhân sự y tế ----
+pediatrician,bác sĩ nhi khoa
+obstetrician,bác sĩ sản khoa
+cardiologist,bác sĩ tim mạch
+neurologist,bác sĩ thần kinh
+oncologist,bác sĩ ung bướu
+dermatologist,bác sĩ da liễu
+psychiatrist,bác sĩ tâm thần
+psychologist,nhà tâm lý học
+radiologist,bác sĩ chẩn đoán hình ảnh
+anesthesiologist,bác sĩ gây mê
+surgeon,bác sĩ phẫu thuật
+physical therapy,vật lý trị liệu
+rehabilitation,phục hồi chức năng
+occupational therapy,hoạt động trị liệu
+# ---- Bổ sung: thuốc và thử nghiệm ----
+acupuncture,châm cứu
+traditional medicine,y học cổ truyền
+herbal medicine,thuốc thảo dược
+over-the-counter drug,thuốc không kê đơn
+painkiller,thuốc giảm đau
+anti-inflammatory,thuốc kháng viêm
+antidepressant,thuốc chống trầm cảm
+steroid,steroid
+generic drug,thuốc generic
+drug resistance,kháng thuốc
+antibiotic resistance,kháng kháng sinh
+adverse reaction,phản ứng bất lợi
+overdose,quá liều
+placebo,giả dược
+double-blind,mù đôi
+randomized controlled trial,thử nghiệm đối chứng ngẫu nhiên
+# ---- Bổ sung: dịch tễ và cấp cứu ----
+epidemiology,dịch tễ học
+incidence,tỷ lệ mắc mới
+mortality rate,tỷ lệ tử vong
+herd immunity,miễn dịch cộng đồng
+contact tracing,truy vết tiếp xúc
+quarantine,cách ly
+booster shot,mũi tiêm nhắc lại
+symptomatic,có triệu chứng
+asymptomatic,không triệu chứng
+sterilization,tiệt trùng
+hygiene,vệ sinh
+hand hygiene,vệ sinh tay
+personal protective equipment,thiết bị bảo hộ cá nhân
+PPE,PPE
+ventilator,máy thở
+oxygen mask,mặt nạ oxy
+defibrillator,máy khử rung tim
+CPR,hồi sức tim phổi
+first aid,sơ cứu
+ambulance,xe cứu thương
+triage,phân loại bệnh nhân
+hospital admission,nhập viện
+# ---- Bổ sung: công nghệ y tế và tổ chức ----
+genetic testing,xét nghiệm di truyền
+gene therapy,liệu pháp gene
+stem cell therapy,liệu pháp tế bào gốc
+wearable device,thiết bị đeo
+electronic health record,hồ sơ sức khỏe điện tử
+CDC,CDC
+NIH,NIH
+Ministry of Health,Bộ Y tế
+Medicare,Medicare
+Medicaid,Medicaid
+# ---- Bổ sung 2: bệnh truyền nhiễm ----
+chickenpox,thủy đậu
+measles,sởi
+rabies,bệnh dại
+malaria,sốt rét
+dengue fever,sốt xuất huyết
+cholera,bệnh tả
+HIV,HIV
+AIDS,AIDS
+COVID-19,COVID-19
+long COVID,COVID kéo dài
+influenza,bệnh cúm
+common cold,cảm lạnh thông thường
+sepsis,nhiễm trùng huyết
+# ---- Bổ sung 2: triệu chứng ----
+sore throat,đau họng
+runny nose,sổ mũi
+high fever,sốt cao
+nausea,buồn nôn
+vomiting,nôn mửa
+diarrhea,tiêu chảy
+constipation,táo bón
+heartburn,ợ nóng
+back pain,đau lưng
+tinnitus,ù tai
+# ---- Bổ sung 2: tiêu hóa, cơ xương khớp, mắt, da ----
+ulcer,loét
+gallstones,sỏi mật
+kidney stones,sỏi thận
+appendicitis,viêm ruột thừa
+hernia,thoát vị
+osteoporosis,loãng xương
+arthritis,viêm khớp
+rheumatoid arthritis,viêm khớp dạng thấp
+gout,bệnh gút
+slipped disc,thoát vị đĩa đệm
+scoliosis,cong vẹo cột sống
+cataract,đục thủy tinh thể
+glaucoma,bệnh tăng nhãn áp
+nearsightedness,cận thị
+farsightedness,viễn thị
+hearing loss,mất thính lực
+tonsillitis,viêm amidan
+eczema,eczema
+psoriasis,vảy nến
+acne,mụn trứng cá
+sunburn,cháy nắng
+skin cancer,ung thư da
+# ---- Bổ sung 2: máu và miễn dịch ----
+blood clot,cục máu đông
+deep vein thrombosis,huyết khối tĩnh mạch sâu
+anaphylaxis,sốc phản vệ
+blood transfusion,truyền máu
+blood type,nhóm máu
+white blood cell,bạch cầu
+red blood cell,hồng cầu
+platelet,tiểu cầu
+bone marrow,tủy xương
+lymph node,hạch bạch huyết
+immune response,phản ứng miễn dịch
+autoimmune disease,bệnh tự miễn
+lupus,lupus
+allergic reaction,phản ứng dị ứng
+# ---- Bổ sung 2: chẩn đoán và dụng cụ ----
+endoscopy,nội soi
+colonoscopy,nội soi đại tràng
+mammogram,chụp nhũ ảnh
+electrocardiogram,điện tâm đồ
+ECG,điện tâm đồ
+EEG,điện não đồ
+PET scan,chụp PET
+stethoscope,ống nghe
+syringe,ống tiêm
+IV drip,truyền dịch
+stitches,mũi khâu
+crutches,nạng
+wheelchair,xe lăn
+hearing aid,máy trợ thính
+# ---- Bổ sung 2: phẫu thuật và chăm sóc ----
+nursing home,viện dưỡng lão
+hospice,cơ sở chăm sóc cuối đời
+general anesthesia,gây mê toàn thân
+local anesthesia,gây tê tại chỗ
+minimally invasive surgery,phẫu thuật xâm lấn tối thiểu
+laparoscopic surgery,phẫu thuật nội soi
+robotic surgery,phẫu thuật bằng robot
+organ transplant,ghép tạng
+heart transplant,ghép tim
