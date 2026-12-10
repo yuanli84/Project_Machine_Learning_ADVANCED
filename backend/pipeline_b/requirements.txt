@@ -1,0 +1,13 @@
+# Pipeline B: dịch chữ trong hình ảnh (màn hình, phụ đề cứng, camera)
+rapidocr-onnxruntime>=1.4.4   # PP-OCRv4 det + rec của PaddleOCR chạy bằng onnxruntime (kèm opencv, model det)
+mss>=9.0                      # chụp màn hình
+Pillow>=10
+numpy
+av<17                         # đọc khung hình video (main.py --video, make_hardsub.py)
+ctranslate2>=4.0              # lõi dịch Marian/NLLB, dùng chung với Pipeline A và C
+transformers
+sentencepiece
+# đo đạc
+sacrebleu
+jiwer
+pytest

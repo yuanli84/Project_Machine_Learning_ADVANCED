@@ -1,0 +1,15 @@
+# model nặng, tải bằng tools/ (không đưa vào git)
+backend/pipeline_*/models/
+# build / cache
+node_modules/
+dist/
+release/
+bin/
+obj/
+__pycache__/
+*.pyc
+.pytest_cache/
+# dữ liệu chạy máy
+backend/TranslatorApi/data/
+*.db
+.venv/
