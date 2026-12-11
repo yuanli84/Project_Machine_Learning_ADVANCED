@@ -69,3 +69,26 @@ def test_topic_packs_are_well_formed():
         x = Glossary()
         x.set_entries(entries)          # dựng hết mẫu regex, không được ném lỗi
         assert x.translate("central bank", lambda s: s)
+
+
+def test_prefix_is_mapped_to_placeholders_when_sentence_has_terms():
+    """Bước 4: câu có thuật ngữ vẫn ép được phần đã khoá, sau khi đổi thuật ngữ trong đó về đúng chỗ giữ."""
+    x = Glossary()
+    x.set_entries([{"from": "PyTorch", "to": "PyTorch"}, {"from": "machine learning", "to": "học máy"}])
+    seen = []
+
+    def mt(src, prefix):
+        seen.append((src, prefix))
+        return (prefix + " " if prefix else "") + "Twitter rất tốt"
+
+    en = "we use PyTorch for ml"
+    out_old = x.translate_prefixed("we use PyTorch", mt, "Chúng tôi dùng PyTorch", map_prefix=False)
+    assert seen[-1][1] == ""                                      # cách cũ: câu có thuật ngữ thì không ép prefix
+    out_new = x.translate_prefixed("we use PyTorch", mt, "Chúng tôi dùng PyTorch", map_prefix=True)
+    src, prefix = seen[-1]
+    assert prefix.endswith(src.split()[-1]) and "PyTorch" not in prefix       # PyTorch → chỗ giữ, cùng chỗ giữ với câu nguồn
+    assert out_new.startswith("Chúng tôi dùng PyTorch")           # và được đổi lại thành PyTorch ở kết quả
+    # không có thuật ngữ: prefix được ép nguyên văn ở cả hai chế độ
+    x.translate_prefixed("the sky is blue", mt, "Bầu trời", map_prefix=False)
+    assert seen[-1] == ("the sky is blue", "Bầu trời")
+    assert en

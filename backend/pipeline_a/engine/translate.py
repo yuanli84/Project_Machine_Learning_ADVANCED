@@ -11,6 +11,7 @@ Hai chi tiết quan trọng khi dùng Marian gốc:
     Bản tạm (prefix chưa hết câu) thì KHÔNG thêm dấu chấm, để model không "đóng" câu quá sớm.
 """
 from __future__ import annotations
+import math
 import threading
 from collections import OrderedDict
 
@@ -50,10 +51,19 @@ class Translator:
                   prefix: str = "", max_words: int = 0) -> str:
         """prefix: chữ Việt BẮT BUỘC ở đầu bản dịch (đã khoá trên màn hình) — model chỉ phải sinh tiếp phần sau.
         max_words: chỉ cần chừng này âm tiết (wait-k cắt bớt phần sau) → dừng giải mã sớm."""
+        return self._run(text, beam, complete, prefix, max_words, False)[0]
+
+    def translate_conf(self, text: str, beam: int = 1, complete: bool = False,
+                       prefix: str = "", max_words: int = 0) -> tuple[str, list[float] | None]:
+        """Như translate, kèm độ tin cậy từng chữ Việt (xác suất model gán cho mảnh kém chắc nhất của chữ đó, 0..1).
+        Trả None cho độ tin cậy nếu không ghép được mảnh với chữ. Tốn thêm một lượt chấm điểm (score_batch)."""
+        return self._run(text, beam, complete, prefix, max_words, True)
+
+    def _run(self, text: str, beam: int, complete: bool, prefix: str, max_words: int, conf: bool):
         s = prepare(text, complete)
         if not s:
-            return ""
-        key = (s, beam, prefix, max_words)
+            return "", ([] if conf else None)
+        key = (s, beam, prefix, max_words, conf)
         with self._lock:
             if key in self._cache:
                 self._cache.move_to_end(key)
@@ -74,15 +84,34 @@ class Translator:
             hyp = self.ct2.translate_batch([tokens], beam_size=beam, max_decoding_length=max_len,
                                            repetition_penalty=1.1, **kw)[0].hypotheses[0]
             out = self.tok.decode(self.tok.convert_tokens_to_ids(hyp), skip_special_tokens=True).strip()
-            if max_words and len(hyp) >= max_len:      # bị cắt giữa chừng: bỏ âm tiết cuối có thể còn dở
+            truncated = bool(max_words) and len(hyp) >= max_len
+            if truncated:                              # bị cắt giữa chừng: bỏ âm tiết cuối có thể còn dở
                 out = " ".join(out.split()[:-1])
-            self._cache[key] = out
+            confs = self._word_confidences(tokens, hyp, out) if conf else None
+            self._cache[key] = (out, confs)
             if len(self._cache) > self.cfg.cache_size:
                 self._cache.popitem(last=False)
-            return out
+            return out, confs
+
+    def _word_confidences(self, src_tokens: list[str], hyp: list[str], out: str) -> list[float] | None:
+        """Chấm điểm lại bản dịch vừa sinh (teacher forcing) để lấy xác suất từng mảnh, rồi gộp thành xác suất từng chữ
+        (lấy mảnh kém chắc nhất). Mảnh bắt đầu bằng "▁" mở một chữ mới."""
+        res = self.ct2.score_batch([src_tokens], [hyp])[0]
+        probs = [math.exp(lp) for lp in res.log_probs[:len(hyp)]]        # bỏ mảnh kết thúc câu
+        words: list[float] = []
+        for tok, p in zip(hyp, probs):
+            if tok.startswith("▁") or not words:
+                words.append(p)
+            elif any(c.isalnum() for c in tok):               # mảnh dấu câu dính vào chữ (",", ".") không tính vào độ tin cậy của chữ
+                words[-1] = min(words[-1], p)
+        n = len(out.split())
+        return words[:n] if len(words) >= n else None
 
     def draft(self, text: str, prefix: str = "", max_words: int = 0) -> str:
         return self.translate(text, beam=self.cfg.beam_draft, complete=False, prefix=prefix, max_words=max_words)
+
+    def draft_conf(self, text: str, prefix: str = "", max_words: int = 0) -> tuple[str, list[float] | None]:
+        return self.translate_conf(text, beam=self.cfg.beam_draft, complete=False, prefix=prefix, max_words=max_words)
 
     def provisional(self, text: str) -> str:
         return self.translate(text, beam=self.cfg.beam_prov, complete=True)

@@ -1,0 +1,5 @@
+﻿label,created,sets,runs,utts,final_change_pct,final_change_stable_pct,similarity_pct,prefix_agree_pct,exact_match_pct,coverage_pct,erased_per_100_words,draft_visible_ms_p50,lat_first_vi,lat_draft_lag,lat_prov_delay,lat_final_wait,wer_final
+02-giu-tu-chuc-nang,2026-12-11T03:39:02,policy.hold_function_words=true,3,15,13.9,15.0,73.8,42.8,0.0,75.0,13.4,3223.5,2170.4,41.9,80.2,1628.4,0.0
+t02-giu-tu-chuc-nang,2026-12-11T04:00:01,policy.hold_function_words=true,1,400,12.3,9.7,74.4,41.4,0.5,73.6,23.8,,,,,,,5.49,3.82,35.23
+t02-giu-toi-da-1,2026-12-11T04:04:28,policy.hold_function_words=true policy.max_function_hold=1,1,400,12.4,10.0,74.8,41.0,0.5,74.5,25.6,,,,,,,5.36,3.75,35.23
+t02-giu-toi-da-2,2026-12-11T04:08:34,policy.hold_function_words=true policy.max_function_hold=2,1,400,12.3,9.8,74.4,41.2,0.5,73.7,24.0,,,,,,,5.47,3.81,35.23

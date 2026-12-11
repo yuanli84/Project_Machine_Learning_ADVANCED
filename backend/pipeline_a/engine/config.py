@@ -93,6 +93,14 @@ class PolicyCfg:
     hold_last: int = 1                    # bỏ `hold_last` từ cuối của partial (Zipformer hay sửa từ cuối)
     vi_per_en: float = 1.3                # 1 từ tiếng Anh ≈ 1,3 âm tiết tiếng Việt; dùng để cắt bản dịch theo wait-k
     max_words: int = 40                   # câu chưa có dấu kết thúc mà dài quá thì chốt cưỡng bức
+    # [thử nghiệm bước 2] không dịch khi phần nghe được đang dở ở từ chức năng (mạo từ, giới từ, liên từ, trợ động từ):
+    # "the red" dịch sớm ra "cái đỏ" rồi đổi thành "chiếc xe đỏ" khi từ "car" tới. Mặc định tắt cho tới khi có số đo.
+    hold_function_words: bool = False
+    max_function_hold: int = 3            # bỏ tối đa chừng này từ chức năng ở cuối
+    # [thử nghiệm bước 6] mệnh đề đã xong (kết thúc bằng , ; :) thì dịch một lần bằng beam của bản chốt rồi khoá luôn,
+    # các lần dịch tạm sau chỉ còn phải đoán phần mệnh đề đang nói dở. Mệnh đề phải dài ít nhất `clause_min_words` từ.
+    clause_lock: bool = False
+    clause_min_words: int = 4
 
 
 @dataclass
@@ -116,6 +124,12 @@ class MtCfg:
     force_prefix: bool = True             # [tối ưu] ép bản tạm bắt đầu bằng phần đã khoá → không bao giờ nhảy chữ đã khoá
     bounded_draft: bool = True            # [tối ưu] bản tạm chỉ giải mã đủ số âm tiết wait-k cho phép
     cache_size: int = 512                 # nhớ bản dịch các prefix vừa dịch (partial lặp lại liên tục)
+    # [thử nghiệm bước 3] chữ ở phần ĐUÔI (chưa khoá) của bản tạm mà model kém chắc (xác suất của mảnh kém nhất < ngưỡng này)
+    # thì không hiện, cắt từ chữ đó trở đi. 0 = tắt. Tốn thêm một lượt chấm điểm mỗi lần dịch tạm.
+    draft_min_conf: float = 0.0
+    # [thử nghiệm bước 4] câu có thuật ngữ glossary: đổi thuật ngữ trong phần đã khoá thành đúng chỗ giữ rồi vẫn ép prefix,
+    # thay vì bỏ ép prefix (cách cũ, làm câu có thuật ngữ nhảy chữ nhiều hơn câu thường).
+    prefix_with_glossary: bool = False
 
 
 @dataclass

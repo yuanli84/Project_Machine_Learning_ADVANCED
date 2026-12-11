@@ -41,6 +41,7 @@ from .asr_stream import StreamingAsr
 from .config import Cfg
 from .context import ContextManager
 from .correct import Corrector, load_common_words
+from .draft import DraftEngine
 from .glossary import Glossary
 from .metrics import Metrics
 from .policy import WaitK
@@ -72,6 +73,7 @@ class LivePipeline:
         self.mt.final("Warm up.")
         self.whisper = WhisperFinalizer(cfg.whisper)
         self.glossary = Glossary()
+        self.drafter = DraftEngine(cfg, self.mt, self.glossary)
         self.corrector = Corrector(cfg.correct, load_common_words(cfg.mt.ct2_dir / "source.spm"))
         self.ctx = ContextManager(cfg.context)
         self.metrics = Metrics()
@@ -363,16 +365,12 @@ class LivePipeline:
                     stab = S.stabs.get(utt)
                     if stab is None:
                         stab = S.stabs[utt] = Stabilizer(self.cfg.stab.agree)
-                    mc = self.cfg.mt
-                    prefix = " ".join(stab.stable) if mc.force_prefix else ""
-                    limit = budget if mc.bounded_draft else 0
-                    # Có thuật ngữ thì glossary thay bằng chỗ giữ trước khi dịch (s != en): khi đó không ép prefix
-                    fn = lambda s: self.mt.draft(s, prefix if s == en else "", limit)
                     with m.time("mt_draft"):
-                        vi = self.glossary.translate(en, fn)
+                        words, confs = self.drafter.candidate(stab, en, budget)
                     if utt in S.done:                    # câu vừa được chốt trong lúc đang dịch tạm
                         continue
-                    stable, tail = stab.update(vi.split()[:budget])
+                    stable, tail = stab.update(words)
+                    tail = " ".join(self.drafter.gate_tail(len(stab.stable), words, confs))
                     self.emit({"type": "draft", "utt": utt, "stable": stable, "tail": tail, "src": en})
                     m.add("draft_lag", (time.perf_counter() - t_req) * 1000)   # có chữ mới → bản tạm hiện ra
                     if stable or tail:

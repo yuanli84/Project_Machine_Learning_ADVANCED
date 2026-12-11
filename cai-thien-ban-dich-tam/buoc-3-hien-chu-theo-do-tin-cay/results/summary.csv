@@ -1,0 +1,5 @@
+﻿label,created,sets,runs,utts,final_change_pct,final_change_stable_pct,similarity_pct,prefix_agree_pct,exact_match_pct,coverage_pct,erased_per_100_words,draft_visible_ms_p50,lat_first_vi,lat_draft_lag,lat_prov_delay,lat_final_wait,wer_final,first_draft_at_word,mean_lag_words,final_bleu
+t03-nguong-0.2,2026-12-11T04:02:52,mt.draft_min_conf=0.2,1,399,11.7,10.4,75.3,38.0,0.3,74.3,19.8,,,,,,,5.26,3.78,35.25
+t03-nguong-0.3,2026-12-11T04:08:20,mt.draft_min_conf=0.3,1,396,11.2,10.4,74.1,39.0,0.3,71.7,12.6,,,,,,,5.72,4.1,35.27
+t03-nguong-0.4,2026-12-11T04:11:55,mt.draft_min_conf=0.4,1,393,10.9,10.4,72.9,39.8,0.3,69.2,8.1,,,,,,,6.23,4.42,35.3
+t03-nguong-0.5,2026-12-11T04:15:24,mt.draft_min_conf=0.5,1,393,10.7,10.3,71.9,40.5,0.3,67.4,5.9,,,,,,,6.59,4.64,35.3

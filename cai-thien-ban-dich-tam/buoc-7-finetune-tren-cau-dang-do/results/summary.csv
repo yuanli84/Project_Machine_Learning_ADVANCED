@@ -1,0 +1,3 @@
+﻿label,created,sets,runs,utts,final_change_pct,final_change_stable_pct,similarity_pct,prefix_agree_pct,exact_match_pct,coverage_pct,erased_per_100_words,draft_visible_ms_p50,lat_first_vi,lat_draft_lag,lat_prov_delay,lat_final_wait,wer_final,first_draft_at_word,mean_lag_words,final_bleu
+t07-ft-full,2026-12-11T04:27:45,mt.ct2_dir=F:/Do an hocmaynangcao/Project_Remake_pretrained_v2/Project_Remake/cai-thien-ban-dich-tam/buoc-7-finetune-tren-cau-dang-do/models/ft-full-ct2,1,400,9.9,8.1,77.2,47.0,0.2,74.9,20.9,,,,,,,5.0,3.66,35.99
+t07-ft-prefix,2026-12-11T04:32:38,mt.ct2_dir=F:/Do an hocmaynangcao/Project_Remake_pretrained_v2/Project_Remake/cai-thien-ban-dich-tam/buoc-7-finetune-tren-cau-dang-do/models/ft-prefix-ct2,1,400,10.7,8.0,76.8,45.5,0.2,75.5,20.9,,,,,,,5.0,3.61,35.75

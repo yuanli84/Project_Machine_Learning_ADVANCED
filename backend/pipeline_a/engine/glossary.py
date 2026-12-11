@@ -76,6 +76,14 @@ class Glossary:
 
     def translate(self, text: str, translate: Callable[[str], str]) -> str:
         """Dịch một câu tiếng Anh có áp thuật ngữ trên câu nguồn, rồi áp các mục thay thế lên bản tiếng Việt."""
+        return self.translate_prefixed(text, lambda s, _p: translate(s), "", False)
+
+    def translate_prefixed(self, text: str, translate: Callable[[str, str], str], prefix: str = "",
+                           map_prefix: bool = False) -> str:
+        """Như translate, nhưng cho phép ép bản dịch bắt đầu bằng `prefix` (phần đã khoá của bản tạm): translate(câu, prefix).
+        Khi câu có thuật ngữ, câu nguồn bị đổi thành chỗ giữ nên prefix chứa thuật ngữ đã dịch sẽ lệch với câu nguồn:
+          map_prefix=False  không ép prefix (cách cũ, câu có thuật ngữ dễ "nhảy" hơn câu thường);
+          map_prefix=True   đổi thuật ngữ trong prefix thành đúng chỗ giữ đang dùng rồi mới ép."""
         with self._lock:
             source = self._source
         found, taken = [], []
@@ -85,11 +93,11 @@ class Glossary:
             if spans:
                 found.append((pat, dst))
                 taken += spans
-        vi = self._translate_with(text, found, translate) if found else translate(text)
+        vi = self._translate_with(text, found, translate, prefix, map_prefix) if found else translate(text, prefix)
         return self.apply(vi)
 
     def _translate_with(self, text: str, found: list[tuple[re.Pattern, str]],
-                        translate: Callable[[str], str]) -> str:
+                        translate: Callable[[str, str], str], prefix: str = "", map_prefix: bool = False) -> str:
         # Không dùng chỗ giữ đã có sẵn trong câu, hoặc trùng với vế phải của mục nào đó.
         holders = [h for h in _HOLDERS
                    if not _pattern(h).search(text) and all(h.casefold() != d.casefold() for _, d in found)]
@@ -100,7 +108,11 @@ class Glossary:
                 for (pat, _), h in zip(found, pick):
                     src, n = pat.subn(lambda _m, h=h: h, src)
                     counts.append(n)
-                vi = translate(src)
+                p = prefix
+                if map_prefix and prefix:
+                    for (_, dst), h in zip(found, pick):
+                        p = _pattern(dst).sub(lambda _m, h=h: h, p)
+                vi = translate(src, p if map_prefix else "")
                 if all(vi.count(h) == n for h, n in zip(pick, counts)):
                     starts = any(vi.startswith(h) for h in pick)
                     for (_, dst), h in zip(found, pick):
@@ -109,7 +121,7 @@ class Glossary:
                         vi = vi[0].upper() + vi[1:]   # thuật ngữ đứng đầu câu
                     return vi
         # Không giữ được: dịch thường, rồi ít nhất sửa lại nếu từ tiếng Anh còn sót trong bản dịch.
-        vi = translate(text)
+        vi = translate(text, prefix)
         for pat, dst in found:
             vi = pat.sub(lambda _m, d=dst: d, vi)
         return vi
