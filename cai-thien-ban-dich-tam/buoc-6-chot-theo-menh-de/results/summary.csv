@@ -1,0 +1,4 @@
+﻿label,created,sets,runs,utts,final_change_pct,final_change_stable_pct,similarity_pct,prefix_agree_pct,exact_match_pct,coverage_pct,erased_per_100_words,draft_visible_ms_p50,lat_first_vi,lat_draft_lag,lat_prov_delay,lat_final_wait,wer_final,first_draft_at_word,mean_lag_words,final_bleu
+t06-menh-de-min3,2026-12-11T04:27:16,policy.clause_lock=true policy.clause_min_words=3,1,400,12.9,11.1,75.7,38.6,0.2,76.8,18.9,,,,,,,5.0,3.29,35.23
+t06-menh-de-min4,2026-12-11T04:32:13,policy.clause_lock=true policy.clause_min_words=4,1,400,12.7,10.8,75.8,38.8,0.2,76.8,19.0,,,,,,,5.0,3.31,35.23
+t06-menh-de-min6,2026-12-11T04:35:16,policy.clause_lock=true policy.clause_min_words=6,1,400,12.5,10.5,75.9,39.0,0.2,76.6,21.6,,,,,,,5.0,3.39,35.23

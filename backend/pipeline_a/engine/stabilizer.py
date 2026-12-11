@@ -32,6 +32,14 @@ class Stabilizer:
         self.agree = max(1, agree)
         self.hist: deque[list[str]] = deque(maxlen=self.agree)
         self.stable: list[str] = []
+        self.locked_src = 0          # số từ nguồn đã được "chốt mệnh đề" (bước 6, xem draft.py); 0 = chưa có
+
+    def lock(self, words: list[str]) -> bool:
+        """Khoá thẳng `words` làm phần ổn định, chỉ khi nó kéo dài phần đang khoá (không bao giờ sửa hay rút ngắn)."""
+        if len(words) > len(self.stable) and words[:len(self.stable)] == self.stable:
+            self.stable = list(words)
+            return True
+        return False
 
     def update(self, candidate: list[str]) -> tuple[str, str]:
         self.hist.append(candidate)

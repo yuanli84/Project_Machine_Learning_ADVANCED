@@ -1,0 +1,814 @@
+{
+ "label": "02-giu-tu-chuc-nang",
+ "created": "2026-12-11T03:39:02",
+ "sets": [
+  "policy.hold_function_words=true"
+ ],
+ "wavs": [
+  "test_continuous.wav",
+  "test_long.wav"
+ ],
+ "runs": 3,
+ "summary": {
+  "utts": {
+   "median": 15,
+   "min": 15,
+   "max": 15
+  },
+  "draft_words": {
+   "median": 201,
+   "min": 201,
+   "max": 201
+  },
+  "final_words": {
+   "median": 268,
+   "min": 268,
+   "max": 268
+  },
+  "final_change_pct": {
+   "median": 13.9,
+   "min": 13.9,
+   "max": 13.9
+  },
+  "final_change_stable_pct": {
+   "median": 15.0,
+   "min": 15.0,
+   "max": 15.0
+  },
+  "changed_words_per_utt": {
+   "median": 1.87,
+   "min": 1.87,
+   "max": 1.87
+  },
+  "similarity_pct": {
+   "median": 73.8,
+   "min": 73.8,
+   "max": 73.8
+  },
+  "prefix_agree_pct": {
+   "median": 42.8,
+   "min": 42.8,
+   "max": 42.8
+  },
+  "exact_match_pct": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "coverage_pct": {
+   "median": 75.0,
+   "min": 75.0,
+   "max": 75.0
+  },
+  "erased_per_100_words": {
+   "median": 13.4,
+   "min": 13.4,
+   "max": 13.4
+  },
+  "draft_visible_ms_p50": {
+   "median": 3223.5,
+   "min": 3216.5,
+   "max": 3224.8
+  },
+  "draft_visible_ms_p95": {
+   "median": 5627.2,
+   "min": 5606.3,
+   "max": 5667.8
+  },
+  "asr_same_utts": {
+   "median": 6,
+   "min": 6,
+   "max": 6
+  },
+  "asr_same_change_pct": {
+   "median": 5.9,
+   "min": 5.9,
+   "max": 5.9
+  },
+  "asr_changed_utts": {
+   "median": 9,
+   "min": 9,
+   "max": 9
+  },
+  "asr_changed_change_pct": {
+   "median": 18.0,
+   "min": 18.0,
+   "max": 18.0
+  },
+  "utts_without_draft": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "drafts_without_final": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "lat_first_vi": {
+   "median": 2170.4,
+   "min": 2169.2,
+   "max": 2189.0
+  },
+  "lat_draft_lag": {
+   "median": 41.9,
+   "min": 41.8,
+   "max": 43.8
+  },
+  "lat_prov_delay": {
+   "median": 80.2,
+   "min": 75.5,
+   "max": 84.6
+  },
+  "lat_final_wait": {
+   "median": 1628.4,
+   "min": 1612.7,
+   "max": 1728.1
+  },
+  "lat_first_vi_p95": {
+   "median": 2702.7,
+   "min": 2695.6,
+   "max": 2707.0
+  },
+  "lat_draft_lag_p95": {
+   "median": 87.6,
+   "min": 87.0,
+   "max": 87.6
+  },
+  "lat_prov_delay_p95": {
+   "median": 113.4,
+   "min": 111.2,
+   "max": 123.8
+  },
+  "lat_final_wait_p95": {
+   "median": 1868.3,
+   "min": 1834.1,
+   "max": 1893.5
+  },
+  "wer_final": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "per_wav": {
+  "test_continuous.wav": {
+   "utts": {
+    "median": 10,
+    "min": 10,
+    "max": 10
+   },
+   "draft_words": {
+    "median": 132,
+    "min": 132,
+    "max": 132
+   },
+   "final_words": {
+    "median": 171,
+    "min": 171,
+    "max": 171
+   },
+   "final_change_pct": {
+    "median": 10.6,
+    "min": 10.6,
+    "max": 10.6
+   },
+   "final_change_stable_pct": {
+    "median": 11.0,
+    "min": 11.0,
+    "max": 11.0
+   },
+   "changed_words_per_utt": {
+    "median": 1.4,
+    "min": 1.4,
+    "max": 1.4
+   },
+   "similarity_pct": {
+    "median": 77.9,
+    "min": 77.9,
+    "max": 77.9
+   },
+   "prefix_agree_pct": {
+    "median": 51.5,
+    "min": 51.5,
+    "max": 51.5
+   },
+   "exact_match_pct": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "coverage_pct": {
+    "median": 77.2,
+    "min": 77.2,
+    "max": 77.2
+   },
+   "erased_per_100_words": {
+    "median": 15.8,
+    "min": 15.8,
+    "max": 15.8
+   },
+   "draft_visible_ms_p50": {
+    "median": 3249.3,
+    "min": 3242.8,
+    "max": 3253.7
+   },
+   "draft_visible_ms_p95": {
+    "median": 5209.2,
+    "min": 5209.1,
+    "max": 5209.6
+   },
+   "asr_same_utts": {
+    "median": 5,
+    "min": 5,
+    "max": 5
+   },
+   "asr_same_change_pct": {
+    "median": 6.7,
+    "min": 6.7,
+    "max": 6.7
+   },
+   "asr_changed_utts": {
+    "median": 5,
+    "min": 5,
+    "max": 5
+   },
+   "asr_changed_change_pct": {
+    "median": 13.9,
+    "min": 13.9,
+    "max": 13.9
+   },
+   "lat_first_vi": {
+    "median": 1168.5,
+    "min": 1166.7,
+    "max": 1170.5
+   },
+   "lat_draft_lag": {
+    "median": 41.9,
+    "min": 41.8,
+    "max": 42.7
+   },
+   "lat_prov_delay": {
+    "median": 73.7,
+    "min": 73.7,
+    "max": 75.5
+   },
+   "lat_final_wait": {
+    "median": 1628.4,
+    "min": 1612.7,
+    "max": 1728.1
+   },
+   "lat_first_vi_p95": {
+    "median": 1815.2,
+    "min": 1812.9,
+    "max": 1827.8
+   },
+   "lat_draft_lag_p95": {
+    "median": 77.7,
+    "min": 76.0,
+    "max": 86.0
+   },
+   "lat_prov_delay_p95": {
+    "median": 82.5,
+    "min": 81.9,
+    "max": 83.3
+   },
+   "lat_final_wait_p95": {
+    "median": 1824.5,
+    "min": 1795.0,
+    "max": 1893.5
+   },
+   "wer_final": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   }
+  },
+  "test_long.wav": {
+   "utts": {
+    "median": 5,
+    "min": 5,
+    "max": 5
+   },
+   "draft_words": {
+    "median": 69,
+    "min": 69,
+    "max": 69
+   },
+   "final_words": {
+    "median": 97,
+    "min": 97,
+    "max": 97
+   },
+   "final_change_pct": {
+    "median": 20.3,
+    "min": 20.3,
+    "max": 20.3
+   },
+   "final_change_stable_pct": {
+    "median": 22.2,
+    "min": 22.2,
+    "max": 22.2
+   },
+   "changed_words_per_utt": {
+    "median": 2.8,
+    "min": 2.8,
+    "max": 2.8
+   },
+   "similarity_pct": {
+    "median": 66.3,
+    "min": 66.3,
+    "max": 66.3
+   },
+   "prefix_agree_pct": {
+    "median": 26.1,
+    "min": 26.1,
+    "max": 26.1
+   },
+   "exact_match_pct": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "coverage_pct": {
+    "median": 71.1,
+    "min": 71.1,
+    "max": 71.1
+   },
+   "erased_per_100_words": {
+    "median": 9.3,
+    "min": 9.3,
+    "max": 9.3
+   },
+   "draft_visible_ms_p50": {
+    "median": 2241.2,
+    "min": 2226.8,
+    "max": 2272.3
+   },
+   "draft_visible_ms_p95": {
+    "median": 5627.2,
+    "min": 5606.3,
+    "max": 5667.8
+   },
+   "asr_same_utts": {
+    "median": 1,
+    "min": 1,
+    "max": 1
+   },
+   "asr_same_change_pct": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "asr_changed_utts": {
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "asr_changed_change_pct": {
+    "median": 23.0,
+    "min": 23.0,
+    "max": 23.0
+   },
+   "lat_first_vi": {
+    "median": 2170.4,
+    "min": 2169.2,
+    "max": 2189.0
+   },
+   "lat_draft_lag": {
+    "median": 41.4,
+    "min": 37.9,
+    "max": 43.8
+   },
+   "lat_prov_delay": {
+    "median": 80.2,
+    "min": 70.3,
+    "max": 84.6
+   },
+   "lat_final_wait": {
+    "median": 1594.4,
+    "min": 1569.7,
+    "max": 1716.2
+   },
+   "lat_first_vi_p95": {
+    "median": 2702.7,
+    "min": 2695.6,
+    "max": 2707.0
+   },
+   "lat_draft_lag_p95": {
+    "median": 87.6,
+    "min": 87.0,
+    "max": 87.6
+   },
+   "lat_prov_delay_p95": {
+    "median": 113.4,
+    "min": 111.2,
+    "max": 123.8
+   },
+   "lat_final_wait_p95": {
+    "median": 1868.3,
+    "min": 1834.1,
+    "max": 1889.5
+   },
+   "wer_final": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   }
+  }
+ },
+ "runs_raw": [
+  {
+   "utts": 15,
+   "draft_words": 201,
+   "final_words": 268,
+   "final_change_pct": 13.9,
+   "final_change_stable_pct": 15.0,
+   "changed_words_per_utt": 1.87,
+   "similarity_pct": 73.8,
+   "prefix_agree_pct": 42.8,
+   "exact_match_pct": 0.0,
+   "coverage_pct": 75.0,
+   "erased_per_100_words": 13.4,
+   "draft_visible_ms_p50": 3223.5,
+   "draft_visible_ms_p95": 5627.2,
+   "asr_same_utts": 6,
+   "asr_same_change_pct": 5.9,
+   "asr_changed_utts": 9,
+   "asr_changed_change_pct": 18.0,
+   "utts_without_draft": 0,
+   "drafts_without_final": 0,
+   "lat_first_vi": 2170.4,
+   "lat_draft_lag": 41.9,
+   "lat_prov_delay": 84.6,
+   "lat_final_wait": 1728.1,
+   "lat_first_vi_p95": 2707.0,
+   "lat_draft_lag_p95": 87.6,
+   "lat_prov_delay_p95": 113.4,
+   "lat_final_wait_p95": 1893.5,
+   "wer_final": 0.0
+  },
+  {
+   "utts": 15,
+   "draft_words": 201,
+   "final_words": 268,
+   "final_change_pct": 13.9,
+   "final_change_stable_pct": 15.0,
+   "changed_words_per_utt": 1.87,
+   "similarity_pct": 73.8,
+   "prefix_agree_pct": 42.8,
+   "exact_match_pct": 0.0,
+   "coverage_pct": 75.0,
+   "erased_per_100_words": 13.4,
+   "draft_visible_ms_p50": 3216.5,
+   "draft_visible_ms_p95": 5667.8,
+   "asr_same_utts": 6,
+   "asr_same_change_pct": 5.9,
+   "asr_changed_utts": 9,
+   "asr_changed_change_pct": 18.0,
+   "utts_without_draft": 0,
+   "drafts_without_final": 0,
+   "lat_first_vi": 2169.2,
+   "lat_draft_lag": 41.8,
+   "lat_prov_delay": 75.5,
+   "lat_final_wait": 1612.7,
+   "lat_first_vi_p95": 2702.7,
+   "lat_draft_lag_p95": 87.6,
+   "lat_prov_delay_p95": 123.8,
+   "lat_final_wait_p95": 1834.1,
+   "wer_final": 0.0
+  },
+  {
+   "utts": 15,
+   "draft_words": 201,
+   "final_words": 268,
+   "final_change_pct": 13.9,
+   "final_change_stable_pct": 15.0,
+   "changed_words_per_utt": 1.87,
+   "similarity_pct": 73.8,
+   "prefix_agree_pct": 42.8,
+   "exact_match_pct": 0.0,
+   "coverage_pct": 75.0,
+   "erased_per_100_words": 13.4,
+   "draft_visible_ms_p50": 3224.8,
+   "draft_visible_ms_p95": 5606.3,
+   "asr_same_utts": 6,
+   "asr_same_change_pct": 5.9,
+   "asr_changed_utts": 9,
+   "asr_changed_change_pct": 18.0,
+   "utts_without_draft": 0,
+   "drafts_without_final": 0,
+   "lat_first_vi": 2189.0,
+   "lat_draft_lag": 43.8,
+   "lat_prov_delay": 80.2,
+   "lat_final_wait": 1628.4,
+   "lat_first_vi_p95": 2695.6,
+   "lat_draft_lag_p95": 87.0,
+   "lat_prov_delay_p95": 111.2,
+   "lat_final_wait_p95": 1868.3,
+   "wer_final": 0.0
+  }
+ ],
+ "utterances": [
+  {
+   "n_draft": 11,
+   "n_final": 18,
+   "n_stable": 8,
+   "kept": 10,
+   "changed": 1,
+   "changed_stable": 1,
+   "prefix": 0,
+   "exact": false,
+   "utt": 0,
+   "erased": 1,
+   "n_updates": 4,
+   "src_differs": true,
+   "visible_ms": 3668.4,
+   "draft": "ngày hôm nay tôi muốn giải thích làm thế nào một",
+   "final": "Hôm nay tôi muốn giải thích làm thế nào một hệ thống phiên dịch giọng nói hoạt động.",
+   "src_draft": "To day, I want to explain how a speech translation system",
+   "src_final": "Today I want to explain how a speech translation system works. First,",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 13,
+   "n_final": 12,
+   "n_stable": 11,
+   "kept": 8,
+   "changed": 5,
+   "changed_stable": 3,
+   "prefix": 4,
+   "exact": false,
+   "utt": 1,
+   "erased": 1,
+   "n_updates": 5,
+   "src_differs": true,
+   "visible_ms": 3249.3,
+   "draft": "âm thanh được thu từ loa trong những đoạn nhỏ sau đó là",
+   "final": "Âm thanh được thu lại từ diễn giả bằng những đoạn nhỏ.",
+   "src_draft": "The audio is captured from the speaker in small chunks, then a voice",
+   "src_final": "the audio is captured from the speaker in small chunks.",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 10,
+   "n_final": 16,
+   "n_stable": 4,
+   "kept": 10,
+   "changed": 0,
+   "changed_stable": 0,
+   "prefix": 10,
+   "exact": false,
+   "utt": 2,
+   "erased": 3,
+   "n_updates": 4,
+   "src_differs": false,
+   "visible_ms": 3223.5,
+   "draft": "sau đó một máy phát hiện giọng nói quyết định",
+   "final": "Sau đó, một máy phát hiện giọng nói quyết định phần nào có chứa tiếng nói.",
+   "src_draft": "Then a voice activity detector decides which parts contain speech,",
+   "src_final": "Then a voice activity detector decides which parts contain speech.",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 15,
+   "n_final": 18,
+   "n_stable": 12,
+   "kept": 14,
+   "changed": 1,
+   "changed_stable": 1,
+   "prefix": 0,
+   "exact": false,
+   "utt": 3,
+   "erased": 1,
+   "n_updates": 5,
+   "src_differs": false,
+   "visible_ms": 3003.9,
+   "draft": "trình nhận diện luồng chuyển âm thanh sang tiếng anh trong khi người đó vẫn",
+   "final": "Một máy nhận diện luồng chuyển âm thanh sang tiếng Anh trong khi người đó vẫn đang nói.",
+   "src_draft": "A streaming recognizer turns the audio into English words while the person is still",
+   "src_final": "A streaming recognizer turns the audio into English words while the person is still talking.",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 16,
+   "n_final": 18,
+   "n_stable": 12,
+   "kept": 16,
+   "changed": 0,
+   "changed_stable": 0,
+   "prefix": 16,
+   "exact": false,
+   "utt": 4,
+   "erased": 4,
+   "n_updates": 5,
+   "src_differs": true,
+   "visible_ms": 4166.6,
+   "draft": "sau đó một chính sách quyết định khi nào chúng ta có đủ từ để bắt",
+   "final": "Sau đó, một chính sách quyết định khi nào chúng ta có đủ từ để bắt đầu dịch.",
+   "src_draft": "After that, a policy decides when we have enough words to start translating the translation",
+   "src_final": "After that, a policy decides when we have enough words to start translating.",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 19,
+   "n_final": 25,
+   "n_stable": 16,
+   "kept": 15,
+   "changed": 4,
+   "changed_stable": 2,
+   "prefix": 4,
+   "exact": false,
+   "utt": 5,
+   "erased": 1,
+   "n_updates": 5,
+   "src_differs": true,
+   "visible_ms": 5209.6,
+   "draft": "mô hình dịch thuật tạo ra vết nứt và bộ ổn định giữ cho khởi đầu được sửa chữa",
+   "final": "Mô hình dịch thuật này tạo ra bản nháp, và một bộ ổn định giữ cho khởi đầu được cố định, khi câu kết thúc.",
+   "src_draft": "The translation model produces adrift, and a stabilizer keeps the beginning fixed when the sentence ends whisper.",
+   "src_final": "The translation model produces a draft, and a stabilizer keeps the beginning fixed, when the sentence ends.",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 10,
+   "n_final": 11,
+   "n_stable": 1,
+   "kept": 10,
+   "changed": 0,
+   "changed_stable": 0,
+   "prefix": 10,
+   "exact": false,
+   "utt": 6,
+   "erased": 8,
+   "n_updates": 3,
+   "src_differs": false,
+   "visible_ms": 2518.6,
+   "draft": "whisper lại lắng nghe âm thanh để sửa lỗi nhận",
+   "final": "Whisper lại lắng nghe âm thanh để sửa lỗi nhận dạng.",
+   "src_draft": "Whisper listens to the audio again to fix recognition errors.",
+   "src_final": "Whisper listens to the audio again to fix recognition errors.",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 12,
+   "n_final": 16,
+   "n_stable": 4,
+   "kept": 11,
+   "changed": 1,
+   "changed_stable": 0,
+   "prefix": 11,
+   "exact": false,
+   "utt": 7,
+   "erased": 4,
+   "n_updates": 4,
+   "src_differs": false,
+   "visible_ms": 2240.3,
+   "draft": "cuối cùng câu sửa đổi được dịch lại và cho thấy như",
+   "final": "Cuối cùng, câu sửa đổi được dịch lại và cho thấy là phụ đề cuối cùng.",
+   "src_draft": "Finally, the corrected sentence is translated again and shown as the final",
+   "src_final": "Finally, the corrected sentence is translated again and shown as the final subtitle.",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 13,
+   "n_final": 19,
+   "n_stable": 8,
+   "kept": 11,
+   "changed": 2,
+   "changed_stable": 2,
+   "prefix": 0,
+   "exact": false,
+   "utt": 8,
+   "erased": 0,
+   "n_updates": 4,
+   "src_differs": false,
+   "visible_ms": 3883.7,
+   "draft": "hầu hết sự chậm trễ đến từ chờ đợi từ ngữ không phải",
+   "final": "Phần lớn sự chậm trễ đến từ việc chờ đợi từ ngữ, chứ không phải từ các mô hình.",
+   "src_draft": "Most of the delay comes from waiting for words, not from the models",
+   "src_final": "Most of the delay comes from waiting for words, not from the models themselves.",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 13,
+   "n_final": 18,
+   "n_stable": 6,
+   "kept": 13,
+   "changed": 0,
+   "changed_stable": 0,
+   "prefix": 13,
+   "exact": false,
+   "utt": 9,
+   "erased": 4,
+   "n_updates": 4,
+   "src_differs": true,
+   "visible_ms": 2821.7,
+   "draft": "đó là lý do tại sao thiết kế đường ống quan trọng như",
+   "final": "Đó là lý do tại sao thiết kế đường ống quan trọng như sự lựa chọn mô hình.",
+   "src_draft": "That is why the pipe line design matters as much as the choice",
+   "src_final": "That is why the pipeline design matters as much as the choice of models.",
+   "wav": "test_continuous.wav"
+  },
+  {
+   "n_draft": 11,
+   "n_final": 17,
+   "n_stable": 3,
+   "kept": 7,
+   "changed": 4,
+   "changed_stable": 1,
+   "prefix": 0,
+   "exact": false,
+   "utt": 0,
+   "erased": 4,
+   "n_updates": 3,
+   "src_differs": true,
+   "visible_ms": 2272.3,
+   "draft": "hullo mọi người và chào mừng đến với bài giảng ngày",
+   "final": "Xin chào mọi người, và chào mừng đến với buổi thuyết trình hôm nay trên học máy.",
+   "src_draft": "Hullo, every one and welcome to to Day's Lecture on Machine",
+   "src_final": "Hello everyone, and welcome to today's lecture on machine learning.",
+   "wav": "test_long.wav"
+  },
+  {
+   "n_draft": 11,
+   "n_final": 14,
+   "n_stable": 8,
+   "kept": 9,
+   "changed": 2,
+   "changed_stable": 2,
+   "prefix": 5,
+   "exact": false,
+   "utt": 1,
+   "erased": 0,
+   "n_updates": 3,
+   "src_differs": true,
+   "visible_ms": 2118.8,
+   "draft": "chúng ta sẽ nói về gần mạng cũ và cách chúng",
+   "final": "Chúng ta sẽ nói về mạng nơ-ron và cách chúng học từ dữ liệu.",
+   "src_draft": "We will talk about near old networks and how they learn",
+   "src_final": "We will talk about neural networks and how they learn from data.",
+   "wav": "test_long.wav"
+  },
+  {
+   "n_draft": 24,
+   "n_final": 29,
+   "n_stable": 21,
+   "kept": 20,
+   "changed": 4,
+   "changed_stable": 4,
+   "prefix": 2,
+   "exact": false,
+   "utt": 2,
+   "erased": 2,
+   "n_updates": 8,
+   "src_differs": true,
+   "visible_ms": 5627.2,
+   "draft": "đầu tiên một mô hình làm cho một dự đoán sau đó chúng tôi so sánh nó với một câu trả lời đúng và",
+   "final": "Đầu tiên, mô hình đưa ra một dự đoán, sau đó chúng tôi so sánh nó với câu trả lời đúng, và cập nhật trọng lượng bằng hạ gradient.",
+   "src_draft": "First, a model makes a prediction, then we compare it with a correct answer, and we uptate the weights using Gredient",
+   "src_final": "First, a model makes a prediction, then we compare it with the correct answer, and we update the weights using gradient descent.",
+   "wav": "test_long.wav"
+  },
+  {
+   "n_draft": 8,
+   "n_final": 16,
+   "n_stable": 6,
+   "kept": 8,
+   "changed": 0,
+   "changed_stable": 0,
+   "prefix": 8,
+   "exact": false,
+   "utt": 3,
+   "erased": 0,
+   "n_updates": 3,
+   "src_differs": false,
+   "visible_ms": 2093.9,
+   "draft": "quá trình này lặp đi lặp lại nhiều",
+   "final": "Quá trình này lặp đi lặp lại nhiều lần cho đến khi lỗi trở nên nhỏ.",
+   "src_draft": "This process is repeated many times until the error",
+   "src_final": "This process is repeated many times until the error becomes small.",
+   "wav": "test_long.wav"
+  },
+  {
+   "n_draft": 15,
+   "n_final": 21,
+   "n_stable": 7,
+   "kept": 11,
+   "changed": 4,
+   "changed_stable": 3,
+   "prefix": 3,
+   "exact": false,
+   "utt": 4,
+   "erased": 3,
+   "n_updates": 5,
+   "src_differs": true,
+   "visible_ms": 3327.6,
+   "draft": "tuần tới chúng ta sẽ dùng pytorch pytorch để đào tạo một mô hình biến",
+   "final": "Tuần tới, chúng tôi sẽ sử dụng PyTorch để đào tạo một mô hình chuyển đổi nhỏ trên dữ liệu GitHub.",
+   "src_draft": "Next week, we will use PyTorch to train a small transformer model and GitHub",
+   "src_final": "Next week, we will use PyTorch to train a small transformer model on GitHub data.",
+   "wav": "test_long.wav"
+  }
+ ]
+}

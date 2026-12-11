@@ -162,3 +162,99 @@ def test_briefing_keywords_are_capped():
     c.set_keywords([f"term{i:03d}" for i in range(200)])
     assert len(c.keywords_prompt()) <= 300
     assert c.keywords_prompt().startswith("Glossary: term000, term001")
+
+
+def test_trim_function_words_drops_dangling_tail_only():
+    from engine.policy import trim_function_words
+    assert trim_function_words("we looked at the".split(), 3) == "we looked".split()    # "at the" còn dở
+    assert trim_function_words("it was a very".split(), 3) == ["it"]                   # tối đa 3 từ: was a very
+    assert trim_function_words("it was a very".split(), 2) == "it was".split()
+    assert trim_function_words("the red car".split(), 3) == "the red car".split()      # kết thúc bằng từ nội dung
+    assert trim_function_words("we went home and".split(), 3) == "we went home".split()
+    assert trim_function_words("however, the".split(), 3) == ["however,"]               # có dấu câu = ranh giới
+    assert trim_function_words("so,".split(), 3) == ["so,"]
+    assert trim_function_words([], 3) == []
+    assert trim_function_words(["the"], 3) == []
+
+
+def test_waitk_visible_with_function_word_hold():
+    from engine.config import PolicyCfg
+    from engine.policy import WaitK
+    words = "we talked about the".split()
+    off = WaitK(PolicyCfg(hold_last=0, hold_function_words=False)).visible(words)
+    on = WaitK(PolicyCfg(hold_last=0, hold_function_words=True)).visible(words)
+    assert off == words and on == ["we", "talked"]
+    # hold_last bỏ từ cuối trước, rồi mới xét từ chức năng
+    assert WaitK(PolicyCfg(hold_last=1, hold_function_words=True)).visible("we talked about the car".split()) == ["we", "talked"]
+
+
+def test_gate_tail_cuts_at_first_low_confidence_word():
+    from engine.config import Cfg
+    from engine.draft import DraftEngine
+    cfg = Cfg()
+    d = DraftEngine(cfg, None, None)
+    words = "chúng ta sẽ nói về chiếc xe".split()
+    confs = [0.9, 0.2, 0.9, 0.9, 0.3, 0.9, 0.9]
+    assert d.gate_tail(3, words, confs) == words[3:]                 # tắt (draft_min_conf = 0): giữ nguyên đuôi
+    cfg.mt.draft_min_conf = 0.5
+    assert d.gate_tail(3, words, confs) == ["nói"]                   # cắt từ "về" (0,3); chữ khoá "ta" (0,2) không bị đụng
+    assert d.gate_tail(7, words, confs) == []
+    assert d.gate_tail(3, words, None) == words[3:]                  # không đo được độ tin cậy: không cắt
+    assert d.gate_tail(0, words, [0.9] * 7) == words
+
+
+def test_word_confidences_merge_pieces_and_ignore_punctuation():
+    import math
+    from engine.translate import Translator
+
+    class FakeCt2:
+        def score_batch(self, src, tgt):
+            lp = [math.log(x) for x in (0.9, 0.5, 0.8, 0.1, 0.7)]       # 4 mảnh + mảnh kết thúc câu
+            return [type("R", (), {"log_probs": lp})()]
+
+    t = object.__new__(Translator)
+    t.ct2 = FakeCt2()
+    hyp = ["▁Chúng", "▁ta", "ta", "."]
+    out = t._word_confidences(["x"], hyp, "Chúng tata.")
+    assert [round(x, 2) for x in out] == [0.9, 0.5]                  # "ta"+"ta" lấy min = 0,5; "." (0,1) bị bỏ qua
+
+
+def test_clause_lock_locks_finished_clause_with_prefix_and_never_shrinks():
+    from engine.config import Cfg
+    from engine.draft import DraftEngine
+    from engine.glossary import Glossary
+    from engine.stabilizer import Stabilizer
+
+    calls = []
+
+    class FakeMt:
+        def translate(self, text, beam=4, complete=True, prefix="", max_words=0):
+            calls.append((text, beam, complete, prefix))
+            return (prefix + " " if prefix else "") + "mệnh đề " + str(len(text.split()))
+
+        def draft(self, text, prefix="", max_words=0):
+            return (prefix + " " if prefix else "") + "đuôi"
+
+    cfg = Cfg()
+    cfg.policy.clause_lock = True
+    d = DraftEngine(cfg, FakeMt(), Glossary())
+    stab = Stabilizer(2)
+    # mệnh đề ngắn hơn clause_min_words (4): chưa khoá
+    d.candidate(stab, "Well, we", 9)
+    assert stab.stable == [] and calls == []
+    # đủ dài và có dấu phẩy: dịch bằng beam bản chốt (4), không thêm dấu chấm (complete=False), rồi khoá
+    words, _ = d.candidate(stab, "When I was little, we", 9)
+    assert calls[0] == ("When I was little,", 4, False, "")
+    assert stab.stable == ["mệnh", "đề", "4"] and stab.locked_src == 4
+    assert words[:3] == ["mệnh", "đề", "4"]
+    # mệnh đề kế tiếp: ép nối tiếp phần đã khoá, và phần đã khoá không bao giờ ngắn đi
+    d.candidate(stab, "When I was little, we went home, and sat down, and then we", 9)   # "home," chỉ cách 3 từ: bỏ qua
+    assert calls[1][3] == "mệnh đề 4" and stab.locked_src == 10 and len(stab.stable) > 3
+    # không có dấu phẩy mới: không dịch thêm
+    n = len(calls)
+    d.candidate(stab, "When I was little, we went home, and sat down, and then we sat", 9)
+    assert len(calls) == n
+    cfg.policy.clause_lock = False
+    stab2 = Stabilizer(2)
+    d.candidate(stab2, "When I was little, we", 9)
+    assert stab2.stable == []                                         # tắt: không khoá gì

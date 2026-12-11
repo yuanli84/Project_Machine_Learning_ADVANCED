@@ -17,6 +17,18 @@ import math
 
 from .config import PolicyCfg
 
+# Từ chức năng: đứng cuối phần đã nghe thì câu CHƯA ĐỦ NGHĨA, từ sắp tới mới là từ quyết định cách dịch.
+# Tiếng Anh đảo trật tự so với tiếng Việt ("the red car" = "chiếc xe đỏ"), nên dịch ngay khi mới nghe "the red" là đoán mò.
+# Chỉ gồm lớp từ đóng (mạo từ, giới từ, liên từ, trợ động từ, từ chỉ mức độ) để không giữ nhầm từ nội dung.
+FUNCTION_WORDS = frozenset("""
+    a an the this that these those my your his her its our their some any each every no another
+    of to in on at for with from by about as into over under between through during before after than like
+    and or but so because if when while although though that which who whom whose where whether
+    is are was were be been being am will would can could should may might must shall have has had do does did
+    very more most too quite really just also not
+""".split())
+_BOUNDARY = ",.;:!?"          # từ đã có dấu câu ở cuối là ranh giới cụm: không coi là đang dở
+
 
 class WaitK:
     def __init__(self, cfg: PolicyCfg):
@@ -28,7 +40,10 @@ class WaitK:
 
     def visible(self, words: list[str]) -> list[str]:
         h = self.cfg.hold_last
-        return words[:-h] if h and len(words) > h else (words if not h else [])
+        vis = words[:-h] if h and len(words) > h else (words if not h else [])
+        if self.cfg.hold_function_words:
+            vis = trim_function_words(vis, self.cfg.max_function_hold)
+        return vis
 
     def should_translate(self, n: int) -> bool:
         if n < self.cfg.k:
@@ -41,3 +56,14 @@ class WaitK:
     def budget(self, n: int) -> int:
         """Số âm tiết tiếng Việt được hiện khi đã nghe n từ tiếng Anh."""
         return max(0, math.ceil((n - self.cfg.k + 1) * self.cfg.vi_per_en))
+
+
+def trim_function_words(words: list[str], max_trim: int) -> list[str]:
+    """Bỏ tối đa `max_trim` từ chức năng ở cuối (không đụng từ có dấu câu đi kèm). Từ chức năng nằm giữa câu thì giữ nguyên."""
+    end = len(words)
+    while end > 0 and len(words) - end < max_trim:
+        w = words[end - 1]
+        if w[-1] in _BOUNDARY or w.lower().strip("'\"") not in FUNCTION_WORDS:
+            break
+        end -= 1
+    return words[:end]

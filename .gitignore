@@ -13,3 +13,6 @@ __pycache__/
 backend/TranslatorApi/data/
 *.db
 .venv/
+# bước 7 của cai-thien-ban-dich-tam: dữ liệu train tải về và model finetune (nặng, tạo lại được)
+cai-thien-ban-dich-tam/buoc-7-*/data/
+cai-thien-ban-dich-tam/buoc-7-*/models/
