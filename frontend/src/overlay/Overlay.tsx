@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useEngine } from "../shared/useEngine";
 import { CaptionBar } from "../shared/CaptionBar";
+import { CaptionStack } from "../shared/CaptionStack";
 import { useHubEvent } from "../shared/hub";
 import type { ScreenEvent } from "../types";
 
@@ -35,7 +36,6 @@ export function Overlay() {
   }, [caption, screen]);
   const fromScreen = screen && screen.at >= captionAt;
 
-  const previous = caption ? finals.find((l) => l.utt < caption.utt)?.vi : undefined;   // câu chốt ngay trước câu đang hiện
   const unlocked = !locked;
 
   return (
@@ -49,13 +49,14 @@ export function Overlay() {
           showSource={settings.showSource}
         />
       ) : (caption || unlocked) && (
-        <CaptionBar
+        <CaptionStack
           caption={caption}
-          previous={caption ? previous : undefined}
+          finals={finals}
           liveSrc={liveSrc}
           fontSize={settings.fontSize}
           opacity={settings.opacity}
           showSource={settings.showSource}
+          showInfo={unlocked}
           emptyText="Phụ đề sẽ hiện ở đây"
         />
       )}

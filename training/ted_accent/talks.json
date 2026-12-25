@@ -1,0 +1,21 @@
+[
+  {"accent": "us",          "speaker": "Brené Brown",              "query": "TED Brené Brown The power of vulnerability"},
+  {"accent": "us",          "speaker": "Simon Sinek",              "query": "TED Simon Sinek How great leaders inspire action"},
+  {"accent": "uk",          "speaker": "Ken Robinson",             "query": "TED Ken Robinson Do schools kill creativity"},
+  {"accent": "uk",          "speaker": "Julian Treasure",          "query": "TED Julian Treasure How to speak so that people want to listen"},
+  {"accent": "australia",   "speaker": "Rachel Botsman",           "query": "TED Rachel Botsman We've stopped trusting institutions and started trusting strangers"},
+  {"accent": "india",       "speaker": "Sugata Mitra",             "query": "TED Sugata Mitra Build a School in the Cloud"},
+  {"accent": "india",       "speaker": "Pranav Mistry",            "query": "TED Pranav Mistry The thrilling potential of SixthSense technology"},
+  {"accent": "china",       "speaker": "Michael Anti",             "query": "TED Michael Anti Behind the Great Firewall of China"},
+  {"accent": "china",       "speaker": "Yang Lan",                 "query": "TED Yang Lan The generation that's remaking China"},
+  {"accent": "vietnam",     "speaker": "Huu Tri Nguyen",           "url": "https://www.youtube.com/watch?v=Aw--rOl212s"},
+  {"accent": "vietnam",     "speaker": "",                         "query": "TEDx Vietnam talk in English", "search": 15},
+  {"accent": "japan",       "speaker": "Takaharu Tezuka",          "query": "TED Takaharu Tezuka The best kindergarten you've ever seen"},
+  {"accent": "korea",       "speaker": "Hyeonseo Lee",             "query": "TED Hyeonseo Lee My escape from North Korea"},
+  {"accent": "africa",      "speaker": "Chimamanda Ngozi Adichie", "query": "TED Chimamanda Ngozi Adichie The danger of a single story"},
+  {"accent": "africa",      "speaker": "William Kamkwamba",        "query": "TED William Kamkwamba How I harnessed the wind"},
+  {"accent": "italy",       "speaker": "Ernesto Sirolli",          "query": "TED Ernesto Sirolli Want to help someone Shut up and listen"},
+  {"accent": "france",      "speaker": "Thomas Piketty",           "query": "TED Thomas Piketty New thoughts on capital in the twenty-first century"},
+  {"accent": "latin",       "speaker": "Pia Mancini",              "query": "TED Pia Mancini How to upgrade democracy for the Internet era"},
+  {"accent": "middle_east", "speaker": "Wael Ghonim",              "query": "TED Wael Ghonim Let's design social media that drives real change"}
+]

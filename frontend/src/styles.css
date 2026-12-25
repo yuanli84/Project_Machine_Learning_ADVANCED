@@ -72,6 +72,17 @@ p { margin: 0; }
 .cap-main .tail { opacity: .5; font-style: italic; font-weight: 500; }
 .cap-src { font-size: .5em; font-weight: 400; opacity: .6; }
 .cap-empty { opacity: .45; font-weight: 500; font-size: .7em; }
+/* Phụ đề nhiều dòng (overlay): khung chia đúng số dòng nguyên, câu mới ở dưới, câu cũ trôi lên. */
+.cs-area { flex: 1 1 auto; min-height: 0; position: relative; display: flex; flex-direction: column; }
+.cs-box { text-wrap: wrap; }
+.cs-view { overflow: hidden; }
+.cs-flow { transition: transform .25s ease; }
+.cs-line { margin: 0; padding: 0; }
+.cs-line.old { opacity: .55; font-weight: 500; }
+.cs-line .tail { opacity: .5; font-style: italic; font-weight: 500; }
+.cs-line .lamp { display: inline-block; vertical-align: middle; width: .42em; height: .42em; margin: 0 .45em .1em 0; }
+.cs-info { position: absolute; top: 1px; right: 14px; font-size: 10px; font-weight: 500; color: #fff; opacity: .85; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .cs-flow { transition: none; } }
 
 /* ===== Thành phần chung ===== */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }

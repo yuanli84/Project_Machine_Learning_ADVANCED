@@ -1,0 +1,17 @@
+{
+  "us":          ["TED talk American speaker", "TEDxBoston", "TEDxStanford", "TEDxNewYork"],
+  "uk":          ["TED talk British speaker", "TEDxLondon", "TEDxOxford", "TEDxManchester"],
+  "australia":   ["TED talk Australian speaker", "TEDxSydney", "TEDxMelbourne"],
+  "india":       ["TED talk Indian speaker", "TEDxMumbai", "TEDxIITBombay", "TEDxBangalore", "TEDxDelhi"],
+  "china":       ["TED talk Chinese speaker", "TEDxBeijing", "TEDxShanghai", "TEDxTaipei"],
+  "vietnam":     ["TEDx Vietnam English", "TEDxHanoi", "TEDxHCMC", "TEDxSaigon", "TEDxDaNang", "TEDxHoanKiem",
+                  "TEDxFPTUniversity", "TEDxLeLoiStreet", "TEDxTanDinh", "TEDxRMITUniversityVietnam", "TEDxVinUni",
+                  "TEDxHanoiUniversity", "TED talk Vietnamese speaker"],
+  "japan":       ["TED talk Japanese speaker", "TEDxTokyo", "TEDxKyoto", "TEDxOsaka", "TEDxUTokyo", "TEDxKeioU", "TEDxSapporo", "TED talk Japan"],
+  "korea":       ["TED talk Korean speaker", "TEDxSeoul", "TEDxGangnam", "TEDxBusan", "TEDxYonseiU", "TEDxKAIST", "TED talk Korea"],
+  "africa":      ["TED talk Nigerian speaker", "TED talk Kenyan speaker", "TEDxLagos", "TEDxNairobi", "TEDxAccra", "TEDxJohannesburg"],
+  "italy":       ["TED talk Italian speaker", "TEDxMilano", "TEDxRoma", "TEDxBologna", "TEDxTorino", "TEDxFirenze", "TEDxNapoli", "TEDxPadova", "TED talk Italy"],
+  "france":      ["TED talk French speaker", "TEDxParis English", "TEDxLyon"],
+  "latin":       ["TED talk Brazilian speaker", "TED talk Mexican speaker", "TEDxRiodelaPrata", "TEDxSaoPaulo"],
+  "middle_east": ["TED talk Egyptian speaker", "TED talk Iranian speaker", "TEDxDubai", "TEDxCairo", "TEDxTehran"]
+}
