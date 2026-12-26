@@ -1,1 +1,3 @@
 *.sh text eol=lf
+*.onnx filter=lfs diff=lfs merge=lfs -text
+**/opus-mt-en-vi-ft-ct2/model.bin filter=lfs diff=lfs merge=lfs -text

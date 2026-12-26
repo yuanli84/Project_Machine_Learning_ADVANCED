@@ -1,0 +1,137 @@
+{
+ "split": {
+  "train": [
+   "crjU5hu2fag",
+   "RAoo--SeUIk",
+   "yrcaHGqTqHk",
+   "c-sxBTNF2U8",
+   "JKsHhXwqDqM",
+   "y3jYVe1RGaU",
+   "YrtANPtnhyg",
+   "chXsLtHqfdM",
+   "J5jwEyDaR-0",
+   "gDMOc_WCTW0",
+   "Yd4lCL2hBH0",
+   "PdxPCeWw75k",
+   "ZMGZQZRIsJE",
+   "nLeeTVmVrtA",
+   "T5Wgw45r6QU",
+   "NXfYNdapq3Q",
+   "iG9CE55wbtY",
+   "eIho2S0ZahI",
+   "8S0FDjFBj8o",
+   "PY9DcIMGxMs",
+   "iCvmsMzlF7o",
+   "qp0HIF3SfI4",
+   "GqGksNRYu8s",
+   "LpSDuDIaBGk",
+   "-moW9jvvMr4",
+   "H14bBuluwB8",
+   "LNHBMFCzznE",
+   "MT2q1YKZQPE",
+   "MY5SatbZMAo",
+   "lKsvLGdoIH8",
+   "R1vskiVDwl4",
+   "U-jDA7ulwa0",
+   "QijH4UAqGD8",
+   "CyElHdaqkjo",
+   "iBMfg4WkKL8",
+   "k4vzhweOefs",
+   "VYU25aJpg5o",
+   "9kxL9Cf46VM",
+   "ts5MKtXNpMQ",
+   "ORthzIOEf30",
+   "RsXLT2z3X8g",
+   "8kjN1PnEGhA",
+   "tr6-XK0edX4",
+   "mCbOglQAvxM",
+   "ovr3hS7LhHo"
+  ],
+  "dev": [
+   "-YpticqS9-8",
+   "4-079YIasck",
+   "0NV1KdWRHck",
+   "BZyFhHwbsMM",
+   "mLzTo-y8Ef0",
+   "fkOMupkw5D8",
+   "arj7oStGLkU",
+   "bGlgJ3iCG-w"
+  ],
+  "test": [
+   "D9Ihs241zeg",
+   "KQ_sO9V0tyw",
+   "2fY-iSzbls8",
+   "Udap-5rVWeM",
+   "bEusrD8g-dM",
+   "1U90A07ZkPY",
+   "6weGCM3sWKc",
+   "sE4-req-Hes",
+   "HiwJ0hNl1Fw",
+   "qYvXk_bqlBk",
+   "R9g3Q-qvtss",
+   "w4jNbPRQRtc"
+  ]
+ },
+ "summary": {
+  "africa": {
+   "train_phut": 11.8,
+   "dev_phut": 18.3,
+   "test_phut": 16.6
+  },
+  "china": {
+   "train_phut": 35.1,
+   "dev_phut": 16.2,
+   "test_phut": 9.2
+  },
+  "france": {
+   "train_phut": 20.7,
+   "dev_phut": 0,
+   "test_phut": 14.6
+  },
+  "india": {
+   "train_phut": 33.6,
+   "dev_phut": 15.3,
+   "test_phut": 8.9
+  },
+  "italy": {
+   "train_phut": 17.0,
+   "dev_phut": 0,
+   "test_phut": 13.0
+  },
+  "japan": {
+   "train_phut": 20.3,
+   "dev_phut": 9.0,
+   "test_phut": 13.9
+  },
+  "korea": {
+   "train_phut": 33.7,
+   "dev_phut": 8.7,
+   "test_phut": 10.0
+  },
+  "latin": {
+   "train_phut": 13.1,
+   "dev_phut": 0,
+   "test_phut": 11.2
+  },
+  "middle_east": {
+   "train_phut": 0,
+   "dev_phut": 0,
+   "test_phut": 11.7
+  },
+  "uk": {
+   "train_phut": 41.4,
+   "dev_phut": 9.9,
+   "test_phut": 12.9
+  },
+  "us": {
+   "train_phut": 272.7,
+   "dev_phut": 11.7,
+   "test_phut": 11.8
+  },
+  "vietnam": {
+   "train_phut": 34.2,
+   "dev_phut": 13.1,
+   "test_phut": 11.3
+  }
+ }
+}

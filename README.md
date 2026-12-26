@@ -72,7 +72,27 @@ Model finetune tạo bằng `training/` (xem `training/README.md`), đưa vào a
 finetune thì mỗi pipeline tự dùng model gốc.
 
 ## Cài đặt (làm một lần)
-Cần: Python 3.10+, .NET 10 SDK, Node.js 20+.
+Cần: Python 3.10+, .NET 10 SDK, Node.js 20+, **Git LFS**.
+
+**Model tự train có sẵn trong repo** (qua Git LFS), không phải train lại:
+- `*/models/opus-mt-en-vi-ft-ct2/`: Marian E7, lõi dịch của cả A, B, C.
+- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c3/`: Zipformer đã finetune trên bộ TED theo giọng (bản tạm của A).
+
+```
+git lfs install          # một lần trên máy, TRƯỚC khi clone
+git clone https://github.com/yuanli84/Project_Machine_Learning_ADVANCED.git
+git lfs pull             # nếu đã clone trước khi cài LFS: tải các file model thật (không thì chỉ có file trỏ vài trăm byte)
+```
+
+Các model công khai còn lại (Silero VAD, model dấu câu, Zipformer gốc, Whisper) do `download_models.py` tự tải, như bên dưới.
+
+**Dữ liệu không nằm trong repo**, vì giấy phép không cho phát tán lại:
+- IWSLT'15, PhoMT, PhoST, FLEURS: tải từ nguồn gốc vào `dataset/` (PhoST phải đăng ký với VinAI).
+- Bộ TED theo giọng tự dựng: nhãn giọng đã nghe xác nhận, cách chia tập và điểm phụ đề nằm ở `training/ted_accent/` (`review_accents.xlsx`,
+  `manifest/`). Âm thanh và phụ đề TED (giấy phép CC BY-NC-ND) tải lại bằng `python -I training/ted_accent/build_dataset.py` rồi
+  `build_dataset.py --fill 60`, sau đó chép `manifest/*.json*` vào `dataset/ted_accent/`.
+- Train lại Zipformer C3: `training/zipformer_ft/stage1.sh` → `stage2.sh` → `stage3.sh` trong Docker image `k2fsa/icefall:torch2.4.1-cuda12.4`
+  (cách chạy ở `BAO_CAO_TONG_HOP.md`, đợt 12).
 
 ```
 cd pipeline_a
