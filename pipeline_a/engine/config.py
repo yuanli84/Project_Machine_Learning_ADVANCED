@@ -39,6 +39,11 @@ class AsrCfg:
     # 1 s im lặng (số 0) thì nhận đủ. Luồng chỉ được tạo mới khi mở phiên hoặc sau khoảng lặng dài.
     prime_s: float = 1.0
     reset_after_s: float = 120    # luồng dài hơn thì tạo luồng mới ở khoảng lặng kế tiếp (giải phóng bộ nhớ)
+    # Tự cân bằng âm lượng trước Zipformer (C1): âm thanh nhỏ (~-40 dBFS) làm Zipformer bỏ phần lớn số từ. Mức RMS
+    # mục tiêu của lời nói; 0 = tắt. Chỉ khuếch đại (hệ số 1–agc_max_gain), không giảm. 0,07 = trung vị âm lượng lời nói
+    # của 74 bài TED. Đo trên dev TED theo giọng: WER Zipformer 26,47 → 21,94%, không giọng nào kém đi quá 0,6 điểm.
+    agc_target: float = 0.07
+    agc_max_gain: float = 20.0
     max_stream_s: float = 600     # nói liên tục quá lâu không nghỉ: ép tạo luồng mới
 
 
@@ -46,9 +51,17 @@ BIG_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-2023-06-26",
                  suffix="epoch-99-avg-1-chunk-16-left-128.int8")
 
 
+# Zipformer lớn đã finetune trên bộ TED theo giọng (C3, BAO_CAO_TONG_HOP.md đợt 12): cùng kiến trúc, cùng tên file, cùng cỡ.
+# Dev TED theo giọng WER 21,94 → 18,98% (mọi giọng đều tốt lên), PhoST dev 15,42 → 14,59% (không quên giọng chuẩn).
+TED_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-ted-c3", suffix=BIG_ASR.suffix)
+
+
 def pick_asr(name: str = "auto") -> AsrCfg:
-    """"small" | "big" | "auto" (dùng model lớn nếu đã tải)."""
-    if name == "big" or (name == "auto" and (BIG_ASR.dir / f"encoder-{BIG_ASR.suffix}.onnx").exists()):
+    """"small" | "big" | "ted" | "auto" (ưu tiên bản finetune TED, rồi bản lớn gốc nếu đã có)."""
+    have = lambda c: (c.dir / f"encoder-{c.suffix}.onnx").exists()
+    if name == "ted" or (name == "auto" and have(TED_ASR)):
+        return TED_ASR
+    if name == "big" or (name == "auto" and have(BIG_ASR)):
         return BIG_ASR
     return AsrCfg()
 

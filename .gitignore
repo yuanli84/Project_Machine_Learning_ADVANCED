@@ -33,3 +33,9 @@ pipeline_b/samples/hardsub/
 pipeline_b/samples/hardsub_v1/
 
 pipeline_a/samples/youtube/
+
+# C3 (finetune Zipformer): checkpoint, đặc trưng, ONNX xuất ra - nặng, tạo lại bằng training/zipformer_ft/stage*.sh
+training/zipformer_ft/data/
+training/zipformer_ft/exp_*/
+training/zipformer_ft/onnx_*/
+training/zipformer_ft/pretrained/

@@ -438,12 +438,358 @@ kế hoạch:
 **Ngưỡng giữ E10 (đặt trước khi train):** giữ nếu độ chính xác so với bản chốt ở mức 25% và 50% đều tăng ít nhất 1 điểm, **và**
 COMET IWSLT dev khi dịch cả câu không giảm quá 0,3 so với E7 (84,05). Sau đó mới đo cả pipeline bằng `eval_draft.py` trên PhoST dev.
 
-**Trạng thái:** dữ liệu và bộ đo đã xong; **chưa train** vì GPU đang được một game dùng (5,6/8 GB, 81% tải). Lệnh train (giống E7, chỉ
-đổi dữ liệu IWSLT):
-`train.py --id E10 --data ../data/e10_prefix30/iwslt ../data/e6_e2/phomt --lr 5e-5 --steps 10000 --batch 32 --src-prefix ">>vie<<"`.
+**Train:** giống hệt E7, chỉ đổi dữ liệu IWSLT (`train.py --id E10 --data ../data/e10_prefix30/iwslt ../data/e6_e2/phomt --lr 5e-5
+--steps 10000 --batch 32 --src-prefix ">>vie<<"`), 891.088 cặp như E7, 37 phút trên RTX 4060. Chuyển sang CTranslate2 INT8 vào thư mục
+riêng `opus-mt-en-vi-e10-ct2`, không ghi đè E7 mà app đang dùng.
 
-**Hướng C (finetune Zipformer):** máy chỉ có WSL đi kèm Docker Desktop, chưa có bản Ubuntu để cài bộ công cụ train icefall. Cần cài
-Ubuntu trên WSL trước khi bắt đầu.
+**Kết quả:**
+
+| Đã nghe | E7: độ chính xác so với bản chốt | **E10** | Thay đổi |
+|---|---|---|---|
+| 25% | 70,62 | 71,30 | +0,68 |
+| 50% | 79,03 | 79,28 | +0,25 |
+| 75% | 82,29 | 81,81 | −0,48 |
+| 100% | 89,23 | 88,65 | −0,58 |
+
+| Dịch cả câu (`evaluate.py`) | E7 | **E10** |
+|---|---|---|
+| IWSLT dev BLEU / chrF++ / COMET | 31,48 / 50,76 / 84,05 | 31,62 / 50,73 / **84,00** |
+| PhoMT dev BLEU / chrF++ / COMET | 37,35 / 54,42 / 83,67 | 37,66 / 54,34 / **83,80** |
+
+**Quyết định: không dùng E10.** Theo ngưỡng đặt trước, độ chính xác ở 25% và 50% phải cùng tăng ít nhất 1 điểm; thực tế chỉ tăng 0,68 và
+0,25, còn ở 75–100% lại giảm khoảng 0,5. Dịch cả câu không bị ảnh hưởng (COMET −0,05 / +0,13, trong mức dao động), nên dữ liệu đầu câu
+không làm hại model, chỉ là không đủ lợi.
+
+**Giải thích, khớp với phát hiện từ mốc E7:** Marian vốn đã dịch câu dở dang khá ổn, nên dạy thêm chỉ giúp một chút ở đoạn rất đầu câu.
+Phần lớn khoảng cách giữa bản tạm và bản chốt nằm ở **phần nghe**: chữ Zipformer nghe được khác chữ Whisper nghe lại. Vì vậy các đợt sau
+tập trung vào nhận dạng giọng nói (đợt 11).
+
+### Đợt 10 (26/12): cải thiện glossary bằng dữ liệu
+
+**Vì sao làm.** `glossary.csv` có 1.172 mục do người làm đề tài soạn tay (tên thương hiệu, người nổi tiếng, địa danh, thuật ngữ AI...),
+áp cho cả A, B, C, nhưng **chưa từng được đo** xem có giúp bản dịch hay không.
+
+**Cách glossary hoạt động** (`engine/glossary.py`):
+- Mục tiếng Anh: tạm thay thuật ngữ trong câu tiếng Anh bằng một tên Marian luôn chép nguyên (Twitter, Berlin...), dịch, rồi đổi tên đó
+  thành vế phải.
+- Mục tiếng Việt: thay chữ trên bản dịch.
+
+**Cách đo** (`training/scripts/glossary_eval.py`, `glossary_compare.py`):
+
+| Phép đo | Làm gì | Vì sao |
+|---|---|---|
+| Đối chiếu với người dịch | Với mỗi mục, tìm mọi câu chứa thuật ngữ trong 641 nghìn cặp câu người dịch (IWSLT train, PhoMT 500k, TED theo giọng); "đồng thuận" = tỉ lệ bản dịch người làm có chứa vế phải | Biết mục nào trái với thói quen người dịch, không cần chạy model |
+| Tác dụng trên bản dịch | Câu IWSLT dev và TED (bài sạch) có chứa thuật ngữ, dịch bằng E7 (beam 4) có và không có glossary, chấm chrF++ so với bản dịch người làm | Biết glossary giúp hay hại |
+| Thử từng mục | Mỗi mục lấy tối đa 12 câu trong phần PhoMT **Marian chưa học** (2,48 triệu câu, không thuộc 500k câu train của E7); dịch không glossary và chỉ bật riêng mục đó | Tách tác dụng của từng mục; dùng dữ liệu chưa học để quyết định, để Marian không được lợi vì đã thuộc câu |
+
+**Một lỗi trong chính phép đo, đã sửa trước khi kết luận.** "Sweden → Thụy Điển" có đồng thuận 0%, vì người dịch viết "Thuỵ Điển": cùng một
+chữ, chỉ khác chỗ đặt dấu thanh. Đã đưa cả bản máy lẫn bản người về một kiểu đặt dấu trước khi so. Sau khi sửa, kết luận vẫn giữ nguyên.
+
+**G0, glossary ban đầu:** 897/1.146 mục tiếng Anh có xuất hiện trong dữ liệu; 175 mục khớp ít nhất 5 câu mà người dịch phần lớn dịch khác.
+Ví dụ:
+- "United States → Hoa Kỳ": người dịch thường dùng "Mỹ".
+- "IP address → IP address": nên là "địa chỉ IP".
+- "drone → drone": người dịch viết "máy bay không người lái".
+- "Target": khớp nhầm cả động từ "target" viết hoa ở đầu câu.
+
+**Phát hiện chính: glossary ban đầu làm bản dịch kém đi** trên đúng những câu nó tác động.
+
+**G1, dọn mục theo dữ liệu.** Quy tắc đặt trước khi chạy: mục có từ 3 câu trở lên mà chrF++ trung bình giảm quá 1 điểm là mục có hại. Nếu
+người dịch thường giữ nguyên từ tiếng Anh thì sửa vế phải thành từ tiếng Anh; nếu không thì bỏ. Mục ít hơn 3 câu thì giữ, vì không đủ bằng
+chứng. Kết quả: giữ 683, **bỏ 282**, sửa 6, 175 mục không có câu để thử. Mục bị bỏ nhiều nhất thuộc nhóm địa danh (101) và thương hiệu (86).
+
+**G2, đổi cách áp glossary: dịch thường trước.** Xem các mục bị bỏ thì thấy nhiều mục **đúng** vẫn gây hại. Ví dụ "Poland → Ba Lan" làm
+giảm 6,6 điểm, dù Marian vốn dịch "Ba Lan" đúng sẵn. Cái hại đến từ **cách áp**: thay "Poland" bằng "Twitter" làm câu nguồn méo đi. Cách
+mới: dịch thường trước; chỉ khi bản dịch thiếu vế phải của một mục mới dịch lại bằng chỗ giữ. Câu có thuật ngữ mà Marian dịch sai (khoảng
+6% số câu) phải dịch hai lần.
+
+**So sánh trên cùng một tập câu** (câu chứa thuật ngữ của G0; câu không còn thuật ngữ ở bản sau thì dịch thường, đúng như app):
+
+| chrF++ | Không glossary | G0 | G1 | **G2 = G1 + dịch thường trước** | G0 + dịch thường trước |
+|---|---|---|---|---|---|
+| IWSLT dev (102 câu) | 53,93 | 52,60 | 53,61 | **53,89** | 53,73 |
+| TED sạch (344 câu) | 55,58 | 55,12 | 55,51 | **55,81** | 55,73 |
+
+**Nhận xét:**
+1. Đổi cách áp là cải tiến lớn nhất: chỉ riêng nó đã lấy lại phần lớn chất lượng (cột cuối). Dọn mục thêm phần còn lại.
+2. Với G2, glossary **lần đầu tiên có lợi** trên TED (+0,23 so với không dùng), và không còn hại trên IWSLT (−0,04).
+3. Hai bộ đánh giá này là văn nói TED, ít tên thương hiệu và thuật ngữ, đúng những thứ glossary sinh ra để bảo vệ. Vì vậy với glossary,
+   mục tiêu hợp lý trên các bộ này là "không làm hại"; G2 đạt mục tiêu đó.
+
+**Đã áp dụng:**
+- `glossary.csv` = bản G1 (890 mục). Bản cũ lấy lại được bằng `git show f79399c:glossary.csv`.
+- Cách áp "dịch thường trước" được đưa vào `engine/glossary.py` của cả A, B, C. Test của cả ba pipeline đều qua (40 + 16 + 13), trong đó
+  có một test mới cho trường hợp Marian dịch đúng sẵn.
+- App lưu glossary trong cơ sở dữ liệu, nên cần nhập lại `glossary.csv` ở tab Thuật ngữ.
+
+**G3, quyết định lại dưới đúng cách áp mới.** Quyết định bỏ mục của G1 được đưa ra khi glossary còn dùng cách áp cũ, nên một số mục đúng
+(như "Poland → Ba Lan") bị bỏ chỉ vì cách áp cũ làm chúng có hại. Chạy lại phép thử từng mục, xuất phát từ G0 đủ 1.172 mục, với cách áp
+"dịch thường trước": chỉ còn **70 mục bỏ** (thay vì 282), 5 mục sửa, 896 giữ, 175 không có câu để thử.
+
+Các mục bị bỏ là mục có hại thật, và chỉ ra những loại lỗi rất cụ thể:
+
+| Mục | Giảm chrF++ | Vì sao hại |
+|---|---|---|
+| software developer → lập trình viên | −17,7 | người dịch viết "nhà phát triển phần mềm" |
+| Batman, Unity | −16,2 / −14,6 | khớp nhầm chữ thường viết hoa ở đầu câu ("Unity" = "sự đoàn kết") |
+| IoT, IP address, drone → giữ tiếng Anh | −15,5 / −10,0 / −10,9 | người dịch viết "Internet vạn vật", "địa chỉ IP", "máy bay không người lái" |
+| Confucius → giữ nguyên | −9,1 | người dịch viết "Khổng Tử" |
+
+**So sánh cuối, trên cùng tập câu của G0, cùng cách áp mới:**
+
+| chrF++ | Không glossary | G0 | G2 (890 mục) | **G3 (1.102 mục)** |
+|---|---|---|---|---|
+| IWSLT dev (102 câu) | 53,93 | 53,73 | 53,89 | 53,82 |
+| TED sạch (344 câu) | 55,58 | 55,73 | 55,81 | **55,90** |
+
+**Quyết định: dùng G3** (`glossary.csv` hiện là G3, 1.102 mục). G2 và G3 ngang nhau, chênh dưới 0,1 điểm. G3 được chọn vì giữ thêm 206 mục
+(tên nước, thành phố, thương hiệu) có ích cho nội dung người dùng hay xem như tin tức, công nghệ, và vì các quyết định của G3 được đo dưới
+đúng cách áp mà app dùng.
+
+### Đợt 11 (26/12): đo nhận dạng giọng nói theo giọng (B0), tự cân bằng âm lượng (C1), LoRA cho Whisper (B1)
+
+**Chia dữ liệu** (`training/ted_accent/make_split.py`):
+- Chia theo bài: mỗi giọng 1 bài test, cộng 1 bài dev nếu giọng có từ 3 bài trở lên; còn lại là train.
+- Test và dev chỉ lấy bài không trùng tập đánh giá cũ, ưu tiên bài Marian chưa học, và ưu tiên bài dài gần 12 phút để tập test các giọng
+  có cỡ gần nhau.
+- Kết quả: test 12 bài (mỗi giọng 9–17 phút), dev 8 bài. Train ngoài giọng Mỹ chỉ có 12–41 phút mỗi giọng; giọng Trung Đông chỉ có 1 bài
+  nên chỉ dùng làm test.
+
+**B0, mốc nhận dạng theo giọng** (`eval_asr_accent.py`): mỗi câu cắt theo mốc thời gian (đệm 0,2 s), cho từng model nghe riêng như lượt hai
+của app. Đáp án là phụ đề EN người làm. Tập dev, 988 câu:
+
+| WER % (thay / xoá / chèn) | Zipformer (bản tạm) | Whisper base.en | Whisper small.en (bản chốt) |
+|---|---|---|---|
+| **Chung** | 26,47 | 9,23 | 7,21 |
+| Anh | 10,89 | 3,18 | 1,69 (1,08 / 0,20 / 0,41) |
+| Trung Quốc | 8,06 | 2,88 | 2,41 (1,53 / 0,71 / 0,18) |
+| Nhật | **82,53** | 8,22 | 4,07 |
+| Việt Nam | 24,55 | 9,77 | 7,26 (**3,36** / 0,85 / 3,06) |
+| Hàn | 28,41 | 9,09 | 8,05 |
+| Châu Phi | 24,93 | 11,04 | 9,43 |
+| Mỹ | 21,72 | 10,90 | 9,61 (1,20 / 2,54 / **5,87**) |
+| Ấn Độ | 22,55 | 13,73 | 10,38 (3,75 / 1,16 / **5,47**) |
+| Nói chậm < 2 từ/s | 24,33 | 9,21 | 8,21 |
+| Nói vừa 2–3 từ/s | 25,55 | 8,09 | 5,61 |
+| Nói nhanh > 3 từ/s | 28,67 | 10,81 | 8,96 |
+
+**Đọc bảng:**
+1. **Lỗi thay từ (nghe nhầm) phản ánh giọng:** giọng Việt 3,36%, Ấn 3,75%, cao gấp 2–3 lần giọng Anh (1,08%) và Trung (1,53%).
+2. **Lỗi chèn cao ở giọng Mỹ và Ấn (5,5–5,9%) nhiều khả năng là do phụ đề, không phải do model:** model ra từ không có trong phụ đề, tức phụ
+   đề đã lược bớt lời nói. Vòng kiểm chứng cấp câu (vòng 2 ở đợt 8) sẽ xác nhận điều này. Nếu đúng, cần lọc các câu đó trước khi dùng làm đáp
+   án.
+3. **Nói nhanh làm tăng lỗi**, rõ nhất ở Zipformer, lỗi xoá tăng từ 5,1% lên 11,8%.
+4. **Giọng Nhật 82,5% ở Zipformer là bất thường**, nên được kiểm tra riêng (bên dưới).
+
+**Bất thường ở giọng Nhật và thí nghiệm C1, tự cân bằng âm lượng:**
+- *Tìm nguyên nhân:* bài dev giọng Nhật (TEDxKyoto) có âm lượng lời nói chỉ RMS 0,0095, nhỏ hơn trung vị 74 bài (0,0745) khoảng 8 lần;
+  4/5 bài nhỏ tiếng nhất đều là bài Nhật. Zipformer gặp tín hiệu nhỏ như vậy thì gần như không ra chữ: lỗi xoá 70%. Whisper thì không bị,
+  vì nó tự chuẩn hoá âm lượng bên trong.
+- *Kiểm chứng:* khuếch đại 5 câu của bài đó lên mức chuẩn thì số từ nhận ra tăng từ 36 lên 83, và câu ra gần đúng ("a river looks random
+  but it actually has a strict order").
+- *Hệ quả quan trọng cho phân tích theo giọng:* WER cao của "giọng Nhật" phần lớn là do **âm lượng bản thu, không phải do giọng**. Nếu không
+  tách ra, kết luận theo giọng sẽ sai. Với app, lỗi này xảy ra thật mỗi khi video phát nhỏ tiếng.
+- *Cách sửa (C1):* bộ tự cân bằng âm lượng trước Zipformer (`Agc` trong `engine/asr.py`). Nó ước lượng âm lượng lời nói bằng trung bình
+  trượt, chỉ trên các đoạn có tiếng để không khuếch đại tiếng ồn lúc im lặng, và chỉ tăng, không giảm (hệ số 1–20). Mức mục tiêu 0,07 lấy
+  theo trung vị âm lượng của 74 bài, không chọn tùy ý.
+- *Kết quả trên tập dev:* WER Zipformer **26,47% → 21,94%**. Giọng Nhật 82,53% → 33,43% (lỗi xoá 70% → 7%). Các giọng khác lệch trong khoảng
+  −0,1 đến +0,55 điểm, tức không đổi.
+- *Quyết định:* bật mặc định (`AsrCfg.agc_target = 0.07`). Cần kiểm tra lại trên cả pipeline với PhoST.
+
+**B1, LoRA cho Whisper base.en** (`train_whisper_lora.py`):
+
+| Lựa chọn | Giá trị | Vì sao |
+|---|---|---|
+| Model | Whisper base.en (74 triệu tham số) | Mục tiêu là base.en đạt gần small.en trên giọng không chuẩn, để bản chốt đến nhanh gấp đôi (đo cũ: 1,0 s so với 2,3 s mỗi câu) |
+| Dữ liệu | phần train của mọi giọng; mỗi giọng tối đa 41,4 phút (bằng giọng nhiều nhất ngoài Mỹ), tổng khoảng 5 giờ | Không để giọng Mỹ (273 phút) lấn át; phần giọng Mỹ được lấy đóng vai trò giọng chuẩn để model không quên |
+| LoRA | hạng 32, gắn vào q_proj và v_proj; phần được train 1,18 triệu tham số (1,6%) | Cấu hình phổ biến nhất cho Whisper; ít tham số nên ít học thuộc, train được trên GPU 8 GB |
+| Train | lr 1e-3, 3 epoch, batch 16, fp16; giữ epoch có loss dev thấp nhất | |
+| Triển khai | gộp LoRA vào trọng số, chuyển sang CTranslate2 INT8 | Model ra vẫn **73 MB**, cùng cỡ và cùng tốc độ với base.en gốc; app không phải đổi gì |
+
+Loss trên dev thấp nhất ở epoch 1 (0,299), rồi tăng ở epoch 2 (0,304) và 3 (0,317): model bắt đầu học thuộc vì dữ liệu train còn ít.
+Bản được dùng là bản epoch 1.
+
+**Kết quả B1 (tập dev, 988 câu):**
+
+| WER % | base.en gốc | **B1** | Thay đổi |
+|---|---|---|---|
+| Chung | **9,23** | 9,66 | +0,43 |
+| Việt Nam | 9,77 | 9,92 | +0,15 |
+| Nhật | 8,22 | 11,67 | +3,45 (lỗi thay 5,18 → 7,94) |
+| Hàn | 9,09 | 10,04 | +0,95 |
+| Ấn Độ | 13,73 | 12,29 | −1,44 (lỗi chèn 7,42 → 5,43) |
+| Mỹ | 10,90 | 10,37 | −0,53 (lỗi chèn 6,28 → 4,98) |
+
+**Quyết định: không dùng B1** (kém hơn model gốc). Hai giả thuyết, mỗi cái có dấu hiệu riêng:
+1. **Học quá nhanh, quá ít dữ liệu:** lr 1e-3 trên khoảng 5 giờ, chỉ 2–4 người nói mỗi giọng. Loss dev tăng ngay sau epoch 1, và lỗi thay từ
+   tăng trên những giọng có ít người nói train (Nhật 3 bài, Hàn 4 bài): model học thuộc giọng của vài người nói thay vì học giọng chung.
+2. **Đáp án nhiễu:** phụ đề lược bớt lời nói. Lỗi chèn giảm ở giọng Mỹ và Ấn, đúng nơi B0 nghi phụ đề bị lược, cho thấy model đã học theo
+   kiểu phụ đề (bỏ bớt từ).
+
+**B2, kiểm tra giả thuyết 1:** chỉ đổi lr 1e-3 → 1e-4, chấm dev mỗi 100 bước để giữ đúng điểm tốt nhất. Loss dev giảm đều tới 0,2969 (thấp
+hơn mức tốt nhất của B1), không còn dấu hiệu học thuộc. Nhưng WER lại cao hơn, và lỗi chèn tăng vọt.
+
+**Phát hiện: bộ đo Whisper chưa giống cách app gọi Whisper. Đã sửa hai lần:**
+
+| Lần | Khác biệt so với app | Hậu quả |
+|---|---|---|
+| 1 | Bộ đo để temperature mặc định: khi câu ra bất thường, faster-whisper chuyển sang lấy mẫu ngẫu nhiên. App cố định temperature 0, giải mã có mốc thời gian | Sinh chữ thừa ngẫu nhiên, nhất là với model finetune |
+| 2 | App đệm 0,4 s hai đầu câu rồi chỉ giữ từ có điểm giữa nằm trong câu (`refine.select_words`); bộ đo không lọc | Nửa từ của câu bên cạnh lọt vào phần đệm bị tính là lỗi chèn |
+
+Sau khi sửa, bộ đo gọi Whisper giống hệt app. Phần Zipformer không bị ảnh hưởng, nên số của C1 giữ nguyên. Cách đo giống app có một "sàn"
+lỗi xoá chung 6–9% cho mọi model: mốc thời gian phụ đề không khớp chính xác lời nói, nên bước lọc theo thời gian bỏ cả từ ở mép câu. Sàn
+này như nhau với mọi model nên không ảnh hưởng việc so sánh.
+
+**Kết quả đo lại, cách đo giống app (tập dev, 988 câu):**
+
+| WER % | base.en gốc | B1 (lr 1e-3) | B2 (lr 1e-4) | small.en gốc |
+|---|---|---|---|---|
+| Chung | **14,37** | 15,29 | 16,29 | (đang đo) |
+| Việt Nam | 16,98 | 18,39 | 24,25 (chèn **11,22**) | |
+| Trung Quốc | 8,59 | 9,00 | 17,65 (chèn **10,24**) | |
+| Anh | 9,33 | 9,74 | **8,79** | |
+| Mỹ | 16,51 | 18,65 | **14,91** | |
+
+**Kết luận về B1, B2:** cả hai đều kém base.en gốc, và kết luận này **giữ nguyên qua cả 3 cách đo**, nên đáng tin. B2 sinh chữ lặp ở một số
+câu giọng Việt và Trung (lỗi chèn 10–11%). Đây là hiện tượng quen thuộc khi finetune Whisper trên ít dữ liệu: model mất khả năng biết khi
+nào dừng. Không dùng B1, B2.
+
+**B3, kiểm tra giả thuyết 2 (đáp án nhiễu), đang chạy:** như B2, nhưng bỏ câu train mà Whisper small.en nghe lệch phụ đề quá nhiều.
+- Chấm bằng `score_train_labels.py` trên GPU, 5.419 câu train. WER(Whisper, phụ đề) trung vị 0, p90 0,333.
+- Ngưỡng chọn **trước khi train**, theo phân bố của dữ liệu train: bỏ câu có WER > 0,3, tức 10,9% số câu.
+- Giọng Anh bị bỏ nhiều nhất (27,7%), khớp với nghi vấn phụ đề các bài giọng Anh bị lược lời.
+- Hạn chế: lọc bằng Whisper giữ lại câu mà Whisper vốn nghe tốt, nên dữ liệu còn lại dễ hơn một chút.
+
+**Kết quả B3:** WER dev **16,75%**, vẫn kém base.en gốc (14,37%). Lỗi chèn vẫn cao ở giọng Ấn (11,01%), Nhật (10,43%) và Việt (11,02%). Lọc đáp
+án nhiễu **không chữa được** việc sinh chữ lặp, nên giả thuyết 2 không phải nguyên nhân chính. Không dùng B3.
+
+**Giả thuyết 3, đang kiểm tra:** lệch định dạng giữa lúc train và lúc chạy. Nhãn train mang token `<|notimestamps|>` (model học chế độ không
+có mốc thời gian), trong khi app chạy Whisper **có** mốc thời gian để lấy thời gian từng từ. Model finetune chưa từng tập chế độ đó nên có
+thể không biết khi nào dừng. Cách kiểm tra không cần train lại: chấm B3 và base.en ở chế độ không mốc thời gian, mọi thứ khác giữ nguyên
+(`eval_asr_accent.py --no-ts`). Nếu B3 hết chữ lặp thì giả thuyết đúng, và cách sửa là train với nhãn có mốc thời gian.
+
+**Kết quả: giả thuyết 3 bị bác bỏ.** Ở chế độ không mốc thời gian, B3 còn tệ hơn nhiều: WER 33,28%, lỗi chèn 17–51% (giọng Anh 51%). Mất
+34 phút để chấm, gấp đôi bình thường, vì model rơi vào vòng lặp chữ tới giới hạn độ dài. Kiểm tra thêm bước chuyển sang CTranslate2: cấu
+hình chặn token của B3 (90 token chặn, 2 token chặn đầu câu, 5 đầu attention dùng gióng từ) giống hệt bản base.en gốc. Vậy bước chuyển
+đổi cũng không phải nguyên nhân.
+
+**Giả thuyết 4: LoRA làm hỏng phần sinh chữ (decoder).** Ba lần LoRA (B1–B3) đều sinh chữ lặp, dù đã đổi lr, đổi dữ liệu, đổi chế độ giải
+mã. Phần chung của cả ba là LoRA gắn vào **cả encoder (phần nghe) lẫn decoder (phần sinh chữ, nơi quyết định khi nào kết thúc câu)**. Giọng
+lạ là vấn đề âm thanh, thuộc encoder; sửa decoder trên ít dữ liệu, lại là phụ đề bị lược, có thể làm nó mất khả năng biết khi nào dừng.
+**B4 = B3, chỉ gắn LoRA vào self-attention của encoder** (393 nghìn tham số, 0,54%), decoder giữ nguyên như gốc.
+
+**Xem tận mắt đầu ra của B4 (3 câu dev, giọng châu Phi), và tìm ra nguyên nhân thật:**
+
+| | Lời model nghe được |
+|---|---|
+| Phụ đề | "...where they'll benefit just a few of the elite." |
+| base.en gốc | "...where they will benefit just a few of their elite. And therefore..." |
+| **B4** | "...where they'll benefit just a few of the elite. And therefore, you know, you know, you know, y..." |
+
+- **Trong phạm vi câu, B4 nghe đúng hơn bản gốc:** "they'll", "the elite", và ở câu sau "and that some successes are", khớp phụ đề. LoRA **có**
+  giúp nghe giọng lạ.
+- **Vấn đề nằm ở mép đoạn âm thanh.** App đệm 0,4 s sau câu, nên đoạn đưa vào luôn có nửa đầu câu kế tiếp ("And therefore..."). Bản gốc viết
+  đúng mấy chữ đó rồi dừng; B4 rơi vào vòng lặp. Lúc train, những mẩu lời dở dang ở mép đoạn không bao giờ có nhãn (nhãn chỉ là câu chính),
+  nên model không còn biết xử lý chúng.
+- Điều này giải thích cả B1–B3: bỏ lr, lọc dữ liệu, đổi chế độ giải mã hay chỉ sửa encoder đều không chữa được, vì nguyên nhân nằm ở **cách cắt
+  dữ liệu train**.
+
+**Kết quả B4 (đủ 988 câu): WER 65,55%**, lỗi chèn 17–117%. Chỉ sửa encoder không chặn được vòng lặp mà còn làm nó nặng hơn, dù lỗi thay
+từ vẫn thấp. Giả thuyết 4 (decoder gây lặp) sai. Không dùng B4.
+
+**B5, sửa đúng nguyên nhân, cách cắt dữ liệu train:**
+- *Cách làm:* chỉ cắt đoạn train ở những chỗ người nói ngừng (khoảng lặng ≥ 0,6 s giữa hai câu). Các câu nói liền nhau được gộp thành một đoạn
+  (tối đa 25 s) kèm toàn bộ lời. Phần đệm hai đầu bằng một nửa khoảng lặng (tối đa 0,4 s), nên không lấn sang lời câu khác. Trong đoạn train
+  không còn mẩu lời nào thiếu nhãn. Mọi thứ khác như B4.
+- *Lưu ý:* B5 khác B4 ở hai điểm liên quan nhau. Những đoạn quá dài (> 29 s) hoặc có chứa câu bị lọc ở B3 bị bỏ cả đoạn, nên dữ liệu train giảm
+  khoảng 20% (ví dụ châu Phi 11,1 → 8,1 phút).
+- *Kiểm tra trên đúng 3 câu đã làm B4 lặp:* B5 xử lý mẩu lời ở mép đoạn giống bản gốc ("And therefore..." rồi dừng). Vòng lặp biến mất.
+
+| WER dev, cách đo của app | base.en gốc | B4 | **B5** |
+|---|---|---|---|
+| Chung | **14,37** | 65,55 | 14,63 (+0,26) |
+| Lỗi chèn, giọng Việt | 4,01 | 104,81 | 5,56 |
+| Lỗi thay từ: Việt / Trung / Mỹ / Ấn / châu Phi | 5,41 / 1,53 / 2,36 / 4,59 / 3,68 | | **4,81 / 1,24 / 2,18 / 4,43 / 3,41** |
+| Lỗi thay từ: Hàn / Nhật | 4,26 / 4,83 | | 5,11 / 5,04 |
+
+**Kết luận B5:**
+1. Nguyên nhân lặp chữ của B1–B4 là **mẩu lời thiếu nhãn ở mép đoạn train**, đã được xác nhận và sửa xong; lỗi chèn trở về mức bình thường.
+2. Lỗi nghe nhầm (thay từ) giảm ở 5/7 giọng, trong đó có giọng Việt (5,41 → 4,81), nhưng tổng WER mới ngang bản gốc. **Chưa dùng B5.**
+3. B4 chỉ sửa encoder vì chẩn đoán sai. Bước tiếp, **B6 = B5 nhưng gắn LoRA vào cả encoder lẫn decoder**, để model có nhiều tham số hơn mà học
+   giọng.
+
+**Kết quả B6: WER 18,35%, vòng lặp quay lại** (lỗi chèn giọng Việt 17,23%, Trung 13,53%, Mỹ 9,70%), dù dữ liệu đã cắt sạch mép.
+
+| WER dev | Mép đoạn có lời thiếu nhãn | Mép đoạn sạch |
+|---|---|---|
+| LoRA cả encoder + decoder | B3: 16,75 (lặp) | B6: 18,35 (lặp) |
+| LoRA chỉ encoder | B4: 65,55 (lặp nặng) | **B5: 14,63 (hết lặp)** |
+
+**Kết luận hướng B:**
+1. Vòng lặp chữ cần **hai điều kiện cùng lúc** mới hết: mép đoạn train sạch, **và** không sửa decoder. Thiếu một trong hai là lặp. Sửa decoder trên
+   chỉ khoảng 4 giờ dữ liệu làm hỏng khả năng biết khi nào dừng của Whisper; còn encoder (phần nghe) thì sửa được an toàn.
+2. Cấu hình đúng (B5) **ngang** base.en gốc (14,63 so với 14,37), và nghe nhầm ít hơn ở 5/7 giọng, nhưng **chưa vượt được**. Với lượng dữ liệu hiện
+   có, mục tiêu "base.en đạt gần small.en (11,50%)" chưa đạt. **Không đưa model nào của hướng B vào app**; bản chốt vẫn dùng small.en gốc.
+3. Hướng tiếp theo nếu tiếp tục B: **thêm dữ liệu** (cấu hình B5 đã đúng, vấn đề còn lại là lượng dữ liệu: 2–4 người nói mỗi giọng), rồi chạy lại B5.
+
+**Bài học về cách làm:** 5 lần thử (B1–B5) mới ra nguyên nhân. Mỗi lần chỉ đổi một yếu tố nên loại trừ được từng giả thuyết: lr (B2), nhãn nhiễu
+(B3), chế độ mốc thời gian (kiểm tra không mốc), decoder (B4). Cuối cùng, chính việc **đọc tận mắt đầu ra của model** chỉ ra nguyên nhân, điều
+mà các con số tổng không cho thấy.
+
+### Đợt 12 (26/12): hướng C, finetune Zipformer (bản tạm) trên bộ TED theo giọng (C3)
+
+**Vì sao làm.** Đợt 9 kết luận phần lớn khoảng cách của bản tạm nằm ở phần nghe (Zipformer). Tra nguồn gốc model cho thấy Zipformer lớn được
+train **chỉ trên LibriSpeech**, tức giọng đọc sách của người Mỹ. Điều này giải thích vì sao nó kém với giọng không chuẩn, và cho thấy dữ liệu
+TED theo giọng đúng là thứ model còn thiếu.
+
+**Vì sao phải dùng Docker.** Bản trong app là ONNX INT8: chỉ để chạy, không train tiếp được, vì trọng số đã bị làm tròn và chỉ còn đường tính
+xuôi. Phải lấy checkpoint PyTorch gốc (`pretrained.pt`, repo `Zengwei/icefall-asr-librispeech-streaming-zipformer-2023-05-17`) và train
+bằng icefall, mà icefall chỉ chạy trên Linux. Chọn Docker Desktop (máy đã có) với image `k2fsa/icefall:torch2.4.1-cuda12.4` (7,2 GB),
+container thấy được GPU RTX 4060.
+
+**Các bước** (`training/zipformer_ft/`):
+
+| Bước | Làm gì | Vì sao |
+|---|---|---|
+| Dữ liệu (`prep_ted.py`) | Phần train, bỏ câu có WER phụ đề > 0,3, mỗi giọng tối đa 41,4 phút: **2.479 câu, 4,02 giờ**. Dev: 912 câu, 1,46 giờ. Fbank 80 chiều | Cùng dữ liệu với hướng B, nên so được |
+| Chữ | VIẾT HOA, chỉ chữ cái và dấu `'`; bỏ câu có chữ số | Đúng dạng LibriSpeech; bộ BPE 500 của model không có chữ số |
+| Script train | bản sao `finetune.py` của icefall, chỉ đổi phần nạp dữ liệu sang TED | Giữ nguyên mọi thứ khác của tác giả |
+| Train | lr 0,002 (ví dụ của tác giả dùng 0,005 trên GigaSpeech lớn hơn nhiều), 15 epoch, fp16, giữ kiến trúc streaming (chunk 16/32/64, ngữ cảnh trái 64/128/256) | Ít dữ liệu nên lr nhỏ (bài học từ B1) |
+| Chọn epoch | epoch có loss dev thấp nhất: **epoch 13** (0,267; epoch 1: 0,347) | |
+| Xuất | `export-onnx-streaming.py` với đúng tham số của bản gốc (chunk 16, ngữ cảnh trái 128), INT8 | Ra 3 file cùng tên, cùng cỡ (encoder 66,9 MB) với bản app đang dùng |
+
+**Kết quả trên dev TED theo giọng** (cùng cách đo với C1, cùng bật AGC):
+
+| WER % | C1 (gốc + AGC) | **C3 (finetune + AGC)** | Thay đổi |
+|---|---|---|---|
+| **Chung** | 21,94 | **18,98** | **−2,96** (−13,5% tương đối) |
+| Hàn | 28,22 | 21,31 | −6,91 |
+| Việt Nam | 24,50 | 19,24 | −5,26 |
+| Châu Phi | 25,48 | 22,04 | −3,44 |
+| Ấn Độ | 22,47 | 19,91 | −2,56 |
+| Nhật | 33,43 | 30,94 | −2,49 |
+| Mỹ | 21,76 | 19,40 | −2,36 |
+| Anh | 10,89 | 9,87 | −1,02 |
+| Trung Quốc | 8,24 | 7,76 | −0,48 |
+| Nói nhanh > 3 từ/s | 22,97 | 20,76 | −2,21 |
+
+**Kiểm tra model có "quên" giọng chuẩn không** (PhoST dev, 31 bài TED không dùng để train, nghe nguyên bài như app,
+`tools/compare_zipformer_phost.py`): gốc 15,42% → **C3 14,59%** (−0,83). Không quên; giọng chuẩn còn tốt hơn một chút. Lỗi xoá tăng nhẹ
+(2,91 → 3,83%), lỗi thay và chèn giảm. Phép đo này cũng xác nhận AGC không làm hại âm thanh có âm lượng bình thường: gốc có AGC 15,42%,
+không AGC 15,41%.
+
+**Quyết định: đưa C3 vào app.** Bản C3 nằm ở `models/sherpa-onnx-streaming-zipformer-en-ted-c3`; `pick_asr("auto")` ưu tiên nó, bản gốc vẫn
+giữ để so (`--asr big`). Lưu ý khi đo về sau: `auto` giờ chọn C3, nên muốn đo bản gốc phải ghi rõ `--asr big` (đúng loại lỗi từng gặp ở 5.4).
+
+**Phân biệt hai cải tiến của bản tạm:**
+- AGC (C1) sửa lỗi do **âm lượng**.
+- Finetune (C3) sửa lỗi do **giọng**: giảm nhiều nhất ở Hàn và Việt, hai giọng người học tiếng Anh có nhiều dữ liệu train nhất ngoài Mỹ
+  và Anh.
+
+Hai cải tiến cộng lại: WER bản tạm trên dev từ 26,47% (ban đầu) xuống **18,98%**.
+
+**Hướng C (finetune Zipformer):** máy chỉ có WSL đi kèm Docker Desktop, chưa có bản Ubuntu để cài bộ công cụ train icefall. Cần cài Ubuntu
+trên WSL trước. Trong lúc chờ, C1 (tự cân bằng âm lượng) là cải tiến cho Zipformer không cần train, và đã cho kết quả rõ.
 
 ---
 
@@ -451,7 +797,8 @@ Ubuntu trên WSL trước khi bắt đầu.
 
 | Pipeline | Cấu hình |
 |---|---|
-| **A** | Silero VAD → Zipformer lớn INT8 → đặt dấu câu → tách câu (≤ 24 từ) → bản tạm: chờ 4 từ, dịch lại mỗi 2 từ mới, bỏ 1 từ cuối, khoá phần trùng qua 2 bản dịch, Marian E7 beam 1 → bản chốt: Whisper small.en beam 3 (đệm 0,4 s), Marian E7 beam 4. Whisper chạy sớm: tắt. Giữ tên riêng: tắt |
+| Chung | Glossary G3 (1.102 mục) với cách áp "dịch thường trước", cho cả A, B, C (đợt 10) |
+| **A** | Silero VAD → tự cân bằng âm lượng (AGC, mục tiêu RMS 0,07, đợt 11) → Zipformer lớn **finetune TED theo giọng (C3, đợt 12)** INT8 → đặt dấu câu → tách câu (≤ 24 từ) → bản tạm: chờ 4 từ, dịch lại mỗi 2 từ mới, bỏ 1 từ cuối, khoá phần trùng qua 2 bản dịch, Marian E7 beam 1 → bản chốt: Whisper small.en beam 3 (đệm 0,4 s), Marian E7 beam 4. Whisper chạy sớm: tắt. Giữ tên riêng: tắt |
 | **B** | PP-OCRv4 det + en_PP-OCRv5 rec, phóng ảnh tự động khi chữ < 22 px, gom dòng thành đoạn, chuẩn hoá chữ VIẾT HOA, Marian E7 + token, beam 4 |
 | **C** | Whisper small.en (có ngữ cảnh câu trước), câu ≤ 28 từ, Marian E7 + token, beam 4; base.en là lựa chọn cho máy yếu |
 

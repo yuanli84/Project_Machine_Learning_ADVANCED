@@ -21,6 +21,7 @@ Mỗi mục là "vế trái → vế phải". Có hai cách áp dụng:
 from __future__ import annotations
 import re
 import threading
+import unicodedata
 from typing import Callable
 
 # Xếp theo độ tin cậy đo trên Marian opus-mt-en-vi (số câu mẫu mà Marian chép nguyên tên đó, trên 14 câu):
@@ -58,8 +59,21 @@ def _is_source_term(term: str) -> bool:
     return any(ch.isalpha() for ch in term) and not any("À" <= ch <= "ỿ" for ch in term)
 
 
+_TONE = {"oà": "òa", "oá": "óa", "oả": "ỏa", "oã": "õa", "oạ": "ọa", "oè": "òe", "oé": "óe", "oẻ": "ỏe", "oẽ": "õe",
+         "oẹ": "ọe", "uỳ": "ùy", "uý": "úy", "uỷ": "ủy", "uỹ": "ũy", "uỵ": "ụy"}
+_TONE_RE = re.compile("|".join(_TONE))
+
+
+def _vnorm(s: str) -> str:
+    """So khớp chữ tiếng Việt không phân biệt hoa thường và hai kiểu đặt dấu thanh ("Thụy" / "Thuỵ")."""
+    return _TONE_RE.sub(lambda m: _TONE[m.group(0)], unicodedata.normalize("NFC", s).casefold())
+
+
 class Glossary:
-    def __init__(self) -> None:
+    def __init__(self, plain_first: bool = True) -> None:
+        # plain_first (G2): dịch thường trước, chỉ dùng chỗ giữ khi bản dịch thiếu vế phải của một mục
+        # (BAO_CAO_TONG_HOP.md, đợt 10).
+        self.plain_first = plain_first
         self._lock = threading.Lock()
         self._rules: list[tuple[re.Pattern, str]] = []
         self._source: list[tuple[re.Pattern, str]] = []
@@ -85,8 +99,14 @@ class Glossary:
             if spans:
                 found.append((pat, dst))
                 taken += spans
-        vi = self._translate_with(text, found, translate) if found else translate(text)
-        return self.apply(vi)
+        if not found:
+            return self.apply(translate(text))
+        if self.plain_first:
+            vi = translate(text)
+            vn = _vnorm(vi)
+            if all(_vnorm(dst) in vn for _, dst in found):
+                return self.apply(vi)
+        return self.apply(self._translate_with(text, found, translate))
 
     def _translate_with(self, text: str, found: list[tuple[re.Pattern, str]],
                         translate: Callable[[str], str]) -> str:

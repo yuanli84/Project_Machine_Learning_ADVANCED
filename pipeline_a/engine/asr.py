@@ -27,6 +27,25 @@ def _to_words(tokens, timestamps) -> list[AsrWord]:
     return words
 
 
+class Agc:
+    """Tự cân bằng âm lượng cho Zipformer: ước lượng mức lời nói bằng trung bình trượt (chỉ trên chunk có tiếng, để không
+    khuếch đại tiếng ồn lúc im lặng), rồi nhân hệ số target / mức đó, giới hạn trong [1, max_gain]."""
+
+    FLOOR = 0.002          # ~ -54 dBFS: dưới mức này coi là im lặng, không cập nhật ước lượng
+
+    def __init__(self, target: float, max_gain: float):
+        self.target, self.max_gain, self.level = target, max_gain, 0.0
+
+    def __call__(self, x: np.ndarray) -> np.ndarray:
+        rms = float(np.sqrt(np.mean(x * x))) if len(x) else 0.0
+        if rms > self.FLOOR:
+            self.level = rms if self.level == 0 else 0.9 * self.level + 0.1 * rms
+        if self.level == 0:
+            return x
+        g = min(self.max_gain, max(1.0, self.target / self.level))
+        return np.clip(x * g, -1.0, 1.0).astype(np.float32) if g > 1.0 else x
+
+
 class StreamingAsr:
     def __init__(self, cfg: AsrCfg, sample_rate: int = 16000, hotwords_file: str = ""):
         d, s = cfg.dir, cfg.suffix
@@ -49,6 +68,7 @@ class StreamingAsr:
         self.rec = sherpa_onnx.OnlineRecognizer.from_transducer(**kw)
         self.sr = sample_rate
         self.prime_s = cfg.prime_s
+        self.agc = Agc(cfg.agc_target, cfg.agc_max_gain) if cfg.agc_target > 0 else None
         self.stream = self._new_stream()
         self._last = ""
         self.final_words: list[AsrWord] = []
@@ -68,7 +88,10 @@ class StreamingAsr:
 
     def feed(self, samples: np.ndarray) -> str | None:
         """Đưa âm thanh vào. Trả về partial mới nếu có thay đổi, ngược lại None."""
-        self.stream.accept_waveform(self.sr, samples.astype(np.float32, copy=False))
+        samples = samples.astype(np.float32, copy=False)
+        if self.agc:
+            samples = self.agc(samples)
+        self.stream.accept_waveform(self.sr, samples)
         while self.rec.is_ready(self.stream):
             self.rec.decode_stream(self.stream)
         t = self._text()

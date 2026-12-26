@@ -1,4 +1,7 @@
-﻿# Glossary Anh -> Việt cho Pipeline C (realtime-translator). Nhập ở tab Thuật ngữ > Nhập từ file CSV.
+# Phiên bản G3 (2026-12-26): từ bản gốc 1.172 mục, bỏ 70 mục và sửa 5 mục làm bản dịch kém đi, quyết định bằng thử từng mục trên PhoMT
+# Marian chưa học, với cách áp 'dịch thường trước' (training/scripts/glossary_eval.py --per-entry --plain-first;
+# BAO_CAO_TONG_HOP.md, đợt 10). Bản gốc: git show f79399c:glossary.csv
+# Glossary Anh -> Việt cho Pipeline C (realtime-translator). Nhập ở tab Thuật ngữ > Nhập từ file CSV.
 # Mỗi dòng: vế trái,vế phải. Dòng bắt đầu bằng # bị bỏ qua.
 # - Vế trái không dấu (tiếng Anh): áp trên câu tiếng Anh trước khi dịch. Hai vế giống nhau = giữ nguyên, không dịch.
 # - Vế trái có dấu (tiếng Việt): thay trên bản dịch tiếng Việt.
@@ -15,7 +18,6 @@ Twitter,Twitter
 WhatsApp,WhatsApp
 Messenger,Messenger
 Facebook Messenger,Facebook Messenger
-Telegram,Telegram
 Zalo,Zalo
 Viber,Viber
 Discord,Discord
@@ -39,7 +41,6 @@ Chrome,Chrome
 Android,Android
 Google Pixel,Google Pixel
 Gemini,Gemini
-Google Maps,Google Maps
 Google Drive,Google Drive
 Google Docs,Google Docs
 Google Sheets,Google Sheets
@@ -110,7 +111,6 @@ Amazon Web Services,Amazon Web Services
 eBay,eBay
 Alibaba,Alibaba
 AliExpress,AliExpress
-Taobao,Taobao
 Temu,Temu
 Shein,Shein
 Shopee,Shopee
@@ -150,7 +150,6 @@ Hugging Face,Hugging Face
 HuggingFace,HuggingFace
 Perplexity,Perplexity
 Sora,Sora
-Whisper,Whisper
 Nvidia,Nvidia
 CUDA,CUDA
 AMD,AMD
@@ -214,7 +213,6 @@ Ducati,Ducati
 Harley-Davidson,Harley-Davidson
 VinFast,VinFast
 Vingroup,Vingroup
-Vinhomes,Vinhomes
 Vinamilk,Vinamilk
 Viettel,Viettel
 Vinaphone,Vinaphone
@@ -306,7 +304,6 @@ Premiere Pro,Premiere Pro
 After Effects,After Effects
 Lightroom,Lightroom
 Blender,Blender
-Unity,Unity
 Unreal Engine,Unreal Engine
 Godot,Godot
 AutoCAD,AutoCAD
@@ -349,7 +346,6 @@ Postgres,Postgres
 MongoDB,MongoDB
 Redis,Redis
 SQLite,SQLite
-Oracle,Oracle
 Elasticsearch,Elasticsearch
 Supabase,Supabase
 Snowflake,Snowflake
@@ -369,7 +365,6 @@ Duolingo,Duolingo
 Coursera,Coursera
 Udemy,Udemy
 edX,edX
-Khan Academy,Khan Academy
 Wikipedia,Wikipedia
 Quizlet,Quizlet
 Grammarly,Grammarly
@@ -387,12 +382,10 @@ SAT,SAT
 Coca-Cola,Coca-Cola
 Pepsi,Pepsi
 Starbucks,Starbucks
-McDonald's,McDonald's
 KFC,KFC
 Burger King,Burger King
 Pizza Hut,Pizza Hut
 Domino's,Domino's
-Subway,Subway
 Nike,Nike
 Adidas,Adidas
 Puma,Puma
@@ -404,7 +397,6 @@ Prada,Prada
 Hermes,Hermes
 Rolex,Rolex
 Zara,Zara
-H&M,H&M
 Uniqlo,Uniqlo
 IKEA,IKEA
 Walmart,Walmart
@@ -428,7 +420,6 @@ Grand Theft Auto,Grand Theft Auto
 Hollywood,Hollywood
 Bollywood,Bollywood
 Oscar,Oscar
-Grammy,Grammy
 Super Bowl,Super Bowl
 Champions League,Champions League
 World Cup,World Cup
@@ -475,7 +466,6 @@ REST API,REST API
 GraphQL,GraphQL
 DevOps,DevOps
 SaaS,SaaS
-IoT,IoT
 VR,VR
 AR,AR
 AI,AI
@@ -503,8 +493,6 @@ MP4,MP4
 LTE,LTE
 VPN,VPN
 DNS,DNS
-IP address,IP address
-QR code,QR code
 OTP,OTP
 CEO,CEO
 CTO,CTO
@@ -578,7 +566,6 @@ Galileo,Galileo
 Aristotle,Aristotle
 Plato,Plato
 Socrates,Socrates
-Confucius,Confucius
 Shakespeare,Shakespeare
 Mozart,Mozart
 Beethoven,Beethoven
@@ -663,20 +650,14 @@ Scarlett Johansson,Scarlett Johansson
 Emma Watson,Emma Watson
 Christopher Nolan,Christopher Nolan
 Steven Spielberg,Steven Spielberg
-Quentin Tarantino,Quentin Tarantino
 MrBeast,MrBeast
 PewDiePie,PewDiePie
 Harry Potter,Harry Potter
 Sherlock Holmes,Sherlock Holmes
 Spider-Man,Spider-Man
-Spiderman,Spiderman
-Iron Man,Iron Man
-Batman,Batman
-Superman,Superman
 Captain America,Captain America
 Thor,Thor
 Hulk,Hulk
-Mickey Mouse,Mickey Mouse
 Pikachu,Pikachu
 Mario,Mario
 Doraemon,Doraemon
@@ -716,21 +697,15 @@ Phong Nha,Phong Nha
 Son Doong,Sơn Đoòng
 Quy Nhon,Quy Nhơn
 Mekong Delta,đồng bằng sông Cửu Long
-Mekong River,sông Mê Kông
-Mekong,Mê Kông
-Red River,sông Hồng
+Mekong,Mekong
 Cu Chi tunnels,địa đạo Củ Chi
 Ben Thanh Market,chợ Bến Thành
 Hoan Kiem Lake,hồ Hoàn Kiếm
 Old Quarter,Phố cổ
 Dien Bien Phu,Điện Biên Phủ
-United States,Hoa Kỳ
-the United States,Hoa Kỳ
 USA,Mỹ
-U.S.,Mỹ
 America,Mỹ
 New York,New York
-New York City,thành phố New York
 Washington,Washington
 Washington D.C.,Washington D.C.
 Los Angeles,Los Angeles
@@ -758,7 +733,6 @@ Cuba,Cuba
 United Kingdom,Vương quốc Anh
 UK,Anh
 Britain,Anh
-England,Anh
 London,London
 Scotland,Scotland
 Ireland,Ireland
@@ -768,7 +742,6 @@ Germany,Đức
 Berlin,Berlin
 Munich,Munich
 Italy,Ý
-Rome,Rome
 Milan,Milan
 Venice,Venice
 Spain,Tây Ban Nha
@@ -797,10 +770,9 @@ Russia,Nga
 Moscow,Moscow
 Ukraine,Ukraine
 Kyiv,Kyiv
-Kiev,Kyiv
+Kiev,Kiev
 Greece,Hy Lạp
 Athens,Athens
-Europe,châu Âu
 European Union,Liên minh châu Âu
 EU,EU
 Turkey,Thổ Nhĩ Kỳ
@@ -824,7 +796,7 @@ Africa,châu Phi
 South Africa,Nam Phi
 Nigeria,Nigeria
 Kenya,Kenya
-Morocco,Ma-rốc
+Morocco,Morocco
 Ethiopia,Ethiopia
 India,Ấn Độ
 New Delhi,New Delhi
@@ -846,7 +818,6 @@ Japan,Nhật Bản
 Tokyo,Tokyo
 Osaka,Osaka
 Kyoto,Kyoto
-Korea,Hàn Quốc
 South Korea,Hàn Quốc
 North Korea,Triều Tiên
 Seoul,Seoul
@@ -886,7 +857,6 @@ East Sea,Biển Đông
 Mount Everest,đỉnh Everest
 Everest,Everest
 Himalayas,dãy Himalaya
-Amazon rainforest,rừng mưa Amazon
 Sahara,sa mạc Sahara
 Sahara Desert,sa mạc Sahara
 Mediterranean,Địa Trung Hải
@@ -895,11 +865,9 @@ Eiffel Tower,tháp Eiffel
 Statue of Liberty,tượng Nữ thần Tự do
 
 # ===== Văn hoá, ẩm thực, địa danh Việt Nam =====
-Tet,Tết
 Lunar New Year,Tết Nguyên đán
 Mid-Autumn Festival,Tết Trung thu
 pho,phở
-banh mi,bánh mì
 bun cha,bún chả
 bun bo Hue,bún bò Huế
 com tam,cơm tấm
@@ -920,12 +888,10 @@ Ho Chi Minh,Hồ Chí Minh
 Uncle Ho,Bác Hồ
 
 # ===== Thuật ngữ AI, học máy, công nghệ, Internet =====
-machine learning,học máy
 deep learning,học sâu
 artificial intelligence,trí tuệ nhân tạo
 generative AI,AI tạo sinh
 neural network,mạng nơ-ron
-neural networks,mạng nơ-ron
 deep neural network,mạng nơ-ron sâu
 convolutional neural network,mạng nơ-ron tích chập
 recurrent neural network,mạng nơ-ron hồi quy
@@ -933,8 +899,6 @@ training data,dữ liệu huấn luyện
 training set,tập huấn luyện
 test set,tập kiểm thử
 validation set,tập kiểm định
-dataset,tập dữ liệu
-datasets,tập dữ liệu
 data set,tập dữ liệu
 large language model,mô hình ngôn ngữ lớn
 large language models,mô hình ngôn ngữ lớn
@@ -952,8 +916,6 @@ loss function,hàm mất mát
 cost function,hàm chi phí
 activation function,hàm kích hoạt
 batch size,kích thước batch
-epoch,epoch
-epochs,epoch
 hyperparameter,siêu tham số
 hyperparameters,siêu tham số
 inference,suy luận
@@ -969,11 +931,8 @@ Transformer,Transformer
 Transformers,Transformer
 attention mechanism,cơ chế attention
 self-attention,self-attention
-encoder,bộ mã hóa
-decoder,bộ giải mã
 reinforcement learning,học tăng cường
 supervised learning,học có giám sát
-unsupervised learning,học không giám sát
 self-supervised learning,học tự giám sát
 transfer learning,học chuyển giao
 computer vision,thị giác máy tính
@@ -985,19 +944,15 @@ machine translation,dịch máy
 chatbot,chatbot
 chatbots,chatbot
 object detection,phát hiện vật thể
-image classification,phân loại ảnh
 data science,khoa học dữ liệu
 data scientist,nhà khoa học dữ liệu
 big data,dữ liệu lớn
-data mining,khai phá dữ liệu
 benchmark,benchmark
-benchmarks,benchmark
 hallucination,ảo giác
 open-source model,mô hình mã nguồn mở
 hardware,phần cứng
 smartphone,điện thoại thông minh
 smartphones,điện thoại thông minh
-startup,startup
 startups,startup
 user interface,giao diện người dùng
 user experience,trải nghiệm người dùng
@@ -1008,12 +963,10 @@ back-end,back-end
 full-stack,full-stack
 open source,mã nguồn mở
 source code,mã nguồn
-software developer,lập trình viên
 software engineer,kỹ sư phần mềm
 software engineers,kỹ sư phần mềm
 developer,nhà phát triển
 developers,nhà phát triển
-web developer,lập trình viên web
 debugging,gỡ lỗi
 username,tên người dùng
 login,đăng nhập
@@ -1022,22 +975,17 @@ notifications,thông báo
 hashtag,hashtag
 hashtags,hashtag
 livestream,livestream
-live stream,livestream
 podcast,podcast
 podcasts,podcast
 influencer,người có ảnh hưởng
 influencers,người có ảnh hưởng
-content creator,nhà sáng tạo nội dung
-content creators,nhà sáng tạo nội dung
-YouTuber,YouTuber
-YouTubers,YouTuber
+YouTubers,YouTubers
 TikToker,TikToker
 vlog,vlog
 vlogger,vlogger
 meme,meme
 memes,meme
 selfie,ảnh selfie
-emoji,emoji
 streamer,streamer
 gamer,game thủ
 gamers,game thủ
@@ -1058,20 +1006,15 @@ processor,bộ xử lý
 semiconductor,chất bán dẫn
 semiconductors,chất bán dẫn
 microchip,vi mạch
-charger,bộ sạc
 headphones,tai nghe
 earbuds,tai nghe
 smartwatch,đồng hồ thông minh
-drone,drone
-drones,drone
 electric vehicle,xe điện
-electric vehicles,xe điện
-electric car,ô tô điện
 self-driving car,xe tự lái
 self-driving cars,xe tự lái
 virtual reality,thực tế ảo
 augmented reality,thực tế tăng cường
-metaverse,vũ trụ ảo
+metaverse,metaverse
 internet of things,Internet vạn vật
 web browser,trình duyệt web
 browser,trình duyệt
@@ -1081,15 +1024,11 @@ apps,ứng dụng
 inbox,hộp thư đến
 touchscreen,màn hình cảm ứng
 tutorial,hướng dẫn
-tutorials,bài hướng dẫn
 command line,dòng lệnh
 pull request,pull request
-repository,repository
-repo,repo
 right-click,nhấp chuột phải
 double-click,nhấp đúp
 screenshot,ảnh chụp màn hình
-wallpaper,hình nền
 spreadsheet,bảng tính
 e-commerce,thương mại điện tử
 online shopping,mua sắm trực tuyến
@@ -1098,7 +1037,6 @@ e-wallet,ví điện tử
 QR code payment,thanh toán bằng mã QR
 remote work,làm việc từ xa
 work from home,làm việc tại nhà
-freelancer,người làm tự do
 freelance,tự do
 
 # ===== Câu quen thuộc trên YouTube =====
@@ -1106,17 +1044,14 @@ like and subscribe,like và đăng ký kênh
 subscribe to my channel,đăng ký kênh của mình
 subscribe to the channel,đăng ký kênh
 subscribe button,nút đăng ký
-like button,nút like
 notification bell,chuông thông báo
 comment section,phần bình luận
 comments below,bình luận bên dưới
-description box,phần mô tả
 
 # ===== Bổ sung =====
 League of Legends,Liên Minh Huyền Thoại
 Olympics,Olympic
 Olympic Games,Thế vận hội Olympic
-Oscars,giải Oscar
 Grammys,giải Grammy
 Premier League,Ngoại hạng Anh
 Zoom meeting,cuộc họp Zoom
@@ -1126,7 +1061,6 @@ South America,Nam Mỹ
 North America,Bắc Mỹ
 Latin America,Mỹ Latinh
 Central America,Trung Mỹ
-Bank of America,Bank of America
 Hue City,thành phố Huế
 Imperial City,Kinh thành Huế
 Dong Nai,Đồng Nai
@@ -1144,7 +1078,6 @@ Lao Cai,Lào Cai
 Ba Na Hills,Bà Nà Hills
 Golden Bridge,Cầu Vàng
 Jesus,Chúa Giê-su
-Jesus Christ,Chúa Giê-su
 data center,trung tâm dữ liệu
 data centers,trung tâm dữ liệu
 supercomputer,siêu máy tính

@@ -27,6 +27,20 @@ def test_glossary_keeps_names_without_touching_user_terms():
         return s                                   # "dịch" = giữ nguyên, để thấy câu nguồn sau khi giữ chỗ
 
     out = g.translate("Bjorn Sundin loves machine learning.", fake_mt, keep=["Bjorn Sundin"])
-    assert "Bjorn Sundin" not in seen[0]            # tên đã được thay bằng chỗ giữ trước khi dịch
+    # lần đầu dịch thường; bản đó thiếu "học máy" nên dịch lại có chỗ giữ, tên đã được thay trước khi dịch
+    assert "Bjorn Sundin" not in seen[-1]
     assert "Bjorn Sundin" in out and "học máy" in out
     assert g.translate("Plain text.", fake_mt) == "Plain text."
+
+
+def test_glossary_plain_first_keeps_correct_plain_translation():
+    g = Glossary()
+    g.set_entries([{"from": "Sweden", "to": "Thụy Điển"}])
+    calls = []
+
+    def fake_mt(s):
+        calls.append(s)
+        return "Tôi sống ở Thuỵ Điển."               # đã đúng (khác kiểu đặt dấu vẫn tính là đúng)
+
+    assert g.translate("I live in Sweden.", fake_mt) == "Tôi sống ở Thuỵ Điển."
+    assert calls == ["I live in Sweden."]          # không phải dịch lại bằng chỗ giữ
