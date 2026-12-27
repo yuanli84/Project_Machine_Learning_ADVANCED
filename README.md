@@ -76,7 +76,8 @@ Cần: Python 3.10+, .NET 10 SDK, Node.js 20+, **Git LFS**.
 
 **Model tự train có sẵn trong repo** (qua Git LFS), không phải train lại:
 - `*/models/opus-mt-en-vi-ft-ct2/`: Marian E7, lõi dịch của cả A, B, C.
-- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c3/`: Zipformer đã finetune trên bộ TED theo giọng (bản tạm của A).
+- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c4/`: Zipformer finetune trên bộ TED theo giọng mở rộng, 20,8 giờ (C4, bản tạm của A, app dùng mặc định).
+- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c3/`: bản finetune trước (C3, 4 giờ), giữ để so (`--asr ted_c3`).
 
 ```
 git lfs install          # một lần trên máy, TRƯỚC khi clone

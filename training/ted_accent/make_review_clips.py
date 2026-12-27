@@ -29,13 +29,29 @@ def pick_start(segs: list[dict]) -> float:
     return segs[i0]["start"]
 
 
+CODES = ["vietnam", "japan", "korea", "china", "india", "africa", "middle_east", "latin", "italy", "france", "us", "uk",
+         "australia", "khac", "bo"]
+
+
 def main() -> None:
-    index = json.loads((DS / "index.json").read_text(encoding="utf-8"))
+    import argparse
+    import csv
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pending", action="store_true",
+                    help="đợt 2: chỉ các bài đang chờ xác nhận; ra review_v2.html và review_accents_v2.csv (cột giong_that)")
+    args = ap.parse_args()
+    index = [dict(t, _root=DS) for t in json.loads((DS / "index.json").read_text(encoding="utf-8"))]
+    if args.pending:
+        dp = DS.parent / "ted_accent_whisper_label"        # bài nhãn Whisper cũng cần người nghe xác nhận giọng
+        if (dp / "index.json").exists():
+            index += [dict(t, _root=dp) for t in json.loads((dp / "index.json").read_text(encoding="utf-8"))]
+        index = [t for t in index if t.get("review") == "pending" and (t["_root"] / t["id"] / "audio.wav").exists()]
     rows = []
     for t in sorted(index, key=lambda x: (x["accent"], x["title"] or "")):
-        folder = DS / t["id"]
-        segs = [json.loads(ln) for ln in (folder / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
-        start = pick_start(segs)
+        folder = t["_root"] / t["id"]
+        sp = folder / "segments.jsonl"
+        segs = [json.loads(ln) for ln in sp.read_text(encoding="utf-8").splitlines()] if sp.exists() else []
+        start = pick_start(segs) if segs else (t.get("duration_s") or 300) / 3   # chưa gán nhãn xong: lấy 1/3 bài
         dst = OUT / t["accent"] / f"{t['id']}.wav"
         dst.parent.mkdir(parents=True, exist_ok=True)
         with wave.open(str(folder / "audio.wav")) as w:
@@ -54,15 +70,51 @@ def main() -> None:
         if t["accent"] != cur:
             cur = t["accent"]
             parts.append(f"<h2>{html.escape(cur)}</h2>")
-        parts.append(f"<div class='c'><b>{html.escape(t['id'])}</b> · {html.escape(t['title'] or '')} · "
+        src = "nhãn Whisper" if t.get("label_source") == "pseudo" else "phụ đề người làm"
+        parts.append(f"<div class='c'><b>{html.escape(t['id'])}</b> · <i>{src}</i> · {html.escape(t['title'] or '')} · "
                      f"<a href='{html.escape(t['url'])}&t={int(start)}' target='_blank'>YouTube</a><br>"
                      f"<audio controls preload='none' src='{rel}'></audio><br><small>{html.escape(text)}</small></div>")
+    name, sheet = ("review_v2.html", "review_accents_v2.csv") if args.pending else ("review.html", "review_accents.csv")
+    guide = ("<p><b>Điền cột giong_that</b> trong " + sheet + " bằng một mã: " + ", ".join(CODES) +
+             ". <i>khac</i> = giọng khác danh sách (ghi rõ ở ghi_chu); <i>bo</i> = bỏ bài (nhạc, nhiều người nói, không phải tiếng Anh).</p>"
+             if args.pending else "")
     page = ("<!DOCTYPE html><meta charset='utf-8'><title>Nghe xác nhận giọng</title>"
             "<style>body{font:14px system-ui;max-width:900px;margin:20px auto;padding:0 12px}"
             ".c{padding:8px 0;border-bottom:1px solid #ddd}audio{width:100%;margin:4px 0}small{color:#555}</style>"
-            "<h1>Nghe 10 giây mỗi bài, điền kết quả vào review_accents.csv</h1>" + "".join(parts))
-    (OUT / "review.html").write_text(page, encoding="utf-8")
-    print(f"{len(rows)} đoạn → {OUT / 'review.html'}")
+            f"<h1>Nghe 10 giây mỗi bài, điền kết quả vào {sheet}</h1>" + guide + "".join(parts))
+    (OUT / name).write_text(page, encoding="utf-8")
+    if args.pending:
+        # Excel đọc mã video bắt đầu bằng "-" như công thức: thêm dấu ' để giữ nguyên chữ (đợt 1 bị #NAME?)
+        xlsx_p = Path(__file__).resolve().parent / sheet.replace(".csv", ".xlsx")
+        if xlsx_p.exists():
+            # người nghe làm việc trên bản Excel: chỉ NỐI bài mới vào cuối, không đụng dòng, nhãn, ghi chú hay màu đã có
+            import openpyxl
+            wb = openpyxl.load_workbook(xlsx_p)
+            ws = wb.worksheets[0]
+            have = {str(c.value).lstrip("'") for c in ws["A"][1:] if c.value}
+            n_new = 0
+            for t, rel, start, text in rows:
+                if t["id"] not in have:
+                    ws.append([t["id"], "whisper" if t.get("label_source") == "pseudo" else "nguoi", t["accent"], t["title"],
+                               t["url"], t.get("speech_min", round((t.get("duration_s") or 0) / 60, 1)), None, None])
+                    n_new += 1
+            wb.save(xlsx_p)
+            print(f"nối {n_new} bài mới vào {xlsx_p.name}")
+            print(f"{len(rows)} đoạn → {OUT / name}")
+            return
+        sheet_p = Path(__file__).resolve().parent / sheet
+        # tạo lại bảng (thêm bài mới) nhưng GIỮ NGUYÊN nhãn và ghi chú người nghe đã điền
+        old = {r["id"].lstrip("'"): r for r in csv.DictReader(sheet_p.open(encoding="utf-8-sig"))} if sheet_p.exists() else {}
+        with sheet_p.open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["id", "nguon_nhan", "giong_doan", "tieu_de", "url", "phut", "giong_that", "ghi_chu"])
+            for t, rel, start, text in rows:
+                prev = old.get(t["id"], {})
+                w.writerow(["'" + t["id"] if t["id"].startswith("-") else t["id"],
+                            "whisper" if t.get("label_source") == "pseudo" else "nguoi", t["accent"], t["title"], t["url"],
+                            t.get("speech_min", round((t.get("duration_s") or 0) / 60, 1)),
+                            prev.get("giong_that", ""), prev.get("ghi_chu", "")])
+    print(f"{len(rows)} đoạn → {OUT / name}")
 
 
 if __name__ == "__main__":

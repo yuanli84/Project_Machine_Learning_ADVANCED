@@ -20,6 +20,7 @@ pipeline_a/models/*
 # model tự train, chia sẻ qua Git LFS (xem README)
 !pipeline_a/models/opus-mt-en-vi-ft-ct2/
 !pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c3/
+!pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c4/
 backend/pipeline_c/models/*
 !backend/pipeline_c/models/.gitkeep
 !backend/pipeline_c/models/opus-mt-en-vi-ft-ct2/
@@ -44,3 +45,10 @@ training/zipformer_ft/data/
 training/zipformer_ft/exp_*/
 training/zipformer_ft/onnx_*/
 training/zipformer_ft/pretrained/
+# đặc trưng fbank tính từ dữ liệu TED (nặng, không phát tán lại)
+training/zipformer_ft/data_c4/
+# bản sao lưu file nhãn và HTML trung gian khi xuất PDF (có đường dẫn trên máy)
+training/ted_accent/*.backup.xlsx
+training/ted_accent/*truoc_khi_thay*.xlsx
+training/ted_accent/review_accents_v2 1.xlsx
+bao_cao/*.html

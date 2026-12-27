@@ -106,17 +106,20 @@ def main() -> None:
                 groups.setdefault(("giong", index[tid]["accent"]), []).append((r, h))
                 sp = next(n for n, lo, hi in SPEED if lo <= s["wps"] < hi)
                 groups.setdefault(("toc_do", sp), []).append((r, h))
+                groups.setdefault(("bai", tid), []).append((r, h))      # theo bài: để tính lại khi bỏ một bài (vd. bài dev bị rò rỉ người nói)
             for (kind, g), pairs in sorted(groups.items()):
                 o = jiwer.process_words([p[0] for p in pairs], [p[1] or "<trong>" for p in pairs])
                 n = sum(len(p[0].split()) for p in pairs)
-                rows[f"{kind}:{g}"] = {"cau": len(pairs), "wer_%": round(100 * o.wer, 2),
+                rows[f"{kind}:{g}"] = {"cau": len(pairs), "tu": n, "loi": o.substitutions + o.deletions + o.insertions,
+                                       "wer_%": round(100 * o.wer, 2),
                                        "thay_%": round(100 * o.substitutions / n, 2), "xoa_%": round(100 * o.deletions / n, 2),
                                        "chen_%": round(100 * o.insertions / n, 2)}
             allw = jiwer.wer(refs, [h or "<trong>" for h in hyps])
             res[part][m] = {"wer_%": round(100 * allw, 2), "phut_xu_ly": round((time.time() - t0) / 60, 1), "nhom": rows}
             print(f"[{part}] {m}: WER {100 * allw:.2f}% ({len(items)} câu, {(time.time() - t0) / 60:.1f} phút)", flush=True)
             for k, v in rows.items():
-                print(f"     {k:22} {v}", flush=True)
+                if not k.startswith("bai:"):
+                    print(f"     {k:22} {v}", flush=True)
     out = ROOT / "training" / "runs" / "asr_accent"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{a.label}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

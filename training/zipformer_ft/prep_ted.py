@@ -8,15 +8,18 @@
   Câu có chữ số bị bỏ, vì không đọc thành chữ được mà không có công cụ đọc số.
 """
 import json
+import os
 import random
 import re
 from pathlib import Path
 
 from lhotse import CutSet, Fbank, FbankConfig, LilcomChunkyWriter, Recording, RecordingSet, SupervisionSegment, SupervisionSet
 
-DS = Path("/data")
-OUT = Path("/work/data")
-MAX_WER, CAP_MIN, SEED = 0.3, 41.4, 42
+DS = Path("/data")                 # phụ đề người làm
+DW = Path("/data_whisper")         # nhãn Whisper (thư mục riêng, chỉ dùng cho train), gắn vào nếu có
+OUT = Path(os.environ.get("DATA_OUT", "/work/data"))      # C4: thư mục riêng, không ghi đè dữ liệu của C3
+MAX_WER, SEED = 0.3, 42
+CAP_MIN = float(os.environ.get("CAP_MIN", "41.4")) or None    # phút tối đa mỗi giọng; 0 = không giới hạn (C4)
 
 
 def norm(s: str) -> str | None:
@@ -32,11 +35,20 @@ def build(ids: list[str], index: dict, bad: set, cap: float | None, name: str) -
     recs, sups = [], []
     by_acc: dict[str, list] = {}
     for tid in ids:
-        recs.append(Recording.from_file(DS / tid / "audio.wav", recording_id=tid))
-        for k, ln in enumerate((DS / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()):
+        root = index[tid].get("_root", DS)
+        rec = Recording.from_file(root / tid / "audio.wav", recording_id=tid)
+        recs.append(rec)
+        prev_end = 0.0
+        for k, ln in enumerate((root / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()):
             s = json.loads(ln)
-            text, dur = norm(s["en"]), s["end"] - s["start"]
+            # C4: vài câu cuối kết thúc trễ hơn audio vài phần mười giây -> lhotse cắt ra cut rỗng và báo lỗi.
+            # Cắt đuôi về đúng độ dài audio; bỏ câu chồng lên câu trước (8 trường hợp).
+            end = min(s["end"], rec.duration)
+            if s["start"] < prev_end - 1e-3:
+                continue
+            text, dur = norm(s["en"]), end - s["start"]
             if text and 1.0 <= dur <= 20.0 and (tid, k) not in bad:
+                prev_end = end
                 by_acc.setdefault(index[tid]["accent"], []).append(
                     SupervisionSegment(id=f"{tid}_{k:04d}", recording_id=tid, start=s["start"], duration=dur,
                                        channel=0, text=text, language="English", speaker=tid))
@@ -65,7 +77,11 @@ def main() -> None:
     index = {t["id"]: t for t in json.loads((DS / "index.json").read_text(encoding="utf-8"))}
     scores = [json.loads(x) for x in (DS / "label_scores.jsonl").read_text(encoding="utf-8").splitlines()]
     bad = {(r["id"], r["k"]) for r in scores if r["wer"] > MAX_WER}
-    build(sp["train"], index, bad, CAP_MIN, "train")
+    train_ids = list(sp["train"])
+    if (DW / "index.json").exists() and sp.get("train_pseudo"):
+        index.update({t["id"]: dict(t, _root=DW) for t in json.loads((DW / "index.json").read_text(encoding="utf-8"))})
+        train_ids += sp["train_pseudo"]
+    build(train_ids, index, bad, CAP_MIN, "train")
     build(sp["dev"], index, set(), None, "dev")
 
 

@@ -11,7 +11,7 @@ python zipformer/finetune_ted.py \
   --exp-dir /work/exp_${ID:-c3} \
   --do-finetune 1 --finetune-ckpt /work/pretrained/exp/pretrained.pt \
   --bpe-model /work/pretrained/data/lang_bpe_500/bpe.model \
-  --manifest-dir /work/data \
+  --manifest-dir ${MANIFEST:-/work/data} \
   --base-lr ${LR:-0.002} --lr-epochs 100 --lr-batches 100000 \
   --use-fp16 1 --max-duration 300 --enable-musan 0 --num-workers 2 \
   --causal 1 --chunk-size 16,32,64,-1 --left-context-frames 64,128,256,-1 \

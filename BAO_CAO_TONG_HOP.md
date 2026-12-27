@@ -2,7 +2,8 @@
 
 Báo cáo này tóm tắt ứng dụng làm gì, rồi kể lại theo thứ tự thời gian từng đợt thử nghiệm: làm gì, vì sao, kết quả, giữ hay bỏ.
 Số liệu chi tiết từng thí nghiệm (bảng đầy đủ, đường dẫn log) nằm ở `BAO_CAO_THUC_NGHIEM.md`; số mục trong ngoặc, ví dụ (mục 2.4),
-trỏ tới file đó.
+trỏ tới file đó. Các hình vẽ từ đúng số liệu trong các bảng và log ở `training/runs/` bằng `bao_cao/make_figures.py`; bản PDF tạo bằng
+`bao_cao/build_pdf.py`.
 
 ---
 
@@ -92,6 +93,9 @@ dữ liệu IWSLT + 500.000 cặp PhoMT. Kết quả trên IWSLT dev (COMET), ch
 | E5 | lr 1e-4 | 83,69 | **bỏ**: model quên bớt kiến thức gốc |
 | E6 | thêm nhiễu kiểu ASR (viết thường, bỏ dấu câu) cho 30% câu | câu không dấu câu: BLEU 25,80 → **29,33** | **giữ**: app luôn dịch chữ từ ASR/OCR |
 
+![Hình 1. Đợt 2: COMET trên IWSLT dev qua các lần train Marian (E6, E7 đo bằng chỉ số khác, xem bảng).](bao_cao/hinh/01_marian_dot2.png)
+
+
 **Phát hiện quan trọng nhất của đợt (mục 2.1b, 2.4):** Marian gốc cần token đích `>>vie<<` ở đầu câu. Thêm token, không cần
 train, đã tăng 3,5 BLEU. So với mốc **đúng** (Marian gốc có token), phần lớn mức "+4,3 COMET" của finetune thực chất chỉ là do mốc
 thiếu token. Vì vậy train lại **E7 = E6 nhưng có token trong câu nguồn** (train giống hệt lúc dùng):
@@ -159,6 +163,9 @@ Chạy một lần cho cấu hình ban đầu và cấu hình cuối (mục 6, m
 | B, ảnh khó | OCR WER / BLEU | 13,15% / 29,82 | **10,72% / 32,26** | −2,4 / +2,44 |
 | B, ảnh thường | BLEU / COMET | 34,20 / 85,29 | **36,09 / 85,79** | +1,89 / +0,50 |
 | C (PhoST test, 28 bài) | BLEU / COMET | 27,22 / 77,80 | **30,80 / 82,09** | +3,58 / **+4,29** |
+
+![Hình 2. Đợt 4: kết quả tập test trước và sau tối ưu, cả ba pipeline.](bao_cao/hinh/02_test_truoc_sau.png)
+
 
 **Nhận xét:** phần lợi +0,49 BLEU của cấu hình A thấy trên dev **không lặp lại trên test**; lợi ích chắc chắn của Zipformer lớn là bản tạm
 và chữ tiếng Anh đúng hơn (WER bản tạm 17,06% → 15,35%). Đây đúng là lý do phải tách dev và test.
@@ -325,6 +332,9 @@ Bộ dữ liệu không giữ video, chỉ giữ âm thanh và lời. Mỗi bài
 | `en.vtt`, `vi.vtt` | phụ đề gốc tiếng Anh và tiếng Việt, kèm thời gian từng dòng | Giữ bản gốc để kiểm tra lại và làm lại bước ghép câu nếu đổi cách làm |
 | `segments.jsonl` | mỗi dòng một **câu**: giây bắt đầu, giây kết thúc, câu EN, câu VI, tốc độ nói (từ/giây) | Đây là "đơn vị dữ liệu": cắt âm thanh từ `start` tới `end` là ra lời của đúng câu đó |
 
+![Hình 3. Một đoạn 22 giây của một bài trong bộ dữ liệu: dạng sóng audio.wav và 4 câu trong segments.jsonl.](bao_cao/hinh/14_cau_truc_du_lieu.png)
+
+
 Từ cùng một bài, mỗi hướng cải tiến lấy phần mình cần:
 - **Nhận dạng giọng nói** (Whisper, Zipformer): đoạn âm thanh `[start, end]` + câu EN.
 - **Dịch** (Marian): câu EN + câu VI, không cần âm thanh.
@@ -347,6 +357,11 @@ nói. Vì vậy có hai vòng kiểm chứng bằng tai người, cả hai đề
 | **1. Cấp bài** | người nói có đúng giọng đã gán không | `make_review_clips.py`: mỗi bài một đoạn 10 s ở khoảng 1/3 bài (đầu bài thường là nhạc, vỗ tay, người giới thiệu); trang `_review/review.html` | `xac_nhan_giong` = đúng / sai, kèm ghi chú giọng thật, trong `review_accents.xlsx` |
 | **2. Cấp câu** | lời EN có đúng lời nói không; mốc thời gian có khớp không; bản VI có đúng câu không | `make_sentence_audit.py`: 10 câu ngẫu nhiên mỗi giọng (seed 42, 130 câu), cắt đúng theo mốc thời gian, đệm 0,3 s; trang `_review/audit.html` | `en_dung` = đúng / rút gọn / sai; `thoi_gian` = đúng / cắt đầu / cắt cuối / lệch; `vi_dung` = đúng / thiếu ý / sai / lệch câu, trong `audit_sentences.csv` |
 
+![Hình 4. Ảnh chụp trang nghe xác nhận giọng (dataset/ted_accent/_review/review_v2.html): mỗi bài một đoạn 10 giây, kèm phụ đề để đối chiếu.](bao_cao/hinh/16_trang_nghe_giong.png)
+
+![Hình 5. Trích file nhãn người nghe đã điền (training/ted_accent/review_accents_v2.xlsx): 'v' = đúng giọng đoán, 'x' = sai, giọng thật ghi ở ghi chú.](bao_cao/hinh/15_file_nhan_giong.png)
+
+
 Thử thay vòng 1 bằng model tự động (CommonAccent) thì không được: model sai cả ở bài biết chắc nhãn (chi tiết ở mục hạn chế bên trên).
 Vì vậy việc nghe kiểm chứng là bắt buộc, không phải bước phụ.
 
@@ -367,6 +382,9 @@ Vì vậy việc nghe kiểm chứng là bắt buộc, không phải bước ph�
 | Mỹ Latin | 5 | 2 | 2 | 24,3 |
 | Trung Đông | 5 | 1 | 1 | 11,7 |
 | Úc | 5 | **0** | 0 | 0 |
+
+![Hình 6. Đợt 8: số phút lời nói theo giọng, trước và sau khi người nghe xác nhận (74 bài).](bao_cao/hinh/03_dataset_vong1.png)
+
 
 **Đoán theo từ khoá chỉ đúng 46/74 bài (62%).** Cách xử lý các bài sai, quy tắc nằm trong `apply_review.py`:
 - **19 bài chuyển nhãn**, vì ghi chú của người nghe nói rõ giọng thật: 18 bài thành giọng Mỹ, 1 bài thành giọng Anh. Giữ lại thay vì bỏ
@@ -450,6 +468,9 @@ riêng `opus-mt-en-vi-e10-ct2`, không ghi đè E7 mà app đang dùng.
 | 50% | 79,03 | 79,28 | +0,25 |
 | 75% | 82,29 | 81,81 | −0,48 |
 | 100% | 89,23 | 88,65 | −0,58 |
+
+![Hình 7. Đợt 9: độ chính xác bản tạm theo phần câu đã nghe; đường đứt là số đo trên cả pipeline ở đợt 6.](bao_cao/hinh/04_ban_tam_E7_E10.png)
+
 
 | Dịch cả câu (`evaluate.py`) | E7 | **E10** |
 |---|---|---|
@@ -542,6 +563,9 @@ Các mục bị bỏ là mục có hại thật, và chỉ ra những loại l�
 | IWSLT dev (102 câu) | 53,93 | 53,73 | 53,89 | 53,82 |
 | TED sạch (344 câu) | 55,58 | 55,73 | 55,81 | **55,90** |
 
+![Hình 8. Đợt 10: chrF++ của các phiên bản glossary trên cùng tập câu.](bao_cao/hinh/05_glossary.png)
+
+
 **Quyết định: dùng G3** (`glossary.csv` hiện là G3, 1.102 mục). G2 và G3 ngang nhau, chênh dưới 0,1 điểm. G3 được chọn vì giữ thêm 206 mục
 (tên nước, thành phố, thương hiệu) có ích cho nội dung người dùng hay xem như tin tức, công nghệ, và vì các quyết định của G3 được đo dưới
 đúng cách áp mà app dùng.
@@ -573,6 +597,9 @@ của app. Đáp án là phụ đề EN người làm. Tập dev, 988 câu:
 | Nói vừa 2–3 từ/s | 25,55 | 8,09 | 5,61 |
 | Nói nhanh > 3 từ/s | 28,67 | 10,81 | 8,96 |
 
+![Hình 9. Đợt 11 (B0): WER theo giọng của ba model nhận dạng, tập dev.](bao_cao/hinh/06_B0_theo_giong.png)
+
+
 **Đọc bảng:**
 1. **Lỗi thay từ (nghe nhầm) phản ánh giọng:** giọng Việt 3,36%, Ấn 3,75%, cao gấp 2–3 lần giọng Anh (1,08%) và Trung (1,53%).
 2. **Lỗi chèn cao ở giọng Mỹ và Ấn (5,5–5,9%) nhiều khả năng là do phụ đề, không phải do model:** model ra từ không có trong phụ đề, tức phụ
@@ -595,6 +622,9 @@ của app. Đáp án là phụ đề EN người làm. Tập dev, 988 câu:
 - *Kết quả trên tập dev:* WER Zipformer **26,47% → 21,94%**. Giọng Nhật 82,53% → 33,43% (lỗi xoá 70% → 7%). Các giọng khác lệch trong khoảng
   −0,1 đến +0,55 điểm, tức không đổi.
 - *Quyết định:* bật mặc định (`AsrCfg.agc_target = 0.07`). Cần kiểm tra lại trên cả pipeline với PhoST.
+
+![Hình 10. Minh hoạ C1: 8 giây của bài dev giọng Nhật trước và sau khi khuếch đại về mức mục tiêu.](bao_cao/hinh/13_agc_minh_hoa.png)
+
 
 **B1, LoRA cho Whisper base.en** (`train_whisper_lora.py`):
 
@@ -725,6 +755,9 @@ từ vẫn thấp. Giả thuyết 4 (decoder gây lặp) sai. Không dùng B4.
 | LoRA cả encoder + decoder | B3: 16,75 (lặp) | B6: 18,35 (lặp) |
 | LoRA chỉ encoder | B4: 65,55 (lặp nặng) | **B5: 14,63 (hết lặp)** |
 
+![Hình 11. Đợt 11: WER tập dev của các lần LoRA cho Whisper base.en (B1–B6); đường chấm là base.en gốc.](bao_cao/hinh/08_whisper_lora.png)
+
+
 **Kết luận hướng B:**
 1. Vòng lặp chữ cần **hai điều kiện cùng lúc** mới hết: mép đoạn train sạch, **và** không sửa decoder. Thiếu một trong hai là lặp. Sửa decoder trên
    chỉ khoảng 4 giờ dữ liệu làm hỏng khả năng biết khi nào dừng của Whisper; còn encoder (phần nghe) thì sửa được an toàn.
@@ -758,6 +791,9 @@ container thấy được GPU RTX 4060.
 | Chọn epoch | epoch có loss dev thấp nhất: **epoch 13** (0,267; epoch 1: 0,347) | |
 | Xuất | `export-onnx-streaming.py` với đúng tham số của bản gốc (chunk 16, ngữ cảnh trái 128), INT8 | Ra 3 file cùng tên, cùng cỡ (encoder 66,9 MB) với bản app đang dùng |
 
+![Hình 12. Đợt 12: loss trên tập dev của C3 theo epoch.](bao_cao/hinh/09_C3_loss.png)
+
+
 **Kết quả trên dev TED theo giọng** (cùng cách đo với C1, cùng bật AGC):
 
 | WER % | C1 (gốc + AGC) | **C3 (finetune + AGC)** | Thay đổi |
@@ -772,6 +808,9 @@ container thấy được GPU RTX 4060.
 | Anh | 10,89 | 9,87 | −1,02 |
 | Trung Quốc | 8,24 | 7,76 | −0,48 |
 | Nói nhanh > 3 từ/s | 22,97 | 20,76 | −2,21 |
+
+![Hình 13. Đợt 11–12: WER của Zipformer (bản tạm) theo giọng qua hai bước cải tiến.](bao_cao/hinh/07_zipformer_C1_C3.png)
+
 
 **Kiểm tra model có "quên" giọng chuẩn không** (PhoST dev, 31 bài TED không dùng để train, nghe nguyên bài như app,
 `tools/compare_zipformer_phost.py`): gốc 15,42% → **C3 14,59%** (−0,83). Không quên; giọng chuẩn còn tốt hơn một chút. Lỗi xoá tăng nhẹ
@@ -791,6 +830,258 @@ Hai cải tiến cộng lại: WER bản tạm trên dev từ 26,47% (ban đầu
 **Hướng C (finetune Zipformer):** máy chỉ có WSL đi kèm Docker Desktop, chưa có bản Ubuntu để cài bộ công cụ train icefall. Cần cài Ubuntu
 trên WSL trước. Trong lúc chờ, C1 (tự cân bằng âm lượng) là cải tiến cho Zipformer không cần train, và đã cho kết quả rõ.
 
+### Đợt 13 (26/12, đang làm): mở rộng bộ dữ liệu theo người nói (đợt thu thập 2)
+
+**Vì sao làm.** Đợt 12 kết luận: cách train đã đúng (C3 cho Zipformer; B5 cho Whisper hết lặp chữ), thứ còn thiếu là **dữ liệu**. Mỗi giọng chỉ
+có 2–4 người nói train, nên model dễ học thuộc giọng của vài người thay vì học giọng chung.
+
+**Số video mục tiêu, theo kết quả đo:**
+
+| Giọng | Mục tiêu (video) | Vì sao |
+|---|---|---|
+| Việt Nam | **200** | nhóm người dùng chính của app; WER C3 19,2% |
+| Nhật, châu Phi, Hàn, Ấn | 100 mỗi giọng | WER C3 cao nhất: 30,9 / 22,0 / 21,3 / 19,9% |
+| Trung Đông, Mỹ Latin | 100 mỗi giọng | còn quá ít bài sau xác nhận: 1 và 2 bài |
+| Ý | 60 | 2 bài |
+| Trung Quốc | 40 | đã tốt (WER C3 7,8%) |
+| Mỹ, Anh, Pháp, Úc | 0 | Mỹ (24 bài), Anh (6 bài) đã dư; Pháp, Úc theo quyết định của người làm đề tài |
+
+**Thay đổi về tiêu chí so với đợt 1, và lý do:**
+
+| Tiêu chí | Đợt 1 | Đợt 2 | Vì sao đổi |
+|---|---|---|---|
+| Nguồn | chỉ TED/TEDx | TED/TEDx trước; hết thì phỏng vấn, bài giảng, bài nói khác trên YouTube | TED không đủ bài cho một số giọng, nhất là giọng Việt |
+| Phụ đề VI | bắt buộc | không bắt buộc (đánh dấu `has_vi`) | C3 và B5 (nhận dạng) chỉ cần lời tiếng Anh; bắt buộc VI sẽ loại phần lớn video ngoài TED |
+| Kiểm tra âm thanh tiếng Anh | dựa vào trường ngôn ngữ của YouTube | **thêm**: Whisper base.en nghe 8 câu giữa bài, so với phụ đề EN; WER trung vị > 0,6 thì loại (`english_check`) | Nhiều video không ghi ngôn ngữ âm thanh; TEDx ở nước ngoài hay nói tiếng bản xứ kèm phụ đề Anh dịch sẵn. Bước này cũng loại phụ đề lệch thời gian |
+| Trạng thái bài mới | dùng ngay | `review: pending`, **chưa dùng** cho tới khi người nghe xác nhận | Đợt 1 cho thấy đoán theo từ khoá chỉ đúng 62% |
+| Cách đánh nhãn | "đúng/sai" + ghi chú | ghi thẳng **mã giọng thật** (`giong_that`) | Với khoảng 900 video, ghi chú tự do phải đọc tay từng dòng; mã giọng cho phép áp nhãn tự động, không phải suy diễn |
+
+**Ngay lần chạy thử,** bước kiểm tra tiếng Anh đã loại một podcast dạy tiếng Trung (WER kiểm tra 0,96), video mà nếu chỉ dựa vào từ khoá thì sẽ
+lọt vào nhóm "giọng Trung". Những bài đầu tiên của giọng Việt cũng cho thấy lý do cần người nghe xác nhận: có bài người Mỹ gốc Việt (TEDx
+ở Mỹ) và bài người Thái (TEDxDoiSuthep).
+
+**Hạn chế:** video ngoài TED có giấy phép khác nhau. Chúng chỉ dùng để train và đo trên máy, không phát tán lại (không đưa lên git, xem README).
+
+**Hai sự cố khi chạy đợt 2, và cách sửa:**
+1. *Chạy rất chậm* (11 giờ mới được 24 bài). Đo thì thấy script tải đầy đủ thông tin của mọi kết quả tìm kiếm (khoảng 1,4 s mỗi video), kể cả
+   video loại được ngay từ kênh hay độ dài. Sửa: lấy danh sách nhanh trước (chế độ flat, nhanh gấp khoảng 7 lần), lọc theo kênh và độ dài,
+   rồi mới tải thông tin đầy đủ. Kiểm tra tiếng Anh cũng làm trên 90 giây âm thanh trước khi tải cả bài.
+2. *Loại nhầm.* Đoạn 90 giây tải riêng có thể lệch vài giây (ffmpeg cắt ở khung gần nhất), làm so từng câu bị lệch: một bài tiếng Anh
+   ("Time isn't going anywhere", TEDxRoma) bị loại với WER 0,97. Sửa: nghe cả đoạn 90 giây một lần, so với toàn bộ phụ đề trong khoảng đó.
+   Chạy lại thì bài đó được nhận, còn bài tiếng Ý vẫn bị loại đúng.
+
+**Phát hiện: rất ít video giọng Việt có phụ đề EN do người làm.** Nhiều từ khoá TEDx Việt Nam (TEDxSaigon, TEDxFPTUniversity...) có 0 video
+đủ điều kiện; phần lớn chỉ có phụ đề tự động của YouTube.
+
+### Đợt 13b: tự gán nhãn (pseudo-labeling) cho giọng Việt
+
+**Vì sao làm.** Chỉ dùng video có phụ đề người làm thì giọng Việt khó đạt mục tiêu. Kế hoạch ban đầu của đồ án đã có hướng "tự gán nhãn"
+(cách distil-whisper được làm): dùng model mạnh để chép lời làm nhãn cho video không có phụ đề.
+
+**Cách làm** (`collect_pseudo.py`, `pseudo_label.py`; dữ liệu ở thư mục **riêng** `dataset/ted_accent_whisper_label/`, tách khỏi dữ liệu
+phụ đề người làm ở `dataset/ted_accent/`):
+
+| Bước | Làm gì | Vì sao |
+|---|---|---|
+| Kiểm tra ngôn ngữ | chỉ nhận video mà phụ đề tự động YouTube có `en-orig` | YouTube chỉ tạo `<ngôn ngữ>-orig` cho đúng ngôn ngữ nghe được trong âm thanh; kiểm được trước khi tải |
+| Gán nhãn | Whisper **large-v3** (fp16, GPU) chép lời cả bài | model mạnh nhất, chỉ dùng tạo dữ liệu, không vào app |
+| Lọc 1: đồng thuận | giữ đoạn mà lời large-v3 và phụ đề tự động trong cùng khoảng thời gian lệch nhau ≤ 20% | hai hệ thống độc lập cùng nghe ra một lời thì nhãn đáng tin hơn |
+| Lọc 2: vòng lặp | bỏ đoạn có một cụm 2–5 từ lặp từ 3 lần trở lên | xem kết quả kiểm chứng bên dưới |
+| Phạm vi | chỉ vào tập **train**; dev/test luôn lấy từ dữ liệu phụ đề người làm | số đo vẫn trung thực |
+
+**Kiểm chứng chất lượng nhãn trước khi dùng** (12 bài giọng Việt có phụ đề người làm, chạy đúng quy trình trên rồi so với phụ đề người làm):
+
+| Phép so | WER | Thay | Xoá | Chèn |
+|---|---|---|---|---|
+| Từng đoạn: đoạn **giữ** / đoạn **bỏ** | 19,53% / 28,27% | | | |
+| Cả bài, mọi đoạn large-v3 | 15,79% | 610 từ | 388 từ | **1.989 từ** |
+| Cả bài, chỉ đoạn **giữ** | 14,55% | **2,90%** | 5,96% | 5,69% |
+
+![Hình 14. Đợt 13b: thành phần lỗi của nhãn Whisper large-v3 trước và sau bộ lọc.](bao_cao/hinh/10_nhan_whisper.png)
+
+
+Đọc kết quả, theo từng bước kiểm tra:
+1. Lúc đầu nghi con số 19,5% bị thổi phồng do ranh giới đoạn của large-v3 không trùng ranh giới dòng phụ đề, nên so cả bài. Cả bài vẫn 15,8%,
+   phần lớn là **chèn**.
+2. Đếm các từ bị "chèn" thì thấy **large-v3 bịa chữ thật**, đúng những kiểu điển hình của Whisper khi chép đoạn dài: vòng lặp ("I want to thank
+   all of you for joining us today" lặp khoảng 30 lần, "self awareness" 74 lần), câu bịa lúc có nhạc/vỗ tay (cả tiếng Tây Ban Nha), câu kết kiểu
+   video YouTube ("I'll see you next time").
+3. **Bộ lọc đồng thuận loại được 58/62 đoạn có vòng lặp** (94%), vì phụ đề tự động không lặp theo. Bộ lọc vòng lặp được thêm để loại nốt 4 đoạn
+   còn sót.
+4. Trên các đoạn được giữ, **lỗi nghe nhầm (thay từ) chỉ 2,90%**, ngang Whisper small.en trên giọng Việt (3,36%, đợt 11). Xoá và chèn gần bằng
+   nhau (khoảng 6% mỗi loại), là dấu hiệu của lệch ranh giới giữa hai cách chia đoạn, chưa chắc là lỗi nhãn.
+
+**Quyết định:** dùng nhãn tự gán cho train, với cả hai bộ lọc. Đổi lại, chỉ khoảng 30% số đoạn được giữ (96/315 trên bộ kiểm chứng), nên mỗi
+video cho ít dữ liệu hơn video có phụ đề người làm. Bài nhãn máy vẫn chờ người nghe xác nhận giọng như mọi bài khác.
+
+**Kết quả người nghe xác nhận giọng (đợt 2 + 3)**, quy ước `v` = đúng giọng đoán, `x` = không phải giọng đó, giọng thật lấy từ ghi chú nếu
+có (`apply_review_v2.py`):
+
+| Giọng đoán | Nguồn nhãn | Đúng (`v`) | Sai (`x`) | Tỉ lệ đúng |
+|---|---|---|---|---|
+| Nhật | phụ đề người làm | 35 | 44 | **44%** |
+| Việt Nam | phụ đề người làm | 53 | 34 | 61% |
+| Việt Nam | nhãn Whisper | 114 | 40 | 74% |
+| Ý | phụ đề người làm | 6 | 1 | 86% |
+
+![Hình 15. Tỉ lệ máy đoán đúng giọng, theo kết quả người nghe xác nhận (vòng 1 và đợt 2–3).](bao_cao/hinh/11_xac_nhan_giong.png)
+
+
+- Giọng Nhật sai nhiều nhất: người nói ở TEDxTokyo/TEDxKyoto thường là người nước ngoài sống ở Nhật; danh sách còn có cả Jensen Huang, Tim Cook.
+- Với giọng Việt, để đỡ công nghe, người làm đề tài đặt quy tắc: tên người nói trong tiêu đề là tên Việt thì nhận là giọng Việt
+  (`label_vn_names.py`: tên có dấu tiếng Việt, hoặc gồm họ Việt và toàn âm tiết tên Việt). Tên lai Anh–Việt (Tony Nguyen, Nicole Nguyen),
+  không có họ Việt, hoặc không thấy tên thì người làm đề tài tự nghe. Tên Việt mà sự kiện ở nước ngoài thì có ghi chú cảnh báo, vì có thể là
+  người Việt lớn lên ở nước ngoài, nói giọng bản xứ.
+- Bước gán nhãn Whisper được sửa để bỏ qua video người nghe đã loại, đỡ tốn GPU.
+
+**Dừng thu thập đợt 2** (quyết định của người làm đề tài) khi đã có **161 bài phụ đề người làm dùng được, 30,5 giờ** (lúc train C3: 4 giờ), cộng
+114 bài nhãn Whisper giọng Việt. 103 bài đã tải nhưng chưa nghe (Việt 22, Nhật 27, châu Phi 54) không được dùng.
+
+### Đợt 14 (27/12): C4, train lại Zipformer trên dữ liệu mở rộng
+
+**Vì sao.** Đợt 12 kết luận cách train C3 đã đúng, thứ còn thiếu là dữ liệu. C4 kiểm tra đúng điều đó: **cùng công thức với C3, chỉ đổi dữ liệu.**
+
+| Thành phần | C4 | Vì sao |
+|---|---|---|
+| Dữ liệu train | phụ đề người làm (cũ + mới) + nhãn Whisper đã xác nhận giọng; vẫn lọc câu có phụ đề lệch (WER > 0,3) | chỉ đổi lượng dữ liệu |
+| Giới hạn phút mỗi giọng | **bỏ** (C3: 41,4 phút) | giới hạn ở C3 có lý do là dữ liệu ít; giữ nó thì phải bỏ gần hết dữ liệu mới. Ảnh hưởng tới các giọng ít dữ liệu được đo riêng từng giọng |
+| Chia tập | **giữ nguyên dev/test cũ**; mỗi giọng có từ 6 bài mới thì thêm 1 dev, 2 test (chỉ bài phụ đề người làm); nhãn Whisper chỉ vào train | so được với kết quả trước; tập test lớn hơn |
+| Đo | trên cùng dev v2: Zipformer gốc + AGC, C3, C4; kiểm tra không quên giọng chuẩn trên PhoST | so trực tiếp |
+
+Chạy tự động bằng `run_c4_pipeline.py --all`, sau khi gán nhãn Whisper xong.
+
+**Thí nghiệm đối chứng về giá trị của bước người kiểm chứng (quyết định của người làm đề tài).** C4 được train **trước** khi người kiểm chứng
+chất lượng dữ liệu: C4 chỉ có bước xác nhận giọng, chưa qua các điểm #2–#6 ở mục 3b. Sau khi người kiểm chứng xong và dữ liệu được sửa theo kết
+quả kiểm chứng, train lại đúng công thức đó thành **C5**. So C4 với C5 trên cùng tập dev cho biết công sức kiểm chứng của người đóng góp bao
+nhiêu vào kết quả. Đổi lại, phải train thêm một lần.
+
+**Tiến độ và sự cố (27/12).** Gán nhãn Whisper xong lúc 05:15. Chia tập v2, chấm phụ đề train và tạo tài liệu kiểm chứng xong lúc 05:36.
+Tập train gồm 132 bài phụ đề người làm và 114 bài nhãn Whisper (Vietnam thêm 94,4 phút). Bước tạo đặc trưng fbank (stage1) **lỗi lúc 05:42**:
+lhotse báo `AssertionError: Trimmed cut has supervisions with different channels`.
+
+- *Nguyên nhân:* đã kiểm tra, mọi file `audio.wav` đều mono 16 kHz. Lỗi đến từ 5 câu kết thúc **trễ hơn độ dài audio** 0,1–0,7 s (2 câu phụ đề người
+  làm, 3 câu nhãn Whisper). lhotse cắt ra đoạn không còn câu nào, nên phép kiểm tra "một kênh" thất bại. Ngoài ra có 8 câu chồng thời gian lên câu
+  trước (1 câu người làm, 7 câu Whisper).
+- *Sửa:* `prep_ted.py` cắt đuôi câu về đúng độ dài audio và bỏ câu chồng lên câu trước. Đây cũng chính là loại lỗi dữ liệu mà điểm kiểm chứng
+  #3/#5 nhắm tới, nhưng lần này máy tự phát hiện được nhờ lỗi khi chạy.
+- Chạy lại phần train lúc 14:54. Mất khoảng 9 giờ vì không có ai theo dõi khi chuỗi dừng; đã thêm thông báo khi gặp lỗi. Lần chạy lại
+  này, bộ điều phối bị tắt theo phiên lệnh đã khởi động nó (container vẫn chạy xong stage1). Đã chạy lại với `--skip-stage1`, khởi động
+  tách hẳn khỏi phiên lệnh. Train C4 bắt đầu lúc 15:05.
+
+![Hình 16. Đợt 14: số phút train của C4 theo giọng.](bao_cao/hinh/12_du_lieu_C4.png)
+
+![Hình 17. Ảnh chụp trang tài liệu kiểm chứng dataset (dataset/ted_accent/_review/kiem_chung.html), dùng cùng file training/ted_accent/kiem_chung_dataset.xlsx.](bao_cao/hinh/17_trang_kiem_chung.png)
+
+**Phát hiện từ tài liệu kiểm chứng, trước khi người kiểm (điểm #6, rò rỉ người nói).** Máy tách tên người nói từ tiêu đề và đối chiếu giữa các tập:
+
+| Tên người nói | Bài | Vấn đề |
+|---|---|---|
+| Hoang Huy Nguyen | 1 bài **dev** giọng Việt (`bGlgJ3iCG-w`) + 2 bài **train** nhãn Whisper | **rò rỉ**: model được nghe giọng người này lúc train rồi được chấm trên chính giọng đó |
+| Hyeonseo Lee | 1 bài nhãn `korea`, 1 bài nhãn `japan` | nhãn giọng mâu thuẫn (người Triều Tiên; nhãn `japan` nhiều khả năng sai) |
+| Bino Vu, Khanh Vy Tran, George Takei, Takaharu Tezuka | 2 bài mỗi người, cùng nằm trong train | không phải rò rỉ (cùng một tập) |
+
+Theo đúng thiết kế đối chứng, C4 vẫn train trên dữ liệu chưa sửa. Khi đo C4 sẽ tính WER giọng Việt hai lần, có và không có bài `bGlgJ3iCG-w`,
+để đo riêng ảnh hưởng của rò rỉ. C5 sẽ chuyển 2 bài train của người này ra khỏi train (hoặc đổi bài dev), sau khi người làm đề tài xác nhận.
+
+**Train C4.** 15 epoch, khoảng 5 phút mỗi epoch (cả train mất 75 phút). Loss dev thấp nhất ở **epoch 9** (0,1956), sau đó tăng đều tới 0,2054
+ở epoch 15: model bắt đầu học thuộc. Chọn epoch 9. (Loss này đo trên dev v2, không so trực tiếp được với loss của C3.)
+
+![Hình 18. Đợt 14: loss trên tập dev v2 của C4 theo epoch.](bao_cao/hinh/19_C4_loss.png)
+
+**Kết quả trên dev v2** (1.392 câu: dev cũ + 1 bài mới mỗi giọng Ý, Nhật, Việt; cùng cách đo với C1/C3, cùng bật AGC;
+`training/runs/asr_accent/C4_so_sanh.json`):
+
+| WER % | Gốc + AGC | C3 (4,0 giờ) | **C4 (20,8 giờ)** | C4 so với C3 |
+|---|---|---|---|---|
+| **Chung** | 21,66 | 18,73 | **16,51** | **−2,22** (−11,9% tương đối) |
+| Hàn | 28,22 | 21,31 | 16,00 | −5,31 |
+| Nhật | 26,44 | 22,70 | 18,22 | −4,48 |
+| Việt Nam | 22,66 | 18,75 | 14,14 | −4,61 |
+| Trung Quốc | 8,24 | 7,76 | 6,00 | −1,76 |
+| Ý | 21,29 | 19,34 | 18,21 | −1,13 |
+| Anh | 10,82 | 9,87 | 8,86 | −1,01 |
+| Mỹ | 21,72 | 19,40 | 18,78 | −0,62 |
+| Ấn Độ | 22,39 | 19,91 | 19,31 | −0,60 |
+| Châu Phi | 25,44 | 22,04 | 22,17 | +0,13 |
+| Nói nhanh > 3 từ/s | 23,08 | 20,36 | 18,43 | −1,93 |
+
+![Hình 19. Đợt 14: WER theo giọng trên dev v2 của Zipformer gốc + AGC, C3 và C4.](bao_cao/hinh/18_C4_so_sanh.png)
+
+**Tách ảnh hưởng của rò rỉ người nói** (đo lại theo từng bài, `C4_theo_bai.json`):
+
+| WER % | C3 | C4 | Chênh |
+|---|---|---|---|
+| Bài dev bị rò rỉ (`bGlgJ3iCG-w`, người nói có 2 bài trong train) | 19,24 | 13,78 | −5,46 |
+| Bài dev giọng Việt còn lại (sạch) | 18,15 | 14,59 | **−3,56** |
+| Toàn bộ dev, bỏ bài rò rỉ | 18,67 | 16,79 | **−1,88** |
+
+**Đọc kết quả:**
+1. **Thêm dữ liệu là đúng hướng**, khớp kết luận đợt 12: chỉ đổi lượng dữ liệu, WER giảm thêm 2,22 điểm. Giảm nhiều nhất ở Hàn, Việt, Nhật. Việt (523 phút train) và Nhật (281) là hai giọng có
+   nhiều dữ liệu mới nhất. Hàn không có bài mới mà vẫn giảm; có thể nhờ giọng Nhật, Việt có nét gần giọng Hàn và nhờ
+   nhiều giờ hơn nói chung.
+2. **Giọng ít dữ liệu gần như đứng yên:** châu Phi (18 phút) +0,13, Ấn (28 phút) −0,60. Muốn cải thiện các giọng này phải thêm dữ liệu cho
+   chính chúng.
+3. **Rò rỉ có làm số đẹp hơn, nhưng không đổi kết luận.** Bài bị rò rỉ giảm 5,46 điểm, bài sạch giảm 3,56; chênh khoảng 2 điểm là phần "được
+   lợi" do model đã nghe người nói đó. Bỏ hẳn bài này, C4 vẫn hơn C3 1,88 điểm. Đây là con số đo được đầu tiên về giá trị của điểm kiểm chứng
+   #6: không kiểm thì WER giọng Việt bị báo tốt hơn thực tế khoảng 0,45 điểm (14,14 so với 14,59).
+4. **Không quên giọng chuẩn:** PhoST dev (31 bài, nghe nguyên bài như app) C3 14,59% → C4 14,76% (+0,17; thay từ 8,90 → 9,25, xoá 3,83 → 3,57).
+   Vẫn tốt hơn bản gốc (15,42%). Mức tăng nhỏ, cùng cỡ dao động giữa các bản; theo dõi lại ở C5.
+
+**Quyết định: đưa C4 vào app.** Bản C4 ở `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c4`; `pick_asr("auto")` ưu tiên C4, rồi
+C3, rồi bản gốc. C3 vẫn giữ để so (`--asr ted_c3`). Test pipeline A qua 40/40. Lưu ý: số trên là dev; tập test chỉ chạy một lần cho cấu hình
+cuối (sau C5).
+
+**Bước tiếp:** người làm đề tài kiểm chứng #2–#6 (`kiem_chung_dataset.xlsx`), sửa dữ liệu theo kết quả (trước hết là rò rỉ người nói và nhãn
+giọng mâu thuẫn), train **C5** đúng công thức C4, so C4 với C5 để đo giá trị của bước người kiểm chứng.
+
+
+---
+
+## 3b. Chia việc giữa máy và người trong pipeline dữ liệu, và cách kiểm chứng
+
+**Vì sao cần mục này.** Bộ dữ liệu theo giọng được dựng chủ yếu bằng máy (tìm, tải, cắt câu, kiểm tra trùng, chép lời bằng Whisper, lọc).
+Nhưng nhiều lần trong đợt 8–13, máy sai mà không tự biết mình sai: đoán giọng theo từ khoá chỉ đúng 44–74%, model nhận dạng giọng tự động sai
+cả ở bài biết chắc nhãn, Whisper large-v3 tự bịa vòng lặp chữ, bộ lọc tiếng Anh từng loại oan một bài. Vì vậy mỗi bước tự động có một điểm
+kiểm chứng của người, đặt đúng ở chỗ máy hay sai.
+
+**Nếu làm hoàn toàn bằng tay.** Với 161 video có phụ đề người làm (tìm, xác nhận giọng, tải, kiểm tra phụ đề, cắt câu, kiểm tra trùng, chia tập)
+và 114 video phải tự chép lời, ước tính mất khoảng **300–500 giờ công**: 1–2 giờ mỗi video có phụ đề, thêm 1–1,5 giờ mỗi video phải chép lời.
+Phần tốn nhất là kiểm tra phụ đề (gấp 2–4 lần độ dài video) và chép lời (gấp 4–6 lần). Pipeline tự động làm các bước lặp lại; người chỉ làm những
+quyết định cần tai người.
+
+**Nguyên tắc chung cho mọi điểm kiểm chứng:**
+1. **Lấy mẫu có quy tắc:** ngẫu nhiên với seed cố định, chia đều theo giọng, để làm lại vẫn ra đúng các mẫu đó.
+2. **Chấm theo tiêu chí viết sẵn**, không theo cảm tính.
+3. **Ghi kết quả thành con số:** tỉ lệ lỗi theo từng loại, theo từng giọng.
+4. **Có quy tắc quyết định từ trước:** lỗi vượt ngưỡng thì sửa bước tự động hoặc loại dữ liệu đó.
+
+**Các điểm kiểm chứng:**
+
+| # | Kiểm chứng gì | Vì sao máy không tự làm được | Cách kiểm | Trạng thái |
+|---|---|---|---|---|
+| 1 | **Giọng người nói** | đoán theo từ khoá chỉ đúng 44–74%; model CommonAccent sai cả bài biết chắc nhãn (đợt 8) | nghe **toàn bộ** số bài, mỗi bài 10 s ở khoảng 1/3 bài (tránh nhạc và người giới thiệu ở đầu bài); ghi `v`/`x`, giọng thật vào ghi chú. Giọng Việt dùng thêm quy tắc theo tên người nói (`label_vn_names.py`); tên lai, không có họ Việt hoặc không có tên thì nghe tay | **đã làm**: 74 bài (đợt 1), 328 bài (đợt 2–3) |
+| 2 | **Bộ lọc "âm thanh có phải tiếng Anh"** có loại oan không | máy chỉ biết điểm WER, không biết vì sao lệch | nghe 10–20 bài bị loại, mỗi bài 10 s: thật sự không phải tiếng Anh, hay bị loại oan | **chưa làm**; đã phát hiện và sửa 1 ca loại oan (TEDxRoma, đợt 13) |
+| 3 | **Phụ đề người làm có khớp lời nói** (vòng 2) | phụ đề hay lược lời; mốc thời gian có thể lệch | 10 câu ngẫu nhiên mỗi giọng (seed 42, 120 câu), nghe từng câu (`make_sentence_audit.py`), chấm 3 tiêu chí: lời EN (đúng / rút gọn / sai), thời gian (đúng / cắt đầu / cắt cuối / lệch sang câu khác), bản VI (đúng / thiếu ý / sai / lệch câu) | **chưa làm** (`audit_sentences.csv`) |
+| 4 | **Ngưỡng lọc phụ đề lệch** (WER > 0,3) | ngưỡng chọn theo phân bố số liệu, chưa ai nghe các câu sát ngưỡng | nghe 20 câu có WER 0,2–0,4: câu nào phụ đề thật sự sai, câu nào chỉ do Whisper nghe sai | **chưa làm** |
+| 5 | **Nhãn Whisper** | Whisper có thể bịa chữ (đã thấy vòng lặp, câu tiếng Tây Ban Nha lúc có nhạc) | (a) so với phụ đề người làm trên 12 bài giọng Việt: lỗi nghe nhầm 2,9% trên đoạn được giữ (đợt 13b); (b) nghe thêm 20 đoạn được giữ và 10 đoạn bị loại, ghi: khớp hoàn toàn / sai vài từ / sai nặng | (a) **đã làm**, (b) **chưa làm** |
+| 6 | **Rò rỉ người nói giữa train và test** | một người có thể nói ở nhiều bài; tiêu đề ghi tên khác nhau | xem danh sách tên người nói của các bài dev/test, đối chiếu với tên trong train | **máy đã lập danh sách** (sheet `6_ro_ri_nguoi_noi`, 275 bài, tách được tên ở 243 bài): 1 người nói nằm cả dev lẫn train (xem đợt 14), 1 nhãn giọng mâu thuẫn; **chờ người xác nhận** |
+| 7 | **Đầu ra của model cuối** (C4) | WER chỉ cho biết sai bao nhiêu, không cho biết sai kiểu gì | mỗi giọng đọc 20 câu model sai nhiều nhất, xếp loại lỗi: nghe nhầm do giọng / tên riêng / nói nhanh / tiếng ồn / đáp án sai | làm sau khi có C4 |
+
+Ảnh các công cụ kiểm chứng: trang nghe xác nhận giọng (Hình 4), file nhãn người nghe đã điền (Hình 5), trang và file kiểm chứng #2–#6
+(Hình 17). Kết quả điểm #1 theo từng giọng: Hình 15.
+
+**Thứ tự ưu tiên cho các điểm còn lại:**
+
+| Ưu tiên | Điểm | Thời gian | Vì sao |
+|---|---|---|---|
+| 1 | #3 vòng 2 (120 câu) | khoảng 40 phút | phụ đề là đáp án của mọi con số WER, nên ảnh hưởng trực tiếp tới độ tin cậy của toàn bộ kết quả |
+| 2 | #6 rò rỉ người nói | khoảng 15 phút | một người nói nằm cả ở train lẫn test làm điểm test cao giả |
+| 3 | #7 phân tích lỗi C4 | khoảng 40 phút | giải thích vì sao model còn sai |
+| 4 | #5b, #2, #4 | 15–20 phút mỗi điểm | củng cố các bước lọc tự động |
+
+**Điều rút ra:** công sức của người được đặt vào những quyết định cần tai người, đúng chỗ ảnh hưởng tới độ tin cậy của kết quả. Mỗi điểm kiểm
+chứng đều có lý do bằng số liệu: một lần máy đã sai ở đúng bước đó, hoặc một con số "trông không hợp lý".
+
 ---
 
 ## 4. Cấu hình hiện tại của app
@@ -798,7 +1089,7 @@ trên WSL trước. Trong lúc chờ, C1 (tự cân bằng âm lượng) là c�
 | Pipeline | Cấu hình |
 |---|---|
 | Chung | Glossary G3 (1.102 mục) với cách áp "dịch thường trước", cho cả A, B, C (đợt 10) |
-| **A** | Silero VAD → tự cân bằng âm lượng (AGC, mục tiêu RMS 0,07, đợt 11) → Zipformer lớn **finetune TED theo giọng (C3, đợt 12)** INT8 → đặt dấu câu → tách câu (≤ 24 từ) → bản tạm: chờ 4 từ, dịch lại mỗi 2 từ mới, bỏ 1 từ cuối, khoá phần trùng qua 2 bản dịch, Marian E7 beam 1 → bản chốt: Whisper small.en beam 3 (đệm 0,4 s), Marian E7 beam 4. Whisper chạy sớm: tắt. Giữ tên riêng: tắt |
+| **A** | Silero VAD → tự cân bằng âm lượng (AGC, mục tiêu RMS 0,07, đợt 11) → Zipformer lớn **finetune TED theo giọng mở rộng (C4, đợt 14)** INT8 → đặt dấu câu → tách câu (≤ 24 từ) → bản tạm: chờ 4 từ, dịch lại mỗi 2 từ mới, bỏ 1 từ cuối, khoá phần trùng qua 2 bản dịch, Marian E7 beam 1 → bản chốt: Whisper small.en beam 3 (đệm 0,4 s), Marian E7 beam 4. Whisper chạy sớm: tắt. Giữ tên riêng: tắt |
 | **B** | PP-OCRv4 det + en_PP-OCRv5 rec, phóng ảnh tự động khi chữ < 22 px, gom dòng thành đoạn, chuẩn hoá chữ VIẾT HOA, Marian E7 + token, beam 4 |
 | **C** | Whisper small.en (có ngữ cảnh câu trước), câu ≤ 28 từ, Marian E7 + token, beam 4; base.en là lựa chọn cho máy yếu |
 
@@ -809,7 +1100,7 @@ trên WSL trước. Trong lúc chờ, C1 (tự cân bằng âm lượng) là c�
 2. **Model nhỏ dùng đúng cách đủ tốt cho sản phẩm.** Marian 75 MB kém NLLB 636 MB chưa tới 1 điểm COMET.
 3. **Cải tiến đúng ở một khâu chưa chắc đúng ở cả hệ thống.** Giữ tên riêng có lợi trên văn bản nhưng hại trên giọng thật.
 4. **Dev lạc quan hơn test.** Nhiều cải tiến thấy trên dev không lặp lại trên test; vì vậy test chỉ chạy một lần, ở cuối.
-5. **Phải kiểm tra chính cách đo.** Đã tìm và sửa 5 lỗi đo, mỗi lỗi đều lộ ra vì một con số "trông không hợp lý".
+5. **Phải kiểm tra chính cách đo.** Đã tìm và sửa 7 lỗi trong cách đo (3 ở đợt 3, 1 ở đợt 5, 1 ở đợt 10, 2 ở đợt 11), mỗi lỗi đều lộ ra vì một con số "trông không hợp lý".
 6. **Model to hơn hay ít nén hơn chưa chắc tốt hơn.** Whisper medium không hơn small; Zipformer fp32 không hơn INT8. Cả hai chỉ chậm hơn.
 
 ## 6. Hướng tiếp theo

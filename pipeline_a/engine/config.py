@@ -53,14 +53,20 @@ BIG_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-2023-06-26",
 
 # Zipformer lớn đã finetune trên bộ TED theo giọng (C3, BAO_CAO_TONG_HOP.md đợt 12): cùng kiến trúc, cùng tên file, cùng cỡ.
 # Dev TED theo giọng WER 21,94 → 18,98% (mọi giọng đều tốt lên), PhoST dev 15,42 → 14,59% (không quên giọng chuẩn).
-TED_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-ted-c3", suffix=BIG_ASR.suffix)
+TED_C3_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-ted-c3", suffix=BIG_ASR.suffix)
+# C4 (đợt 14): cùng công thức C3, dữ liệu 4,0 → 20,8 giờ. Dev v2 WER 18,73 → 16,51% (C3), PhoST dev 14,59 → 14,76%.
+TED_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-ted-c4", suffix=BIG_ASR.suffix)
 
 
 def pick_asr(name: str = "auto") -> AsrCfg:
-    """"small" | "big" | "ted" | "auto" (ưu tiên bản finetune TED, rồi bản lớn gốc nếu đã có)."""
+    """"small" | "big" | "ted" (C4) | "ted_c3" | "auto" (ưu tiên bản finetune TED mới nhất có trên máy, rồi bản lớn gốc)."""
     have = lambda c: (c.dir / f"encoder-{c.suffix}.onnx").exists()
+    if name == "ted_c3":
+        return TED_C3_ASR
     if name == "ted" or (name == "auto" and have(TED_ASR)):
         return TED_ASR
+    if name == "auto" and have(TED_C3_ASR):
+        return TED_C3_ASR
     if name == "big" or (name == "auto" and have(BIG_ASR)):
         return BIG_ASR
     return AsrCfg()

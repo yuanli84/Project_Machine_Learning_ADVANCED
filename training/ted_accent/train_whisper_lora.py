@@ -29,6 +29,7 @@ from transformers import (Seq2SeqTrainer, Seq2SeqTrainingArguments, WhisperForCo
 ROOT = Path(__file__).resolve().parents[2]
 DS = ROOT / "dataset" / "ted_accent"
 RUNS = ROOT / "training" / "runs"
+DP = ROOT / "dataset" / "ted_accent_whisper_label"
 SR, PAD, SEED = 16000, 0.2, 42
 
 
@@ -59,9 +60,9 @@ def load_part(ids: list[str], index: dict, cap_min: float | None, bad: set | Non
     rng = random.Random(SEED)
     by_acc: dict[str, list[dict]] = {}
     for tid in ids:
-        with wave.open(str(DS / tid / "audio.wav")) as w:
+        with wave.open(str(index[tid].get("_root", DS) / tid / "audio.wav")) as w:
             audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-        segs = [json.loads(ln) for ln in (DS / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
+        segs = [json.loads(ln) for ln in (index[tid].get("_root", DS) / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
         groups = windows(segs) if clean_edges else [[k] for k in range(len(segs))]
         for g in groups:
             if bad and any((tid, k) in bad for k in g):
@@ -135,6 +136,7 @@ def main() -> None:
     ap.add_argument("--speed", type=float, nargs=2, default=None, help="vd. 1.1 1.4: tăng cường nói nhanh")
     ap.add_argument("--eval-steps", type=int, default=0, help="chấm dev mỗi N bước (0 = mỗi epoch)")
     ap.add_argument("--max-wer", type=float, default=0, help="B3: bỏ câu train có WER(Whisper small.en, phụ đề) lớn hơn ngưỡng")
+    ap.add_argument("--with-pseudo", action="store_true", help="thêm phần train nhãn Whisper (dataset/ted_accent_whisper_label)")
     ap.add_argument("--clean-edges", action="store_true", help="B5: chỉ cắt đoạn train ở khoảng lặng >= 0,6 s, gộp câu nói liền")
     ap.add_argument("--lora-part", choices=["all", "encoder"], default="all",
                     help="B4: chỉ gắn LoRA vào encoder (phần nghe), giữ nguyên decoder (phần sinh chữ, nơi quyết định khi nào dừng)")
@@ -142,6 +144,8 @@ def main() -> None:
     random.seed(SEED); torch.manual_seed(SEED)
     sp = json.loads((DS / "split.json").read_text(encoding="utf-8"))
     index = {t["id"]: t for t in json.loads((DS / "index.json").read_text(encoding="utf-8"))}
+    if a.with_pseudo and (DP / "index.json").exists():   # nhãn Whisper (thư mục riêng), chỉ dùng để train
+        index.update({t["id"]: dict(t, _root=DP) for t in json.loads((DP / "index.json").read_text(encoding="utf-8"))})
     cap = a.cap_min or max(v["train_phut"] for k, v in sp["summary"].items() if k != "us")
     print(f"giới hạn mỗi giọng: {cap} phút", flush=True)
     bad = None
@@ -149,7 +153,8 @@ def main() -> None:
         scores = [json.loads(x) for x in (DS / "label_scores.jsonl").read_text(encoding="utf-8").splitlines()]
         bad = {(r["id"], r["k"]) for r in scores if r["wer"] > a.max_wer}
         print(f"bỏ {len(bad)}/{len(scores)} câu train có WER > {a.max_wer}", flush=True)
-    train = load_part(sp["split"]["train"], index, cap, bad, a.clean_edges)
+    train_ids = sp["split"]["train"] + (sp["split"].get("train_pseudo", []) if a.with_pseudo else [])
+    train = load_part(train_ids, index, cap, bad, a.clean_edges)
     dev = load_part(sp["split"]["dev"], index, None)
     out = RUNS / a.id
     proc = WhisperProcessor.from_pretrained(a.base)

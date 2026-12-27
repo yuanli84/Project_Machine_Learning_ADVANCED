@@ -33,8 +33,12 @@ def main() -> None:
     split = json.loads((DS / "split.json").read_text(encoding="utf-8"))["split"]
     proc = WhisperProcessor.from_pretrained("openai/whisper-small.en")
     model = WhisperForConditionalGeneration.from_pretrained("openai/whisper-small.en", torch_dtype=torch.float16).cuda().eval()
-    out = (DS / "label_scores.jsonl").open("w", encoding="utf-8")
+    path = DS / "label_scores.jsonl"
+    done = {json.loads(x)["id"] for x in path.read_text(encoding="utf-8").splitlines()} if path.exists() else set()
+    out = path.open("a", encoding="utf-8")       # nối thêm: bài đã chấm ở lần trước giữ nguyên, chỉ chấm bài mới
     for n, tid in enumerate(split["train"]):
+        if tid in done:
+            continue
         with wave.open(str(DS / tid / "audio.wav")) as w:
             audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
         segs = [json.loads(x) for x in (DS / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()]

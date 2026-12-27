@@ -1,0 +1,66 @@
+{
+  "vietnam": {
+    "target": 200,
+    "ted": ["TEDx Vietnam English", "TEDxHanoi", "TEDxHCMC", "TEDxSaigon", "TEDxDaNang", "TEDxHoanKiem", "TEDxFPTUniversity",
+            "TEDxLeLoiStreet", "TEDxTanDinh", "TEDxRMITUniversityVietnam", "TEDxVinUni", "TEDxHanoiUniversity", "TEDxHue",
+            "TEDxCanTho", "TEDxHaiPhong", "TEDxNhaTrang", "TEDxHUST", "TEDxFTU", "TEDxNEU", "TEDxUEH", "TEDxPhuNhuan",
+            "TEDxBenThanh", "TEDxHoChiMinhCity", "TEDxYouth Hanoi", "TEDxYouth Saigon", "TEDxThuDuc", "TEDxDiplomaticAcademy",
+            "TED talk Vietnamese speaker"],
+    "other": ["Vietnamese speaker English interview", "Vietnamese CEO interview English", "Vietnamese student English presentation",
+              "Vietnamese scientist talk English", "Vietnam keynote speech English", "Vietnamese podcast in English",
+              "Vietnamese entrepreneur English talk", "Vietnamese professor lecture English", "Vietnamese doctor English interview",
+              "Vietnam ambassador speech English", "Vietnamese founder startup pitch English", "Vietnamese YouTuber speaking English"]
+  },
+  "japan": {
+    "target": 100,
+    "ted": ["TEDxTokyo", "TEDxKyoto", "TEDxOsaka", "TEDxUTokyo", "TEDxKeioU", "TEDxSapporo", "TEDxNagoya", "TEDxFukuoka",
+            "TEDxSendai", "TEDxKobe", "TEDxHiroshima", "TEDxWasedaU", "TEDxTokyoTeen", "TED talk Japanese speaker"],
+    "other": ["Japanese speaker English talk", "Japanese CEO interview English", "Japanese scientist lecture English",
+              "Japanese professor English lecture", "Japanese entrepreneur English interview"]
+  },
+  "africa": {
+    "target": 100,
+    "ted": ["TEDxLagos", "TEDxNairobi", "TEDxAccra", "TEDxJohannesburg", "TEDxKampala", "TEDxKigali", "TEDxAddis", "TEDxAbuja",
+            "TEDxDarEsSalaam", "TEDxCapeTown", "TEDxLusaka", "TEDxEuston", "TED talk Nigerian speaker", "TED talk Kenyan speaker"],
+    "other": ["Nigerian speaker talk", "Kenyan speaker talk", "Ghanaian speaker talk", "African entrepreneur interview",
+              "Ugandan speaker keynote", "Rwandan speaker talk English"]
+  },
+  "korea": {
+    "target": 100,
+    "ted": ["TEDxSeoul", "TEDxGangnam", "TEDxBusan", "TEDxYonseiU", "TEDxKAIST", "TEDxSNU", "TEDxKoreaUniversity", "TEDxIncheon",
+            "TEDxDaegu", "TEDxSongdo", "TED talk Korean speaker"],
+    "other": ["Korean speaker English talk", "Korean CEO interview English", "Korean professor English lecture",
+              "Korean entrepreneur English interview"]
+  },
+  "india": {
+    "target": 100,
+    "ted": ["TEDxMumbai", "TEDxIITBombay", "TEDxBangalore", "TEDxDelhi", "TEDxIITDelhi", "TEDxChennai", "TEDxPune", "TEDxHyderabad",
+            "TEDxKolkata", "TEDxIIMAhmedabad", "TEDxGateway", "TED talk Indian speaker"],
+    "other": ["Indian speaker talk English", "Indian professor lecture English", "Indian entrepreneur interview English"]
+  },
+  "middle_east": {
+    "target": 100,
+    "ted": ["TEDxDubai", "TEDxCairo", "TEDxTehran", "TEDxRiyadh", "TEDxAmman", "TEDxBeirut", "TEDxDoha", "TEDxAbuDhabi",
+            "TEDxJeddah", "TEDxKuwait", "TEDxBaghdad", "TED talk Egyptian speaker", "TED talk Iranian speaker"],
+    "other": ["Egyptian speaker English talk", "Arab speaker English talk", "Iranian speaker English talk",
+              "Saudi speaker English keynote", "Jordanian speaker English talk", "Lebanese speaker English interview"]
+  },
+  "latin": {
+    "target": 100,
+    "ted": ["TEDxRiodelaPrata", "TEDxSaoPaulo", "TEDxMexicoCity", "TEDxBogota", "TEDxLima", "TEDxSantiago", "TEDxBuenosAires",
+            "TEDxMedellin", "TEDxMonterrey", "TEDxGuadalajara", "TEDxCaracas", "TED talk Brazilian speaker", "TED talk Mexican speaker"],
+    "other": ["Brazilian speaker English talk", "Mexican speaker English talk", "Colombian speaker English talk",
+              "Argentinian speaker English interview", "Chilean speaker English talk", "Peruvian speaker English talk"]
+  },
+  "italy": {
+    "target": 60,
+    "ted": ["TEDxMilano", "TEDxRoma", "TEDxBologna", "TEDxTorino", "TEDxFirenze", "TEDxNapoli", "TEDxPadova", "TEDxVerona",
+            "TEDxGenova", "TED talk Italian speaker"],
+    "other": ["Italian speaker English talk", "Italian professor English lecture", "Italian entrepreneur English interview"]
+  },
+  "china": {
+    "target": 40,
+    "ted": ["TEDxBeijing", "TEDxShanghai", "TEDxTaipei", "TEDxShenzhen", "TEDxChengdu", "TED talk Chinese speaker"],
+    "other": ["Chinese speaker English talk", "Chinese professor English lecture"]
+  }
+}

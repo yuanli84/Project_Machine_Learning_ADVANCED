@@ -34,8 +34,8 @@ def build(a, cfg: Cfg):
 
 
 def add_model_args(ap: argparse.ArgumentParser) -> None:
-    ap.add_argument("--asr", default="auto", choices=["auto", "small", "big", "ted"],
-                    help="auto: bản finetune TED (C3) nếu có, rồi bản lớn gốc; muốn so với bản gốc phải ghi rõ --asr big")
+    ap.add_argument("--asr", default="auto", choices=["auto", "small", "big", "ted", "ted_c3"],
+                    help="auto: bản finetune TED mới nhất (C4, rồi C3) nếu có, rồi bản lớn gốc; muốn so với bản khác phải ghi rõ --asr big / ted_c3")
     ap.add_argument("--whisper", default=Cfg().whisper.model, choices=list(Cfg().whisper.allowed),
                     help="Whisper chốt câu (lượt hai). off = baseline chỉ có Zipformer")
     ap.add_argument("--no-punct", action="store_true", help="tắt model dấu câu (baseline: chỉ ngắt câu theo VAD)")

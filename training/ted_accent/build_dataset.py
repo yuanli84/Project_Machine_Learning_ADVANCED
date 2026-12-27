@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import time
+import wave
 from pathlib import Path
 
 import yt_dlp
@@ -63,21 +64,46 @@ def subs_keys(info: dict) -> tuple[str | None, str | None]:
 YDL = {"quiet": True, "no_warnings": True, "skip_download": True, "ignoreerrors": True}
 
 
-def usable(info: dict | None) -> bool:
-    """Kênh TED chính hoặc TEDx Talks (không lấy TED-Ed: hoạt hình do người Mỹ đọc), âm thanh tiếng Anh,
-    dài 3–30 phút, có phụ đề EN và VI do người làm."""
-    if not info or info.get("channel") not in ("TED", "TEDx Talks"):
+def usable(info: dict | None, ted_only: bool = True, need_vi: bool = True) -> bool:
+    """Âm thanh tiếng Anh, dài 3–30 phút (40 phút với nguồn ngoài TED), có phụ đề EN do người làm; VI chỉ bắt buộc khi need_vi.
+    ted_only: chỉ kênh TED chính hoặc TEDx Talks. Không bao giờ lấy TED-Ed (hoạt hình do người Mỹ đọc)."""
+    if not info or "TED-Ed" in (info.get("channel") or ""):
+        return False
+    if ted_only and info.get("channel") not in ("TED", "TEDx Talks"):
         return False
     lang = info.get("language")
     if lang and not lang.startswith("en"):      # TEDx địa phương hay nói tiếng bản xứ, phụ đề EN khi đó chỉ là bản dịch
         return False
-    return 180 <= (info.get("duration") or 0) <= 1800 and all(subs_keys(info))
+    en, vi = subs_keys(info)
+    return 180 <= (info.get("duration") or 0) <= (1800 if ted_only else 2400) and bool(en) and (bool(vi) or not need_vi)
 
 
 def search(query: str, n: int) -> list[dict]:
     with yt_dlp.YoutubeDL(YDL) as ydl:
         res = ydl.extract_info(f"ytsearch{n}:{query}", download=False) or {}
     return [i for i in res.get("entries") or [] if i]
+
+
+def search_flat(query: str, n: int) -> list[dict]:
+    """Chỉ lấy danh sách kết quả (id, tiêu đề, kênh, độ dài), nhanh gấp khoảng 7 lần tải thông tin đầy đủ."""
+    with yt_dlp.YoutubeDL({**YDL, "extract_flat": "in_playlist"}) as ydl:
+        res = ydl.extract_info(f"ytsearch{n}:{query}", download=False) or {}
+    return [i for i in res.get("entries") or [] if i]
+
+
+def quick_ok(f: dict, ted_only: bool) -> bool:
+    dur = f.get("duration")
+    if dur and not 180 <= dur <= (1800 if ted_only else 2400):
+        return False
+    ch = f.get("channel") or f.get("uploader") or ""
+    if "TED-Ed" in ch:
+        return False
+    return not (ted_only and ch and ch not in ("TED", "TEDx Talks"))
+
+
+def full_info(vid: str) -> dict | None:
+    with yt_dlp.YoutubeDL(YDL) as ydl:
+        return ydl.extract_info(f"https://www.youtube.com/watch?v={vid}", download=False)
 
 
 def find(entry: dict, taken: set[str]) -> dict | None:
@@ -88,21 +114,32 @@ def find(entry: dict, taken: set[str]) -> dict | None:
     return next((i for i in search(entry["query"], entry.get("search", 5)) if i["id"] not in taken and usable(i)), None)
 
 
-def download(info: dict, folder: Path) -> None:
-    en, _ = subs_keys(info)
+def download_audio(info: dict, folder: Path, name: str = "audio", section: tuple[float, float] | None = None) -> None:
+    """Tải âm thanh 16 kHz mono; section=(đầu, cuối) giây: chỉ tải đoạn đó (dùng để kiểm tra tiếng Anh trước khi tải cả bài)."""
     folder.mkdir(parents=True, exist_ok=True)
+    extra = ["--download-sections", f"*{section[0]:.0f}-{section[1]:.0f}"] if section else []
     for attempt in range(3):                     # YouTube thỉnh thoảng trả 403 ngẫu nhiên; thử lại sau ít giây
-        if (folder / "audio.wav").exists():
+        if (folder / f"{name}.wav").exists():
             break
         r = subprocess.run([PY, "-m", "yt_dlp", *JS, "-q", "--no-warnings", "-f", "bestaudio", "-x", "--audio-format", "wav",
-                            "--postprocessor-args", "ffmpeg:-ar 16000 -ac 1", "-o", str(folder / "audio.%(ext)s"),
+                            *extra, "--postprocessor-args", "ffmpeg:-ar 16000 -ac 1", "-o", str(folder / f"{name}.%(ext)s"),
                             info["webpage_url"]])
         if r.returncode and attempt == 2:
             raise subprocess.CalledProcessError(r.returncode, "yt_dlp")
         if r.returncode:
             time.sleep(15)
-    for key, name in ((en, "en"), ("vi", "vi")):
-        if not (folder / f"{name}.vtt").exists():
+
+
+def download(info: dict, folder: Path) -> None:
+    download_subs(info, folder)
+    download_audio(info, folder)
+
+
+def download_subs(info: dict, folder: Path) -> None:
+    en, vi = subs_keys(info)
+    folder.mkdir(parents=True, exist_ok=True)
+    for key, name in ((en, "en"), (vi, "vi")):
+        if key and not (folder / f"{name}.vtt").exists():
             subprocess.run([PY, "-m", "yt_dlp", "-q", "--no-warnings", "--skip-download", "--write-subs", "--sub-langs", key,
                             "--sub-format", "vtt", "--convert-subs", "vtt", "-o", str(folder / "sub"), info["webpage_url"]], check=True)
             (folder / f"sub.{key}.vtt").replace(folder / f"{name}.vtt")
@@ -141,21 +178,87 @@ def sentences(en: list, vi: list) -> list[dict]:
             s, e = buf[0][0], buf[-1][1]
             v = " ".join(t for a, b, t in vi if s <= (a + b) / 2 <= e)
             text = " ".join(x[2] for x in buf)
-            if v:
+            if v or not vi:                      # không có phụ đề VI: vẫn giữ câu (dùng cho nhận dạng), vi = ""
                 out.append({"start": round(s, 2), "end": round(e, 2), "en": text, "vi": v,
                             "wps": round(len(text.split()) / max(0.1, e - s), 2)})
             buf = []
     return out
 
 
-def process(info: dict, accent: str, speaker: str, source: str, index: dict, sets: dict) -> dict | None:
+_CHECKER = None
+
+
+CHECK_S = 90
+
+
+def check_window(segs: list[dict]) -> tuple[float, float]:
+    t0 = segs[len(segs) // 3]["start"] if segs else 0.0
+    return t0, t0 + CHECK_S
+
+
+def english_check(folder: Path, segs: list[dict], wav: str = "audio.wav", offset: float = 0.0) -> float:
+    """WER trung vị giữa lời Whisper base.en nghe được và phụ đề EN trên tối đa 8 câu. Cao (> 0,6) nghĩa là âm thanh không phải
+    tiếng Anh (phụ đề EN chỉ là bản dịch) hoặc phụ đề lệch thời gian. wav/offset: kiểm tra trên đoạn ngắn đã tải riêng."""
+    global _CHECKER
+    import jiwer
+    import numpy as np
+    from faster_whisper import WhisperModel
+    if _CHECKER is None:
+        _CHECKER = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=4,
+                                download_root=str(ROOT / "pipeline_a" / "models" / "whisper"))
+    with wave.open(str(folder / wav)) as w:
+        sr = w.getframerate()
+        audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    span = len(audio) / sr
+    if wav != "audio.wav":
+        # Đoạn tải riêng có thể lệch vài giây (ffmpeg cắt ở khung gần nhất): nghe cả đoạn một lần, so với toàn bộ phụ đề trong khoảng
+        # đó; lệch vài giây chỉ ảnh hưởng vài từ ở hai đầu, thay vì làm lệch mọi câu.
+        ref = " ".join(s["en"] for s in segs if offset + 3 <= (s["start"] + s["end"]) / 2 <= offset + span - 3)
+        if len(norm(ref).split()) < 15:
+            return 1.0
+        out, _ = _CHECKER.transcribe(audio, beam_size=1, language="en", temperature=0.0, condition_on_previous_text=False)
+        return jiwer.wer(norm(ref), norm(" ".join(x.text for x in out)) or "trong")
+    mid = [s for s in segs if offset <= s["start"] and s["end"] <= offset + span and len(norm(s["en"]).split()) >= 5][:8]
+    if not mid:
+        return 1.0
+    wers = []
+    for s in mid:
+        segs_out, _ = _CHECKER.transcribe(audio[int((s["start"] - offset) * sr): int((s["end"] - offset) * sr)], beam_size=1,
+                                          language="en", temperature=0.0, condition_on_previous_text=False)
+        wers.append(jiwer.wer(norm(s["en"]), norm(" ".join(x.text for x in segs_out)) or "trong"))
+    return sorted(wers)[len(wers) // 2]
+
+
+MAX_CHECK_WER = 0.6
+
+
+def process(info: dict, accent: str, speaker: str, source: str, index: dict, sets: dict, batch: int = 1,
+            rejected: dict | None = None) -> dict | None:
     folder = OUT / info["id"]
+    vi_path = folder / "vi.vtt"
     try:
-        download(info, folder)
+        download_subs(info, folder)
+        segs = sentences(cues(folder / "en.vtt"), cues(vi_path) if vi_path.exists() else [])
+        if batch > 1:                            # kiểm tra tiếng Anh trên 90 s trước, chỉ tải cả bài khi qua
+            win = check_window(segs)
+            download_audio(info, folder, "check", win)
+            chk = english_check(folder, segs, "check.wav", win[0])
+            (folder / "check.wav").unlink(missing_ok=True)
+        if batch == 1 or chk <= MAX_CHECK_WER:
+            download_audio(info, folder)
     except subprocess.CalledProcessError as e:
         print(f"[{accent}] {info.get('title')}: LỖI tải ({e})", flush=True)
+        shutil.rmtree(folder, ignore_errors=True)
         return None
-    segs = sentences(cues(folder / "en.vtt"), cues(folder / "vi.vtt"))
+    if batch > 1:
+        if chk > MAX_CHECK_WER:
+            print(f"[{accent}] {info.get('title')}: LOẠI (WER kiểm tra {chk:.2f} > {MAX_CHECK_WER}: không phải tiếng Anh "
+                  f"hoặc phụ đề lệch)", flush=True)
+            shutil.rmtree(folder, ignore_errors=True)
+            if rejected is not None:
+                rejected[info["id"]] = {"accent": accent, "title": info.get("title"), "check_wer": round(chk, 2)}
+                (OUT / "rejected.json").write_text(json.dumps(rejected, ensure_ascii=False, indent=1), encoding="utf-8")
+            return None
     with open(folder / "segments.jsonl", "w", encoding="utf-8") as f:
         for s in segs:
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
@@ -167,12 +270,54 @@ def process(info: dict, accent: str, speaker: str, source: str, index: dict, set
            "duration_s": info.get("duration"), "sentences": len(segs), "speech_min": round(speech / 60, 1),
            "wps": round(sum(len(s["en"].split()) for s in segs) / max(1, speech), 2), "overlap": overlap,
            "eval_leak": overlap["iwslt_test"] > 0.2 or overlap["phost_eval"] > 0.2,
-           "seen_by_marian": overlap["iwslt_train"] > 0.2}
+           "seen_by_marian": overlap["iwslt_train"] > 0.2, "has_vi": vi_path.exists(), "batch": batch}
+    if batch > 1:                                # bài mới: chưa dùng cho tới khi người nghe xác nhận giọng
+        rec.update({"review": "pending", "keep": False, "check_wer": round(chk, 3)})
     index[info["id"]] = rec
     (OUT / "index.json").write_text(json.dumps(list(index.values()), ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[{accent}] {rec['title']}: {rec['sentences']} câu, {rec['speech_min']} phút, {rec['wps']} từ/giây, trùng {overlap}",
           flush=True)
     return rec
+
+
+def fill_videos(a) -> None:
+    """Đợt 2: mỗi giọng tới `target` video (tính cả bài đã xác nhận đúng giọng). Tìm trên TED/TEDx trước (`ted`), hết mới tìm nguồn
+    khác (`other`). Chỉ bắt buộc phụ đề EN do người làm. Bài mới qua kiểm tra tiếng Anh rồi chờ người nghe xác nhận."""
+    index_p, rej_p = OUT / "index.json", OUT / "rejected.json"
+    index = {t["id"]: t for t in json.loads(index_p.read_text(encoding="utf-8"))}
+    rejected = json.loads(rej_p.read_text(encoding="utf-8")) if rej_p.exists() else {}
+    sets = load_sets()
+    plan = json.loads((HERE / "accents_v2.json").read_text(encoding="utf-8"))
+    for accent, p in plan.items():
+        if a.only and accent != a.only:
+            continue
+        have = lambda: sum(1 for t in index.values() if t["accent"] == accent and (t.get("keep", True) or t.get("review") == "pending"))
+        for ted_only, queries in ((True, p.get("ted", [])), (False, p.get("other", []))):
+            for q in queries:
+                if have() >= p["target"]:
+                    break
+                try:
+                    flat = search_flat(q, a.per_query)
+                except Exception as e:           # mất mạng, YouTube chặn: bỏ qua từ khoá này
+                    print(f"[{accent}] tìm '{q}': LỖI {type(e).__name__}", flush=True)
+                    continue
+                # lọc nhanh bằng thông tin có sẵn trong danh sách kết quả, rồi mới tải thông tin đầy đủ (~1,4 s mỗi video)
+                cand = [f for f in flat if f.get("id") and f["id"] not in index and f["id"] not in rejected
+                        and quick_ok(f, ted_only)]
+                n_ok = 0
+                for f in cand:
+                    if have() >= p["target"]:
+                        break
+                    info = full_info(f["id"])
+                    if not usable(info, ted_only=ted_only, need_vi=False):
+                        continue
+                    n_ok += 1
+                    process(info, accent, info.get("uploader", ""), f"{'TED' if ted_only else 'khác'}: {q}", index, sets,
+                            batch=2, rejected=rejected)
+                print(f"[{accent}] từ khoá '{q}': {len(flat)} kết quả, {len(cand)} qua lọc nhanh, {n_ok} có phụ đề EN người làm",
+                      flush=True)
+        print(f"[{accent}] có {have()} / {p['target']} video", flush=True)
+    print("XONG", flush=True)
 
 
 def main() -> None:
@@ -181,7 +326,12 @@ def main() -> None:
     ap.add_argument("--only", default="", help="chỉ một nhóm giọng")
     ap.add_argument("--fill", type=float, default=0, help="lấp đầy mỗi giọng tới N phút lời nói bằng accents.json")
     ap.add_argument("--per-query", type=int, default=20, help="số kết quả tìm kiếm xét cho mỗi từ khoá")
+    ap.add_argument("--fill-videos", action="store_true",
+                    help="đợt 2: lấp đầy theo SỐ VIDEO mỗi giọng (accents_v2.json), TED trước rồi nguồn khác, bài mới chờ xác nhận")
     a = ap.parse_args()
+    if a.fill_videos:
+        fill_videos(a)
+        return
     index_p = OUT / "index.json"
     index = {t["id"]: t for t in json.loads(index_p.read_text(encoding="utf-8"))} if index_p.exists() else {}
     sets = load_sets()
