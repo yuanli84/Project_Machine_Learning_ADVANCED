@@ -32,8 +32,10 @@ public sealed class ImageEngineOptions
 /// <summary>Trạng thái engine: starting | idle | running | error | stopped (engine video: starting | idle | error).</summary>
 public sealed record EngineState(string State, string Message, bool Ready);
 
-public sealed record GlossaryEntry(long Id, string From, string To, bool Enabled);
-public sealed record GlossaryInput(string From, string To, bool Enabled = true);
+public sealed record GlossaryEntry(long Id, string From, string To, bool Enabled, string Topic = "chung");
+public sealed record GlossaryInput(string From, string To, bool Enabled = true, string? Topic = null);
+public sealed record ContextRequest(string Text);
+public sealed record ActiveTopicsRequest(List<string> Topics);
 
 public sealed record AppSettings
 {
@@ -44,6 +46,10 @@ public sealed record AppSettings
     public int Agree { get; init; } = 2;
     // Whisper chốt câu (lượt hai): off | tiny.en | base.en | small.en
     public string Whisper { get; init; } = "small.en";
+    // Beam của Whisper khi chốt câu (1 = nhanh nhất; 3 = mặc định, thí nghiệm A6) và model Zipformer cho bản tạm:
+    // "ted" = Zipformer lớn finetune theo giọng (C4), "small" = Zipformer 20M (nhẹ CPU, cho máy yếu).
+    public int WhisperBeam { get; init; } = 3;
+    public string Asr { get; init; } = "ted";
     // Hiển thị overlay
     public int FontSize { get; init; } = 28;
     public double Opacity { get; init; } = 0.85;
@@ -58,6 +64,8 @@ public sealed record AppSettings
         if (HoldLast is < 0 or > 3) return "holdLast phải từ 0 đến 3";
         if (Agree is < 1 or > 4) return "agree phải từ 1 đến 4";
         if (Whisper is not ("off" or "tiny.en" or "base.en" or "small.en")) return "whisper phải là off, tiny.en, base.en hoặc small.en";
+        if (WhisperBeam is not (1 or 3 or 4)) return "whisperBeam phải là 1, 3 hoặc 4";
+        if (Asr is not ("ted" or "small")) return "asr phải là ted hoặc small";
         if (FontSize is < 12 or > 96) return "fontSize phải từ 12 đến 96";
         if (Opacity is < 0.2 or > 1.0) return "opacity phải từ 0.2 đến 1.0";
         return null;

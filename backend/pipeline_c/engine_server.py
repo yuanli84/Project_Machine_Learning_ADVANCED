@@ -75,9 +75,29 @@ def load_translators(cfg: Cfg) -> dict[str, Translator]:
     return out
 
 
+def preload(*names: str) -> None:
+    """Nạp trước ở luồng chính các thư viện có DLL mà engine chỉ dùng tới trong luồng phụ.
+
+    Trên Windows, nạp DLL lần đầu (numpy/OpenBLAS, ffmpeg của av...) ở luồng phụ trong khi luồng chính đang chặn đọc pipe stdin
+    có thể treo vĩnh viễn: phần khởi tạo của DLL hỏi trạng thái stdin và phải chờ lệnh đọc kia xong. Bản app đóng gói gặp đúng lỗi
+    này ở engine C (không còn transformers nạp sẵn numpy), nên mọi engine đều nạp trước, trước khi vào vòng đọc lệnh.
+    """
+    import importlib
+    for n in names:
+        try:
+            importlib.import_module(n)
+        except Exception as e:        # thiếu thư viện tuỳ chọn thì để engine báo lỗi đúng chỗ như cũ
+            log("không nạp trước được", n, e)
+
+
 def main() -> None:
+    preload("numpy", "faster_whisper")
     sys.stdout = sys.stderr                  # mọi print() lạc đi vào stderr, không làm hỏng giao thức JSON
     cfg = Cfg()
+    from engine.modelcheck import require, marian_files, whisper_files
+    from engine.config import MODELS
+    require(marian_files(cfg.mt.ct2_dir) + [(f"Whisper {cfg.whisper.default}", whisper_files(cfg.whisper.root, cfg.whisper.default))],
+            emit, MODELS)
     log("nạp model dịch...")
     translators = load_translators(cfg)
     glossary = Glossary()

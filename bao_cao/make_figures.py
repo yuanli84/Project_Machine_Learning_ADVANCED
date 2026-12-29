@@ -33,7 +33,7 @@ OUT_NOP.mkdir(parents=True, exist_ok=True)
 
 
 def _strip(t: str) -> str:
-    t = re.sub(r"^(Minh hoạ )?Đợt [^:]+:\s*|^Kiểm chứng #1:\s*", "", t)
+    t = re.sub(r"^(Minh hoạ )?(Đợt [^:]+|C1):\s*|^Kiểm chứng #1:\s*", "", t)
     return t[:1].upper() + t[1:]
 
 
@@ -102,7 +102,7 @@ def f_test():
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
     hbars(ax, labels, [before, after], ["Cấu hình ban đầu", "Cấu hình sau tối ưu"], [GRAY, S1])
     ax.set_xlim(0, 95)
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2)
     ax.set_title("Đợt 4: tập test, chạy một lần cho cấu hình đầu và cuối")
     save(fig, "02_test_truoc_sau.png")
 

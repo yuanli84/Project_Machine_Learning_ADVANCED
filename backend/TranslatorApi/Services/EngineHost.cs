@@ -25,6 +25,9 @@ public sealed class EngineHost : BackgroundService
     private JsonElement? _lastMetrics;
     private readonly Queue<string> _errTail = new();   // vài dòng stderr cuối của engine, để báo nguyên nhân khi engine chết
     private string _lastError = "";
+    private string? _fatal;                              // engine báo lỗi không tự hết khi thử lại (thiếu file model): dừng thử lại ngay
+    private readonly SemaphoreSlim _restart = new(0, 1); // người dùng bấm "Khởi động lại engine" khi engine đã dừng hẳn
+    private volatile bool _waiting, _manual;
 
     public EngineState State { get; private set; } = new("starting", "Đang khởi động engine...", false);
     public JsonElement? LastMetrics => _lastMetrics;
@@ -43,13 +46,33 @@ public sealed class EngineHost : BackgroundService
 
     public Task StopSessionAsync() => SendAsync(new { cmd = "stop" });
 
+    // ---------------- khung chat ngữ cảnh: engine chọn chủ đề glossary ----------------
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<int, TaskCompletionSource<JsonElement>> _pending = new();
+    private int _reqId;
+
+    /// <summary>Gửi câu ngữ cảnh cho engine A, chờ kết quả chọn chủ đề (lần đầu có thể mất vài giây để nạp model embedding).</summary>
+    public async Task<JsonElement?> ClassifyAsync(string text)
+    {
+        var id = Interlocked.Increment(ref _reqId);
+        var tcs = new TaskCompletionSource<JsonElement>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pending[id] = tcs;
+        try
+        {
+            await SendAsync(new { cmd = "classify", id, text });
+            return await tcs.Task.WaitAsync(TimeSpan.FromSeconds(20));
+        }
+        catch (TimeoutException) { return null; }
+        finally { _pending.TryRemove(id, out _); }
+    }
+
     private Task PushGlossaryAsync() =>
-        SendAsync(new { cmd = "glossary", entries = _glossary.List().Where(e => e.Enabled).Select(e => new { from = e.From, to = e.To }) });
+        SendAsync(new { cmd = "glossary", entries = _glossary.ActiveEntries().Select(e => new { from = e.From, to = e.To }) });
 
     private Task PushConfigAsync()
     {
         var s = _settings.Get();
-        return SendAsync(new { cmd = "config", k = s.K, step = s.Step, holdLast = s.HoldLast, agree = s.Agree, whisper = s.Whisper ?? "small.en" });
+        return SendAsync(new { cmd = "config", k = s.K, step = s.Step, holdLast = s.HoldLast, agree = s.Agree, whisper = s.Whisper ?? "small.en",
+            beam = s.WhisperBeam, asr = s.Asr ?? "ted" });
     }
 
     private async Task SendAsync(object msg)
@@ -78,6 +101,7 @@ public sealed class EngineHost : BackgroundService
         while (!ct.IsCancellationRequested)
         {
             var started = DateTime.UtcNow;
+            _fatal = null;
             try { await RunOnceAsync(ct); }
             catch (OperationCanceledException) { break; }
             catch (Exception e)
@@ -87,12 +111,23 @@ public sealed class EngineHost : BackgroundService
                 await SetStateAsync(new("error", _lastError, false));
             }
             if (ct.IsCancellationRequested) break;
+            if (_manual) { _manual = false; failures = 0; _fatal = null; continue; }   // người dùng bấm khởi động lại khi đang chạy
 
-            if (DateTime.UtcNow - started > TimeSpan.FromMinutes(1)) failures = 0;
-            if (++failures > _opt.MaxRestarts)
+            string? stopWhy = _fatal;
+            if (stopWhy is null)
             {
-                await SetStateAsync(new("error", $"Engine dừng liên tục, đã ngừng thử lại.\n{_lastError}", false));
-                break;
+                if (DateTime.UtcNow - started > TimeSpan.FromMinutes(1)) failures = 0;
+                if (++failures > _opt.MaxRestarts) stopWhy = $"Engine dừng liên tục, đã ngừng thử lại.\n{_lastError}";
+            }
+            if (stopWhy is not null)
+            {
+                await SetStateAsync(new("error", stopWhy, false));
+                _waiting = true;
+                try { await _restart.WaitAsync(ct); } catch (OperationCanceledException) { break; }
+                finally { _waiting = false; }
+                failures = 0; _fatal = null; _manual = false;
+                await SetStateAsync(new("starting", "Đang khởi động lại engine...", false));
+                continue;
             }
             await SetStateAsync(new("starting", $"Engine dừng, thử lại lần {failures}/{_opt.MaxRestarts}.\n{_lastError}", false));
             try { await Task.Delay(TimeSpan.FromSeconds(2 * failures), ct); } catch (OperationCanceledException) { break; }
@@ -106,7 +141,8 @@ public sealed class EngineHost : BackgroundService
 
         var psi = new ProcessStartInfo
         {
-            FileName = _opt.Python,
+            // Bản app đóng gói ghi đường dẫn Python tương đối (python/python.exe đi kèm): tính theo thư mục của backend.
+            FileName = PythonPath.Resolve(_opt.Python, _env.ContentRootPath),
             WorkingDirectory = Path.GetDirectoryName(script)!,
             RedirectStandardInput = true,
             RedirectStandardOutput = true,
@@ -122,6 +158,9 @@ public sealed class EngineHost : BackgroundService
         foreach (var a in _opt.ExtraArgs) psi.ArgumentList.Add(a);
         psi.Environment["PYTHONIOENCODING"] = "utf-8";
         psi.Environment["PYTHONUTF8"] = "1";
+        // PYTHONHOME/PYTHONPATH có sẵn trên máy người dùng có thể trỏ tới bản Python khác và làm hỏng bản đi kèm app.
+        psi.Environment.Remove("PYTHONHOME");
+        psi.Environment.Remove("PYTHONPATH");
 
         using var p = Process.Start(psi) ?? throw new InvalidOperationException("Không tạo được tiến trình");
         _proc = p;
@@ -154,6 +193,7 @@ public sealed class EngineHost : BackgroundService
         string tail;
         lock (_errTail) tail = string.Join("\n", _errTail.TakeLast(3));
         _lastError = $"Engine thoát (mã {p.ExitCode}).\n{Trim(tail, 500)}";
+        if (p.ExitCode == 3 && _fatal is null) _fatal = $"Engine báo lỗi không tự khắc phục được.\n{Trim(tail, 500)}";
     }
 
     private async Task HandleLineAsync(string line)
@@ -167,6 +207,10 @@ public sealed class EngineHost : BackgroundService
                 await PushGlossaryAsync();
                 await PushConfigAsync();
                 break;
+            case "fatal":
+                _fatal = root.TryGetProperty("message", out var fm) ? fm.GetString() ?? "Engine lỗi" : "Engine lỗi";
+                await SetStateAsync(new("error", _fatal, false));
+                break;
             case "status":
                 var st = root.GetProperty("state").GetString() ?? "idle";
                 var msg = root.TryGetProperty("message", out var m) ? m.GetString() ?? "" : "";
@@ -175,6 +219,10 @@ public sealed class EngineHost : BackgroundService
             case "metrics":
                 _lastMetrics = root;
                 await _hub.Clients.All.SendAsync("event", root);
+                break;
+            case "topics":
+                if (root.TryGetProperty("id", out var rid) && _pending.TryGetValue(rid.GetInt32(), out var tcs))
+                    tcs.TrySetResult(root);
                 break;
             case "src" or "draft" or "level":
                 await _hub.Clients.All.SendAsync("event", root);
@@ -192,6 +240,14 @@ public sealed class EngineHost : BackgroundService
                 }
                 break;
         }
+    }
+
+    /// <summary>Khởi động lại engine theo yêu cầu người dùng: đang dừng hẳn thì chạy lại, đang chạy thì tắt cây tiến trình rồi chạy lại.</summary>
+    public void Restart()
+    {
+        if (_waiting) { try { _restart.Release(); } catch (SemaphoreFullException) { } return; }
+        _manual = true;
+        try { if (_proc is { HasExited: false } p) p.Kill(entireProcessTree: true); } catch { /* đã thoát */ }
     }
 
     private async Task SetStateAsync(EngineState s)

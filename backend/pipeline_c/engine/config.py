@@ -1,9 +1,13 @@
 """Cấu hình trung tâm cho Pipeline C (dịch video). Sửa ở đây, không rải hằng số trong code."""
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODELS = ROOT / "models"
+# Bản app đóng gói: ba engine dùng chung một thư mục model (một bản Marian, một bản Whisper), do Electron đặt qua biến môi trường.
+from .safepath import ascii_path
+# ascii_path: thư viện C++ không mở được đường dẫn có dấu ("App dịch ngôn ngữ...") trên máy không bật UTF-8, xem safepath.py
+MODELS = ascii_path(Path(os.environ["TRANSLATOR_MODELS_DIR"]) if os.environ.get("TRANSLATOR_MODELS_DIR") else ROOT / "models")
 
 
 # Chỉ dùng Marian (75M tham số, ~72 MB INT8) để app nhẹ, bật được suốt ngày. Dùng bản đã finetune (E7: train kèm ">>vie<<",
@@ -38,6 +42,10 @@ class WhisperCfg:
     # Đưa câu vừa nhận dạng làm ngữ cảnh cho đoạn sau: tên riêng và văn phong nhất quán hơn, nhưng dễ lặp chữ khi nhạc nền.
     condition_prev: bool = True             # thí nghiệm C1 trên PhoST dev: WER 3,63 → 3,50%, BLEU câu +0,25
     vad_filter: bool = True
+    # Chống kẹt lặp chữ (hay gặp khi nhạc nền + condition_prev): bỏ segment có một cụm 1–4 từ lặp liền >= 4 lần chiếm quá nửa
+    # segment, hoặc trùng nguyên văn (>= 3 từ) với một trong 2 segment ngay trước. Lặp thì còn tắt ngữ cảnh ở đoạn sau
+    # (faster-whisper tự làm khi phải tăng temperature, prompt_reset_on_temperature). False = tắt bộ lọc.
+    drop_repeats: bool = True
 
 
 @dataclass

@@ -1,9 +1,13 @@
 """Cấu hình trung tâm cho Pipeline A. Sửa ở đây, không rải hằng số trong code."""
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODELS = ROOT / "models"
+# Bản app đóng gói: ba engine dùng chung một thư mục model (một bản Marian, một bản Whisper), do Electron đặt qua biến môi trường.
+from .safepath import ascii_path
+# ascii_path: thư viện C++ không mở được đường dẫn có dấu ("App dịch ngôn ngữ...") trên máy không bật UTF-8, xem safepath.py
+MODELS = ascii_path(Path(os.environ["TRANSLATOR_MODELS_DIR"]) if os.environ.get("TRANSLATOR_MODELS_DIR") else ROOT / "models")
 
 
 @dataclass

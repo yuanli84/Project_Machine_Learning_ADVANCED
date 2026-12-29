@@ -1,208 +1,286 @@
-# Ứng dụng dịch Anh → Việt chạy cục bộ cho giọng nói, hình ảnh và video: tối ưu dựa trên dữ liệu và cải thiện nhận dạng giọng không chuẩn
+# Báo cáo đề tài nhóm 11: Xây dựng ứng dụng dịch ngôn ngữ thời gian thực
 
-<div class="info"><b>Môn:</b> Học máy nâng cao &nbsp;·&nbsp; <b>Sinh viên:</b> ………………………… &nbsp;·&nbsp; <b>MSSV:</b> ……………… &nbsp;·&nbsp; <b>Giảng viên:</b> …………………………<br>
-<b>Mã nguồn:</b> github.com/yuanli84/Project_Machine_Learning_ADVANCED &nbsp;·&nbsp; <b>Nhật ký thực nghiệm đầy đủ:</b> BAO_CAO_TONG_HOP.md trong repo</div>
+<div class="cover-nop">
+<div class="t1">Báo cáo đề tài nhóm 11:</div>
+<div class="t2">Xây dựng ứng dụng dịch ngôn ngữ thời gian thực</div>
+<div>Dịch Anh → Việt cho giọng nói, hình ảnh và video, chạy trên máy cá nhân</div>
+<img class="logo" src="hinh_nop/logo_dhxd.png" alt="">
+<table>
+<tr><th>Thành viên nhóm</th><th>MSSV</th></tr>
+<tr><td></td><td></td></tr>
+<tr><td></td><td></td></tr>
+<tr><td></td><td></td></tr>
+<tr><td></td><td></td></tr>
+</table>
+<table>
+<tr><th>Thành viên nhóm</th><th>Hoạt động trong nhóm</th></tr>
+<tr><td></td><td></td></tr>
+<tr><td></td><td></td></tr>
+<tr><td></td><td></td></tr>
+<tr><td></td><td></td></tr>
+</table>
+<div class="gv">Giáo viên hướng dẫn: </div>
+</div>
 
-<div class="abstract"><b>Tóm tắt.</b> Đề tài xây dựng ứng dụng desktop dịch tiếng Anh sang tiếng Việt chạy hoàn toàn trên máy cá nhân (CPU), gồm ba
-pipeline dùng chung một lõi dịch: dịch giọng nói trực tiếp (A), dịch chữ trong ảnh (B) và dịch video (C). Mọi thay đổi được quyết định bằng
-thực nghiệm có kiểm soát: chỉnh trên tập dev, mỗi lần đổi một yếu tố, báo cáo trên tập test. Finetune Marian (75 MB) tăng COMET và tăng mạnh
-BLEU với câu không dấu câu (11,48 → 29,33). Trên tập test, BLEU của C tăng 27,22 → 30,80 và của B (ảnh khó) tăng 29,82 → 32,26. Để xử lý giọng
-không chuẩn, đề tài tự xây dựng bộ dữ liệu TED chia theo giọng người nói, có người nghe xác nhận nhãn và có nhãn tự sinh bằng Whisper large-v3
-được lọc đồng thuận. Tự cân bằng âm lượng cùng finetune Zipformer trên 20,8 giờ dữ liệu đưa WER nhận dạng realtime trên tập dev theo giọng từ
-21,66% xuống 16,51% (giọng Việt 22,66 → 14,14%), không làm kém đi trên giọng chuẩn.</div>
+<div class="abstract"><b>Tóm tắt.</b> Nhóm xây dựng một ứng dụng desktop dịch tiếng Anh sang tiếng Việt chạy hoàn toàn trên máy cá nhân bằng CPU, gồm ba
+pipeline dùng chung một lõi dịch Marian (75 MB): pipeline B dịch chữ trong ảnh, pipeline C dịch video và pipeline A dịch giọng nói trực tiếp. Mỗi
+pipeline được tối ưu bằng các thực nghiệm có kiểm soát, trên cả dữ liệu công khai lẫn dữ liệu nhóm tự xây dựng. Trên tập test, BLEU của B với ảnh khó
+tăng từ 29,82 lên 32,26, còn COMET của C tăng từ 77,80 lên 82,09. Pipeline A tốn nhiều công sức nhất: nhóm phải sửa lại cách ngắt câu và cách dùng VAD,
+làm cho bản dịch tạm không bị nhảy, và thêm một lượt Whisper nghe lại từng câu. Để xử lý giọng không chuẩn, nhóm tự xây một bộ dữ liệu TED chia theo
+giọng người nói, rồi dùng nó để thêm bước tự cân bằng âm lượng và finetune Zipformer. Nhờ đó WER nhận dạng realtime theo giọng giảm từ 21,66% xuống
+16,51%, riêng giọng Việt giảm từ 22,66% xuống 14,14%.</div>
 
-## 1. Giới thiệu
+## 1. Giới thiệu và kiến trúc
 
-**Bài toán.** Người dùng xem video, họp trực tuyến hoặc đọc tài liệu tiếng Anh cần bản dịch tiếng Việt tức thời. Các dịch vụ đám mây đòi gửi dữ
-liệu ra ngoài. Ứng dụng của đề tài chạy cục bộ và bật thường trực, nên ràng buộc chính là **nhẹ** (ít RAM, chạy được bằng CPU) và **độ trễ thấp**.
+Khi xem video, họp trực tuyến hay đọc tài liệu tiếng Anh, người dùng thường cần bản dịch tiếng Việt ngay lúc đó. Ứng dụng của nhóm chạy cục bộ nên không
+phải gửi dữ liệu ra ngoài và không cần mạng. Vì ứng dụng được bật thường trực, hai yêu cầu quan trọng nhất là phải nhẹ (chạy bằng CPU, ít RAM) và có độ
+trễ thấp.
 
-**Đóng góp.** (1) Hệ thống ba pipeline với lõi dịch chung, mỗi thành phần được chọn bằng đo đạc trong đúng điều kiện triển khai (INT8, CPU).
-(2) Bộ dữ liệu TED theo giọng tự xây dựng, kèm quy trình kiểm chứng phân việc giữa máy và người. (3) Cải thiện nhận dạng giọng không chuẩn bằng
-tự cân bằng âm lượng và finetune Zipformer. (4) Phân tích các thử nghiệm thất bại: LoRA cho Whisper, dạy Marian dịch câu dở dang, glossary.
+Giao diện viết bằng Electron + React, gọi xuống backend ASP.NET Core. Mỗi pipeline chạy thành một tiến trình Python riêng, và cả ba dùng chung lõi dịch
+Marian đã finetune (bản E7, chạy bằng CTranslate2 INT8). Mã nguồn và nhật ký thực nghiệm đầy đủ nằm trong repo
+github.com/yuanli84/Project_Machine_Learning_ADVANCED.
 
-## 2. Hệ thống
+Nhóm đóng gói ứng dụng thành một thư mục chạy ngay (khoảng 1,5 GB, kèm sẵn Python và model), không cần cài gì thêm. Khi đưa cho người khác dùng thử,
+nhóm phát hiện một lỗi mà máy phát triển không bao giờ gặp: nếu đặt app trong thư mục có dấu tiếng Việt, cả ba engine đều không mở được model. Nguyên
+nhân là các thư viện C++ hiểu đường dẫn theo bảng mã của Windows, còn máy phát triển lại bật sẵn chế độ UTF-8. Nhóm sửa bằng cách đổi thư mục model
+sang đường dẫn chỉ gồm chữ không dấu. Ngoài ra nhóm thêm phần kiểm tra file model khi khởi động, ghi log ra file, tự chọn port khi port mặc định bị
+chiếm, và nút khởi động lại từng engine.
 
-Giao diện Electron + React gọi backend ASP.NET Core. Mỗi pipeline là một tiến trình Python trao đổi JSON theo dòng.
-
-| Thành phần | Model | Dung lượng |
-|---|---|---|
-| Lõi dịch (A, B, C) | Marian opus-mt-en-vi **finetune E7**, CTranslate2 INT8 | 75 MB |
-| A: phát hiện tiếng nói / nhận dạng realtime | Silero VAD / **Zipformer transducer streaming finetune C4**, INT8 | 2 MB / 68 MB |
-| A: đặt dấu câu | CNN-BiLSTM (sherpa-onnx), INT8 | 7 MB |
-| A, C: nhận dạng chính xác (chốt câu) | Whisper small.en (faster-whisper, INT8) | 464 MB |
-| B: OCR | PP-OCRv4 (dò chữ) + en_PP-OCRv5 (đọc chữ) | ~15 MB |
-
-**Pipeline A** dùng hai lượt. Âm thanh đi qua VAD, rồi tự cân bằng âm lượng (AGC), rồi Zipformer ra chữ liên tục. Chữ được đặt dấu câu và tách
-câu. **Bản tạm** dịch ngay phần đã nghe (Marian beam 1) và khoá phần đã ổn định. Hết câu thì ra **bản chốt**: Whisper nghe lại đúng đoạn âm thanh
-của câu, Marian dịch lại với beam 4. Beam 1 nhanh gấp 3 lần beam 4 nhưng kém khoảng 0,6 BLEU; chất lượng bão hoà ở beam 4.
-
-## 3. Dữ liệu và phương pháp đánh giá
-
-### 3.1 Dữ liệu và chỉ số
-
-- **Dịch:** IWSLT'15 En–Vi (văn nói TED; dev tst2012, test tst2013), PhoMT (văn viết, 500 nghìn cặp dùng để train). Đã xoá 4.353 cặp train
-  trùng dev/test. Chỉ số chính là **COMET**; BLEU và chrF++ ghi kèm.
-- **Giọng nói:** PhoST (giọng TED thật; dev 31 bài, test 28 bài). Nhận dạng đo bằng **WER**, tách thành lỗi thay, xoá, chèn.
-- **Ảnh (B):** bộ ảnh phụ đề cứng tự sinh, có thêm bộ khó (chữ nhỏ, nền phức tạp).
-
-**Quy tắc thực nghiệm:** (1) chỉnh trên dev, test chỉ chạy cho cấu hình đầu và cuối; (2) mỗi lần đổi **một** yếu tố; (3) ngưỡng giữ hay bỏ đặt
-**trước** khi chạy; (4) đo đúng điều kiện triển khai (INT8, CPU, tiền xử lý như app).
-
-### 3.2 Bộ dữ liệu TED theo giọng (tự xây dựng)
-
-Các bộ công khai không ghi người nói thuộc giọng nào, nên không đo được câu hỏi "app kém với giọng nào". Bộ dữ liệu mới lấy video TED/TEDx có phụ
-đề do người làm, mỗi bài gồm âm thanh 16 kHz và các câu có mốc thời gian.
-
-**Kiểm chứng của người là bắt buộc:**
-- Đoán giọng theo từ khoá tìm kiếm chỉ đúng **46/74 bài (62%)** ở vòng 1. Phần lớn bài đoán sai hoá ra là người Mỹ (18/28).
-- Model nhận dạng giọng tự động CommonAccent sai cả ở bài biết chắc nhãn, nên không dùng được để thay người.
-- Ở vòng 2, đoán đúng 44% với giọng Nhật, 61% với giọng Việt (phụ đề người làm).
-
-Vì vậy mọi bài đều được người nghe xác nhận (10 giây mỗi bài) trước khi dùng (Hình 1).
-
-![Hình 1. Tỉ lệ máy đoán đúng giọng theo từ khoá, theo kết quả người nghe xác nhận (vòng 1: 74 bài; vòng 2: 328 bài).](hinh_nop/11_xac_nhan_giong.png)
-
-**Nhãn tự sinh cho giọng Việt.** Rất ít video giọng Việt có phụ đề tiếng Anh do người làm, nên đề tài dùng **pseudo-labeling**. Whisper large-v3
-chép lời, rồi chỉ giữ đoạn mà lời chép lệch ≤ 20% so với phụ đề tự động của YouTube (lọc đồng thuận), và bỏ đoạn có cụm từ lặp. Kiểm chứng
-trên 12 bài có phụ đề người làm:
-- Bộ lọc loại 58/62 đoạn bị vòng lặp chữ.
-- Lỗi thay từ trên đoạn được giữ chỉ còn **2,90%**.
-
-Nhãn tự sinh chỉ dùng cho tập train; dev và test luôn là phụ đề người làm.
-
-![Hình 2. Thành phần lỗi của nhãn Whisper large-v3 so với phụ đề người làm (12 bài giọng Việt), trước và sau bộ lọc.](hinh_nop/10_nhan_whisper.png)
-
-**Phân việc giữa máy và người.** Máy làm các bước lặp lại (tìm, tải, cắt câu, kiểm trùng với tập đánh giá cũ, chép lời, lọc). Người kiểm chứng
-đúng những chỗ máy đã từng sai, theo mẫu ngẫu nhiên có seed cố định và tiêu chí chấm viết sẵn:
-
-| Điểm kiểm chứng | Vì sao cần người | Trạng thái |
-|---|---|---|
-| Giọng người nói | đoán theo từ khoá đúng 44–74% | đã làm, toàn bộ 402 bài |
-| Bộ lọc "âm thanh là tiếng Anh" | từng loại oan một bài | đang làm (15 bài bị loại) |
-| Phụ đề khớp lời nói, mốc thời gian | phụ đề hay lược lời | đang làm (120 câu, 10 câu mỗi giọng) |
-| Nhãn Whisper | large-v3 tự bịa vòng lặp chữ | đã so 12 bài; đang nghe 30 đoạn |
-| Rò rỉ người nói giữa train và dev/test | một người có thể nói ở nhiều bài | máy lập danh sách, phát hiện 1 ca |
-
-**Quy mô.** 161 bài phụ đề người làm (30,5 giờ) và 114 bài nhãn Whisper. Chia **theo bài** (một người nói chỉ thuộc một tập) để tránh điểm cao
-giả. Tập train của lần finetune cuối là **20,8 giờ** sau khi lọc câu có phụ đề lệch lời nói (WER giữa Whisper và phụ đề > 0,3).
-
-## 4. Thực nghiệm và kết quả
-
-### 4.1 Lõi dịch Marian
-
-Finetune từ `Helsinki-NLP/opus-mt-en-vi` (lr 5e-5, 10.000 bước) trên IWSLT (lặp 3 lần) + PhoMT. 30% câu được thêm nhiễu kiểu đầu ra ASR (viết
-thường, bỏ dấu câu), vì app luôn dịch chữ từ ASR/OCR.
-
-**Phát hiện quan trọng:** Marian gốc cần token đích `>>vie<<`. Chỉ thêm token, không train, đã tăng 3,5 BLEU. So với mốc **đã có token**, phần
-lớn mức tăng ban đầu của finetune thực chất là do mốc thiếu token. Vì vậy model cuối (E7) được train với token, đúng như lúc dùng.
-
-| Test | Marian gốc + token | **E7** |
-|---|---|---|
-| IWSLT tst2013 BLEU / COMET | 36,79 / 86,18 | **37,49 / 86,60** |
-| PhoMT test BLEU / COMET | 33,68 / 83,69 | **36,22 / 84,18** |
-| Câu không dấu câu (dev), BLEU | 11,48 | **29,33** |
-
-NLLB-200-600M finetune có COMET cao hơn E7 chỉ 0,18 (IWSLT) và 0,95 (PhoMT), nhưng nặng gấp 8,5 lần (636 so với 75 MB), chậm gấp 4 lần, và
-không theo kịp bản chốt realtime. Vì vậy E7 được chọn.
-
-### 4.2 Tối ưu ba pipeline: kết quả trên tập test
-
-Các thay đổi chính:
-- **B:** đổi model đọc chữ từ bản tiếng Trung sang bản tiếng Anh (WER OCR 31,5% → 1,8%; bản cũ bỏ dấu cách giữa các từ tiếng Anh), và phóng ảnh
-  tự động khi chữ cao dưới 22 px.
-- **C:** Whisper dùng câu trước làm ngữ cảnh, thêm token cho Marian.
-- **A:** Zipformer lớn, Whisper beam 3.
-
-Tắt Whisper ở A làm WER câu chốt tăng từ 5,2% lên 17,0%, nên lượt nghe lại là bắt buộc.
-
-![Hình 3. Tập test, chạy một lần cho cấu hình ban đầu và cấu hình sau tối ưu (trước các cải tiến nhận dạng ở mục 4.3).](hinh_nop/02_test_truoc_sau.png)
-
-### 4.3 Nhận dạng giọng không chuẩn: tự cân bằng âm lượng và finetune Zipformer
-
-Đo theo giọng (mỗi câu cắt theo mốc thời gian, nghe như lượt hai của app) cho thấy Zipformer, khâu tạo bản tạm, sai nhiều nhất: WER dev 26,47%.
-
-**Tự cân bằng âm lượng (AGC).** Giọng Nhật có WER **82,53%**. Phân tích cho thấy nguyên nhân không phải giọng: bài dev giọng Nhật có âm lượng
-RMS 0,0095, nhỏ hơn trung vị của bộ dữ liệu khoảng 8 lần, và Zipformer gần như không ra chữ (lỗi xoá 70%). AGC ước lượng âm lượng lời nói
-trên các đoạn có tiếng và chỉ khuếch đại (hệ số 1–20) về mức mục tiêu 0,07. Mức này là trung vị của bộ dữ liệu, không chọn tuỳ ý. Kết quả: WER
-26,47 → **21,94%**, giọng Nhật 82,53 → 33,43%, các giọng khác không đổi.
-
-![Hình 4. 8 giây của bài dev giọng Nhật trước và sau khi tự cân bằng âm lượng.](hinh_nop/13_agc_minh_hoa.png)
-
-**Finetune Zipformer.** Model gốc chỉ được train trên LibriSpeech (người Mỹ đọc sách). Bản ONNX INT8 trong app không train tiếp được, nên
-finetune từ checkpoint PyTorch bằng icefall (Docker, GPU RTX 4060), giữ nguyên kiến trúc streaming, rồi xuất lại INT8 cùng cỡ.
-- Lr 0,002, 15 epoch; chọn epoch có loss dev thấp nhất.
-- **C3** dùng 4,0 giờ dữ liệu, mỗi giọng tối đa 41,4 phút.
-- **C4** giữ nguyên công thức, **chỉ tăng dữ liệu lên 20,8 giờ**. Loss dev thấp nhất ở epoch 9, sau đó tăng (bắt đầu học thuộc).
-
-| WER %, dev v2 (1.392 câu) | Gốc + AGC | C3 (4,0 giờ) | **C4 (20,8 giờ)** |
+| Pipeline | Đầu vào | Các bước chính | Hiển thị |
 |---|---|---|---|
-| **Chung** | 21,66 | 18,73 | **16,51** |
-| Việt / Hàn / Nhật | 22,66 / 28,22 / 26,44 | 18,75 / 21,31 / 22,70 | **14,14 / 16,00 / 18,22** |
-| Châu Phi / Ấn Độ | 25,44 / 22,39 | 22,04 / 19,91 | 22,17 / 19,31 |
-| PhoST dev (giọng chuẩn, nguyên bài) | 15,42 (gốc) | 14,59 | 14,76 |
+| B | Ảnh, màn hình, phụ đề cứng | OCR (PP-OCR) → gom dòng → Marian | Tab dịch ảnh, overlay |
+| C | Video tải lên | Whisper small.en → gom câu → Marian | Trình xem kiểu karaoke, file .srt |
+| A | Âm thanh đang phát trên máy | VAD → Zipformer → dấu câu → tách câu → bản tạm; Whisper → bản chốt | Phụ đề trong suốt nổi trên màn hình |
 
-![Hình 5. WER theo giọng trên dev v2 của Zipformer gốc + AGC, C3 và C4.](hinh_nop/18_C4_so_sanh.png)
+Trong suốt quá trình làm, nhóm giữ bốn quy tắc: chỉ chỉnh tham số trên tập dev, còn tập test chỉ chạy cho cấu hình đầu và cấu hình cuối; mỗi lần chỉ
+đổi một yếu tố; ngưỡng để giữ hay bỏ một thay đổi được đặt trước khi chạy; và luôn đo đúng điều kiện triển khai (INT8, CPU). Chất lượng dịch được đo
+bằng COMET là chính, kèm BLEU và chrF++; nhận dạng giọng nói và nhận dạng chữ đo bằng WER.
 
-**Nhận xét:**
-1. Thêm dữ liệu giảm WER ở 8/9 giọng, mạnh nhất ở các giọng có nhiều dữ liệu mới. Giọng ít dữ liệu (châu Phi 18 phút, Ấn 28 phút) gần như
-   đứng yên.
-2. Không quên giọng chuẩn: trên PhoST, C4 chênh C3 0,17 điểm và vẫn tốt hơn bản gốc.
-3. **Rò rỉ người nói:** kiểm tra tên người nói phát hiện một bài dev giọng Việt có cùng người nói với 2 bài train. Bỏ bài này, C4 vẫn hơn C3:
-   16,79% so với 18,67%. Trên bài dev giọng Việt còn lại, WER giảm 18,15 → 14,59%.
+## 2. Dữ liệu: nguồn, xử lý và mục đích sử dụng
 
-C4 được đưa vào ứng dụng.
+### 2.1 Tổng quan
 
-### 4.4 LoRA cho Whisper base.en (không đưa vào ứng dụng)
+Bảng dưới tóm tắt các bộ dữ liệu nhóm dùng, mỗi bộ phục vụ pipeline nào.
 
-Mục tiêu: base.en (nhanh gấp đôi small.en) đạt độ chính xác tốt hơn trên giọng không chuẩn. Đo theo đúng cách app gọi Whisper, base.en gốc có
-WER 14,37%. Sáu lần thử, mỗi lần đổi một yếu tố (Hình 6):
-- Đổi lr (B2): không hết lặp chữ.
-- Lọc nhãn nhiễu (B3): không hết lặp chữ.
-- Chỉ sửa encoder (B4): lặp nặng hơn.
+| Bộ dữ liệu | Nguồn | Xử lý | Dùng để | Pipeline |
+|---|---|---|---|---|
+| IWSLT'15 En–Vi | Phụ đề TED có bản dịch, công khai | Xoá 4.353 cặp train trùng dev/test | Train và đo lõi dịch (dev tst2012, test tst2013) | A, B, C |
+| PhoMT | Văn bản song ngữ, công khai | Lấy 500 nghìn cặp làm train | Train lõi dịch (văn viết) | A, B, C |
+| PhoST | Bài TED có âm thanh và bản dịch, công khai | Cắt mỗi bài ≤ 3 phút; dev 31 bài, test 28 bài | Đo nhận dạng và dịch trên giọng thật | A, C |
+| Ảnh phụ đề cứng | Nhóm tự sinh | Vẽ câu IWSLT lên khung video (16 font, cỡ 18–48 px, nén JPEG); có thêm bộ khó với chữ nhỏ, mờ | Đo OCR và dịch ảnh | B |
+| TED theo giọng | Nhóm tự xây dựng từ YouTube | Xem mục 2.2 | Đo và cải thiện nhận dạng theo từng giọng | A |
 
-Đọc trực tiếp đầu ra của model mới tìm ra nguyên nhân: những mẩu lời thiếu nhãn ở mép đoạn train làm model mất khả năng biết khi nào dừng.
-Vòng lặp chỉ hết khi có **đồng thời** mép đoạn sạch và LoRA chỉ ở encoder (B5: 14,63%). B5 nghe nhầm ít hơn ở 5/7 giọng nhưng tổng WER chỉ
-ngang bản gốc, nên chưa dùng.
+Bộ ảnh cho pipeline B phải tự sinh vì hiện chưa có bộ công khai nào gồm ảnh chữ tiếng Anh kèm bản dịch tiếng Việt. Trong lúc xem lại ảnh mẫu, nhóm
+phát hiện một số khung nền lấy từ video đã có sẵn phụ đề thật mà đáp án không có, nên OCR đọc đúng vẫn bị chấm là sai. Nhóm xử lý bằng cách cho chính OCR
+quét trước các khung nền và bỏ những khung có chữ (13/24 khung bị loại), sau đó tạo lại toàn bộ: dev 100 ảnh, test 200 ảnh, dev khó 150 ảnh và test khó
+200 ảnh.
 
-![Hình 6. WER tập dev của các lần LoRA cho Whisper base.en; đường chấm là base.en gốc.](hinh_nop/08_whisper_lora.png)
+### 2.2 Bộ dữ liệu TED theo giọng
 
-### 4.5 Các thử nghiệm khác
+Khi dùng thử, nhóm thấy ứng dụng dịch tốt với giọng chuẩn nhưng kém hẳn với giọng không chuẩn. Tuy vậy các bộ dữ liệu công khai đều không ghi người
+nói thuộc giọng nào, nên không có cách đo được vấn đề này. Vì thế nhóm tự xây một bộ dữ liệu chia theo giọng.
 
-| Thử nghiệm | Kết quả | Quyết định |
+Nhóm chỉ lấy video TED và TEDx có phụ đề tiếng Anh do người làm, tìm theo từ khoá riêng cho từng giọng (Việt, Nhật, Hàn, Trung, Ấn, châu Phi, Ý...).
+Mỗi video được cho Whisper nghe thử 90 giây và so với phụ đề để loại những video thực ra nói tiếng bản xứ. Sau đó nhóm tải âm thanh 16 kHz, ghép các dòng
+phụ đề thành câu có mốc thời gian, bỏ những bài trùng với các tập đánh giá cũ (IWSLT, PhoST), rồi chia tập theo bài để một người nói không nằm ở cả
+train lẫn test.
+
+Bước người nghe kiểm chứng là không thể bỏ. Ở vòng đầu, đoán giọng theo từ khoá chỉ đúng 62% (46/74 bài), và phần lớn bài đoán sai hoá ra là người Mỹ.
+Nhóm có thử một model tự động nhận diện giọng (CommonAccent), nhưng model này sai cả ở những bài biết chắc nhãn. Vì vậy mọi bài đều được nghe lại
+khoảng 10 giây để xác nhận, tổng cộng 402 bài (Hình 1).
+
+![Hình 1. Tỉ lệ máy đoán đúng giọng theo từ khoá, theo kết quả người nghe xác nhận.](hinh_nop/11_xac_nhan_giong.png)
+
+Riêng giọng Việt, rất ít video có phụ đề tiếng Anh do người làm, nên nhóm dùng thêm pseudo-labeling (tự gán nhãn). Whisper large-v3 chép lời cho các
+video chỉ có phụ đề tự động của YouTube; nhóm chỉ giữ những đoạn mà lời chép lệch không quá 20% so với phụ đề tự động, tức là hai hệ thống độc lập
+cùng nghe ra gần như một lời, và bỏ những đoạn có cụm từ lặp lại. Kiểm tra trên 12 bài có phụ đề người làm cho thấy bộ lọc loại được 58/62 đoạn bị
+vòng lặp chữ, và lỗi nghe nhầm trên các đoạn được giữ chỉ còn 2,90%. Nhãn tự sinh chỉ được dùng cho tập train; dev và test luôn là phụ đề người làm.
+
+Cuối cùng bộ dữ liệu có 161 bài phụ đề người làm (30,5 giờ) và 114 bài nhãn Whisper (1,6 giờ). Sau khi bỏ các câu có phụ đề lệch với lời nói, tập
+train dùng để finetune còn 20,8 giờ.
+
+## 3. Lõi dịch dùng chung: Marian finetune
+
+Nhóm finetune model `Helsinki-NLP/opus-mt-en-vi` trên IWSLT và PhoMT. Vì chữ đưa vào lõi dịch trong ứng dụng luôn do máy nhận dạng ra, 30% câu train
+được thêm nhiễu giống đầu ra ASR/OCR (viết thường, bỏ dấu câu).
+
+Một điều nhóm phát hiện ra là Marian gốc cần có token `>>vie<<` ở đầu câu: chỉ thêm token này, không cần train gì, đã tăng 3,5 BLEU. Do đó mốc để so
+sánh phải là Marian gốc có token, và model cuối (E7) cũng được train kèm token như lúc chạy thật.
+
+| Tập test | Marian gốc + token | E7 |
 |---|---|---|
-| Dạy Marian dịch câu dở dang (prefix augmentation, E10) | Độ chính xác bản tạm +0,68 / +0,25 ở mức nghe 25% / 50% câu, −0,48 / −0,58 ở 75% / 100%; ngưỡng đặt trước là +1 | Bỏ |
-| Glossary 1.172 mục soạn tay (G0) | Làm giảm chrF++ (TED 55,58 → 55,12), vì cách áp thay thuật ngữ làm méo câu nguồn | Sửa |
-| Glossary G3: dịch thường trước, chỉ áp khi bản dịch thiếu thuật ngữ; bỏ 70 mục có hại | TED 55,90, IWSLT 53,82 (không glossary: 55,58 / 53,93) | Giữ |
-| Tự giữ nguyên tên riêng | Văn bản: lỗi tên −58%; giọng thật PhoST: BLEU −0,36 | Tắt |
+| IWSLT tst2013 BLEU / COMET | 36,79 / 86,18 | 37,49 / 86,60 |
+| PhoMT test BLEU / COMET | 33,68 / 83,69 | 36,22 / 84,18 |
+| Câu không dấu câu (dev), BLEU | 11,48 | 29,33 |
 
-Thí nghiệm E10 cho một phát hiện phụ: trên chữ sạch, bản tạm tốt dần khi nghe thêm (70,6 → 89,2), nhưng trên cả pipeline với giọng thật thì gần như
-phẳng (56,4 → 60,2). Phần lớn khoảng cách của bản tạm nằm ở **khâu nghe**, không ở khâu dịch. Kết luận này dẫn đến hướng cải thiện Zipformer ở
-mục 4.3.
+Qua các thử nghiệm khác (lọc câu theo độ dài, tăng learning rate, train lâu gấp đôi, dịch kèm câu trước, thử model NLLB-600M), nhóm thấy E7 là lựa chọn
+phù hợp nhất cho ứng dụng. NLLB chỉ hơn E7 dưới 1 điểm COMET nhưng nặng gấp 8,5 lần (636 so với 75 MB) và chậm gấp 4 lần. Bảng thuật ngữ (glossary)
+ban đầu thậm chí còn làm bản dịch kém đi (chrF++ từ 55,58 xuống 55,12), vì cách thay thuật ngữ làm méo câu nguồn. Sau khi đổi sang cách "dịch bình
+thường trước, chỉ áp thuật ngữ khi bản dịch thiếu" và bỏ 70 mục có hại, glossary không còn gây hại nữa (55,90).
 
-## 5. Thảo luận
+Sau đó nhóm tách glossary thành một bảng **chung** luôn bật (tên người, địa danh, thương hiệu; 907 mục) và **38 bảng theo chủ đề** (bóng đá, bóng
+rổ, F1, LMHT, chứng khoán, y tế...). Người dùng gõ ngữ cảnh vào khung "Bạn đang xem gì?", app dò từ khoá và tên riêng trước, không khớp thì dùng model
+embedding MiniLM đa ngôn ngữ (INT8, 113 MB) để bật chủ đề phù hợp. Mọi bảng chủ đề đều phải đạt 5 yêu cầu đặt trước, trong đó có yêu cầu không làm
+giảm chrF++ trên câu PhoMT thật. Trên tập câu thử giữ kín, bộ chọn đúng 65/73 câu và không bật nhầm câu đời thường nào (0/14). Lần đo giữ kín đầu
+tiên chỉ đúng 54% vì câu thật hay chỉ nhắc tên riêng; bổ sung 396 tên riêng thì cải thiện rõ. Bật chủ đề làm câu có thuật ngữ dịch chậm thêm khoảng
+60 ms (105 → 164 ms/câu), câu không có thuật ngữ thì gần như không đổi.
 
-1. **Mốc so sánh phải đúng điều kiện triển khai.** Thiếu token `>>vie<<` làm mốc thấp 3,5 BLEU, khiến finetune trông tốt hơn thực tế.
-2. **Phải kiểm tra chính phép đo.** Đề tài tìm và sửa 7 lỗi trong cách đo, ví dụ bộ đo Whisper không gọi Whisper giống như app. Mỗi lỗi đều lộ ra vì một
-   con số "trông không hợp lý".
-3. **Dữ liệu quan trọng hơn mô hình.** Cùng công thức train, tăng dữ liệu từ 4 lên 20,8 giờ giảm thêm 2,22 điểm WER. Model lớn hơn hoặc ít nén
-   hơn (Whisper medium, Zipformer fp32) không tốt hơn, chỉ chậm hơn.
-4. **Máy làm, người kiểm ở đúng chỗ máy hay sai.** Đoán nhãn bằng từ khoá sai 38%, Whisper large-v3 tự bịa vòng lặp, và rò rỉ người nói làm WER
-   giọng Việt trông tốt hơn thực tế khoảng 0,45 điểm. Mỗi điểm kiểm chứng của người được đặt tại một chỗ máy đã từng sai.
-5. **Dev lạc quan hơn test.** Lợi ích +0,49 BLEU của một cấu hình A trên dev không lặp lại trên test. Vì vậy test chỉ chạy một lần, ở cuối.
+## 4. Pipeline B: dịch chữ trong ảnh
 
-## 6. Hạn chế và hướng phát triển
+Pipeline B dò vùng có chữ bằng PP-OCRv4, đọc chữ, gom các dòng thành đoạn, chuẩn hoá chữ viết hoa rồi đưa sang Marian. Nhóm gặp bốn vấn đề chính.
 
-- Kết quả C4 mới đo trên **dev**. Tập test theo giọng sẽ chỉ chạy một lần cho cấu hình cuối.
-- Các giọng ít dữ liệu (châu Phi, Ấn Độ, Mỹ Latin) chưa cải thiện. Cần thu thập thêm đúng các giọng này.
-- Các điểm người kiểm chứng chất lượng phụ đề, ngưỡng lọc và nhãn Whisper đang thực hiện. Sau đó sẽ train lại (C5) đúng công thức C4 để đo
-  riêng giá trị của bước kiểm chứng.
-- Dữ liệu TED (CC BY-NC-ND) và video khác chỉ dùng nội bộ cho đồ án, không phát tán lại; repo chỉ chia sẻ model tự train và script.
+Vấn đề đầu tiên là OCR đọc dính chữ: model đọc chữ mặc định được train cho tiếng Trung nên bỏ mất dấu cách giữa các từ tiếng Anh ("thekey"), WER lên
+tới 31,5%. Đổi sang model tiếng Anh en_PP-OCRv5 thì WER chỉ còn 1,8%. Vấn đề thứ hai là bộ đo ban đầu quá dễ, mọi tham số đều cho cùng một kết quả, nên
+nhóm phải tạo thêm bộ ảnh khó. Trên bộ khó, một tham số vốn tốt ở bộ dễ (nới rộng khung chữ) lại làm giảm 1,69 BLEU. Vấn đề thứ ba là chữ nhỏ bị đọc
+sai. Nhóm đã thử đổi cỡ ảnh, đổi ngưỡng dò chữ, phóng ảnh ×1,5 và ×2 cho mọi ảnh, và thấy cách tốt nhất là phóng ảnh tự động, chỉ khi chữ cao dưới
+22 px: BLEU cao nhất mà chỉ chậm thêm 81 ms ở trung vị. Vấn đề cuối là chữ viết hoa toàn bộ, thứ Marian dịch rất kém; chuẩn hoá chữ hoa trước khi dịch
+giúp BLEU của các câu này tăng từ 13,5 lên 25,9.
+
+| Test B | Ban đầu | Sau tối ưu |
+|---|---|---|
+| Ảnh khó: OCR WER / BLEU | 13,15% / 29,82 | 10,72% / 32,26 |
+| Ảnh thường: BLEU / COMET | 34,20 / 85,29 | 36,09 / 85,79 |
+
+## 5. Pipeline C: dịch video
+
+Pipeline C cho Whisper small.en chép lời cả video kèm thời gian từng từ, gom các từ thành câu (tối đa 28 từ), dịch bằng Marian rồi xuất phụ đề.
+
+Khi đo hệ thống ban đầu, nhóm thấy WER của Whisper chỉ 4,4%, và BLEU tính trên cả bài (30,87) gần như bằng "trần" khi dịch thẳng lời chép mẫu
+(30,79). Nói cách khác, lỗi nhận dạng gần như không làm mất điểm dịch, nên khâu cần cải thiện ở C là dịch chứ không phải nhận dạng.
+
+Nhóm thử dùng Whisper medium.en lớn hơn nhưng không tốt hơn mà chậm gấp 2–3 lần, và thử giới hạn câu 20 hoặc 40 từ thì kết quả kém hơn hoặc không rõ
+ràng. Hai thay đổi được giữ lại là cho Whisper dùng câu trước làm ngữ cảnh, giúp mốc thời gian phụ đề chính xác hơn (độ lệch đầu câu p90 giảm từ 938
+xuống 645 ms trên dev), và thêm token `>>vie<<` cùng lõi dịch E7.
+
+| Test C (PhoST, 28 bài) | Ban đầu | Sau tối ưu |
+|---|---|---|
+| BLEU / COMET | 27,22 / 77,80 | 30,80 / 82,09 |
+
+## 6. Pipeline A: dịch giọng nói trực tiếp
+
+Đây là pipeline khó nhất, vì ứng dụng phải vừa nghe, vừa ngắt câu, vừa dịch trong lúc người nói vẫn đang nói, và tất cả chạy trên CPU.
+
+### 6.1 Kiến trúc hai lượt
+
+```
+âm thanh ─┬─► Zipformer (ra chữ liên tục) ─► đặt dấu câu ─► tách câu ─┬─► BẢN TẠM (~0,1 s)
+          │                                                         │    Marian beam 1, khoá phần ổn định
+          └─► Silero VAD (báo "người nói vừa dừng")                 └─► BẢN CHỐT (~2 s)
+                                                                         Whisper nghe lại câu → Marian beam 4
+```
+
+Zipformer nhận dạng nhanh nhưng sai nhiều, nên được dùng cho bản tạm để người xem thấy chữ gần như ngay lập tức. Whisper chính xác hơn nhưng chậm, nên
+được dùng để nghe lại từng câu và tạo bản chốt thay cho bản tạm.
+
+### 6.2 Vấn đề ngắt câu và VAD
+
+Ở phiên bản đầu, hệ thống dùng VAD (phát hiện tiếng nói) để ngắt câu, và mỗi khi gặp khoảng lặng lại khởi động lại luồng nhận dạng. Cách làm này gây
+ra hai lỗi đầu trong bảng dưới; lỗi thứ ba (bản tạm bị nhảy) đến từ việc bản tạm được dịch lại liên tục.
+
+| Vấn đề | Nguyên nhân | Cách giải quyết |
+|---|---|---|
+| Không ngắt được câu khi người nói nói liên tục; câu dài tới 40 từ rồi bị cắt cứng | Chỉ ngắt khi VAD thấy im lặng, trong khi chữ Zipformer không có dấu chấm | Thêm model đặt dấu câu (7 MB). Bộ tách câu chốt câu ở dấu kết câu khi đã nghe thêm 2 từ sau nó; câu dài quá 24 từ thì cắt ở dấu phẩy, rồi trước từ nối ("and", "but"), cuối cùng mới cắt cứng |
+| Mất vài từ đầu mỗi câu ("then you can start with" → "t with") | VAD vừa reset báo bắt đầu nói muộn; Zipformer bỏ khoảng 1 s đầu của mỗi luồng mới | Cho luồng nhận dạng chạy liên tục, không cắt theo VAD. VAD chỉ còn là tín hiệu "vừa dừng" để chốt câu. Luồng mới được mồi bằng 1 s im lặng |
+| Bản dịch tạm nhảy liên tục | Mỗi lần dịch lại, phần đầu bản dịch bị thay đổi | Chỉ khoá phần trùng nhau qua 2 bản dịch liên tiếp, và ép bản dịch mới bắt đầu bằng phần đã khoá. Số ký tự đã khoá bị rút lại giảm từ 14,5 xuống 0 trên 100 ký tự |
+
+Thử trên một đoạn giọng đọc máy dài 33 giây: khi chỉ dùng VAD, mọi câu đều phải cắt ở từ nối, cắt cứng hoặc ở khoảng lặng; khi có thêm dấu câu, 5/10 câu
+được tách đúng ở dấu kết câu.
+
+Nhóm cũng quét các ngưỡng của VAD (độ nhạy, thời gian lặng và thời gian nói tối thiểu) trên 5 bài PhoST dev. Không cấu hình nào tốt hơn mặc định ở cả
+WER lẫn BLEU, chênh lệch đều dưới 0,4 BLEU, nên app giữ ngưỡng mặc định của Silero.
+
+### 6.3 Lượt hai Whisper và độ trễ
+
+Nếu tắt Whisper, WER của câu chốt tăng từ 5,2% lên 17,0% và BLEU giảm 4,25, nên lượt nghe lại là bắt buộc. Qua các thử nghiệm, cấu hình nhóm chọn là
+Whisper small.en với beam 3, đệm thêm 0,4 s ở mỗi bên câu và chỉ giữ những từ nằm trong câu. Những phương án bị bỏ gồm: đệm 0,8 s (lẫn từ của câu bên
+cạnh), đưa câu trước làm gợi ý cho Whisper (Whisper bỏ từ và bịa chữ), cho Whisper chạy sớm (chỉ nhanh hơn 3% ở trung vị mà còn chậm hơn ở p95), và
+dịch bản chốt bằng NLLB (quá chậm, có câu trễ tới 56 s).
+
+| Test A (5 bài PhoST, chạy thời gian thực) | Ban đầu | Sau tối ưu |
+|---|---|---|
+| WER câu chốt / bản tạm | 5,14% / 19,22% | 4,68% / 17,66% |
+| BLEU cả bài | 34,49 | 35,73 |
+| Bản tạm hiện sau (p50) | 59 ms | 80 ms |
+| Bản chốt hiện sau (p50 / p95) | 1,72 / 2,67 s | 2,22 / 6,00 s |
+
+Trong bảng, p50 là trung vị, còn p95 là mức mà 95% số câu nhanh hơn. Chất lượng tăng lên, nhưng với 5% câu chậm nhất thì bản chốt đến muộn hơn, do model
+lớn hơn làm CPU nặng hơn. Bản tạm vẫn hiện trong vòng 0,2 s.
+
+### 6.4 Bản tạm kém ở đâu: khâu nghe hay khâu dịch?
+
+Để biết bản tạm kém do đâu, nhóm so ba phiên bản của mỗi câu (3 bài PhoST, 112 câu):
+
+| So sánh (chrF++) | Điểm | Nguồn lỗi được tách ra |
+|---|---|---|
+| Bản tạm với bản chốt | 58,8 | Tổng |
+| Bản tạm với bản dịch cả câu từ cùng chữ Zipformer | 69,9 | Dịch khi câu còn dở dang |
+| Bản dịch cả câu từ chữ Zipformer với bản chốt | 71,5 | Zipformer nghe sai |
+
+Hai nguồn lỗi có cỡ gần như nhau. Nhóm đã thử dạy Marian dịch câu dở dang bằng cách thêm các cặp "đầu câu → đầu bản dịch" vào dữ liệu train, nhưng độ
+chính xác chỉ tăng 0,68 ở mức nghe 25% câu, thấp hơn ngưỡng +1 đặt ra từ trước, nên nhóm bỏ hướng này. Thêm vào đó, trên chữ sạch thì bản tạm tốt dần
+khi nghe thêm (70,6 lên 89,2), còn trên giọng thật thì gần như đứng yên (56,4 lên 60,2). Từ đó nhóm kết luận chỗ cần sửa là nhận dạng của Zipformer,
+đặc biệt với giọng không chuẩn.
+
+### 6.5 Giọng không chuẩn: tự cân bằng âm lượng và finetune Zipformer
+
+Đo trên bộ TED theo giọng ở mục 2.2, Zipformer có WER 26,47%, riêng giọng Nhật lên tới 82,53%.
+
+Khi phân tích kỹ, nhóm thấy giọng Nhật sai nhiều không phải vì giọng. Bài dev giọng Nhật có âm lượng nhỏ hơn trung vị của bộ dữ liệu khoảng 8 lần (RMS
+0,0095), khiến Zipformer gần như không ra chữ (lỗi xoá 70%). Nhóm thêm bước tự cân bằng âm lượng (AGC): khuếch đại phần lời nói (hệ số 1–20, chỉ tính
+trên đoạn có tiếng) về mức trung vị 0,07. Kết quả là WER giảm từ 26,47% xuống 21,94%, giọng Nhật từ 82,53% xuống 33,43% (Hình 2).
+
+![Hình 2. 8 giây của bài dev giọng Nhật trước và sau khi tự cân bằng âm lượng.](hinh_nop/13_agc_minh_hoa.png)
+
+Model Zipformer gốc chỉ được train trên LibriSpeech, tức giọng người Mỹ đọc sách. Nhóm finetune nó từ checkpoint PyTorch bằng icefall trên GPU RTX 4060,
+với learning rate 0,002, chọn epoch có loss dev thấp nhất, rồi xuất lại ra INT8 cùng kích thước 68 MB. Lần finetune C3 dùng 4,0 giờ dữ liệu; lần C4 giữ
+nguyên công thức, chỉ tăng dữ liệu lên 20,8 giờ.
+
+| WER %, dev theo giọng (1.392 câu) | Gốc + AGC | C3 (4,0 giờ) | C4 (20,8 giờ) |
+|---|---|---|---|
+| Chung | 21,66 | 18,73 | 16,51 |
+| Việt / Hàn / Nhật | 22,66 / 28,22 / 26,44 | 18,75 / 21,31 / 22,70 | 14,14 / 16,00 / 18,22 |
+| PhoST dev (giọng chuẩn) | 15,42 (gốc) | 14,59 | 14,76 |
+
+![Hình 3. WER theo giọng trên dev của Zipformer gốc + AGC, C3 và C4.](hinh_nop/18_C4_so_sanh.png)
+
+Thêm dữ liệu giúp WER giảm ở 8/9 giọng, giảm mạnh nhất ở những giọng có nhiều dữ liệu, và model không quên giọng chuẩn (PhoST 14,76% so với 15,42% của
+bản gốc). Khi đối chiếu tên người nói, nhóm phát hiện một bài dev giọng Việt có cùng người nói với 2 bài trong tập train. Bỏ bài đó ra thì C4 vẫn tốt
+hơn C3 (16,79% so với 18,67%), nên nhóm đưa C4 vào ứng dụng.
+
+Với bản chốt, nhóm cũng thử finetune Whisper base.en bằng LoRA, nhằm cho bản chốt đến nhanh gấp đôi. Sau 6 lần thử, nhóm tìm ra nguyên nhân khiến
+Whisper bị lặp chữ: những mẩu lời thiếu nhãn ở mép đoạn train, cộng với việc sửa phần sinh chữ (decoder). Tuy nhiên cấu hình đúng cũng chỉ ngang bản gốc
+(14,63% so với 14,37%). Khi chạy lại trên khoảng 20 giờ dữ liệu mở rộng, vòng lặp quay lại (WER 80%). Giới hạn lại cỡ dữ liệu như cũ thì
+gần hết lặp nhưng còn 18,65%, kém base.en gốc (13,95%). Vậy với cách chỉ sửa encoder, lượng sửa phải nhỏ, và sửa nhỏ thì chưa vượt được bản gốc.
+Nhóm dừng hướng này; bản chốt vẫn dùng Whisper small.en gốc.
+
+## 7. Kết luận và những chỗ cần cải thiện
+
+Nhóm đã xây dựng được ứng dụng dịch chạy cục bộ trên CPU với ba pipeline. Pipeline B và C cải thiện rõ trên tập test, chủ yếu nhờ tìm và sửa đúng khâu
+yếu: model OCR, cách chuẩn hoá chữ và lõi dịch. Pipeline A được sửa cả về kiến trúc (ngắt câu, cách dùng VAD, ổn định bản tạm) lẫn về dữ liệu (bộ TED
+theo giọng, AGC, finetune). Qua đề tài, nhóm rút ra ba bài học: mốc so sánh phải đúng điều kiện triển khai; phải kiểm tra cả cách đo (nhóm đã tìm và
+sửa 7 lỗi trong cách đo); và dữ liệu đúng miền giúp nhiều hơn là dùng model lớn hơn.
+
+![Hình 4. Kết quả trên tập test của ba pipeline, cấu hình ban đầu và sau tối ưu (đo trước các cải tiến nhận dạng ở mục 6.5).](hinh_nop/02_test_truoc_sau.png)
+
+Bảng dưới liệt kê những giọng còn cần cải thiện, sắp theo WER của C4 trên dev từ cao xuống thấp.
+
+| Giọng | WER C4 | Phút train | Nhận định | Hướng cải thiện |
+|---|---|---|---|---|
+| Châu Phi | 22,17% | 18 | Không đổi so với C3 | Thu thêm dữ liệu đúng giọng |
+| Ấn Độ | 19,31% | 28 | Giảm ít (−0,60) | Thu thêm dữ liệu |
+| Mỹ | 18,78% | 236 | Lỗi chèn cao, nghi phụ đề lược bớt lời | Kiểm chứng lại phụ đề (đang làm) |
+| Nhật / Ý | 18,22% / 18,21% | 281 / 48 | Còn cao dù đã giảm | Thêm dữ liệu, kiểm tra âm lượng bản thu |
+| Mỹ Latin, Trung Đông | chưa có trong dev | 11 / 0 | Quá ít bài để đo | Cần thu thập trước mới đánh giá được |
+| Việt / Hàn / Anh / Trung | 14,14 / 16,00 / 8,86 / 6,00% | | Đã tốt hơn rõ | Giữ nguyên |
+
+Ngoài giọng nói, độ trễ bản chốt ở p95 vẫn còn 6 s, nên cần một cấu hình nhẹ hơn cho máy yếu. Kết quả của C4 hiện mới đo trên dev; nhóm sẽ chỉ chạy tập
+test một lần cho cấu hình cuối, sau khi hoàn tất kiểm chứng dữ liệu và train lại (C5). Dữ liệu TED chỉ được dùng nội bộ cho đề tài và không phát tán lại.
 
 ## Tài liệu tham khảo
 
 1. Tiedemann J., Thottingal S. *OPUS-MT: Building open translation services for the World.* EAMT 2020.
 2. Radford A. et al. *Robust Speech Recognition via Large-Scale Weak Supervision* (Whisper). ICML 2023.
-3. Yao Z. et al. *Zipformer: A faster and better encoder for automatic speech recognition.* ICLR 2024; bộ công cụ k2/icefall, sherpa-onnx.
+3. Yao Z. et al. *Zipformer: A faster and better encoder for automatic speech recognition.* ICLR 2024; k2/icefall, sherpa-onnx.
 4. Hu E. et al. *LoRA: Low-Rank Adaptation of Large Language Models.* ICLR 2022.
 5. Gandhi S. et al. *Distil-Whisper: Robust knowledge distillation via large-scale pseudo labelling.* 2023.
 6. Arivazhagan N. et al. *Re-translation versus streaming for simultaneous translation.* IWSLT 2020.
@@ -210,4 +288,4 @@ mục 4.3.
 8. Doan L. et al. *PhoMT: A high-quality and large-scale benchmark dataset for Vietnamese-English machine translation.* EMNLP 2021.
 9. Nguyen L. et al. *A High-Quality and Large-Scale Dataset for English-Vietnamese Speech Translation* (PhoST). Interspeech 2022.
 10. Cettolo M. et al. *Overview of the IWSLT 2015 Evaluation Campaign.* IWSLT 2015.
-11. NLLB Team. *No Language Left Behind: Scaling Human-Centered Machine Translation.* 2022.
+11. Du Y. et al. *PP-OCR: A Practical Ultra Lightweight OCR System.* 2020.

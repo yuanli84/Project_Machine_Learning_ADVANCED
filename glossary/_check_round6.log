@@ -1,0 +1,49 @@
+cần dịch kiểm: 5 mục (đã lưu đệm: 2777)
+  lấy câu từ PhoMT chưa học: 14 s
+  0/5 mục, 0 s
+
+chủ đề            mục  đạt R2 hỏng R5 hại  R3   R4  kết quả
+bong_da            40   40       0      0   0  6/6  ĐẠT
+bong_ro            33   33       0      0   0  6/6  ĐẠT
+bong_chuyen        31   31       0      0   0  6/6  ĐẠT
+tennis             31   31       0      0   0  6/6  ĐẠT
+cau_long           33   33       0      0   0  6/6  ĐẠT
+vo_thuat           31   31       0      0   0  6/6  ĐẠT
+golf               34   34       0      0   0  6/6  ĐẠT
+f1                 41   41       0      0   0  6/6  ĐẠT
+motogp             30   30       0      0   0  6/6  ĐẠT
+moba               31   31       0      0   0  6/6  ĐẠT
+fps                33   33       0      0   0  6/6  ĐẠT
+stream_slang       32   32       0      0   0  6/6  ĐẠT
+game_pho_thong     37   37       0      0   0  6/6  ĐẠT
+ai_internet       167  167       0      0   0  6/6  ĐẠT
+dien_thoai_pc      38   38       0      0   0  6/6  ĐẠT
+o_to_dien          31   31       0      0   0  6/6  ĐẠT
+ra_mat             30   30       0      0   0  6/6  ĐẠT
+chung_khoan        39   39       0      0   0  6/6  ĐẠT
+crypto             32   32       0      0   0  6/6  ĐẠT
+vi_mo              38   38       0      0   0  6/6  ĐẠT
+bao_cao_kq         32   32       0      0   0  6/6  ĐẠT
+startup            30   30       0      0   0  6/6  ĐẠT
+marketing          33   33       0      0   0  6/6  ĐẠT
+quan_tri           30   30       0      0   0  6/6  ĐẠT
+phim_anh           31   31       0      0   0  6/6  ĐẠT
+am_nhac            32   32       0      0   0  6/6  ĐẠT
+phong_van_slang    30   30       0      0   0  6/6  ĐẠT
+to_chuc            35   35       0      0   0  6/6  ĐẠT
+ngoai_giao         36   36       0      0   0  6/6  ĐẠT
+benh_thuoc         46   46       0      0   0  6/6  ĐẠT
+khoa_hoc           39   39       0      0   0  6/6  ĐẠT
+toan               32   32       0      0   0  6/6  ĐẠT
+lap_trinh          38   38       0      0   0  6/6  ĐẠT
+hoc_online         32   32       0      0   0  6/6  ĐẠT
+nau_an             31   31       0      0   0  5/6  ĐẠT
+du_lich            32   32       0      0   0  6/6  ĐẠT
+lam_dep            31   31       0      0   0  6/6  ĐẠT
+gym                31   31       0      0   0  6/6  ĐẠT
+
+câu ngữ cảnh không thuộc chủ đề nào (không được bật glossary): 6/6 đúng
+câu ngữ cảnh thử chọn đúng chủ đề: 227/228
+glossary chung: {'muc_tieng_anh': 907, 'r2_hong': 0, 'r5_hai': 0}
+
+TẤT CẢ ĐẠT

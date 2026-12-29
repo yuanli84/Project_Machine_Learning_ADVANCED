@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { ReactNode } from "react";
 import { api, ApiError, translateImage } from "../api";
 import type { EngineState, ImageCaps, ImageRegion, ImageResult, ScreenEvent } from "../types";
+import { EngineAlert } from "./EngineAlert";
 
 const msg = (e: unknown) => (e instanceof ApiError ? e.message : e instanceof Error ? e.message : "Không thực hiện được");
 const MODES = [
@@ -299,7 +300,7 @@ export function ImageTab({ state, caps, screen }: { state: EngineState; caps: Im
           <button key={m.id} role="tab" aria-selected={mode === m.id} className="seg-btn" onClick={() => setMode(m.id)}>{m.label}</button>
         ))}
       </div>
-      {state.state === "error" && <div className="alert" role="alert">{state.message}</div>}
+      {state.state === "error" && <EngineAlert engine="b" message={state.message} />}
       {mode === "image" && <ImageMode ready={state.ready} />}
       {mode === "screen" && <ScreenMode state={state} caps={caps} screen={screen} />}
       {mode === "camera" && <CameraMode ready={state.ready} />}

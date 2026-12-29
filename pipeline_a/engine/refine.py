@@ -117,7 +117,11 @@ class WhisperRefiner:
                 from faster_whisper import WhisperModel
                 self.cfg.root.mkdir(parents=True, exist_ok=True)
                 self._model = None                       # chỉ giữ một model trong RAM
-                self._model = WhisperModel(name, device="cpu", compute_type=self.cfg.compute_type,
+                # Bản app đóng gói để sẵn model đã lượng tử INT8 ở <root>/<tên> (vd. whisper/small.en/model.bin, 241 MB thay vì 464 MB);
+                # có thư mục đó thì nạp thẳng, không thì tải theo tên như cũ.
+                local = self.cfg.root / name
+                src = str(local) if (local / "model.bin").exists() else name
+                self._model = WhisperModel(src, device="cpu", compute_type=self.cfg.compute_type,
                                            cpu_threads=self.cfg.cpu_threads, download_root=str(self.cfg.root))
                 self._name = name
             return self._model

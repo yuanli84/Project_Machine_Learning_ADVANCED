@@ -5,6 +5,14 @@ using TranslatorApi.Models;
 using TranslatorApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+// Cấu hình riêng của từng máy (vd. đường dẫn Python), không đưa lên git; ghi đè appsettings.json.
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: false);
+
+// Log đầy đủ ra file (data/logs), để chẩn đoán lỗi trên máy người dùng: thiếu driver âm thanh, thiếu RAM, engine sập...
+var logDir = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, builder.Configuration["Storage:LogsDir"] ?? "data/logs"));
+var fileLog = new FileLoggerProvider(logDir);
+builder.Logging.AddProvider(fileLog);
+builder.Services.AddHostedService<ParentWatch>();
 
 // Ba engine Python chạy song song: Pipeline A (dịch giọng nói trực tiếp), B (dịch chữ trong ảnh/màn hình/camera)
 // và C (dịch video tải lên).
@@ -33,15 +41,27 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = null);
 
 var app = builder.Build();
+
+// Glossary mặc định (Glossary:Dir): "chung" khi bảng còn trống, và mỗi chủ đề chưa có mục nào. Không đụng tới mục đã có.
+app.Logger.LogInformation("Glossary mặc định: {Log}", app.Services.GetRequiredService<GlossaryStore>().Seed());
 app.Services.GetRequiredService<VideoPipeline>();    // đăng ký nhận sự kiện của engine ngay khi khởi động
 app.Services.GetRequiredService<ImageService>();
 app.UseCors();
 
 app.MapHub<TranslationHub>("/hub");
 
+// Electron kiểm tra đúng backend của app đang chạy ở port này (không nhầm với chương trình khác chiếm port).
+app.MapGet("/api/ping", () => Results.Ok(new { app = "translator-api", log = fileLog.CurrentFile }));
 app.MapGet("/api/health", (EngineHost h) => Results.Ok(h.State));            // engine Pipeline A
 app.MapGet("/api/video/health", (VideoEngineHost h) => Results.Ok(h.State));  // engine Pipeline C
 app.MapGet("/api/image/health", (ImageEngineHost h) => Results.Ok(h.State));  // engine Pipeline B
+
+// Nút "Khởi động lại engine" trên thanh trạng thái: a = giọng nói, b = ảnh/màn hình, c = video.
+app.MapPost("/api/engines/{name}/restart", (string name, EngineHost a, ImageEngineHost b, VideoEngineHost c) =>
+{
+    switch (name) { case "a": a.Restart(); break; case "b": b.Restart(); break; case "c": c.Restart(); break; default: return Results.NotFound(); }
+    return Results.Ok(new { restarting = name });
+});
 
 // ---- Pipeline B: dịch chữ trong ảnh, đọc màn hình ----
 string[] imageExt = [".png", ".jpg", ".jpeg", ".webp", ".bmp"];
@@ -116,7 +136,40 @@ app.MapGet("/api/history", (HistoryStore h, int? limit) => h.List(limit ?? 100))
 app.MapDelete("/api/history", (HistoryStore h) => Results.Ok(new { deleted = h.Clear() }));
 
 // ---- Glossary (UC-04): dùng chung cho cả hai pipeline, áp dụng cho các lần dịch sau ----
-app.MapGet("/api/glossary", (GlossaryStore g) => g.List());
+app.MapGet("/api/glossary", (GlossaryStore g, string? topic) => g.List(topic));
+
+// ---- Glossary theo chủ đề + khung chat ngữ cảnh ----
+object TopicsView(GlossaryStore g)
+{
+    var counts = g.CountByTopic();
+    var active = g.ActiveTopics();
+    return new
+    {
+        general = counts.GetValueOrDefault(GlossaryStore.General),
+        active,
+        topics = g.Catalog.Topics.Select(t => new { t.Id, t.Name, t.Parent, t.ParentName,
+                                                     count = counts.GetValueOrDefault(t.Id), active = active.Contains(t.Id) }),
+    };
+}
+app.MapGet("/api/topics", (GlossaryStore g) => Results.Ok(TopicsView(g)));
+app.MapPut("/api/topics/active", (ActiveTopicsRequest r, GlossaryStore g) =>
+{
+    g.SetActiveTopics(r.Topics ?? []);
+    return Results.Ok(TopicsView(g));
+});
+// Người dùng gõ ngữ cảnh ("đang xem F1 chặng Monaco"): engine A chọn chủ đề (từ khoá, rồi model embedding), backend bật đúng
+// các glossary đó. Không nhận ra chủ đề nào thì giữ nguyên các chủ đề đang bật.
+app.MapPost("/api/context", async (ContextRequest r, EngineHost h, GlossaryStore g) =>
+{
+    if (string.IsNullOrWhiteSpace(r.Text)) return Results.BadRequest(new { error = "Hãy nhập ngữ cảnh" });
+    if (!h.State.Ready) return Results.Json(new { error = "Engine chưa sẵn sàng" }, statusCode: 409);
+    var res = await h.ClassifyAsync(r.Text.Trim());
+    if (res is null) return Results.Json(new { error = "Không đọc được ngữ cảnh (engine không trả lời)" }, statusCode: 504);
+    var picked = res.Value.TryGetProperty("topics", out var tp) && tp.ValueKind == JsonValueKind.Array
+        ? tp.EnumerateArray().Select(x => x.GetString() ?? "").Where(g.Catalog.Has).ToList() : [];
+    if (picked.Count > 0) g.SetActiveTopics(picked);
+    return Results.Ok(new { picked, result = res, view = TopicsView(g) });
+});
 app.MapPost("/api/glossary", (GlossaryInput i, GlossaryStore g) =>
 {
     var (e, err) = g.Add(i);

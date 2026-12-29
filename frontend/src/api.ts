@@ -1,9 +1,8 @@
-import type {
-  Capabilities, EngineState, GlossaryEntry, GlossaryInput, HistoryItem, ImageCaps, ImageRegion, ImageResult, ProcessRequest,
-  ScreenStartRequest, Settings, StartRequest, Video, VideoDetail,
-} from "./types";
+import type { Capabilities, EngineState, GlossaryEntry, GlossaryInput, HistoryItem, ImageCaps, ImageRegion, ImageResult, ProcessRequest, ScreenStartRequest, Settings, StartRequest, Video, VideoDetail, TopicsView, ContextReply } from "./types";
 
-export const BASE: string = import.meta.env.VITE_BACKEND_URL ?? "http://127.0.0.1:5050";
+// Trong Electron: URL backend do main.cjs chọn (có thể khác 5050 nếu port bị chiếm); chạy bằng trình duyệt (Vite dev): biến môi trường.
+export const BASE: string = (window as unknown as { electronAPI?: { backendUrl?: string } }).electronAPI?.backendUrl
+  ?? import.meta.env.VITE_BACKEND_URL ?? "http://127.0.0.1:5050";
 
 export class ApiError extends Error {
   constructor(message: string, public status: number) { super(message); }
@@ -32,6 +31,7 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
 export const api = {
   // Pipeline A: dịch giọng nói trực tiếp
   health: () => req<EngineState>("GET", "/api/health"),
+  restartEngine: (name: "a" | "b" | "c") => req<{ restarting: string }>("POST", `/api/engines/${name}/restart`),
   start: (r: StartRequest) => req<void>("POST", "/api/session/start", r),
   stop: () => req<void>("POST", "/api/session/stop"),
   settings: () => req<Settings>("GET", "/api/settings"),
@@ -39,7 +39,10 @@ export const api = {
   history: () => req<HistoryItem[]>("GET", "/api/history?limit=200"),
   clearHistory: () => req<{ deleted: number }>("DELETE", "/api/history"),
   // Thuật ngữ: dùng chung
-  glossary: () => req<GlossaryEntry[]>("GET", "/api/glossary"),
+  glossary: (topic?: string) => req<GlossaryEntry[]>("GET", topic ? `/api/glossary?topic=${encodeURIComponent(topic)}` : "/api/glossary"),
+  topics: () => req<TopicsView>("GET", "/api/topics"),
+  setActiveTopics: (topics: string[]) => req<TopicsView>("PUT", "/api/topics/active", { topics }),
+  sendContext: (text: string) => req<ContextReply>("POST", "/api/context", { text }),
   addGlossary: (i: GlossaryInput) => req<GlossaryEntry>("POST", "/api/glossary", i),
   updateGlossary: (id: number, i: GlossaryInput) => req<void>("PUT", `/api/glossary/${id}`, i),
   deleteGlossary: (id: number) => req<void>("DELETE", `/api/glossary/${id}`),

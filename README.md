@@ -113,8 +113,13 @@ cd ..\..\frontend
 npm install
 ```
 
-Đường dẫn Python cho từng engine nằm trong `backend/TranslatorApi/appsettings.json`: `Engine:Python` (A),
-`ImageEngine:Python` (B), `VideoEngine:Python` (C). Hiện cả ba trỏ tới `Python310\python.exe`; máy khác thì sửa ba mục này.
+Python cho các engine: mặc định `"Python": "auto"` trong `backend/TranslatorApi/appsettings.json`, tự chọn theo thứ tự: biến môi
+trường `TRANSLATOR_PYTHON`, rồi `.venv\Scripts\python.exe` ở gốc repo, rồi `python` trong PATH. Máy cần chỉ định riêng thì tạo
+`backend/TranslatorApi/appsettings.Local.json` (không đưa lên git), ví dụ:
+```json
+{ "Engine": { "Python": "C:/Python310/python.exe" }, "VideoEngine": { "Python": "C:/Python310/python.exe" },
+  "ImageEngine": { "Python": "C:/Python310/python.exe" } }
+```
 
 ## Chạy
 Từ thư mục gốc:
@@ -142,6 +147,8 @@ cd backend\pipeline_c && python -m pytest tests
 ## API backend
 | | |
 |---|---|
+| `GET /api/ping` | nhận diện backend của app (Electron dùng để không nhầm với chương trình khác chiếm port) |
+| `POST /api/engines/{a,b,c}/restart` | khởi động lại một engine (nút trên giao diện) |
 | `GET /api/health` | trạng thái engine Pipeline A |
 | `POST /api/session/start` `{source:"loopback"\|"wav", path?, realtime?}`, `POST /api/session/stop` | Pipeline A: bắt đầu/dừng phiên dịch |
 | `GET/PUT /api/settings`, `GET/DELETE /api/history` | Pipeline A: cài đặt, lịch sử |
@@ -156,5 +163,21 @@ cd backend\pipeline_c && python -m pytest tests
 
 ## Giới hạn đã biết
 - Ba engine chạy song song và mỗi engine nạp model riêng, nên tốn RAM. Máy yếu thì chọn Whisper `base.en` trong tab Cài đặt.
-- Pipeline A mới đo trên giọng đọc máy (`pipeline_a/samples/test_long.wav`), chưa đo trên giọng người (PhoST/FLEURS).
+- Pipeline A đã đo trên giọng người thật: PhoST dev (bài TED, giọng người, cả pipeline realtime: BLEU 35,95, bản chốt trễ p50 1,76 s)
+  và bộ TED theo giọng (WER theo từng giọng: Việt, Nhật, Ấn, Trung...); số liệu trong `BAO_CAO_TONG_HOP.md`.
+- Log đầy đủ (gồm lỗi của engine Python) nằm ở `backend/TranslatorApi/data/logs/` (bản app: `resources/backend/data/logs/`).
 - Backend chỉ nghe `127.0.0.1`, không có xác thực. Không mở ra mạng.
+
+## Đóng gói thành app chạy ngay (không cần cài Python, .NET, Node)
+
+```
+python packaging/build_app.py              # ra thư mục "../App dịch ngôn ngữ thời gian thực" (~1,4 GB)
+python packaging/build_app.py --skip-ui    # chỉ đổi engine/model: dùng lại phần Electron đã build
+python packaging/check_engines.py          # chạy thử ba engine bằng Python nhúng đi kèm
+python packaging/check_marian_tok.py       # bộ tách từ gọn cho kết quả giống hệt transformers
+```
+
+Bản app gồm: Electron (giao diện), backend .NET tự chứa một file, Python 3.10 nhúng chỉ với thư viện engine cần (không torch,
+transformers, scipy), và đúng các model cấu hình mặc định dùng: Marian E7, Zipformer C4, đặt dấu câu INT8, Silero VAD,
+Whisper small.en, OCR en_PP-OCRv5. Ba engine dùng chung một thư mục model (biến `TRANSLATOR_MODELS_DIR` do Electron đặt).
+Glossary G3 tự nạp ở lần mở đầu (`Glossary:SeedFile`). Whisper base.en/tiny.en tự tải khi người dùng chọn (cần mạng).

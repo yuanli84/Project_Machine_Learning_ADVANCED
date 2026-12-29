@@ -235,3 +235,19 @@ li[data-active="true"] .cue { background: var(--draft-soft); box-shadow: inset 3
 .iblocks .vi { font-weight: 600; }
 .iblocks .en { color: var(--muted); font-size: 12.5px; }
 kbd { font: inherit; font-size: 12px; padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
+
+/* ---- khung chat ngữ cảnh + glossary chủ đề ---- */
+.ctx { gap: 10px; padding: 14px 16px; margin: 0 0 16px; }
+.ctx-row { display: flex; gap: 8px; }
+.ctx-log { display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto; }
+.ctx-msg { margin: 0; font-size: 13.5px; padding: 6px 10px; border-radius: 8px; max-width: 90%; }
+.ctx-msg.user { align-self: flex-end; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.ctx-msg.app { align-self: flex-start; color: var(--muted); border: 1px solid var(--line); }
+.ctx-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 3px 10px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--bg); }
+.chip.fixed { color: var(--muted); }
+.chip-x { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 15px; line-height: 1; padding: 0 2px; }
+.chip-x:hover { color: var(--ink); }
+.chip-pick { width: auto; padding: 3px 8px; font-size: 13px; border-radius: 999px; }
+.gl-topic { width: auto; min-width: 220px; }

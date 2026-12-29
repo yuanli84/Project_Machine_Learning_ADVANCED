@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "../api";
-import type { GlossaryEntry } from "../types";
+import type { GlossaryEntry, TopicItem } from "../types";
 
 const msg = (e: unknown) => (e instanceof ApiError ? e.message : "Không thực hiện được");
 
@@ -21,22 +21,28 @@ export function GlossaryTab() {
   const [editId, setEditId] = useState<number | null>(null);
   const [draft, setDraft] = useState({ from: "", to: "" });
   const file = useRef<HTMLInputElement>(null);
+  const [topic, setTopic] = useState("chung");          // glossary chung hoặc một chủ đề (bóng đá, F1, y tế...)
+  const [topics, setTopics] = useState<TopicItem[]>([]);
 
-  const load = useCallback(() => api.glossary().then(setItems).catch((e) => setError(msg(e))), []);
+  const load = useCallback(() => api.glossary(topic).then(setItems).catch((e) => setError(msg(e))), [topic]);
   useEffect(() => { void load(); }, [load]);
+  useEffect(() => { api.topics().then((v) => setTopics(v.topics)).catch(() => setTopics([])); }, []);
+  const topicName = topic === "chung" ? "Chung" : topics.find((t) => t.id === topic)?.name ?? topic;
+  const groups = new Map<string, TopicItem[]>();
+  for (const t of topics) groups.set(t.parentName, [...(groups.get(t.parentName) ?? []), t]);
 
   const add = async (ev: React.FormEvent) => {
     ev.preventDefault(); setError(""); setNote("");
-    try { await api.addGlossary({ from, to }); setFrom(""); setTo(""); await load(); }
+    try { await api.addGlossary({ from, to, topic }); setFrom(""); setTo(""); await load(); }
     catch (e) { setError(msg(e)); }
   };
   const save = async (id: number, enabled: boolean) => {
     setError("");
-    try { await api.updateGlossary(id, { ...draft, enabled }); setEditId(null); await load(); }
+    try { await api.updateGlossary(id, { ...draft, enabled, topic }); setEditId(null); await load(); }
     catch (e) { setError(msg(e)); }
   };
   const toggle = async (g: GlossaryEntry) => {
-    try { await api.updateGlossary(g.id, { from: g.from, to: g.to, enabled: !g.enabled }); await load(); }
+    try { await api.updateGlossary(g.id, { from: g.from, to: g.to, enabled: !g.enabled, topic: g.topic }); await load(); }
     catch (e) { setError(msg(e)); }
   };
   const remove = async (id: number) => {
@@ -46,7 +52,7 @@ export function GlossaryTab() {
     if (!f) return;
     setError(""); setNote("");
     try {
-      const r = await api.importGlossary(parseLines(await f.text()));
+      const r = await api.importGlossary(parseLines(await f.text()).map((x) => ({ ...x, topic })));
       setNote(`Đã thêm ${r.added} mục, bỏ qua ${r.skipped} mục (trống hoặc trùng).`);
       await load();
     } catch (e) { setError(msg(e)); }
@@ -59,6 +65,15 @@ export function GlossaryTab() {
         <h1>Thuật ngữ</h1>
         <p className="muted">Ép cách dịch thuật ngữ, hoặc thay từ bạn không muốn thấy trong bản dịch. Vế trái là từ tiếng Anh (ví dụ "machine learning" → "học máy") hoặc từ tiếng Việt trong bản dịch (ví dụ "đèn vàng" → "đèn natri"). Áp dụng cho các câu dịch sau khi lưu. Video đã dịch xong thì bấm Dịch lại để áp dụng.</p>
         <p className="muted">Muốn giữ nguyên tên riêng, thương hiệu (không dịch), nhập hai vế giống nhau, ví dụ "Spotify" → "Spotify".</p>
+        <p className="muted">Glossary <b>Chung</b> (tên người, địa danh, thương hiệu) luôn bật. Glossary theo <b>chủ đề</b> chỉ bật khi bạn chọn,
+          hoặc khi khung "Bạn đang xem gì?" ở các tab dịch nhận ra chủ đề. Cùng một từ có thể dịch khác nhau theo chủ đề.</p>
+        <label className="label" htmlFor="g-topic">Đang xem glossary</label>
+        <select id="g-topic" className="input gl-topic" value={topic} onChange={(e) => { setTopic(e.target.value); setEditId(null); }}>
+          <option value="chung">Chung (luôn bật)</option>
+          {[...groups.entries()].map(([g, ts]) => (
+            <optgroup key={g} label={g}>{ts.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.count}){t.active ? " · đang bật" : ""}</option>)}</optgroup>
+          ))}
+        </select>
       </div>
 
       <form className="card" onSubmit={add}>
@@ -79,7 +94,7 @@ export function GlossaryTab() {
 
       <section className="card" aria-label="Danh sách thuật ngữ">
         <div className="row">
-          <h2 className="grow">{items ? `${items.length} thuật ngữ` : "Thuật ngữ"}</h2>
+          <h2 className="grow">{items ? `${topicName}: ${items.length} thuật ngữ` : "Thuật ngữ"}</h2>
           <input ref={file} type="file" accept=".csv,.tsv,.txt" className="sr-only" id="g-file"
             onChange={(e) => void importFile(e.target.files?.[0])} />
           <button className="btn small" type="button" onClick={() => file.current?.click()}>Nhập từ file CSV</button>

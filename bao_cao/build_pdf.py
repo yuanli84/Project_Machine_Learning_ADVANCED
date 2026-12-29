@@ -63,16 +63,32 @@ a { color: #1757ac; }
 
 
 CSS_GON = """
-html { font-size: 10pt; line-height: 1.45; }
-h2 { font-size: 12.5pt; margin: 12pt 0 4pt; }
-h3 { font-size: 10.8pt; margin: 9pt 0 3pt; }
-table { font-size: 8.2pt; margin: 4pt 0 6pt; }
-th, td { padding: 2pt 4pt; }
-figure { margin: 5pt 0 8pt; }
-figure img { max-height: 108mm; max-width: 92%; }
-figure.half img { max-height: 62mm; }
-.info { border: 1px solid #d5dbe3; padding: 6pt 9pt; margin: 6pt 0 10pt; font-size: 9.4pt; line-height: 1.6; }
-.abstract { background: #f6f8fb; border-left: 3px solid #257de0; padding: 6pt 9pt; margin: 6pt 0 10pt; }
+/* bản nộp: chữ đen trắng, font Times New Roman như bìa mẫu; hình giữ màu */
+html { font: 11pt/1.42 'Times New Roman', Times, serif; color: #000; }
+h1 { font-size: 16pt; text-align: center; margin: 0 0 10pt; }
+h2 { font-size: 13.5pt; margin: 14pt 0 5pt; border-bottom: 0; padding: 0; color: #000; }
+h3 { font-size: 12pt; margin: 10pt 0 4pt; color: #000; font-style: italic; }
+p { text-align: justify; margin: 4pt 0; }
+table { font-size: 10.5pt; margin: 5pt 0 7pt; }
+th { background: none; font-weight: bold; }
+th, td { border: 1px solid #000; padding: 2pt 5pt; }
+tbody tr:nth-child(even) td { background: none; }
+code { background: none; font: 10pt 'Courier New', monospace; padding: 0; }
+pre { background: none; border: 1px solid #000; font-size: 8.6pt; }
+pre code { font-size: 8.6pt; }
+a { color: #000; text-decoration: none; }
+figure { margin: 6pt 0 9pt; }
+figure img { max-height: 92mm; max-width: 88%; }
+figcaption { font-size: 10pt; color: #000; text-align: center; font-style: italic; }
+.abstract { margin: 6pt 0 10pt; }
+.cover-nop { break-after: page; text-align: center; font-size: 13.5pt; line-height: 1.5; }
+.cover-nop .t1 { margin-top: 24mm; }
+.cover-nop .t2 { font-weight: bold; font-size: 15pt; margin-top: 4pt; }
+.cover-nop img.logo { width: 40mm; margin: 14mm 0 12mm; }
+.cover-nop table { width: 80%; margin: 0 10% 12mm 10%; font-size: 12.5pt; table-layout: fixed; box-sizing: border-box; }
+.cover-nop td, .cover-nop th { text-align: left; padding: 3pt 6pt; height: 16pt; font-weight: normal; }
+.cover-nop table { border-collapse: collapse; } .cover-nop td, .cover-nop th { border: 1px solid #000 !important; }
+.cover-nop .gv { text-align: left; width: 80%; margin: 0 10%; }
 """
 
 
@@ -105,10 +121,12 @@ def main() -> None:
         img = (src_path.parent / src_) if (src_path.parent / src_).exists() else (ROOT / src_)
         return f'<figure{cls}><img src="{img.resolve().as_uri()}" alt=""><figcaption>{alt}</figcaption></figure>'
     html = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" ?/?></p>', fig, html)
+    html = re.sub(r'src="(hinh_nop/[^"]+)"', lambda m: f'src="{(src_path.parent / m.group(1)).resolve().as_uri()}"', html)
     if gon:      # bản nộp: tiêu đề ngay đầu trang 1, không bìa riêng, không mục lục, không ngắt trang theo mục
         doc = (f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>{title}</title><style>{CSS}{CSS_GON}'
-               f'@page {{ @bottom-left {{ content: none; }} }} @page :first {{ @bottom-right {{ content: counter(page) " / " counter(pages); }} }}'
-               f'</style></head><body><h1>{title}</h1>{html}</body></html>')
+               f'@page {{ @bottom-left {{ content: none; }} @bottom-right {{ content: counter(page); font: 10pt "Times New Roman"; color: #000; }} }}'
+               f'@page :first {{ @bottom-right {{ content: none; }} }}'
+               f'</style></head><body>{html}</body></html>')
         return _print(doc, html_path, pdf)
     # báo cáo tổng hợp: mục lớn bắt đầu trang mới (trừ mục đầu); bản giải thích chạy liền để đỡ trang trắng
     if src_path.stem == "BAO_CAO_TONG_HOP":

@@ -1,0 +1,74 @@
+cần dịch kiểm: 2585 mục (đã lưu đệm: 0)
+  lấy câu từ PhoMT chưa học: 43 s
+  0/2585 mục, 0 s
+  100/2585 mục, 134 s
+  200/2585 mục, 239 s
+  300/2585 mục, 331 s
+  400/2585 mục, 418 s
+  500/2585 mục, 540 s
+  600/2585 mục, 635 s
+  700/2585 mục, 756 s
+  800/2585 mục, 859 s
+  900/2585 mục, 957 s
+  1000/2585 mục, 1066 s
+  1100/2585 mục, 1189 s
+  1200/2585 mục, 1353 s
+  1300/2585 mục, 1495 s
+  1400/2585 mục, 1639 s
+  1500/2585 mục, 1781 s
+  1600/2585 mục, 1902 s
+  1700/2585 mục, 2021 s
+  1800/2585 mục, 2096 s
+  1900/2585 mục, 2179 s
+  2000/2585 mục, 2226 s
+  2100/2585 mục, 2295 s
+  2200/2585 mục, 2363 s
+  2300/2585 mục, 2442 s
+  2400/2585 mục, 2551 s
+  2500/2585 mục, 2643 s
+
+chủ đề            mục  đạt R2 hỏng R5 hại  R3   R4  kết quả
+bong_da            57   40       0     17   0  6/6  CHƯA ĐẠT
+bong_ro            41   27       0     14   0  6/6  CHƯA ĐẠT
+bong_chuyen        36   23       0     13   0  6/6  CHƯA ĐẠT
+tennis             35   21       0     14   0  6/6  CHƯA ĐẠT
+cau_long           32   20       0     12   0  6/6  CHƯA ĐẠT
+vo_thuat           37   21       0     16   0  6/6  CHƯA ĐẠT
+golf               32   20       0     12   0  6/6  CHƯA ĐẠT
+f1                 48   41       0      7   0  6/6  CHƯA ĐẠT
+motogp             33   30       0      3   0  6/6  CHƯA ĐẠT
+moba               56   31       0     25   0  6/6  CHƯA ĐẠT
+fps                44   25       0     19   0  6/6  CHƯA ĐẠT
+stream_slang       45   18       0     27   0  6/6  CHƯA ĐẠT
+game_pho_thong     46   37       0      9   0  6/6  CHƯA ĐẠT
+ai_internet       168  167       0      1   0  6/6  CHƯA ĐẠT
+dien_thoai_pc      44   38       0      6   0  6/6  CHƯA ĐẠT
+o_to_dien          38   31       0      7   0  6/6  CHƯA ĐẠT
+ra_mat             33   22       0     11   0  6/6  CHƯA ĐẠT
+chung_khoan        46   39       0      7   0  6/6  CHƯA ĐẠT
+crypto             40   32       0      8   0  6/6  CHƯA ĐẠT
+vi_mo              39   38       0      1   0  6/6  CHƯA ĐẠT
+bao_cao_kq         34   27       0      7   0  6/6  CHƯA ĐẠT
+startup            41   29       0     12   0  6/6  CHƯA ĐẠT
+marketing          40   33       0      7   0  6/6  CHƯA ĐẠT
+quan_tri           38   21       0     17   0  6/6  CHƯA ĐẠT
+phim_anh           37   25       0     12   0  6/6  CHƯA ĐẠT
+am_nhac            37   18       0     19   0  6/6  CHƯA ĐẠT
+phong_van_slang    37   24       0     13   0  6/6  CHƯA ĐẠT
+to_chuc            37   35       0      2   0  6/6  CHƯA ĐẠT
+ngoai_giao         40   36       0      4   0  6/6  CHƯA ĐẠT
+benh_thuoc         53   37       0     16   0  6/6  CHƯA ĐẠT
+khoa_hoc           44   39       0      5   0  6/6  CHƯA ĐẠT
+toan               45   32       0     13   0  6/6  CHƯA ĐẠT
+lap_trinh          48   38       0     10   0  6/6  CHƯA ĐẠT
+hoc_online         41   26       0     15   0  6/6  CHƯA ĐẠT
+nau_an             40   23       0     17   0  5/6  CHƯA ĐẠT
+du_lich            37   29       0      8   0  6/6  CHƯA ĐẠT
+lam_dep            38   31       0      7   0  6/6  CHƯA ĐẠT
+gym                40   21       0     19   0  6/6  CHƯA ĐẠT
+
+câu ngữ cảnh không thuộc chủ đề nào (không được bật glossary): 6/6 đúng
+câu ngữ cảnh thử chọn đúng chủ đề: 227/228
+glossary chung: {'muc_tieng_anh': 908, 'r2_hong': 0, 'r5_hai': 1}
+
+CÒN CHỦ ĐỀ CHƯA ĐẠT

@@ -1,0 +1,349 @@
+{
+ "n": 76,
+ "ok": 41,
+ "parent_ok": 45,
+ "kw": [
+  38,
+  42
+ ],
+ "emb": [
+  3,
+  3
+ ],
+ "none": 31,
+ "neg_ok": 8,
+ "neg_n": 8,
+ "wrong": [
+  [
+   "bong_da",
+   "phân tích bàn thắng của Haaland tuần này",
+   [],
+   "none",
+   {
+    "best_sim": 0.452
+   }
+  ],
+  [
+   "bong_ro",
+   "xem Wembanyama và đội San Antonio Spurs",
+   [],
+   "none",
+   {
+    "best_sim": 0.389
+   }
+  ],
+  [
+   "bong_ro",
+   "highlights of Nikola Jokic triple double",
+   [],
+   "none",
+   {
+    "best_sim": 0.362
+   }
+  ],
+  [
+   "bong_chuyen",
+   "the setter made a perfect set for the opposite",
+   [],
+   "none",
+   {
+    "best_sim": 0.393
+   }
+  ],
+  [
+   "cau_long",
+   "xem An Se-young thi đấu",
+   [],
+   "none",
+   {
+    "best_sim": 0.423
+   }
+  ],
+  [
+   "vo_thuat",
+   "xem Jon Jones tranh đai hạng nặng",
+   [],
+   "none",
+   {
+    "best_sim": 0.381
+   }
+  ],
+  [
+   "vo_thuat",
+   "Canelo Alvarez fight recap",
+   [],
+   "none",
+   {
+    "best_sim": 0.411
+   }
+  ],
+  [
+   "golf",
+   "Rory McIlroy at Augusta National",
+   [],
+   "none",
+   {
+    "best_sim": 0.298
+   }
+  ],
+  [
+   "golf",
+   "cú putt quyết định ở lỗ 18",
+   [],
+   "none",
+   {
+    "best_sim": 0.402
+   }
+  ],
+  [
+   "motogp",
+   "motorcycle grand prix in Assen",
+   [
+    "f1"
+   ],
+   "keyword",
+   {
+    "f1": [
+     "grand prix"
+    ]
+   }
+  ],
+  [
+   "fps",
+   "s1mple and Natus Vincere highlights",
+   [],
+   "none",
+   {
+    "best_sim": 0.343
+   }
+  ],
+  [
+   "game_pho_thong",
+   "review Baldur's Gate 3",
+   [],
+   "none",
+   {
+    "best_sim": 0.326
+   }
+  ],
+  [
+   "game_pho_thong",
+   "xem hướng dẫn qua màn Hollow Knight",
+   [],
+   "none",
+   {
+    "best_sim": 0.367
+   }
+  ],
+  [
+   "ai_internet",
+   "Sam Altman nói về GPT-5",
+   [],
+   "none",
+   {
+    "best_sim": 0.276
+   }
+  ],
+  [
+   "ai_internet",
+   "a lecture on transformers and attention",
+   [],
+   "none",
+   {
+    "best_sim": 0.41
+   }
+  ],
+  [
+   "o_to_dien",
+   "Rivian R1S road test",
+   [],
+   "none",
+   {
+    "best_sim": 0.38
+   }
+  ],
+  [
+   "ra_mat",
+   "xem Apple giới thiệu MacBook mới",
+   [
+    "dien_thoai_pc"
+   ],
+   "keyword",
+   {
+    "dien_thoai_pc": [
+     "macbook"
+    ]
+   }
+  ],
+  [
+   "ra_mat",
+   "Tesla unveils a new robotaxi",
+   [
+    "o_to_dien"
+   ],
+   "keyword",
+   {
+    "o_to_dien": [
+     "tesla"
+    ]
+   }
+  ],
+  [
+   "chung_khoan",
+   "Warren Buffett annual shareholder letter",
+   [
+    "bao_cao_kq"
+   ],
+   "keyword",
+   {
+    "bao_cao_kq": [
+     "shareholder"
+    ]
+   }
+  ],
+  [
+   "vi_mo",
+   "the Bank of Japan raised rates",
+   [],
+   "none",
+   {
+    "best_sim": 0.288
+   }
+  ],
+  [
+   "am_nhac",
+   "xem BLACKPINK biểu diễn ở Coachella",
+   [],
+   "none",
+   {
+    "best_sim": 0.259
+   }
+  ],
+  [
+   "am_nhac",
+   "Drake and Kendrick Lamar beef explained",
+   [],
+   "none",
+   {
+    "best_sim": 0.368
+   }
+  ],
+  [
+   "to_chuc",
+   "the European Commission proposed new rules",
+   [],
+   "none",
+   {
+    "best_sim": 0.393
+   }
+  ],
+  [
+   "ngoai_giao",
+   "cuộc gặp thượng đỉnh Mỹ Trung",
+   [],
+   "none",
+   {
+    "best_sim": 0.421
+   }
+  ],
+  [
+   "ngoai_giao",
+   "the presidential debate tonight",
+   [],
+   "none",
+   {
+    "best_sim": 0.401
+   }
+  ],
+  [
+   "benh_thuoc",
+   "how to manage high blood pressure",
+   [],
+   "none",
+   {
+    "best_sim": 0.465
+   }
+  ],
+  [
+   "khoa_hoc",
+   "kính James Webb chụp thiên hà xa nhất",
+   [],
+   "none",
+   {
+    "best_sim": 0.246
+   }
+  ],
+  [
+   "khoa_hoc",
+   "CRISPR gene editing explained",
+   [],
+   "none",
+   {
+    "best_sim": 0.255
+   }
+  ],
+  [
+   "lap_trinh",
+   "học Rust từ con số không",
+   [],
+   "none",
+   {
+    "best_sim": 0.352
+   }
+  ],
+  [
+   "hoc_online",
+   "study with me pomodoro session",
+   [],
+   "none",
+   {
+    "best_sim": 0.394
+   }
+  ],
+  [
+   "nau_an",
+   "Jamie Oliver 15 minute meals",
+   [],
+   "none",
+   {
+    "best_sim": 0.38
+   }
+  ],
+  [
+   "du_lich",
+   "kinh nghiệm phượt Hà Giang",
+   [],
+   "none",
+   {
+    "best_sim": 0.409
+   }
+  ],
+  [
+   "lam_dep",
+   "routine dưỡng da cho da dầu mụn",
+   [],
+   "none",
+   {
+    "best_sim": 0.469
+   }
+  ],
+  [
+   "gym",
+   "lịch tập push pull legs",
+   [],
+   "none",
+   {
+    "best_sim": 0.427
+   }
+  ],
+  [
+   "gym",
+   "Chris Bumstead posing routine",
+   [],
+   "none",
+   {
+    "best_sim": 0.291
+   }
+  ]
+ ]
+}

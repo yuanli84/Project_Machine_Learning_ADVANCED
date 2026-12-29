@@ -179,7 +179,7 @@ và chữ tiếng Anh đúng hơn (WER bản tạm 17,06% → 15,35%). Đây đ�
 | Tự giữ nguyên tên riêng có giúp? (mục 7.3, 7.5) | giữ chỗ tên riêng khi dịch | văn bản IWSLT: lỗi tên −58%; **giọng thật PhoST: BLEU −0,36** (giữ nhầm "King Babur", "Hindu") | **tắt mặc định** |
 | Điểm dev lúc train có đúng? (mục 7.3b) | đọc mã thư viện | `group_by_length` xáo thứ tự tập dev khi chấm, điểm dev trong lúc train sai ở mọi lần | sửa bằng chấm theo thứ tự gốc; số trong báo cáo vẫn đúng vì luôn chấm lại riêng |
 | Train lâu hơn có tốt hơn? (mục 7.4) | E8: 20.000 bước; N2: NLLB thêm 2.000 bước | E8 dev +0,17 COMET nhưng **test văn nói không hơn**; N2 dưới ngưỡng | giữ E7: đã gần bão hoà |
-| Dịch kèm câu trước có giúp? (mục 7.6) | E9: train có ngữ cảnh "câu trước \|\|\| câu này" | −0,02 COMET (trong mức dao động) | không đưa vào app; cần bộ đo nhất quán xưng hô riêng |
+| Dịch kèm câu trước có giúp? (mục 7.6) | E9: train có ngữ cảnh "câu trước \|\|\| câu này" | −0,02 COMET (trong mức dao động); đo lại ở đợt 18 bằng độ nhất quán xưng hô: ngữ cảnh không giúp thêm | không đưa vào app |
 
 ### Đợt 6 (10/12): quyết định chỉ dùng Marian, và đo bản dịch tạm của A
 
@@ -764,6 +764,7 @@ từ vẫn thấp. Giả thuyết 4 (decoder gây lặp) sai. Không dùng B4.
 2. Cấu hình đúng (B5) **ngang** base.en gốc (14,63 so với 14,37), và nghe nhầm ít hơn ở 5/7 giọng, nhưng **chưa vượt được**. Với lượng dữ liệu hiện
    có, mục tiêu "base.en đạt gần small.en (11,50%)" chưa đạt. **Không đưa model nào của hướng B vào app**; bản chốt vẫn dùng small.en gốc.
 3. Hướng tiếp theo nếu tiếp tục B: **thêm dữ liệu** (cấu hình B5 đã đúng, vấn đề còn lại là lượng dữ liệu: 2–4 người nói mỗi giọng), rồi chạy lại B5.
+   *(Đợt 20 đã thử với khoảng 20 giờ dữ liệu: kết luận "chỉ thiếu dữ liệu" sai.)*
 
 **Bài học về cách làm:** 5 lần thử (B1–B5) mới ra nguyên nhân. Mỗi lần chỉ đổi một yếu tố nên loại trừ được từng giả thuyết: lr (B2), nhãn nhiễu
 (B3), chế độ mốc thời gian (kiểm tra không mốc), decoder (B4). Cuối cùng, chính việc **đọc tận mắt đầu ra của model** chỉ ra nguyên nhân, điều
@@ -1034,6 +1035,295 @@ cuối (sau C5).
 **Bước tiếp:** người làm đề tài kiểm chứng #2–#6 (`kiem_chung_dataset.xlsx`), sửa dữ liệu theo kết quả (trước hết là rò rỉ người nói và nhãn
 giọng mâu thuẫn), train **C5** đúng công thức C4, so C4 với C5 để đo giá trị của bước người kiểm chứng.
 
+### Đợt 15 (28/12): đóng gói thành app chạy ngay
+
+**Vì sao.** Người làm đề tài muốn gửi app cho người khác: tải thư mục về là dùng được, không cài Python, .NET hay Node, và nhẹ nhất có thể.
+
+**Cách làm** (`packaging/build_app.py`, ra thư mục `../App dịch ngôn ngữ thời gian thực`):
+- Electron (giao diện) chỉ giữ ngôn ngữ Anh và Việt; backend .NET tự chứa, một file; Python 3.10 nhúng.
+- Chỉ cài thư viện engine thật sự dùng, ghim đúng phiên bản đang chạy tốt. **Bỏ torch, scipy, sympy**: scipy chỉ dùng khi đọc file
+  .wav có tần số khác 16 kHz (app thu âm thanh hệ thống bằng soxr); sympy chỉ dùng trong công cụ phân tích model của onnxruntime.
+- **Bỏ transformers (97 MB)**: thay bộ tách từ Marian bằng bản gọn chỉ dùng sentencepiece (`engine/marian_tok.py`). Kiểm trên toàn bộ IWSLT
+  dev + test (2.826 câu nguồn, 2.824 câu đích, 2.826 câu giải mã, kèm câu khó: chữ hoa, ký tự lạ, emoji): **0 chỗ lệch** so với transformers
+  (`packaging/check_marian_tok.py`). Máy có transformers thì vẫn dùng transformers.
+- **Chỉ đưa model cấu hình mặc định dùng tới**, ba engine dùng chung một thư mục (biến `TRANSLATOR_MODELS_DIR`): Marian E7, Zipformer C4,
+  đặt dấu câu INT8, Silero VAD, Whisper small.en, OCR en_PP-OCRv5. Bản phát triển giữ ba bản Marian và hai bản Whisper; bản app một bản mỗi loại.
+- Glossary G3 tự nạp ở lần mở đầu.
+
+**Kết quả: 1.378 MB** (model 622, Python 466, Electron khoảng 240, backend 49). Chạy thử trên chính bản đóng gói, đường dẫn có dấu tiếng Việt:
+cả ba engine sẵn sàng sau 6–9 s; C dịch 40 s âm thanh TED trong 13 s; B dịch ảnh phụ đề khó trong 0,8 s; A ra 14 câu chốt qua Whisper và mở
+được thu âm thanh loa; Whisper nạp được khi không có mạng; bấm đóng thì backend và cả ba engine tắt hết.
+
+**Hai lỗi tìm ra khi đóng gói, và cách sửa:**
+1. *Engine C treo vĩnh viễn khi nạp Whisper.* Dùng faulthandler in vị trí treo: nạp DLL của numpy (OpenBLAS) lần đầu ở **luồng phụ** trong khi
+   luồng chính đang chặn đọc pipe stdin. Trên Windows, phần khởi tạo DLL hỏi trạng thái stdin và phải chờ lệnh đọc kia. Bản phát triển không
+   gặp vì transformers tình cờ nạp numpy ở luồng chính từ trước; bỏ transformers thì lộ ra. Sửa: mọi `engine_server.py` nạp trước ở luồng
+   chính các thư viện có DLL mà chỉ luồng phụ dùng (`preload(...)`).
+2. *Thoát app để lại ba tiến trình Python chạy ngầm.* `kill()` của Electron chỉ tắt backend; sửa bằng tắt cả cây tiến trình (`taskkill /T`).
+
+**Đã thử, chưa dùng:** Whisper small.en lưu sẵn dạng INT8 (241 MB thay vì 464 MB, lúc chạy app vốn đã đổi sang INT8). Hai bản làm tròn từ hai
+nguồn khác nhau (fp32 gốc và fp16), nên cần đo WER trên dev trước khi dùng; phép đo bị dừng theo yêu cầu, bản INT8 giữ ở `packaging/_cache`.
+
+### Đợt 16 (28/12): lựa chọn Zipformer, beam cho người dùng, và giả lập máy yếu
+
+**Vì sao.** Đợt 4 đo được bản chốt ở 5% câu chậm nhất (p95) trễ tới 6 s. Người làm đề tài muốn cho người dùng chọn beam (1/3/4) và
+Zipformer nhỏ. Trước khi đưa vào app, đo xem các lựa chọn đó có thật sự nhanh hơn không, và mất bao nhiêu chất lượng.
+
+**Cách làm.** 5 bài PhoST dev, **chạy thời gian thực**, máy không làm gì khác (`training/runs/A_tre_beam.log`). Rồi **giả lập máy yếu**:
+giới hạn tiến trình chỉ dùng 4 luồng CPU (như laptop 2 nhân 4 luồng, `A_may_yeu.log`).
+
+| Cấu hình | Máy 12 luồng: chốt p50 / p95 | Máy 4 luồng: chốt p50 / p95 | WER bản tạm | BLEU |
+|---|---|---|---|---|
+| **C4 + Whisper small.en beam 3 (mặc định)** | 1,76 / 2,40 s | 3,92 / 6,41 s | 14,54% | 35,95 |
+| C4 + beam 1 | 1,73 / 2,76 s | 3,33 / 6,15 s | 14,54% | 35,22 |
+| C4 + beam 4 | 1,72 / 2,31 s | | 14,54% | 36,03 |
+| Zipformer 20M + beam 1 | 1,65 / 2,10 s | 3,37 / 5,28 s | 20,37% | 34,04 |
+| **C4 + Whisper base.en beam 3** | | **1,32 / 2,22 s** | 14,54% | 34,21 |
+
+**Kết luận:**
+1. Trên máy mạnh không có vấn đề độ trễ; con số 6 s ở đợt 4 xuất hiện lại **trên máy yếu**.
+2. **Whisper mới là thứ chiếm thời gian**, không phải beam hay Zipformer: thời gian Whisper mỗi câu gần như không đổi theo beam. Đổi sang
+   **base.en** nhanh gần **gấp 3** trên máy yếu (p95 6,4 → 2,2 s), giữ nguyên Zipformer C4 nên bản tạm và phần cải thiện giọng không đổi; đổi lại
+   BLEU −1,7.
+3. Beam 1 giúp ít (p50 −0,6 s trên máy yếu), BLEU −0,7. Beam 4 không hơn beam 3.
+4. Zipformer 20M làm bản tạm kém hẳn (WER 14,5 → 20,4%) và mất phần đã học giọng Việt, Nhật, Hàn, đổi lại p95 nhanh hơn khoảng 1 s.
+
+Lựa chọn beam 1/3/4 và Zipformer lớn/nhỏ đã có trong giao diện (tab Cài đặt); bộ lựa chọn cuối do người làm đề tài chốt theo bảng trên.
+
+### Đợt 17 (28/12): glossary theo chủ đề và khung chat ngữ cảnh
+
+**Vì sao.** Một glossary lớn áp cho mọi video có hai vấn đề: thiếu thuật ngữ chuyên ngành (đua xe, esports, y tế...), và từ nhiều nghĩa bị ép
+sai nghĩa ("set" là "chuyền hai" khi xem bóng chuyền nhưng là "đặt" ở chỗ khác; "Visa" là thẻ thanh toán hay "thị thực"). Ý tưởng của người làm
+đề tài: một glossary **chung** luôn bật (tên người, địa danh, thương hiệu), và glossary **theo chủ đề** chỉ bật khi cần; người dùng gõ ngữ
+cảnh vào một khung chat nhỏ, một model đọc và bật đúng chủ đề.
+
+**Thiết kế:**
+- **Cây chủ đề** (`glossary/topics.json`): 13 chủ đề lớn chia thành 38 chủ đề nhỏ (thể thao: bóng đá, bóng rổ, bóng chuyền, quần vợt, cầu lông,
+  võ thuật, golf; đua xe: F1, MotoGP; esports: MOBA, bắn súng; gaming/livestream; AI; sản phẩm công nghệ; tài chính; kinh doanh; giải trí;
+  chính trị; y tế & khoa học; giáo dục; đời sống). G3 được tách thành **chung** (934 mục) và chủ đề **AI, Internet** (168 mục), không mất mục
+  nào; 37 chủ đề còn lại soạn mới, mỗi chủ đề 32–57 mục.
+- **Bộ chọn chủ đề** (lựa chọn của người làm đề tài: kết hợp; `pipeline_a/engine/topics.py`): từ khoá Việt + Anh trước (so không dấu, theo
+  ranh giới từ, nhận số nhiều tiếng Anh); không khớp thì model embedding đa ngôn ngữ **paraphrase-multilingual-MiniLM-L12-v2** (lượng tử INT8:
+  113 MB, độ giống cosine với bản fp32 0,986–0,993) so nghĩa câu với từng chủ đề.
+- **Trong app:** cơ sở dữ liệu glossary có cột chủ đề (CSDL cũ tự chuyển, mọi mục cũ vào "chung"); engine chỉ nhận chung + chủ đề đang bật,
+  trùng tên thì mục của chủ đề thắng; khung "Bạn đang xem gì?" ở đầu ba tab dịch, chip bật/tắt từng chủ đề; tab Thuật ngữ lọc theo chủ đề.
+  Model ngữ cảnh chỉ chạy một lần khi gửi câu ngữ cảnh, không chạy cho từng câu dịch.
+
+**Yêu cầu "đạt" cho mỗi chủ đề nhỏ, đặt trước khi chạy** (`glossary/check_topics.py`):
+
+| | Yêu cầu |
+|---|---|
+| R1 | ≥ 30 mục đạt (qua R2 và R5) |
+| R2 | ra đúng thuật ngữ: dịch câu mẫu bằng Marian E7 + glossary (cách áp "dịch thường trước" của app), bản dịch phải chứa vế phải |
+| R3 | không mâu thuẫn với glossary chung, trừ từ nhiều nghĩa được khai báo ghi đè có chủ đích |
+| R4 | ≥ 5/6 câu ngữ cảnh thử chọn đúng chủ đề |
+| R5 | không gây hại, như G3 (đợt 10): trên câu thật trong PhoMT phần Marian chưa học, mục làm chrF++ trung bình giảm quá 1 điểm (≥ 3 câu) là có hại |
+
+R5 được thêm sau khi nhận ra rủi ro: với cách áp "dịch thường trước", mục "set → chuyền hai" sẽ ép chữ "chuyền hai" vào câu "we need to set a goal"
+của bình luận viên, đúng lỗi G0 từng mắc.
+
+**Các vòng lặp (tối đa 20):**
+
+| Vòng | Thay đổi | Kết quả |
+|---|---|---|
+| 1 | bản soạn đầu, chỉ từ khoá | 32/38 chủ đề đạt R1/R3/R4; câu thử chọn đúng 215/228; câu ngoài chủ đề không bật nhầm 6/6 |
+| 2 | từ khoá nhận số nhiều; bỏ từ khoá quá chung ("lecture", "course"); khai báo 3 từ nhiều nghĩa (outlook, MVP, visa); bỏ "CFO" khỏi báo cáo tài chính | 38/38 đạt R1/R3/R4; 227/228 |
+| 3 | model embedding: đại diện chủ đề bằng "mẫu" theo từng từ khoá + cả đoạn mô tả (top-1 chỉ embedding: 166 → 198/228); ngưỡng 0,48 theo phân bố điểm (câu ngoài chủ đề cao nhất 0,46); chạy đủ R2 + R5 trên 2.585 mục | R2 hầu hết đạt, nhưng **rất nhiều mục có hại theo R5**; chung có 1 mục có hại ("Mekong") |
+| 4 | bỏ 424 mục có hại, viết lại 7 mục y tế theo cách nói thường ("bệnh tiểu đường", "cơn đau tim"...), thêm 84 mục mới | 20/38 đạt (nhiều chủ đề tụt dưới 30 mục; một số mục thêm mới lại chính là mục từng có hại) |
+| 5 | chặn vĩnh viễn mọi mục **đã từng** bị đánh giá có hại (418+), bỏ 27, thêm 118; chung bỏ "Mekong", giữ "Mekong Delta" | 26/38; **chung sạch** (907 mục tiếng Anh, 0 mục có hại) |
+| 6 | bỏ thêm 20 mục có hại, bổ sung golf và các chủ đề còn thiếu | **38/38 chủ đề đạt cả 5 yêu cầu** |
+
+Ngoại lệ có chủ đích duy nhất ở R5: "cardiac arrest → ngừng tim" bị chấm có hại vì bản tham chiếu PhoMT dịch là "cơn đau tim", mà như vậy là
+sai về y khoa (đau tim là nhồi máu cơ tim, khác ngừng tim), nên giữ và ghi vào `keep_despite_r5`.
+
+**Một hạn chế của R5 cần nói rõ:** trong 1.413 mục chủ đề, chỉ **839 mục (59%)** có từ 3 câu PhoMT trở lên để đánh giá; 389 mục không có câu
+nào chứa thuật ngữ và 185 mục chỉ có 1–2 câu. 574 mục này "đạt R5" vì **không đủ bằng chứng để kết luận là có hại**, chứ không phải đã được chứng
+minh là an toàn (nhiều thuật ngữ chuyên sâu như tên chiêu esports hiếm khi xuất hiện trong phụ đề TED/PhoMT).
+
+**Lưu ý phương pháp:** 6 câu thử mỗi chủ đề đã được dùng để chỉnh từ khoá và ngưỡng, nên là **tập dev**. Số báo cáo trung thực phải lấy từ các
+bộ câu thử **giữ kín**, viết trước khi chạy và không dùng để chỉnh.
+
+**Bộ chọn chủ đề: đo trên tập giữ kín lần 1 và sửa (vòng 7).**
+
+1. Tập giữ kín 1 (`glossary/topics_test_heldout.json`, 76 câu thuộc chủ đề + 8 câu ngoài chủ đề), dùng **một lần**: chọn đúng chủ đề nhỏ chỉ
+   **41/76 (54%)**, đúng chủ đề lớn 45/76; nhánh từ khoá đúng 38/42, embedding 3/3, **31 câu không chọn được gì**; 8/8 câu ngoài chủ đề không bật
+   nhầm. So với 227/228 trên dev, đây là dấu hiệu rõ của **quá khớp vào dev**: câu thật hay chỉ nhắc tên riêng ("xem Knicks gặp Heat") mà
+   không có từ khoá chung nào.
+2. Thử hạ ngưỡng embedding (0,36–0,46) trên dev + một tập **dev 2** mới (`topics_dev2.json`, 38 + 20 câu): số câu ngoài chủ đề bị bật nhầm tăng
+   từ 4 lên 15/26, nên **giữ ngưỡng 0,48**.
+3. Dev 2 lộ một lỗi: từ khoá so **không dấu** gây trùng nghĩa ("ma lúc" khớp "mã lực", "sống" khớp "song"). Sửa: câu có dấu thì so với từ
+   khoá có dấu, câu không dấu mới so bỏ dấu; đuôi số nhiều chỉ áp cho từ khoá tiếng Anh.
+4. Vòng 7 (`glossary/_round7_entities.py`): thêm **396 tên riêng** (cầu thủ, đội, giải, tay đua, sản phẩm, ca sĩ, tổ chức...) vào trường
+   `entities` của từng chủ đề. Tên riêng **chỉ dùng để khớp từ khoá, không làm mẫu embedding**: lần thử đầu cho chúng vào mẫu embedding thì câu
+   đời thường "đi chợ Tết cùng mẹ" bị bật nhầm "làm đẹp" và dev tụt. Bỏ các từ quá chung dễ bật nhầm ("go", "heat", "spa", "review", "tướng"
+   (vì "thủ tướng"), "swift" (vì Taylor Swift), "Ba Lan"...).
+
+| Tập | Vai trò | Chọn đúng | Câu ngoài chủ đề bị bật nhầm |
+|---|---|---|---|
+| dev (6 câu × 38) | chỉnh | 227/228 | 0/6 |
+| dev 2 | chỉnh lại sau giữ kín 1 | 12/38 → **36/38** (sau vòng 7) | 2/20 |
+| giữ kín 1 | đo một lần, trước vòng 7 | 41/76 (54%) | 0/8 |
+| **giữ kín 2** (`topics_test2.json`) | viết sau vòng 7, đo **một lần** | **65/73 (89%)** | **0/14** |
+
+Tập giữ kín 2 có 76 + 15 câu; kiểm tra sau khi chạy thấy 4 câu trùng với tập cũ (3 câu thuộc chủ đề đều đúng, 1 câu ngoài chủ đề không bật
+nhầm), nên số trong bảng đã **bỏ 4 câu đó** (tính cả thì 68/76, 0/15). 8 câu sai còn lại đều là kiểu "mô tả kỹ thuật không có từ khoá":
+"pick and roll", "cú trái tay một tay", "gậy driver", "P/E ratio", "Pythagorean theorem", "lịch tập ngực vai tay sau", "Samsung announces
+Galaxy Z Fold" (không chọn gì), và "G20 summit" bị chọn sang tổ chức quốc tế + quản trị thay vì ngoại giao. Kết luận: bộ chọn **thận trọng** (thà
+không bật còn hơn bật nhầm, người dùng vẫn bật tay bằng chip được); điểm yếu là các câu kỹ thuật thuần, cần thêm từ khoá kỹ thuật hoặc model
+embedding tốt hơn.
+
+**Có làm dịch chậm đi không?** (`glossary/bench_latency.py`, chạy một mình, Marian E7 CPU, 388 câu PhoMT **có chứa** thuật ngữ của chủ đề, tức
+trường hợp xấu nhất):
+
+| Cấu hình | Thời gian dịch/câu | Câu phải dịch lại lần hai |
+|---|---|---|
+| chỉ glossary chung | 105 ms | 2% |
+| chung + chủ đề đang bật | 164 ms | 64% |
+
+- Bộ chọn chủ đề chạy **một lần khi gửi câu ngữ cảnh** (đo: từ khoá 0,5 ms; embedding lần đầu 4,2 s vì phải tải model và tính mẫu cho mọi từ khoá, các lần sau 3 ms), không
+  chạy theo từng câu dịch. Vì 4,2 s lần đầu sẽ làm luồng đọc lệnh của engine đứng, model được **nạp ngầm ngay khi mở engine** (DLL onnxruntime
+  nạp trước ở luồng chính, tránh lỗi treo khi nạp DLL trong luồng phụ ở đợt 15).
+- Phần chậm thêm (+59 ms) chỉ xảy ra với câu **có** thuật ngữ mà bản dịch thường chưa ra đúng, vì cách "dịch thường trước" phải dịch lại lần hai
+  có giữ chỗ. Câu không chứa thuật ngữ chủ đề thì gần như không đổi. So với độ trễ bản chốt khoảng 1,7 s (đợt 16), +59 ms là khoảng 3%.
+- 64% câu phải dịch lại cho thấy Marian thường **không tự ra** thuật ngữ chuyên ngành, tức là glossary chủ đề thật sự có tác dụng.
+
+**Thử trên app đóng gói** (build lại: 1.499 MB, tăng 121 MB vì model MiniLM; ba engine chạy bằng Python nhúng: C 0,6 s, B 1,2 s, A 4,6 s).
+Gọi thẳng backend: `/api/topics` trả 38 chủ đề, CSDL mới nạp 933 mục chung và 41 mục F1; gửi "đang xem Verstappen chạy ở Suzuka" thì bật F1 (từ
+khoá "verstappen", "suzuka"), "xem Knicks gặp Heat" bật bóng rổ (67 ms), "review phim Mai" bật phim ảnh (13 ms), "kể chuyện ma lúc nửa đêm"
+không bật gì; "Tắt hết" về rỗng.
+
+Lần thử đầu bắt được **một lỗi tranh chấp luồng**: gửi câu cần embedding ngay khi engine vừa sẵn sàng thì luồng nạp ngầm đã gán phiên ONNX nhưng
+chưa nạp tokenizer, lệnh classify tưởng đã nạp xong nên lỗi; engine lại không trả lời nên backend chờ hết 20 s rồi báo 504. Sửa: nạp trong một khoá
+riêng, chỉ đánh dấu "đã nạp" khi mọi thứ xong; lỗi trong classify vẫn trả lời đúng mã yêu cầu. Thử lại: câu gửi sớm chờ nạp xong rồi trả lời
+(4,25 s), không còn 504; dev vẫn 227/228.
+
+### Đợt 18 (28/12): đánh giá lại dịch có ngữ cảnh (E9) bằng độ nhất quán xưng hô
+
+**Vì sao.** Lần đo E9 trước (mục 7.6) chỉ dùng COMET, mà COMET chấm từng câu riêng lẻ nên không thấy được lỗi xưng hô đổi qua lại giữa các câu
+("quý vị" câu này, "các bạn" câu sau), tức là đúng thứ ngữ cảnh có thể giúp. Đây cũng là chức năng "dịch có ngữ cảnh" người làm đề tài muốn thêm.
+
+**Cách làm** (`training/scripts/context_consistency.py`): 78 bài TED theo giọng có phụ đề Việt người làm, Marian **chưa học** (8.630 câu); câu
+nguồn là phụ đề EN người làm để chỉ đo khâu dịch. Với các câu EN có "you/your", lấy cách gọi trong bản dịch (quý vị / các bạn / mọi người / bạn /
+anh / chị / em) và đếm số lần câu sau gọi khác câu trước trong cùng bài, tính trên 100 cặp liền nhau (thấp hơn = nhất quán hơn); tương tự với
+ngôi 1 ("I/me": tôi / mình / tớ / em / ta). Kèm chrF++ và COMET để chắc không làm hỏng từng câu. Bản dịch người làm cũng được đo, làm mốc.
+
+| Cấu hình | Đổi xưng hô ngôi 2 /100 cặp | Đổi ngôi 1 /100 cặp | chrF++ | COMET |
+|---|---|---|---|---|
+| E7 (đang dùng, không ngữ cảnh) | 39,88 | 4,59 | 54,04 | 83,68 |
+| E9, đưa câu trước làm ngữ cảnh | **28,71** | 5,02 | 53,85 | 83,67 |
+| E9, ngữ cảnh rỗng | 29,00 | 5,22 | 53,83 | 83,69 |
+| Người dịch (mốc) | 25,30 | 8,23 | | |
+
+**Kết luận.** E9 đổi xưng hô ngôi 2 ít hơn E7 rõ rệt (39,9 → 28,7, gần mức người dịch 25,3), nhưng E9 **không có** ngữ cảnh cũng gần như vậy
+(29,0). Như vậy phần nhất quán hơn đến từ **chính model E9** (có thể do train trên dữ liệu ghép câu nên quen giữ một cách gọi), còn việc đưa
+câu trước vào lúc dịch chỉ giúp thêm 0,3 lần/100 cặp, nằm trong mức dao động. Ngôi 1 vốn đã ít đổi (người dịch còn đổi nhiều hơn vì đổi có chủ
+đích). chrF++ và COMET của ba cấu hình chênh dưới 0,2, không đáng kể. **Quyết định:** không thêm chế độ "dịch kèm câu trước" vào app (phải giữ
+câu trước, dịch dài hơn mà không có lợi). Có thể cân nhắc thay E7 bằng E9 (dùng ngữ cảnh rỗng) để xưng hô nhất quán hơn, nhưng cần đo lại E9 trên
+IWSLT/PhoMT và câu dở dang của bản tạm trước khi đổi. Cách "dịch có ngữ cảnh" đáng giữ là ngữ cảnh do **người dùng** gõ để chọn glossary
+(đợt 17).
+
+### Đợt 19 (29/12): sửa lỗi khi chạy app trên máy khác
+
+**Vì sao.** Người dùng thử app (bạn của người làm đề tài) báo lại một danh sách lỗi. Nhóm xếp thứ tự theo mức ảnh hưởng: lỗi làm app không chạy
+được trên máy người khác làm trước, lỗi tiện dụng làm sau.
+
+| # | Lỗi | Nguyên nhân | Sửa | Kiểm chứng |
+|---|---|---|---|---|
+| 1 | Đặt app trong thư mục có dấu ("App dịch ngôn ngữ thời gian thực") thì cả 3 engine sập | Thư viện C++ (sentencepiece, CTranslate2, sherpa-onnx) mở file bằng đường dẫn kiểu `char*`, Windows hiểu theo bảng mã ANSI của máy (1252/1258), chữ ngoài bảng mã thì không mở được. Máy phát triển bật "Unicode UTF-8" (code page 65001) nên **không bao giờ thấy lỗi** | sentencepiece đọc file bằng Python rồi nạp từ bytes; thư mục model đổi sang đường dẫn ASCII (`engine/safepath.py`): tên ngắn 8.3 nếu ổ đĩa bật, không thì directory junction ở `C:\Users\Public\TranslatorApp\links\<mã>` (không cần quyền admin) | Ổ F: tắt tên 8.3, junction được dùng; mọi đường dẫn đưa vào thư viện C++ là ASCII; cả 3 engine chạy từ thư mục có dấu. **Chưa thử được trên máy không bật UTF-8** (phải đổi cài đặt Windows của máy phát triển); HUONG_DAN ghi thêm cách dự phòng (giải nén vào thư mục không dấu) |
+| 10 | Thiếu file model thì engine sập 5 lần rồi mới dừng, thông báo khó hiểu | Không kiểm tra trước khi nạp | `engine/modelcheck.py`: kiểm tra file bắt buộc của cấu hình đang dùng, thiếu thì báo đúng tên file và thoát mã 3; backend thấy mã 3 hoặc sự kiện `fatal` thì dừng thử lại ngay | Chạy 3 engine với thư mục model rỗng: cả 3 thoát mã 3, báo đúng "models\silero_vad.onnx", "models\ocr\en_v5\rec.onnx", "models\opus-mt-en-vi-ct2\model.bin"... |
+| 9 | Lỗi trên máy khác chỉ thấy bản rút gọn trên giao diện | Log chỉ ra console (bản app không có console) | Backend ghi mọi log, gồm stderr đầy đủ của 3 engine, ra `data/logs/backend-<ngày>.log`, giữ 7 file | Bản đóng gói ghi đủ log nạp model của 3 engine. Lần thử đầu log gần như trống vì bản đóng gói đặt mức log "Warning", đã sửa thành "Information" |
+| 6 | Port 5050 bị chương trình khác chiếm thì app không chạy; tắt app đột ngột thì backend và engine chạy ngầm | Electron chỉ hỏi `/api/health` (chương trình khác trả 200 cũng bị tưởng là backend); không có cơ chế tự thoát | Thêm `/api/ping` có chữ ký riêng; 5050 bận thì Electron chọn port trống, truyền `--urls` cho backend và URL cho giao diện qua preload. Backend nhận pid của Electron (`TRANSLATOR_PARENT_PID`), Electron mất thì tự tắt cùng 3 engine | Chiếm 5050 bằng server giả trả 200: app tự dùng port 49707, chạy bình thường. Kill riêng tiến trình Electron: sau 1 s không còn TranslatorApi lẫn engine Python nào |
+| 7 | Engine sập quá 5 lần thì phải tắt mở cả app | Không có cách khởi động lại riêng | Nút "Khởi động lại engine" dưới thông báo lỗi ở từng tab (`POST /api/engines/{a,b,c}/restart`) | Bấm khởi động lại engine A khi đang chạy: tắt rồi chạy lại về "sẵn sàng", vẫn 3 engine |
+| 2 | Mã nguồn ghi cứng đường dẫn Python của máy phát triển | | `"Python": "auto"`: biến `TRANSLATOR_PYTHON`, rồi `.venv` của repo, rồi `python` trong PATH; máy riêng ghi trong `appsettings.Local.json` (không lên git, chặn không lọt vào bản build) | Backend dev chạy đúng Python của máy phát triển qua file Local; bản build không có file Local |
+
+**Whisper lặp chữ khi có nhạc nền (pipeline C).** Pipeline C bật `condition_on_previous_text` (đợt C1: WER 3,63 → 3,50%), mà cách này dễ kẹt
+lặp một câu khi gặp nhạc. Không đổi cách giải mã (đã được chọn bằng số đo), chỉ thêm bộ lọc sau (`engine/offline.py`, `RepeatGuard`): bỏ segment
+có một cụm 1–4 từ lặp liền ≥ 4 lần chiếm quá nửa segment, hoặc trùng nguyên văn (≥ 3 từ) với một trong 2 segment ngay trước. Câu như "I said no
+no no no to that idea..." không bị bỏ.
+- *Không gây hại:* 5 bài PhoST dev, bật / tắt bộ lọc cho kết quả **giống hệt** (WER 4,01%, BLEU 30,96, chrF++ 48,93, cùng số câu).
+- *Có ích hay không: chưa kiểm chứng được.* Thử ghép 45 s nhạc tổng hợp (hợp âm, trống, giai điệu) vào giữa một bài và 30 s lời có nhạc nền:
+  Whisper **không** bịa hay lặp chữ (VAD đã bỏ đoạn nhạc không lời), bộ lọc không phải bỏ segment nào. Nhạc tổng hợp quá đơn giản so với nhạc
+  thật; cần video thật hay bị lặp để đo.
+
+**Thử Whisper trên GPU (không đưa vào app).** Câu hỏi: chạy Whisper small.en bằng GPU thì pipeline nhanh hơn bao nhiêu? Đo trên bài PhoST dev
+1191, RTX 4060 fp16 so với CPU INT8 4 luồng như app:
+
+| | A: 1 câu (20 câu, tb 5,9 s), beam 3 | C: 180 s âm thanh, beam 5 |
+|---|---|---|
+| GPU fp16 | p50 173 ms, p95 300 ms | 4,3 s (RTF 0,024) |
+| CPU INT8 | p50 2.003 ms, p95 2.261 ms | 39,4 s (RTF 0,219) |
+
+Số CPU bị cao lên vì lúc đo có một bài chấm khác chạy song song trên CPU; dù vậy GPU vẫn nhanh khoảng 9–11 lần. **Không dùng** (quyết định của
+người làm đề tài): phải kèm thư viện CUDA (cuBLAS + cuDNN khoảng 1,6 GB, app từ 1,5 lên khoảng 3,1 GB), chỉ chạy trên máy có card NVIDIA, và tranh
+GPU với game. App giữ chạy CPU; máy yếu dùng chế độ Whisper base.en (đợt 16).
+
+Chưa làm (để sau, không chặn việc dùng app): giảm RAM khi chạy 3 engine (chỉ bật engine khi mở tab), tiến độ và tải tiếp cho
+`download_models.py` (chỉ người dùng mã nguồn cần).
+
+### Đợt 20 (29/12): thử lại LoRA cho Whisper base.en trên dữ liệu mở rộng (B7–B9)
+
+**Vì sao.** Đợt 11 kết luận cấu hình B5 (mép đoạn sạch, LoRA chỉ ở encoder) đã đúng, thứ thiếu là dữ liệu (khoảng 4 giờ). Sau đợt 13–13b có khoảng
+20 giờ phụ đề người làm và thêm phần nhãn Whisper, nên chạy lại công thức B5 trên dữ liệu lớn. Tập dev cũng đổi sang dev v2 (1392 câu, 9 giọng),
+nên chấm lại base.en, small.en và B5 trên đúng tập này để so.
+
+**Cách làm.** Giữ nguyên công thức B5 (`--clean-edges --lora-part encoder --max-wer 0.3 --lr 1e-4`, 3 epoch), chấm dev mỗi 100 bước, dừng sớm theo
+loss dev. Mỗi lần chỉ đổi một yếu tố:
+
+| Lần | Thay đổi so với lần trước | Dữ liệu train | Số bước | WER dev v2 | Lỗi chèn (Việt / Mỹ / Trung) |
+|---|---|---|---|---|---|
+| base.en gốc | | | | 13,95 | |
+| small.en gốc | | | | 11,22 | |
+| B5 (đợt 11) | chấm lại trên dev v2 | 990 đoạn, tối đa 41 phút mỗi giọng | 186 | 14,76 | 5,32 / 4,54 / 1,76 |
+| B7 | B5 + dữ liệu mở rộng, không giới hạn phút, thêm nhãn Whisper | 6324 đoạn | ~1190 | **137,49** | lặp ở mọi giọng (chèn 40–228%) |
+| B8 | B7 bỏ nhãn Whisper | 5675 đoạn (Việt 449 phút, Nhật 304, Mỹ 236, giọng khác 12–48) | 1065 | **79,96** | 91,9 / 91,3 / 110,8 |
+| B9 | B8 giới hạn 41,4 phút mỗi giọng (cùng cỡ B5) | 1349 đoạn | 255 | 18,65 | 4,33 / 5,65 / 1,59 (châu Phi, Ấn, Ý 10–11) |
+
+**Kết quả từng bước:**
+1. *B7 lặp nặng.* Giả thuyết đầu: nhãn Whisper chỉ giữ khoảng 30% câu, nên khoảng giữa hai câu được giữ thường là lời của câu bị loại, chứ không phải
+   khoảng lặng. Hàm cắt đoạn vẫn đệm vào đó tới 0,4 s, tức đưa lại đúng lỗi mẩu lời thiếu nhãn của B1–B4.
+2. *B8 (bỏ nhãn Whisper) giảm từ 137 xuống 80% nhưng vẫn lặp.* Giả thuyết 1 đúng một phần, không phải nguyên nhân chính. Đã kiểm tra bộ đệm log-mel
+   (`--feat-cache`, mới thêm cho B7): khoá theo nội dung âm thanh và lời, và lần đo tốc độ trước cho loss giống hệt khi không dùng bộ đệm, nên không phải lỗi.
+3. *B9 (giới hạn phút như B5) gần hết lặp: 18,65%.* Yếu tố chính là **train quá lâu**, khoảng 1000 bước so với 200 bước. Dù chỉ sửa encoder, sửa nhiều
+   thì decoder gốc (giữ nguyên) không còn khớp với đặc trưng mới và mất khả năng biết khi nào dừng.
+4. *B9 vẫn kém B5 (18,65 so với 14,76)* dù cùng cỡ dữ liệu. Lỗi thay từ của B9 cao hơn B5 ở mọi giọng (ví dụ châu Phi 4,05 so với 3,41, Ấn 5,83 so với
+   4,43), và chèn còn 10–11% ở châu Phi, Ấn, Ý. Phụ đề của nguồn mới (TEDx, phỏng vấn do người tải lên) kém chính xác hơn phụ đề TED gốc của v1.
+5. *Loss dev không báo được vòng lặp.* Ở B8, loss dev giảm đều từ 0,83 xuống 0,39 trong khi WER tăng lên 80%. Loss dev đo khi đã đưa sẵn câu đúng
+   (teacher forcing), còn lặp chữ chỉ hiện ra khi model tự sinh, nên dừng sớm theo loss không chặn được.
+
+**Kết luận.**
+- Kết luận đợt 11 ("chỉ thiếu dữ liệu") **sai**: thêm dữ liệu, train lâu hơn làm kết quả tệ hơn. Với LoRA chỉ ở encoder, lượng sửa phải nhỏ (khoảng 200
+  bước), mà sửa ít như vậy thì chưa vượt được bản gốc. B5 trên dev v2 cũng kém base.en gốc (14,76 so với 13,95).
+- **Dừng hướng LoRA cho Whisper.** App giữ Whisper small.en gốc cho bản chốt.
+- Nếu làm tiếp: chấm WER bằng giải mã thật (không dùng loss) để chọn điểm dừng, và chỉ dùng phụ đề đã kiểm tra thời gian.
+
+### Đợt 21 (29/12): quét ngưỡng VAD của pipeline A
+
+**Vì sao.** Các ngưỡng VAD của A (threshold 0,5 / neg_threshold 0,35 / min_silence 400 ms / min_speech 150 ms) là giá trị mặc định của Silero, chưa
+từng được đo. VAD quyết định lúc chốt câu, nên ảnh hưởng tới cả bản chốt lẫn độ trễ.
+
+**Cách làm.** `pipeline_a/tools/sweep_vad.sh`: chạy thời gian thực trên 5 bài PhoST dev (cùng 5 bài với phép đo beam ở đợt 16), cấu hình app
+(Zipformer C4, Whisper small.en beam 3). Mỗi lần chỉ đổi một tham số quanh mặc định. Chạy một mình trên máy (06:24–08:12), vì tải CPU làm lệch điểm
+cắt câu và độ trễ. Lần đầu chạy lại đúng cấu hình mặc định để đo dao động.
+
+| Cấu hình | WER bản chốt | BLEU | chrF++ | Độ trễ bản chốt p50 / p95 (ms) | Câu tách ở khoảng lặng |
+|---|---|---|---|---|---|
+| Mặc định, lần 1 (đợt 16) | 5,53 | 35,95 | 59,98 | 1762 / 2400 | 74 |
+| **Mặc định, lần 2** | **5,53** | **35,95** | **59,98** | 1642 / 2214 | 77 |
+| Lặng tối thiểu 250 ms | 5,75 | 35,85 | 59,92 | 1598 / 2283 | |
+| Lặng tối thiểu 600 ms | 6,31 | 35,56 | 59,94 | 1668 / 2078 | |
+| Lặng tối thiểu 800 ms | 5,88 | 35,99 | 60,31 | 1670 / 2053 | |
+| Ngưỡng thấp (0,3 / 0,2) | 5,66 | 35,71 | 59,87 | 1669 / 2311 | |
+| Ngưỡng cao (0,7 / 0,5) | 5,53 | 35,84 | 59,98 | 1642 / 2240 | |
+| Tiếng nói tối thiểu 300 ms | 5,27 | 35,70 | 59,96 | 1611 / 2147 | 102 |
+
+**Kết quả.**
+- *Dao động:* chạy lại đúng cấu hình mặc định cho WER, BLEU, chrF++ giống hệt lần trước; chỉ độ trễ lệch khoảng 100–200 ms (tải máy khác nhau). Vậy
+  chênh lệch chất lượng trong bảng là thật, nhưng độ trễ chỉ đáng tin khi lệch quá khoảng 200 ms.
+- *Không cấu hình nào tốt hơn cả hai mặt.* Tiếng nói tối thiểu 300 ms giảm WER (5,53 → 5,27) nhưng BLEU giảm 0,25. Lặng 800 ms tăng chrF++ 0,33 nhưng
+  WER tăng 0,35. Ngưỡng cao gần như không đổi gì. Ngưỡng thấp và lặng 600 ms kém hơn ở mọi chỉ số.
+- Mọi chênh lệch đều dưới 0,4 BLEU trên chỉ 5 bài, nhỏ hơn mức có thể dùng để quyết định.
+
+**Quyết định.** Giữ VAD mặc định. Đầu ra của app là bản dịch, nên BLEU / chrF++ là chỉ số chính, và không thay đổi nào cải thiện rõ các chỉ số này.
 
 ---
 

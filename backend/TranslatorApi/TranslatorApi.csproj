@@ -9,4 +9,8 @@
     <!-- Ghi đè bản native SQLite 2.1.11 (đi kèm Microsoft.Data.Sqlite) có cảnh báo bảo mật NU1903 -->
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- cấu hình riêng của máy phát triển (đường dẫn Python): không bao giờ vào bản build/app gửi đi -->
+    <Content Update="appsettings.Local.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
 </Project>

@@ -3,6 +3,7 @@ import { api, ApiError } from "../api";
 import type { EngineView } from "../shared/useEngine";
 import { CaptionBar } from "../shared/CaptionBar";
 import type { OverlayState } from "../types";
+import { EngineAlert } from "./EngineAlert";
 
 const STAGES: { key: string; label: string }[] = [
   { key: "e2e_draft", label: "Bản tạm" },
@@ -105,7 +106,7 @@ export function SessionTab({ engine }: { engine: EngineView }) {
             đang là thiết bị phát mặc định của Windows. Nếu dùng nhiều thiết bị, xem hướng dẫn chọn thiết bị trong README.
           </div>
         )}
-        {state.state === "error" && <div className="alert" role="alert">{state.message}</div>}
+        {state.state === "error" && <EngineAlert engine="a" message={state.message} />}
         {error && <div className="alert" role="alert">{error}</div>}
 
         {overlay && (

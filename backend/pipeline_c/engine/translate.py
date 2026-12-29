@@ -1,7 +1,10 @@
 """Dịch máy EN→VI bằng Marian opus-mt-en-vi (đã finetune), CTranslate2 INT8 trên CPU."""
 from __future__ import annotations
 import ctranslate2
-from transformers import AutoTokenizer
+try:
+    from transformers import AutoTokenizer
+except ImportError:   # bản app đóng gói không kèm transformers (97 MB): bộ tách từ gọn, kết quả giống hệt (packaging/check_marian_tok.py)
+    from .marian_tok import MarianTokenizerLite as AutoTokenizer
 from .config import MtCfg
 
 

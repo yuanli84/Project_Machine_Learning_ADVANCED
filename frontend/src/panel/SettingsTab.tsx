@@ -70,6 +70,33 @@ export function SettingsTab({ current }: { current: Settings }) {
             Câu chốt hiện ngay, bản đã sửa thay vào sau khoảng 1 đến 2 giây. Lần đầu chọn model mới cần Internet để tải.
           </p>
         </div>
+        <div className="slider">
+          <label htmlFor="beam" className="label">Độ kỹ khi chốt câu (beam)</label>
+          <select id="beam" value={s.whisperBeam} onChange={(e) => set("whisperBeam", Number(e.target.value) as 1 | 3 | 4)}
+            style={{ gridColumn: "1 / -1" }}>
+            <option value={1}>1: nhanh nhất, máy yếu nên chọn</option>
+            <option value={3}>3: cân bằng (mặc định)</option>
+            <option value={4}>4: kỹ nhất, chậm hơn</option>
+          </select>
+          <p className="hint" style={{ gridColumn: "1 / -1" }}>
+            Whisper giữ song song bấy nhiêu phương án câu rồi chọn câu tốt nhất. Số lớn thì chốt câu chính xác hơn nhưng chậm hơn.
+          </p>
+        </div>
+      </section>
+
+      <section className="card">
+        <h2>Nhận dạng nhanh (bản tạm)</h2>
+        <div className="slider">
+          <label htmlFor="asr" className="label">Model nhận dạng</label>
+          <select id="asr" value={s.asr} onChange={(e) => set("asr", e.target.value as "ted" | "small")}
+            style={{ gridColumn: "1 / -1" }}>
+            <option value="ted">Lớn, đã học giọng Việt, Nhật, Hàn... (mặc định)</option>
+            <option value="small">Nhỏ: nhẹ CPU, máy yếu nên chọn</option>
+          </select>
+          <p className="hint" style={{ gridColumn: "1 / -1" }}>
+            Model ra chữ liên tục khi đang nghe. Đổi lúc đang dịch thì áp dụng từ lần bấm Bắt đầu tiếp theo.
+          </p>
+        </div>
       </section>
 
       <section className="card">

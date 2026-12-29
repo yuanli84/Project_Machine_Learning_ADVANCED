@@ -1,0 +1,45 @@
+{
+ "tap": "dev2",
+ "n": 38,
+ "dung": 36,
+ "dung_nhom_cha": 36,
+ "keyword": [
+  35,
+  35
+ ],
+ "embedding": [
+  1,
+  1
+ ],
+ "khong_chon": 2,
+ "am_n": 20,
+ "bat_nham": 2,
+ "sai": [
+  [
+   "bong_chuyen",
+   "đội nam Ba Lan đánh rất hay ở lưới",
+   [],
+   "none"
+  ],
+  [
+   "khoa_hoc",
+   "Mars rover finds evidence of water",
+   [],
+   "none"
+  ]
+ ],
+ "nham": [
+  [
+   "hướng dẫn gấp quần áo",
+   [
+    "lam_dep"
+   ]
+  ],
+  [
+   "kể về chuyến về quê",
+   [
+    "du_lich"
+   ]
+  ]
+ ]
+}

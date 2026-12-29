@@ -99,9 +99,34 @@ def do_image(cfg: Cfg, pipe, c: dict) -> None:
         emit({"type": "b_image_error", "id": jid, "message": f"{type(e).__name__}: {e}"})
 
 
+def preload(*names: str) -> None:
+    """Nạp trước ở luồng chính các thư viện có DLL mà engine chỉ dùng tới trong luồng phụ.
+
+    Trên Windows, nạp DLL lần đầu (numpy/OpenBLAS, ffmpeg của av...) ở luồng phụ trong khi luồng chính đang chặn đọc pipe stdin
+    có thể treo vĩnh viễn: phần khởi tạo của DLL hỏi trạng thái stdin và phải chờ lệnh đọc kia xong. Bản app đóng gói gặp đúng lỗi
+    này ở engine C (không còn transformers nạp sẵn numpy), nên mọi engine đều nạp trước, trước khi vào vòng đọc lệnh.
+    """
+    import importlib
+    for n in names:
+        try:
+            importlib.import_module(n)
+        except Exception as e:        # thiếu thư viện tuỳ chọn thì để engine báo lỗi đúng chỗ như cũ
+            log("không nạp trước được", n, e)
+
+
 def main() -> None:
+    preload("numpy", "PIL.Image", "mss", "av", "cv2", "rapidocr_onnxruntime", "ctranslate2")
     sys.stdout = sys.stderr                  # print() lạc đi vào stderr, không làm hỏng giao thức JSON
     cfg = Cfg()
+    from engine.modelcheck import require, marian_files
+    from engine.config import MODELS, REC_MODELS, find_mt_dir
+    rec, keys = (cfg.ocr.rec_model, cfg.ocr.rec_keys) if cfg.ocr.rec_model else REC_MODELS[cfg.ocr.rec]
+    need = [("OCR nhận dạng chữ", p) for p in (rec, keys) if p is not None]
+    try:
+        need += marian_files(find_mt_dir(cfg.mt))
+    except Exception:
+        need += marian_files(cfg.mt.ct2_dir)
+    require(need, emit, MODELS)
     log("nạp model OCR + dịch...")
     glossary = Glossary()
     pipe = build(cfg, glossary=glossary)

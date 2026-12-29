@@ -6,11 +6,50 @@ Whisper hay cắt segment ở giữa câu ("...the squalid quarter" / "of the br
 thì mô hình dịch nhận hai mảnh vụn. Vì vậy ta gom từ lại thành câu hoàn chỉnh theo dấu câu, rồi mới dịch.
 """
 from __future__ import annotations
+import re
 import threading
+from collections import deque
 import time
 from dataclasses import dataclass
 from typing import Callable
 from .config import SentenceCfg, WhisperCfg
+
+
+def _words(t: str) -> list[str]:
+    return re.sub(r"[^\w\s']", " ", t.lower().replace("’", "'")).split()
+
+
+def looped(words: list[str], min_rep: int = 4) -> bool:
+    """Có cụm 1–4 từ lặp liền nhau >= min_rep lần, chiếm quá nửa số từ ("thank you thank you thank you thank you...")."""
+    n = len(words)
+    for k in range(1, 5):
+        i = 0
+        while i + k <= n:
+            rep = 1
+            while words[i + rep * k: i + (rep + 1) * k] == words[i: i + k]:
+                rep += 1
+            if rep >= min_rep and rep * k * 2 > n:
+                return True
+            i += max(1, (rep - 1) * k) if rep > 1 else 1
+    return False
+
+
+class RepeatGuard:
+    """Lọc segment Whisper bị kẹt lặp (xem WhisperCfg.drop_repeats)."""
+
+    def __init__(self) -> None:
+        self.prev: deque[str] = deque(maxlen=2)
+        self.dropped = 0
+
+    def keep(self, text: str) -> bool:
+        w = _words(text)
+        key = " ".join(w)
+        bad = bool(w) and (looped(w) or (len(w) >= 3 and key in self.prev))
+        if bad:
+            self.dropped += 1
+        elif w:
+            self.prev.append(key)
+        return not bad
 
 
 @dataclass
@@ -105,7 +144,11 @@ class OfflineRunner:
         if name not in self._models:
             from faster_whisper import WhisperModel
             self.cfg.root.mkdir(parents=True, exist_ok=True)
-            self._models = {name: WhisperModel(name, device=self.cfg.device, compute_type=self.cfg.compute_type,
+            # Bản app đóng gói để sẵn model đã lượng tử INT8 ở <root>/<tên> (vd. whisper/small.en/model.bin, 241 MB thay vì 464 MB);
+            # có thư mục đó thì nạp thẳng, không thì tải theo tên như cũ.
+            local = self.cfg.root / name
+            src = str(local) if (local / "model.bin").exists() else name
+            self._models = {name: WhisperModel(src, device=self.cfg.device, compute_type=self.cfg.compute_type,
                                                download_root=str(self.cfg.root))}   # chỉ giữ một model trong RAM
         return self._models[name]
 
@@ -128,6 +171,8 @@ class OfflineRunner:
             self.emit({"type": "c_progress", "job": job, "phase": "transcribing", "done": 0, "total": total})
             sc = self.sentence
             builder, idx = SentenceBuilder(sc.max_words, sc.min_split, sc.pause), 0
+            guard = RepeatGuard() if getattr(self.cfg, "drop_repeats", True) else None
+            self.last_dropped = 0
 
             def handle(sentences: list[Sentence]) -> None:
                 nonlocal idx
@@ -143,6 +188,9 @@ class OfflineRunner:
             for seg in segments:
                 if cancel.is_set():
                     break
+                if guard is not None and not guard.keep(seg.text):
+                    self.emit({"type": "c_progress", "job": job, "phase": "transcribing", "done": float(seg.end), "total": total})
+                    continue
                 words = [Word(float(w.start), float(w.end), w.word) for w in (seg.words or [])]
                 if not words and seg.text.strip():             # không có thời gian từng từ: dùng cả segment
                     words = [Word(float(seg.start), float(seg.end), " " + seg.text.strip())]
@@ -153,6 +201,7 @@ class OfflineRunner:
                 self.emit({"type": "c_cancelled", "job": job})
                 return
             handle(builder.flush())
+            self.last_dropped = guard.dropped if guard else 0
             self.emit({"type": "c_done", "job": job, "cues": idx, "duration": total,
                        "seconds": round(time.perf_counter() - t0, 1)})
         except Exception as e:               # báo lỗi về backend thay vì chết im

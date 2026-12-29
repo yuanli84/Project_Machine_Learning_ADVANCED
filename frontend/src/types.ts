@@ -34,6 +34,8 @@ export interface Settings {
   holdLast: number;
   agree: number;
   whisper: WhisperModel;
+  whisperBeam: 1 | 3 | 4;
+  asr: "ted" | "small";
   fontSize: number;
   opacity: number;
   showSource: boolean;
@@ -41,11 +43,20 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  k: 4, step: 2, holdLast: 1, agree: 2, whisper: "small.en", fontSize: 28, opacity: 0.85, showSource: false, saveHistory: false,
+  k: 4, step: 2, holdLast: 1, agree: 2, whisper: "small.en", whisperBeam: 3, asr: "ted", fontSize: 28, opacity: 0.85, showSource: false, saveHistory: false,
 };
 
-export interface GlossaryEntry { id: number; from: string; to: string; enabled: boolean }
-export interface GlossaryInput { from: string; to: string; enabled?: boolean }
+export interface GlossaryEntry { id: number; from: string; to: string; enabled: boolean; topic: string }
+export interface GlossaryInput { from: string; to: string; enabled?: boolean; topic?: string }
+
+/** Glossary theo chủ đề: "chung" luôn bật; chủ đề bật khi người dùng chọn hoặc khi khung chat ngữ cảnh nhận ra. */
+export interface TopicItem { id: string; name: string; parent: string; parentName: string; count: number; active: boolean }
+export interface TopicsView { general: number; active: string[]; topics: TopicItem[] }
+export interface ContextReply {
+  picked: string[];
+  result: { topics: string[]; method: "keyword" | "embedding" | "none"; why: Record<string, unknown>; names?: Record<string, string> };
+  view: TopicsView;
+}
 export interface HistoryItem { id: number; utt: number; source: string; vietnamese: string; at: string }
 export interface StartRequest { source: "loopback" | "wav"; path?: string; realtime?: boolean }
 

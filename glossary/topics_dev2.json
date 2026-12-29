@@ -1,0 +1,23 @@
+{
+ "_ghi_chu": "Tập DEV 2 (viết sau lần đo giữ kín đầu): dùng để chọn lại ngưỡng embedding khi glossary chủ đề đã sạch R5. Không trùng câu với tests, topics_test_heldout.json, topics_test2.json.",
+ "positive": {
+  "bong_da": ["tóm tắt vòng 20 La Liga"], "bong_ro": ["bình luận trận Knicks gặp Heat"], "bong_chuyen": ["đội nam Ba Lan đánh rất hay ở lưới"],
+  "tennis": ["Coco Gauff wins in three sets"], "cau_long": ["Lee Zii Jia vs Kunlavut final"], "vo_thuat": ["xem lại trận Khabib và Conor"],
+  "golf": ["Scottie Scheffler final round"], "f1": ["xem Max chạy ở Suzuka"], "motogp": ["Jorge Martin vô địch thế giới hạng mô tô"],
+  "moba": ["xem Gen.G gặp BLG ở MSI"], "fps": ["xem Paper Rex thi đấu"], "stream_slang": ["IShowSpeed livestream highlights"],
+  "game_pho_thong": ["chơi thử Monster Hunter Wilds"], "ai_internet": ["Claude và Gemini khác nhau thế nào"], "dien_thoai_pc": ["Xiaomi 15 Ultra camera test"],
+  "o_to_dien": ["xe Hyundai Ioniq 5 đi được bao xa"], "ra_mat": ["Nintendo Direct announcements"], "chung_khoan": ["phân tích mã FPT và HPG"],
+  "crypto": ["Dogecoin pump after Elon tweet"], "vi_mo": ["ECB keeps rates unchanged"], "bao_cao_kq": ["Amazon Q3 results and AWS growth"],
+  "startup": ["làm sao để gọi được vốn từ quỹ"], "marketing": ["tối ưu chuyển đổi cho trang bán hàng"], "quan_tri": ["sếp họp review kế hoạch năm"],
+  "phim_anh": ["Dune Part Two behind the scenes"], "am_nhac": ["Sơn Tùng ra MV mới"], "phong_van_slang": ["Jimmy Kimmel monologue"],
+  "to_chuc": ["NATO Secretary General speech"], "ngoai_giao": ["Bộ trưởng Ngoại giao thăm Trung Quốc"], "benh_thuoc": ["triệu chứng sốt xuất huyết ở trẻ"],
+  "khoa_hoc": ["Mars rover finds evidence of water"], "toan": ["chứng minh định lý Fermat nhỏ"], "lap_trinh": ["fix bug khi deploy lên server"],
+  "hoc_online": ["tips to get a high GPA"], "nau_an": ["làm bánh flan không cần lò"], "du_lich": ["hành trình xuyên Việt bằng tàu hỏa"],
+  "lam_dep": ["dermatologist ranks drugstore sunscreens"], "gym": ["tập tạ tại nhà cho người mới"]
+ },
+ "negative": ["kể chuyện ma lúc nửa đêm", "my grandmother's birthday party", "video nhạc lofi để ngủ", "chia sẻ về cuộc sống độc thân",
+  "unboxing a mystery box from Shopee", "tưới cây ngoài ban công", "a day in the life of a farmer", "xem mưa ngoài cửa sổ",
+  "trò chuyện về tình bạn", "hướng dẫn gấp quần áo", "đi chợ Tết cùng mẹ", "a calm walk in the forest", "talking about my childhood memories",
+  "review đồ ăn vặt", "dắt chó đi dạo", "đọc sách cùng tôi", "nói chuyện với người lạ trên phố", "chill weekend vlog", "trang trí nhà đón Giáng sinh",
+  "kể về chuyến về quê"]
+}

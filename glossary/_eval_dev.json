@@ -1,0 +1,28 @@
+{
+ "tap": "dev",
+ "n": 228,
+ "dung": 227,
+ "dung_nhom_cha": 227,
+ "keyword": [
+  227,
+  227
+ ],
+ "embedding": [
+  0,
+  1
+ ],
+ "khong_chon": 0,
+ "am_n": 6,
+ "bat_nham": 0,
+ "sai": [
+  [
+   "nau_an",
+   "cách làm bò bít tết",
+   [
+    "chung_khoan"
+   ],
+   "embedding"
+  ]
+ ],
+ "nham": []
+}

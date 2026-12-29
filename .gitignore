@@ -52,3 +52,12 @@ training/ted_accent/*.backup.xlsx
 training/ted_accent/*truoc_khi_thay*.xlsx
 training/ted_accent/review_accents_v2 1.xlsx
 bao_cao/*.html
+
+# đóng gói app (packaging/build_app.py)
+packaging/_build/
+packaging/_cache/
+# cấu hình riêng từng máy (đường dẫn Python)
+backend/TranslatorApi/appsettings.Local.json
+packaging/build.log
+# bộ đệm kiểm glossary: chứa câu PhoMT kèm bản dịch, không phân phối lại
+glossary/_check_cache.json

@@ -26,7 +26,10 @@ def prepare(text: str) -> str:
 class Translator:
     def __init__(self, cfg: MtCfg):
         import ctranslate2
-        from transformers import AutoTokenizer
+        try:
+            from transformers import AutoTokenizer
+        except ImportError:   # bản app đóng gói không kèm transformers (97 MB): bộ tách từ gọn, kết quả giống hệt (packaging/check_marian_tok.py)
+            from .marian_tok import MarianTokenizerLite as AutoTokenizer
         self.cfg = cfg
         self.ct2 = ctranslate2.Translator(str(find_mt_dir(cfg)), device="cpu", compute_type="int8",
                                           inter_threads=1, intra_threads=cfg.intra_threads)

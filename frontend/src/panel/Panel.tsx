@@ -11,6 +11,8 @@ import { Player } from "./Player";
 import { GlossaryTab } from "./GlossaryTab";
 import { SettingsTab } from "./SettingsTab";
 import { HistoryTab } from "./HistoryTab";
+import { ContextChat } from "./ContextChat";
+import { EngineAlert } from "./EngineAlert";
 
 const TABS = [
   { id: "session", label: "Dịch trực tiếp" },   // Pipeline A
@@ -64,11 +66,12 @@ export function Panel() {
         </div>
       </nav>
       <main className="main" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
+        {(tab === "session" || tab === "image" || tab === "video") && <ContextChat />}
         {tab === "session" && <SessionTab engine={engine} />}
         {tab === "image" && <ImageTab state={image.state} caps={image.caps} screen={image.screen} />}
         {tab === "video" && (
           <>
-            {video.state.state === "error" && video.link === "connected" && <div className="alert" role="alert">{video.state.message}</div>}
+            {video.state.state === "error" && video.link === "connected" && <EngineAlert engine="c" message={video.state.message} />}
             <VideoTab ready={video.state.ready} onOpen={setPlaying} />
           </>
         )}

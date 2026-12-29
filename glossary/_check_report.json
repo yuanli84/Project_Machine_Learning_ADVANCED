@@ -1,0 +1,2294 @@
+{
+ "bong_da": {
+  "entries": 40,
+  "good": 40,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "đang xem trận Man City gặp Arsenal",
+    true,
+    [
+     "bong_da"
+    ],
+    "keyword"
+   ],
+   [
+    "bình luận Ngoại hạng Anh",
+    true,
+    [
+     "bong_da"
+    ],
+    "keyword"
+   ],
+   [
+    "watching the Champions League final",
+    true,
+    [
+     "bong_da"
+    ],
+    "keyword"
+   ],
+   [
+    "highlights of a soccer match",
+    true,
+    [
+     "bong_da"
+    ],
+    "keyword"
+   ],
+   [
+    "xem đội tuyển Việt Nam đá AFF Cup",
+    true,
+    [
+     "bong_da"
+    ],
+    "keyword"
+   ],
+   [
+    "trận derby thành Madrid tối nay",
+    true,
+    [
+     "bong_da"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "bong_ro": {
+  "entries": 33,
+  "good": 33,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "đang xem NBA Lakers đấu Celtics",
+    true,
+    [
+     "bong_ro"
+    ],
+    "keyword"
+   ],
+   [
+    "trận bóng rổ chung kết",
+    true,
+    [
+     "bong_ro"
+    ],
+    "keyword"
+   ],
+   [
+    "watching an NBA playoff game",
+    true,
+    [
+     "bong_ro",
+     "game_pho_thong"
+    ],
+    "keyword"
+   ],
+   [
+    "Stephen Curry highlights",
+    true,
+    [
+     "bong_ro"
+    ],
+    "keyword"
+   ],
+   [
+    "giải bóng rổ VBA",
+    true,
+    [
+     "bong_ro"
+    ],
+    "keyword"
+   ],
+   [
+    "phân tích chiến thuật bóng rổ",
+    true,
+    [
+     "bong_ro"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "bong_chuyen": {
+  "entries": 31,
+  "good": 31,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem bóng chuyền nữ Việt Nam thi đấu",
+    true,
+    [
+     "bong_chuyen"
+    ],
+    "keyword"
+   ],
+   [
+    "trận bóng chuyền VNL",
+    true,
+    [
+     "bong_chuyen"
+    ],
+    "keyword"
+   ],
+   [
+    "watching a volleyball match",
+    true,
+    [
+     "bong_chuyen"
+    ],
+    "keyword"
+   ],
+   [
+    "beach volleyball at the Olympics",
+    true,
+    [
+     "bong_chuyen"
+    ],
+    "keyword"
+   ],
+   [
+    "đội tuyển bóng chuyền Thái Lan",
+    true,
+    [
+     "bong_chuyen"
+    ],
+    "keyword"
+   ],
+   [
+    "phân tích pha đập bóng của chủ công",
+    true,
+    [
+     "bong_chuyen"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "tennis": {
+  "entries": 31,
+  "good": 31,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem chung kết Wimbledon",
+    true,
+    [
+     "tennis"
+    ],
+    "keyword"
+   ],
+   [
+    "trận tennis Djokovic gặp Alcaraz",
+    true,
+    [
+     "tennis"
+    ],
+    "keyword"
+   ],
+   [
+    "watching the US Open tennis",
+    true,
+    [
+     "tennis"
+    ],
+    "keyword"
+   ],
+   [
+    "highlights of a grand slam final",
+    true,
+    [
+     "tennis"
+    ],
+    "keyword"
+   ],
+   [
+    "giải quần vợt ATP",
+    true,
+    [
+     "tennis"
+    ],
+    "keyword"
+   ],
+   [
+    "tay vợt giao bóng ăn điểm trực tiếp",
+    true,
+    [
+     "tennis"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "cau_long": {
+  "entries": 33,
+  "good": 33,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem giải cầu lông All England",
+    true,
+    [
+     "cau_long"
+    ],
+    "keyword"
+   ],
+   [
+    "trận cầu lông đơn nữ",
+    true,
+    [
+     "cau_long"
+    ],
+    "keyword"
+   ],
+   [
+    "watching a badminton final",
+    true,
+    [
+     "cau_long"
+    ],
+    "keyword"
+   ],
+   [
+    "Viktor Axelsen badminton highlights",
+    true,
+    [
+     "cau_long"
+    ],
+    "keyword"
+   ],
+   [
+    "kỹ thuật đập cầu",
+    true,
+    [
+     "cau_long"
+    ],
+    "keyword"
+   ],
+   [
+    "giải cầu lông BWF World Tour",
+    true,
+    [
+     "cau_long"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "vo_thuat": {
+  "entries": 31,
+  "good": 31,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "đang xem UFC 300",
+    true,
+    [
+     "vo_thuat"
+    ],
+    "keyword"
+   ],
+   [
+    "trận quyền anh tranh đai",
+    true,
+    [
+     "vo_thuat"
+    ],
+    "keyword"
+   ],
+   [
+    "watching a boxing title fight",
+    true,
+    [
+     "vo_thuat"
+    ],
+    "keyword"
+   ],
+   [
+    "MMA fight breakdown",
+    true,
+    [
+     "vo_thuat"
+    ],
+    "keyword"
+   ],
+   [
+    "võ sĩ hạ knock-out đối thủ",
+    true,
+    [
+     "vo_thuat"
+    ],
+    "keyword"
+   ],
+   [
+    "giải muay Thái ONE Championship",
+    true,
+    [
+     "vo_thuat"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "golf": {
+  "entries": 34,
+  "good": 34,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem giải golf The Masters",
+    true,
+    [
+     "golf"
+    ],
+    "keyword"
+   ],
+   [
+    "gôn thủ đánh birdie",
+    true,
+    [
+     "golf"
+    ],
+    "keyword"
+   ],
+   [
+    "watching the PGA Championship",
+    true,
+    [
+     "golf"
+    ],
+    "keyword"
+   ],
+   [
+    "golf swing tutorial",
+    true,
+    [
+     "golf"
+    ],
+    "keyword"
+   ],
+   [
+    "Tiger Woods highlights",
+    true,
+    [
+     "golf"
+    ],
+    "keyword"
+   ],
+   [
+    "giải golf LPGA",
+    true,
+    [
+     "golf"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "f1": {
+  "entries": 41,
+  "good": 41,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "đang xem F1 chặng Monaco",
+    true,
+    [
+     "f1"
+    ],
+    "keyword"
+   ],
+   [
+    "đua xe công thức 1",
+    true,
+    [
+     "f1"
+    ],
+    "keyword"
+   ],
+   [
+    "watching the Formula 1 Grand Prix",
+    true,
+    [
+     "f1"
+    ],
+    "keyword"
+   ],
+   [
+    "qualifying session at Silverstone",
+    true,
+    [
+     "f1"
+    ],
+    "keyword"
+   ],
+   [
+    "Verstappen giành pole",
+    true,
+    [
+     "f1"
+    ],
+    "keyword"
+   ],
+   [
+    "phân tích chiến thuật pit stop",
+    true,
+    [
+     "f1"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "motogp": {
+  "entries": 30,
+  "good": 30,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem đua MotoGP chặng Mugello",
+    true,
+    [
+     "motogp"
+    ],
+    "keyword"
+   ],
+   [
+    "đua mô tô tốc độ",
+    true,
+    [
+     "motogp"
+    ],
+    "keyword"
+   ],
+   [
+    "watching MotoGP race",
+    true,
+    [
+     "motogp"
+    ],
+    "keyword"
+   ],
+   [
+    "Marc Marquez crash",
+    true,
+    [
+     "motogp"
+    ],
+    "keyword"
+   ],
+   [
+    "giải Superbike thế giới",
+    true,
+    [
+     "motogp"
+    ],
+    "keyword"
+   ],
+   [
+    "tay đua Ducati vượt lên",
+    true,
+    [
+     "motogp"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "moba": {
+  "entries": 31,
+  "good": 31,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem CKTG LMHT",
+    true,
+    [
+     "moba"
+    ],
+    "keyword"
+   ],
+   [
+    "trận T1 gặp Gen.G LCK",
+    true,
+    [
+     "moba"
+    ],
+    "keyword"
+   ],
+   [
+    "watching League of Legends Worlds",
+    true,
+    [
+     "moba"
+    ],
+    "keyword"
+   ],
+   [
+    "Dota 2 The International grand final",
+    true,
+    [
+     "moba"
+    ],
+    "keyword"
+   ],
+   [
+    "bình luận Liên Quân Mobile",
+    true,
+    [
+     "moba"
+    ],
+    "keyword"
+   ],
+   [
+    "Faker gánh team đường giữa",
+    true,
+    [
+     "moba"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "fps": {
+  "entries": 33,
+  "good": 33,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem giải Valorant VCT Masters",
+    true,
+    [
+     "fps",
+     "golf"
+    ],
+    "keyword"
+   ],
+   [
+    "trận CS2 Major",
+    true,
+    [
+     "fps"
+    ],
+    "keyword"
+   ],
+   [
+    "watching Counter-Strike tournament",
+    true,
+    [
+     "fps"
+    ],
+    "keyword"
+   ],
+   [
+    "Valorant pro play highlights",
+    true,
+    [
+     "fps"
+    ],
+    "keyword"
+   ],
+   [
+    "pha clutch 1 chọi 4",
+    true,
+    [
+     "fps"
+    ],
+    "keyword"
+   ],
+   [
+    "đội tuyển PUBG Việt Nam",
+    true,
+    [
+     "fps"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "stream_slang": {
+  "entries": 32,
+  "good": 32,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem stream của Kai Cenat",
+    true,
+    [
+     "stream_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "streamer Twitch nói chuyện với chat",
+    true,
+    [
+     "stream_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "watching a Twitch livestream",
+    true,
+    [
+     "stream_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "streamer reacting to clips",
+    true,
+    [
+     "stream_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "xem live chơi game",
+    true,
+    [
+     "stream_slang",
+     "game_pho_thong"
+    ],
+    "keyword"
+   ],
+   [
+    "người xem donate cho streamer",
+    true,
+    [
+     "stream_slang"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "game_pho_thong": {
+  "entries": 37,
+  "good": 37,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "hướng dẫn chơi Elden Ring",
+    true,
+    [
+     "game_pho_thong"
+    ],
+    "keyword"
+   ],
+   [
+    "review game GTA 6",
+    true,
+    [
+     "game_pho_thong"
+    ],
+    "keyword"
+   ],
+   [
+    "watching a Minecraft let's play",
+    true,
+    [
+     "game_pho_thong"
+    ],
+    "keyword"
+   ],
+   [
+    "speedrun of Super Mario",
+    true,
+    [
+     "game_pho_thong"
+    ],
+    "keyword"
+   ],
+   [
+    "đánh boss cuối Genshin",
+    true,
+    [
+     "game_pho_thong"
+    ],
+    "keyword"
+   ],
+   [
+    "game mới trên PlayStation 5",
+    true,
+    [
+     "game_pho_thong"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "ai_internet": {
+  "entries": 167,
+  "good": 167,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "hội thảo về trí tuệ nhân tạo",
+    true,
+    [
+     "ai_internet"
+    ],
+    "keyword"
+   ],
+   [
+    "giải thích cách ChatGPT hoạt động",
+    true,
+    [
+     "ai_internet"
+    ],
+    "keyword"
+   ],
+   [
+    "a talk about machine learning",
+    true,
+    [
+     "ai_internet"
+    ],
+    "keyword"
+   ],
+   [
+    "OpenAI DevDay keynote",
+    true,
+    [
+     "ai_internet",
+     "ra_mat"
+    ],
+    "keyword"
+   ],
+   [
+    "khoá học deep learning",
+    true,
+    [
+     "ai_internet",
+     "khoa_hoc"
+    ],
+    "keyword"
+   ],
+   [
+    "bài nói về an ninh mạng",
+    true,
+    [
+     "ai_internet"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "dien_thoai_pc": {
+  "entries": 38,
+  "good": 38,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "đánh giá iPhone 17 Pro",
+    true,
+    [
+     "dien_thoai_pc"
+    ],
+    "keyword"
+   ],
+   [
+    "đập hộp Samsung Galaxy",
+    true,
+    [
+     "dien_thoai_pc",
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "unboxing a gaming laptop",
+    true,
+    [
+     "dien_thoai_pc"
+    ],
+    "keyword"
+   ],
+   [
+    "PC build guide with RTX 5090",
+    true,
+    [
+     "dien_thoai_pc"
+    ],
+    "keyword"
+   ],
+   [
+    "so sánh chip Snapdragon và Apple",
+    true,
+    [
+     "dien_thoai_pc"
+    ],
+    "keyword"
+   ],
+   [
+    "review MacBook Pro M5",
+    true,
+    [
+     "dien_thoai_pc"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "o_to_dien": {
+  "entries": 31,
+  "good": 31,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "đánh giá VinFast VF 8",
+    true,
+    [
+     "o_to_dien"
+    ],
+    "keyword"
+   ],
+   [
+    "lái thử Tesla Model Y",
+    true,
+    [
+     "o_to_dien"
+    ],
+    "keyword"
+   ],
+   [
+    "electric car review",
+    true,
+    [
+     "o_to_dien"
+    ],
+    "keyword"
+   ],
+   [
+    "test drive of a new SUV",
+    true,
+    [
+     "o_to_dien"
+    ],
+    "keyword"
+   ],
+   [
+    "so sánh xe điện BYD và Tesla",
+    true,
+    [
+     "o_to_dien"
+    ],
+    "keyword"
+   ],
+   [
+    "quãng đường đi được của pin xe điện",
+    true,
+    [
+     "o_to_dien"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "ra_mat": {
+  "entries": 30,
+  "good": 30,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "sự kiện Apple ra mắt iPhone",
+    true,
+    [
+     "ra_mat"
+    ],
+    "keyword"
+   ],
+   [
+    "xem keynote WWDC",
+    true,
+    [
+     "ra_mat"
+    ],
+    "keyword"
+   ],
+   [
+    "watching Samsung Galaxy Unpacked",
+    true,
+    [
+     "dien_thoai_pc",
+     "ra_mat"
+    ],
+    "keyword"
+   ],
+   [
+    "CES product announcements",
+    true,
+    [
+     "ra_mat"
+    ],
+    "keyword"
+   ],
+   [
+    "Google I/O keynote",
+    true,
+    [
+     "ra_mat"
+    ],
+    "keyword"
+   ],
+   [
+    "giới thiệu sản phẩm mới, giá bán và ngày mở bán",
+    true,
+    [
+     "ra_mat"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "chung_khoan": {
+  "entries": 39,
+  "good": 39,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "livestream phân tích thị trường chứng khoán",
+    true,
+    [
+     "chung_khoan"
+    ],
+    "keyword"
+   ],
+   [
+    "cổ phiếu Nvidia tăng mạnh",
+    true,
+    [
+     "chung_khoan",
+     "ai_internet"
+    ],
+    "keyword"
+   ],
+   [
+    "stock market news today",
+    true,
+    [
+     "chung_khoan"
+    ],
+    "keyword"
+   ],
+   [
+    "a trader explaining a short squeeze",
+    true,
+    [
+     "chung_khoan"
+    ],
+    "keyword"
+   ],
+   [
+    "VN-Index giảm điểm",
+    true,
+    [
+     "chung_khoan"
+    ],
+    "keyword"
+   ],
+   [
+    "đầu tư dài hạn vào quỹ ETF",
+    true,
+    [
+     "chung_khoan"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "crypto": {
+  "entries": 32,
+  "good": 32,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "tin tức Bitcoin hôm nay",
+    true,
+    [
+     "crypto"
+    ],
+    "keyword"
+   ],
+   [
+    "phân tích giá Ethereum",
+    true,
+    [
+     "crypto"
+    ],
+    "keyword"
+   ],
+   [
+    "crypto market update",
+    true,
+    [
+     "crypto"
+    ],
+    "keyword"
+   ],
+   [
+    "explaining blockchain and DeFi",
+    true,
+    [
+     "crypto"
+    ],
+    "keyword"
+   ],
+   [
+    "đợt bull run tiền điện tử",
+    true,
+    [
+     "crypto"
+    ],
+    "keyword"
+   ],
+   [
+    "sàn Binance và các altcoin",
+    true,
+    [
+     "crypto"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "vi_mo": {
+  "entries": 38,
+  "good": 38,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "Fed họp về lãi suất",
+    true,
+    [
+     "vi_mo"
+    ],
+    "keyword"
+   ],
+   [
+    "chủ tịch Powell phát biểu",
+    true,
+    [
+     "vi_mo"
+    ],
+    "keyword"
+   ],
+   [
+    "inflation report and rate decision",
+    true,
+    [
+     "vi_mo"
+    ],
+    "keyword"
+   ],
+   [
+    "will there be a recession",
+    true,
+    [
+     "vi_mo"
+    ],
+    "keyword"
+   ],
+   [
+    "lạm phát và giá cả tăng",
+    true,
+    [
+     "vi_mo"
+    ],
+    "keyword"
+   ],
+   [
+    "lợi suất trái phiếu chính phủ Mỹ",
+    true,
+    [
+     "vi_mo",
+     "to_chuc"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "bao_cao_kq": {
+  "entries": 32,
+  "good": 32,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "nghe earnings call của Apple",
+    true,
+    [
+     "bao_cao_kq"
+    ],
+    "keyword"
+   ],
+   [
+    "báo cáo kết quả kinh doanh quý 3",
+    true,
+    [
+     "bao_cao_kq",
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "Nvidia quarterly earnings call",
+    true,
+    [
+     "bao_cao_kq",
+     "ai_internet"
+    ],
+    "keyword"
+   ],
+   [
+    "CFO discussing revenue guidance",
+    true,
+    [
+     "bao_cao_kq"
+    ],
+    "keyword"
+   ],
+   [
+    "doanh thu và biên lợi nhuận tăng",
+    true,
+    [
+     "bao_cao_kq"
+    ],
+    "keyword"
+   ],
+   [
+    "họp đại hội cổ đông",
+    true,
+    [
+     "bao_cao_kq",
+     "quan_tri"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "startup": {
+  "entries": 30,
+  "good": 30,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "podcast về khởi nghiệp",
+    true,
+    [
+     "startup",
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "startup gọi vốn vòng Series A",
+    true,
+    [
+     "startup"
+    ],
+    "keyword"
+   ],
+   [
+    "a founder talking about fundraising",
+    true,
+    [
+     "startup"
+    ],
+    "keyword"
+   ],
+   [
+    "Y Combinator startup advice",
+    true,
+    [
+     "startup"
+    ],
+    "keyword"
+   ],
+   [
+    "chương trình Shark Tank Việt Nam",
+    true,
+    [
+     "startup"
+    ],
+    "keyword"
+   ],
+   [
+    "giữ chân khách hàng và giảm churn",
+    true,
+    [
+     "marketing",
+     "startup"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "marketing": {
+  "entries": 33,
+  "good": 33,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "hội thảo về digital marketing",
+    true,
+    [
+     "marketing"
+    ],
+    "keyword"
+   ],
+   [
+    "cách xây dựng phễu bán hàng",
+    true,
+    [
+     "marketing"
+    ],
+    "keyword"
+   ],
+   [
+    "a marketing podcast about conversion rates",
+    true,
+    [
+     "marketing",
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "branding strategy for small business",
+    true,
+    [
+     "marketing",
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "chạy quảng cáo Facebook và TikTok",
+    true,
+    [
+     "marketing"
+    ],
+    "keyword"
+   ],
+   [
+    "đo KPI của chiến dịch",
+    true,
+    [
+     "marketing"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "quan_tri": {
+  "entries": 30,
+  "good": 30,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "họp công ty với sếp người nước ngoài",
+    true,
+    [
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "cuộc họp dự án qua Zoom",
+    true,
+    [
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "a leadership talk for managers",
+    true,
+    [
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "all-hands meeting with the CEO",
+    true,
+    [
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "đánh giá OKR quý này",
+    true,
+    [
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "thảo luận chiến lược với các bên liên quan",
+    true,
+    [
+     "moba",
+     "quan_tri"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "phim_anh": {
+  "entries": 31,
+  "good": 31,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem trailer phim Marvel mới",
+    true,
+    [
+     "phim_anh"
+    ],
+    "keyword"
+   ],
+   [
+    "review phim Netflix",
+    true,
+    [
+     "phim_anh"
+    ],
+    "keyword"
+   ],
+   [
+    "a movie review of Dune",
+    true,
+    [
+     "phim_anh"
+    ],
+    "keyword"
+   ],
+   [
+    "director interview about the film",
+    true,
+    [
+     "phim_anh",
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "phỏng vấn diễn viên Hollywood",
+    true,
+    [
+     "phim_anh",
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "phân tích kịch bản phim",
+    true,
+    [
+     "phim_anh"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "am_nhac": {
+  "entries": 32,
+  "good": 32,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem concert Taylor Swift",
+    true,
+    [
+     "am_nhac"
+    ],
+    "keyword"
+   ],
+   [
+    "ca sĩ K-pop phỏng vấn",
+    true,
+    [
+     "am_nhac",
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "a rapper talking about his new album",
+    true,
+    [
+     "am_nhac"
+    ],
+    "keyword"
+   ],
+   [
+    "behind the scenes of a music video",
+    true,
+    [
+     "am_nhac"
+    ],
+    "keyword"
+   ],
+   [
+    "bảng xếp hạng Billboard",
+    true,
+    [
+     "am_nhac"
+    ],
+    "keyword"
+   ],
+   [
+    "phân tích lời bài hát",
+    true,
+    [
+     "am_nhac"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "phong_van_slang": {
+  "entries": 30,
+  "good": 30,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem lễ trao giải Oscar",
+    true,
+    [
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "phỏng vấn người nổi tiếng trên talk show",
+    true,
+    [
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "a celebrity podcast interview",
+    true,
+    [
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "Grammys red carpet",
+    true,
+    [
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "chương trình late night với Jimmy Fallon",
+    true,
+    [
+     "phong_van_slang"
+    ],
+    "keyword"
+   ],
+   [
+    "podcast tán gẫu nhiều tiếng lóng",
+    true,
+    [
+     "phong_van_slang"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "to_chuc": {
+  "entries": 35,
+  "good": 35,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "tin thời sự về Liên Hợp Quốc",
+    true,
+    [
+     "to_chuc"
+    ],
+    "keyword"
+   ],
+   [
+    "họp thượng đỉnh NATO",
+    true,
+    [
+     "quan_tri",
+     "to_chuc"
+    ],
+    "keyword"
+   ],
+   [
+    "White House press briefing",
+    true,
+    [
+     "to_chuc"
+    ],
+    "keyword"
+   ],
+   [
+    "European Union summit",
+    true,
+    [
+     "to_chuc"
+    ],
+    "keyword"
+   ],
+   [
+    "phiên họp quốc hội Mỹ",
+    true,
+    [
+     "to_chuc",
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "IMF công bố dự báo kinh tế",
+    true,
+    [
+     "to_chuc"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "ngoai_giao": {
+  "entries": 36,
+  "good": 36,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "tin bầu cử tổng thống Mỹ",
+    true,
+    [
+     "ngoai_giao"
+    ],
+    "keyword"
+   ],
+   [
+    "thủ tướng họp báo",
+    true,
+    [
+     "ngoai_giao",
+     "quan_tri"
+    ],
+    "keyword"
+   ],
+   [
+    "news about sanctions and peace talks",
+    true,
+    [
+     "ngoai_giao"
+    ],
+    "keyword"
+   ],
+   [
+    "Secretary of State press conference",
+    true,
+    [
+     "ngoai_giao"
+    ],
+    "keyword"
+   ],
+   [
+    "đàm phán hiệp định thương mại",
+    true,
+    [
+     "ngoai_giao"
+    ],
+    "keyword"
+   ],
+   [
+    "đại sứ quán ra tuyên bố",
+    true,
+    [
+     "ngoai_giao"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "benh_thuoc": {
+  "entries": 46,
+  "good": 46,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "bác sĩ giải thích về bệnh tiểu đường",
+    true,
+    [
+     "benh_thuoc"
+    ],
+    "keyword"
+   ],
+   [
+    "video sức khoẻ về huyết áp cao",
+    true,
+    [
+     "benh_thuoc"
+    ],
+    "keyword"
+   ],
+   [
+    "a doctor explaining cancer treatment",
+    true,
+    [
+     "benh_thuoc"
+    ],
+    "keyword"
+   ],
+   [
+    "medical lecture on vaccines",
+    true,
+    [
+     "benh_thuoc"
+    ],
+    "keyword"
+   ],
+   [
+    "tác dụng phụ của thuốc",
+    true,
+    [
+     "benh_thuoc"
+    ],
+    "keyword"
+   ],
+   [
+    "phẫu thuật tim",
+    true,
+    [
+     "benh_thuoc"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "khoa_hoc": {
+  "entries": 39,
+  "good": 39,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "phim tài liệu về vũ trụ",
+    true,
+    [
+     "khoa_hoc",
+     "phim_anh"
+    ],
+    "keyword"
+   ],
+   [
+    "NASA phóng tên lửa",
+    true,
+    [
+     "khoa_hoc"
+    ],
+    "keyword"
+   ],
+   [
+    "a physics lecture on quantum mechanics",
+    true,
+    [
+     "khoa_hoc"
+    ],
+    "keyword"
+   ],
+   [
+    "SpaceX Starship launch",
+    true,
+    [
+     "khoa_hoc"
+    ],
+    "keyword"
+   ],
+   [
+    "giải thích lỗ đen",
+    true,
+    [
+     "khoa_hoc"
+    ],
+    "keyword"
+   ],
+   [
+    "nghiên cứu về DNA và tiến hoá",
+    true,
+    [
+     "khoa_hoc"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "toan": {
+  "entries": 32,
+  "good": 32,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "bài giảng giải tích 1",
+    true,
+    [
+     "toan"
+    ],
+    "keyword"
+   ],
+   [
+    "học đại số tuyến tính",
+    true,
+    [
+     "toan"
+    ],
+    "keyword"
+   ],
+   [
+    "a calculus lecture on derivatives",
+    true,
+    [
+     "toan"
+    ],
+    "keyword"
+   ],
+   [
+    "statistics course on probability",
+    true,
+    [
+     "toan"
+    ],
+    "keyword"
+   ],
+   [
+    "giải phương trình bậc hai",
+    true,
+    [
+     "toan"
+    ],
+    "keyword"
+   ],
+   [
+    "video 3Blue1Brown về ma trận",
+    true,
+    [
+     "toan"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "lap_trinh": {
+  "entries": 38,
+  "good": 38,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "khoá học lập trình Python",
+    true,
+    [
+     "lap_trinh",
+     "khoa_hoc"
+    ],
+    "keyword"
+   ],
+   [
+    "hướng dẫn React cho người mới",
+    true,
+    [
+     "lap_trinh"
+    ],
+    "keyword"
+   ],
+   [
+    "a coding tutorial in JavaScript",
+    true,
+    [
+     "lap_trinh"
+    ],
+    "keyword"
+   ],
+   [
+    "algorithms and data structures lecture",
+    true,
+    [
+     "lap_trinh"
+    ],
+    "keyword"
+   ],
+   [
+    "cách dùng Git và GitHub",
+    true,
+    [
+     "lap_trinh"
+    ],
+    "keyword"
+   ],
+   [
+    "thiết kế cơ sở dữ liệu",
+    true,
+    [
+     "lap_trinh",
+     "ai_internet"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "hoc_online": {
+  "entries": 32,
+  "good": 32,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "khoá học online trên Coursera",
+    true,
+    [
+     "hoc_online"
+    ],
+    "keyword"
+   ],
+   [
+    "bài giảng đại học Harvard",
+    true,
+    [
+     "hoc_online"
+    ],
+    "keyword"
+   ],
+   [
+    "a study tips video for students",
+    true,
+    [
+     "hoc_online"
+    ],
+    "keyword"
+   ],
+   [
+    "IELTS speaking practice",
+    true,
+    [
+     "hoc_online"
+    ],
+    "keyword"
+   ],
+   [
+    "cách học hiệu quả",
+    true,
+    [
+     "hoc_online"
+    ],
+    "keyword"
+   ],
+   [
+    "lớp học trực tuyến về kỹ năng mềm",
+    true,
+    [
+     "hoc_online"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "nau_an": {
+  "entries": 31,
+  "good": 31,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "xem Gordon Ramsay nấu ăn",
+    true,
+    [
+     "nau_an"
+    ],
+    "keyword"
+   ],
+   [
+    "công thức làm bánh mì",
+    true,
+    [
+     "nau_an"
+    ],
+    "keyword"
+   ],
+   [
+    "a cooking video with an easy pasta recipe",
+    true,
+    [
+     "nau_an"
+    ],
+    "keyword"
+   ],
+   [
+    "baking tutorial for beginners",
+    true,
+    [
+     "nau_an"
+    ],
+    "keyword"
+   ],
+   [
+    "chương trình MasterChef",
+    true,
+    [
+     "nau_an"
+    ],
+    "keyword"
+   ],
+   [
+    "cách làm bò bít tết",
+    false,
+    [
+     "chung_khoan"
+    ],
+    "embedding"
+   ]
+  ],
+  "pass": true
+ },
+ "du_lich": {
+  "entries": 32,
+  "good": 32,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "vlog du lịch Nhật Bản",
+    true,
+    [
+     "du_lich"
+    ],
+    "keyword"
+   ],
+   [
+    "review khách sạn ở Bali",
+    true,
+    [
+     "du_lich"
+    ],
+    "keyword"
+   ],
+   [
+    "a travel vlog in Italy",
+    true,
+    [
+     "du_lich"
+    ],
+    "keyword"
+   ],
+   [
+    "tips for booking cheap flights",
+    true,
+    [
+     "du_lich"
+    ],
+    "keyword"
+   ],
+   [
+    "kinh nghiệm xin visa Mỹ",
+    true,
+    [
+     "du_lich"
+    ],
+    "keyword"
+   ],
+   [
+    "lịch trình 3 ngày ở Paris",
+    true,
+    [
+     "du_lich"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "lam_dep": {
+  "entries": 31,
+  "good": 31,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "video skincare buổi sáng",
+    true,
+    [
+     "lam_dep"
+    ],
+    "keyword"
+   ],
+   [
+    "hướng dẫn trang điểm",
+    true,
+    [
+     "lam_dep"
+    ],
+    "keyword"
+   ],
+   [
+    "a makeup tutorial for beginners",
+    true,
+    [
+     "lam_dep"
+    ],
+    "keyword"
+   ],
+   [
+    "dermatologist explaining retinol",
+    true,
+    [
+     "lam_dep"
+    ],
+    "keyword"
+   ],
+   [
+    "phối đồ thời trang mùa đông",
+    true,
+    [
+     "lam_dep"
+    ],
+    "keyword"
+   ],
+   [
+    "review kem chống nắng",
+    true,
+    [
+     "lam_dep"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "gym": {
+  "entries": 31,
+  "good": 31,
+  "r2_bad": [],
+  "r5_bad": [],
+  "conflicts": [],
+  "r4": [
+   [
+    "video tập gym tăng cơ",
+    true,
+    [
+     "gym"
+    ],
+    "keyword"
+   ],
+   [
+    "bài tập giảm mỡ bụng",
+    true,
+    [
+     "gym"
+    ],
+    "keyword"
+   ],
+   [
+    "a workout routine for beginners",
+    true,
+    [
+     "gym"
+    ],
+    "keyword"
+   ],
+   [
+    "how to do a proper deadlift",
+    true,
+    [
+     "gym"
+    ],
+    "keyword"
+   ],
+   [
+    "chế độ ăn nhiều protein",
+    true,
+    [
+     "gym"
+    ],
+    "keyword"
+   ],
+   [
+    "lịch tập chạy bộ marathon",
+    true,
+    [
+     "gym"
+    ],
+    "keyword"
+   ]
+  ],
+  "pass": true
+ },
+ "_negative": [
+  [
+   "xem video nuôi mèo",
+   {
+    "topics": [],
+    "method": "none",
+    "why": {
+     "best_sim": 0.331
+    }
+   }
+  ],
+  [
+   "nói chuyện phiếm với bạn bè",
+   {
+    "topics": [],
+    "method": "none",
+    "why": {
+     "best_sim": 0.477
+    }
+   }
+  ],
+  [
+   "a video about my daily routine",
+   {
+    "topics": [],
+    "method": "none",
+    "why": {
+     "best_sim": 0.407
+    }
+   }
+  ],
+  [
+   "tin thời tiết hôm nay",
+   {
+    "topics": [],
+    "method": "none",
+    "why": {
+     "best_sim": 0.383
+    }
+   }
+  ],
+  [
+   "unboxing a gift from my mom",
+   {
+    "topics": [],
+    "method": "none",
+    "why": {
+     "best_sim": 0.258
+    }
+   }
+  ],
+  [
+   "hướng dẫn gấp giấy origami",
+   {
+    "topics": [],
+    "method": "none",
+    "why": {
+     "best_sim": 0.335
+    }
+   }
+  ]
+ ]
+}

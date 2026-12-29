@@ -1,0 +1,71 @@
+{
+ "tap": "test2",
+ "n": 76,
+ "dung": 68,
+ "dung_nhom_cha": 69,
+ "keyword": [
+  65,
+  66
+ ],
+ "embedding": [
+  3,
+  3
+ ],
+ "khong_chon": 7,
+ "am_n": 15,
+ "bat_nham": 0,
+ "sai": [
+  [
+   "bong_ro",
+   "phân tích chiến thuật pick and roll",
+   [],
+   "none"
+  ],
+  [
+   "tennis",
+   "luyện cú trái tay một tay",
+   [],
+   "none"
+  ],
+  [
+   "golf",
+   "học cách đánh gậy driver xa hơn",
+   [],
+   "none"
+  ],
+  [
+   "ra_mat",
+   "Samsung announces Galaxy Z Fold",
+   [],
+   "none"
+  ],
+  [
+   "chung_khoan",
+   "how to read a company's P/E ratio",
+   [],
+   "none"
+  ],
+  [
+   "ngoai_giao",
+   "G20 summit leaders meeting",
+   [
+    "quan_tri",
+    "to_chuc"
+   ],
+   "keyword"
+  ],
+  [
+   "toan",
+   "proof of the Pythagorean theorem",
+   [],
+   "none"
+  ],
+  [
+   "gym",
+   "lịch tập ngực vai tay sau",
+   [],
+   "none"
+  ]
+ ],
+ "nham": []
+}

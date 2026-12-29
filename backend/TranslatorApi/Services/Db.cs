@@ -20,9 +20,11 @@ public sealed class Db
             CREATE TABLE IF NOT EXISTS glossary(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 from_text TEXT NOT NULL,
-                from_key TEXT NOT NULL UNIQUE,
+                from_key TEXT NOT NULL,
                 to_text TEXT NOT NULL,
-                enabled INTEGER NOT NULL DEFAULT 1);
+                enabled INTEGER NOT NULL DEFAULT 1,
+                topic TEXT NOT NULL DEFAULT 'chung',
+                UNIQUE(from_key, topic));
             CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS history(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -40,6 +42,37 @@ public sealed class Db
                 PRIMARY KEY(video_id, idx));
             """;
         cmd.ExecuteNonQuery();
+        MigrateGlossaryTopics(c);
+    }
+
+    /// <summary>Bảng glossary cũ (trước glossary theo chủ đề) không có cột topic và chỉ cho mỗi thuật ngữ một mục.
+    /// Chuyển sang bảng mới: mọi mục cũ vào chủ đề "chung", giữ nguyên id, nội dung và trạng thái bật/tắt.</summary>
+    private static void MigrateGlossaryTopics(SqliteConnection c)
+    {
+        using (var q = c.CreateCommand())
+        {
+            q.CommandText = "SELECT COUNT(*) FROM pragma_table_info('glossary') WHERE name='topic'";
+            if ((long)q.ExecuteScalar()! > 0) return;
+        }
+        using var tx = c.BeginTransaction();
+        using var cmd = c.CreateCommand();
+        cmd.Transaction = tx;
+        cmd.CommandText = """
+            ALTER TABLE glossary RENAME TO glossary_old;
+            CREATE TABLE glossary(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                from_text TEXT NOT NULL,
+                from_key TEXT NOT NULL,
+                to_text TEXT NOT NULL,
+                enabled INTEGER NOT NULL DEFAULT 1,
+                topic TEXT NOT NULL DEFAULT 'chung',
+                UNIQUE(from_key, topic));
+            INSERT INTO glossary(id, from_text, from_key, to_text, enabled, topic)
+                SELECT id, from_text, from_key, to_text, enabled, 'chung' FROM glossary_old;
+            DROP TABLE glossary_old;
+            """;
+        cmd.ExecuteNonQuery();
+        tx.Commit();
     }
 
     public SqliteConnection Open()
