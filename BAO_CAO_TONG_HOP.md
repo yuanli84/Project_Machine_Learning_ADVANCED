@@ -324,7 +324,8 @@ nên số đo trên bộ mới so được với số cũ.
 
 #### Cấu trúc dữ liệu: một bài TED được chia ra như thế nào
 
-Bộ dữ liệu không giữ video, chỉ giữ âm thanh và lời. Mỗi bài là một thư mục `dataset/ted_accent/<mã video>/`:
+Bộ dữ liệu không giữ video, chỉ giữ âm thanh và lời. Mỗi bài là một thư mục, xếp theo giọng và loại nhãn (từ đợt 22):
+`dataset/ted_accent/accent_<giọng>/phu_de_nguoi/<mã video>/` hoặc `accent_<giọng>/nhan_whisper/<mã video>/`. Bên trong mỗi thư mục:
 
 | File | Nội dung | Vì sao giữ dạng này |
 |---|---|---|
@@ -1325,6 +1326,294 @@ cắt câu và độ trễ. Lần đầu chạy lại đúng cấu hình mặc �
 
 **Quyết định.** Giữ VAD mặc định. Đầu ra của app là bản dịch, nên BLEU / chrF++ là chỉ số chính, và không thay đổi nào cải thiện rõ các chỉ số này.
 
+### Đợt 22 (29/12): thêm video giọng Ấn chọn tay và xếp dữ liệu theo giọng
+
+**Lý do.** Giọng Ấn mới có 4 bài với phụ đề do người làm. Người dùng chọn tay thêm 10 video giọng Ấn (file `review_accents_v2 1 (1).xlsx`).
+Người dùng cũng muốn mỗi giọng nằm gọn trong một thư mục, để dễ xem và dễ đếm, thay vì để tất cả các bài trong cùng một thư mục.
+
+**Cách làm.**
+- *Tải video:* dùng script mới `training/ted_accent/add_videos.py`. Script đọc các dòng có `giong_doan` khớp giọng cần lấy.
+  - Video có phụ đề EN do người làm được đưa qua `build_dataset.process`.
+  - Video chỉ có phụ đề tự động thì được tải âm thanh cùng `auto_en.json3`, rồi đưa vào bộ nhãn Whisper. Giọng của các video này đã được xác nhận vì người dùng chọn tay.
+- *Kết quả kiểm tra phụ đề:* yt-dlp cho thấy **cả 10 video đều không có phụ đề do người làm**. Phụ đề hiện trên YouTube là phụ đề tự động (en-orig). Vì vậy cả 10 video
+  đều đi theo đường tự gán nhãn của đợt 13b: Whisper large-v3 chép lời, chỉ giữ đoạn mà bản chép lệch phụ đề tự động không quá 20%.
+  Lý do không dùng thẳng phụ đề tự động làm nhãn vẫn như đợt 1: đó là đầu ra của một model khác, và nó nghe sai nhiều nhất đúng ở giọng cần dạy.
+- *Xếp thư mục:* `training/ted_accent/layout.py` gom luật vào một chỗ.
+  - Bài dùng được: `ted_accent/accent_<giọng>/phu_de_nguoi|nhan_whisper/<id>`.
+  - Bài chờ xác nhận: `_cho_xac_nhan/accent_<giọng>/...`.
+  - Bài bị loại: `_bi_loai/...`.
+  - Các script tìm thư mục của một bài bằng `talk_dir(id)`, không ghép đường dẫn cứng nữa. `prep_ted.py` chạy trong Docker nên có bản quét riêng.
+  - `build_dataset`, `collect_pseudo`, `add_videos` và `apply_review_v2` ghi bài mới thẳng vào đúng chỗ, rồi gọi `organize()` để xếp lại.
+
+**Kết quả.**
+
+| Video | Giữ / tổng đoạn | Phút giữ |
+|---|---|---|
+| dJgoTcyrFZ4 | 1 / 5 | 0,1 |
+| 2o14gf4uQac | 15 / 62 | 1,5 |
+| hLLrHjuOxPI | 1 / 5 | 0,0 |
+| 2vYV4K1RQ1w | 13 / 23 | 1,5 |
+| _S-cBzAg0GE | 3 / 11 | 0,3 |
+| 1TGIfC5vapU | 9 / 17 | 0,9 |
+| rOocMVYI6Zs | 25 / 84 | 3,5 |
+| sIrqN2-_-B8 | 82 / 275 | 10,3 |
+| r37RoPQBXNU | 45 / 138 | 5,4 |
+| xYti9iy4kmc | 31 / 121 | 2,3 |
+| **Tổng** | **225 / 741 (30%)** | **25,8** |
+
+- Từ khoảng 7,5 giờ âm thanh chỉ giữ được 25,8 phút. Phần lớn đoạn bị bỏ vì large-v3 và phụ đề tự động lệch nhau quá 20%.
+  Bộ lọc khắt khe là có chủ ý: đợt 13b cho thấy các đoạn bị bỏ chứa phần lớn nhãn sai.
+- Đã chuyển 515 bài. Không bài nào trong index bị mất thư mục, và không thư mục nào nằm ngoài index. Mọi bài trong `split.json` đều ở trạng thái dùng được.
+- Đo lại B5 trên dev sau khi chuyển để kiểm tra script vẫn tìm đúng âm thanh: WER 14,76% trên 1392 câu, đúng bằng lần đo trước khi chuyển.
+
+**Quyết định.**
+- Giữ cách xếp theo giọng.
+- Đưa 10 bài giọng Ấn vào train và train lại Zipformer thành **C4i** (quyết định của người làm đề tài).
+
+**C4i: C4 cộng 10 bài giọng Ấn.**
+- *Thiết kế:* đúng công thức C4 (lr 0,002, 15 epoch, chọn epoch có loss dev thấp nhất, không giới hạn phút mỗi giọng). Chỉ đổi một thứ là dữ liệu giọng Ấn.
+  So C4 với C4i trên cùng dev v2 sẽ cho biết riêng 10 bài này đóng góp bao nhiêu. Tên C5 vẫn để dành cho bản train sau khi người kiểm chứng xong.
+- *Dữ liệu:* `make_split.py --v2` chỉ thêm đúng 10 bài vào `train_pseudo` (114 → 124). Train, dev và test giữ nguyên; bản chia cũ lưu ở `split_truoc_c4i.json`.
+  Sau các bộ lọc của `prep_ted` (câu 1–20 giây, bỏ câu chồng thời gian), giọng Ấn trong train tăng từ 27,7 lên **45,8 phút**. Các giọng khác giữ nguyên số phút như C4.
+- *Giới hạn của phép đo:* dev giọng Ấn chỉ có một bài (`0NV1KdWRHck`, 149 câu), tức là một người nói. Kết quả giọng Ấn vì thế chỉ phản ánh người này.
+- Chạy bằng `training/ted_accent/run_c4i_pipeline.py` lúc 17:40–19:32 ngày 29/12 (tạo đặc trưng 10 phút, train 77 phút); log ở `training/runs/C4i_pipeline.log`.
+- *Loss dev:* thấp nhất ở epoch 10 (0,1953). C4 thấp nhất ở epoch 9 (0,1956). Sau epoch 10 loss tăng dần, giống C4.
+
+**Kết quả C4i** (dev v2, cùng cách đo và cùng bật AGC; `training/runs/C4i_do_dev_v2.log`, `C4i_so_sanh.json`):
+
+| WER % | C4 | C4i | Chênh |
+|---|---|---|---|
+| **Chung (1392 câu)** | 16,51 | 16,74 | +0,23 |
+| **Ấn Độ (149 câu, 1 người nói)** | 19,31 | 19,47 | +0,16 (thêm 4 lỗi trên 2.506 từ) |
+| Anh | 8,86 | 7,57 | −1,29 |
+| Việt Nam | 14,14 | 14,14 | 0 |
+| Mỹ | 18,78 | 18,78 | 0 |
+| Trung Quốc | 6,00 | 6,41 | +0,41 |
+| Ý | 18,21 | 18,66 | +0,45 |
+| Nhật | 18,22 | 18,61 | +0,39 |
+| Châu Phi | 22,17 | 22,79 | +0,62 |
+| Hàn | 16,00 | 17,52 | +1,52 |
+| PhoST dev (31 bài, nghe nguyên bài) | 14,76 | 14,63 | −0,13 |
+
+**Đọc kết quả.**
+1. **Thêm 18 phút giọng Ấn không cải thiện giọng Ấn.** Chênh +0,16 điểm, tức là 4 lỗi trên 2.506 từ, nằm trong mức dao động.
+   Các giọng khác dao động cùng cỡ theo cả hai chiều (Anh −1,29, Hàn +1,52), dù dữ liệu của chúng không đổi. Đó chỉ là khác biệt giữa hai lần train
+   (thứ tự dữ liệu, epoch được chọn); hai giọng này có ít câu dev (108 và 78 câu) nên dao động mạnh nhất.
+   Vậy mức dao động giữa hai lần train là khoảng ±0,5 điểm WER chung, và tới 1,5 điểm ở giọng ít câu dev. Mọi chênh lệch nhỏ hơn mức đó không dùng để kết luận được.
+2. *Vì sao không có tác dụng (giả thuyết, chưa kiểm chứng riêng):*
+   - Lượng thêm quá nhỏ. Giọng Việt được cải thiện ở C4 nhờ thêm khoảng 500 phút, còn ở đây chỉ thêm 18 phút.
+   - Bộ lọc đồng thuận chỉ giữ đoạn mà cả large-v3 lẫn phụ đề tự động YouTube đều nghe ra gần giống nhau, tức là đoạn dễ nghe. Đó lại chính là
+     đoạn model vốn nghe tốt, còn đoạn khó (nơi model cần học) bị bỏ.
+   - Dev giọng Ấn chỉ có một người nói, khác với người nói trong 10 video mới.
+3. PhoST không đổi (−0,13), nên C4i không làm quên giọng chuẩn.
+
+**Quyết định.** Giữ **C4** trong app; C4i (`training/zipformer_ft/onnx_c4i`) chỉ để lại làm thí nghiệm.
+- Muốn cải thiện giọng Ấn thì cần video giọng Ấn có **phụ đề do người làm**, cỡ hàng giờ chứ không phải vài chục phút, và cần dev giọng Ấn có nhiều người nói hơn.
+- Bài học cho bộ lọc: bộ lọc đồng thuận tốt cho độ chính xác của nhãn, nhưng vì chỉ giữ đoạn dễ nên giá trị của mỗi phút nhãn thấp hơn một phút phụ đề người làm.
+
+### Đợt 23 (29/12, đang làm): dev v3 / test v3 với nhiều người nói hơn
+
+**Lý do.** Đợt C4i cho thấy hai lần train với cùng dữ liệu cũng lệch tới khoảng 1,5 điểm WER ở các giọng ít câu dev. Dev/test hiện có 1 người nói
+cho mỗi giọng (Nhật, Việt có 2; Ý, Nhật, Việt có 3 ở test), nên không đủ để thấy cải tiến nhỏ. Trọng tâm do người làm đề tài chọn:
+châu Á (Việt Nam > Nhật > Hàn > Trung), Trung Đông / Ả Rập, Ấn Độ. Dev v1 và v2 giữ nguyên để so với kết quả cũ; bộ mới đặt tên `dev_v3`, `test_v3` trong `split.json`.
+
+**Tìm ứng viên tự động (bỏ).** `find_eval_candidates.py` tìm video TED/TEDx có phụ đề EN người làm và người nói chưa có trong dataset.
+Người làm đề tài xem danh sách và đánh giá là không dùng được (nhiều video không đúng giọng, hoặc không phải bài nói tự nhiên).
+Danh sách cũ lưu ở `review_eval_v3.ung_vien_cu.xlsx`. Từ đây người làm đề tài tự gửi link video.
+
+**Kênh HaVN-life (giọng Việt).** Người làm đề tài chọn kênh này và đã kiểm phụ đề tự động của kênh là đúng. Thêm bằng `add_channel_eval.py`:
+- 13 video vlog, cùng một người nói, tổng 181,8 phút lời nói, 2.102 câu. 12 video chỉ có phụ đề tự động (`label_source = auto_verified`,
+  thư mục `accent_vietnam/phu_de_tu_dong/`); 1 video có phụ đề EN chủ kênh tải lên (`_IMkxvox3ZA`, `human_upload`).
+- **Ngoại lệ có chủ ý** với quy tắc "dev/test chỉ dùng phụ đề người làm", dựa trên xác nhận của người làm đề tài. Bài ghi `eval_only = True`
+  (`make_split` không đưa vào train) và nguồn nhãn ghi riêng, để khi báo cáo có thể tách riêng phần này.
+- Sau đó người làm đề tài quyết định **chỉ giữ 2 video**, vì cả kênh là một người nói: `_IMkxvox3ZA` (phụ đề chủ kênh, 18,2 phút) và
+  `4oLZ_O-8gX0` (phụ đề tự động, 10,1 phút), cả hai vào test_v3. 11 video còn lại chuyển vào `_bi_loai/` (không xoá).
+  Danh sách bài đã vào dev/test ở sheet `da_dua_vao_dev_test` của `training/ted_accent/review_eval_v3.xlsx`.
+
+**Giọng Việt thêm 3 người nói** (người làm đề tài gửi link, đã kiểm phụ đề tự động; 3 kênh vlog khác nhau, mỗi người 1 video).
+Không chia cho train: mỗi người chỉ có 1 video, và train giọng Việt đã có hơn 600 phút.
+dev_v3: Chang Normal Life (9,7 phút lời nói), Mỹ: Life in Vietnam (11,4). test_v3: Lanhraz (7,4; video 26 phút nhưng nhiều đoạn không nói).
+
+**Giọng Trung thêm 4 người nói, giọng Nhật thêm 1** (người làm đề tài gửi link). Train giọng Trung chỉ có 28,7 phút, nhưng C4i cho thấy
+thêm vài chục phút không đo được tác dụng, còn dev/test giọng Trung mỗi tập chỉ có 1 người, nên cả 4 vào dev/test.
+dev_v3: kobo in china (12,0 phút lời nói, phụ đề chủ kênh), marcy in china (12,1), Daichi (Nhật, 12,0, phụ đề chủ kênh).
+test_v3: Ni hao It's Sasa (12,9), Zhen Zhen in China (12,6, phụ đề chủ kênh).
+- `fediDKQ5UMk` có lồng tiếng tự động sang 20 thứ tiếng (luồng âm thanh "dubbed-auto"). yt-dlp đã chọn đúng luồng gốc tiếng Anh; từ đợt này
+  `build_dataset.download_audio` luôn ưu tiên luồng `original` để không bao giờ tải nhầm giọng máy lồng tiếng.
+- Video giọng Trung Đông `f9-Aaisf_zA` chưa dùng: diễn viên ở London đọc đoạn sách "với giọng Trung Đông", có thể là giọng diễn chứ không phải giọng thật.
+
+**Giọng Trung Đông / Ả Rập** (`training/ted_accent/Arab.xlsx`, người làm đề tài chọn và nghe xác nhận 18 video).
+18 video chỉ thuộc 3 kênh, phần lớn là podcast nhiều người nói, khoảng 17 giờ. Quy tắc (quyết định của người làm đề tài):
+mỗi video lấy tối đa 40 phút, tính từ mốc bắt đầu ghi trong file (bỏ phần giới thiệu).
+- **train** (`train_extra`): 8 tập The Mo Show có khách người Ả Rập, tổng khoảng 272 phút lời nói. Người dẫn Mo Islam có mặt ở mọi tập,
+  nên cả kênh chỉ được nằm trong một tập; train giọng Trung Đông trước đó là 0 phút.
+- **dev_v3**: Omar Suleiman, bài phát biểu tốt nghiệp `g6UDM5xQsqA` (16,2 phút). Không lấy 3 video "Memorize Surah": có đoạn đọc kinh tiếng Ả Rập,
+  mà phụ đề tự động tiếng Anh sẽ chép sai.
+- **test_v3**: #ABtalks "Mama Shamsa" `swj-cI6Iq1Y`, đoạn 1:10–41:10 (37,0 phút).
+- Không dùng: các tập có khách không phải người Ả Rập (Merih Demiral: Thổ Nhĩ Kỳ; Edouard Mendy: Senegal; Mufti Menk: Zimbabwe;
+  Isack Hadjar: Pháp), video dạy tiếng "Learn Arabic while you Sleep", và video người nghe đánh `x`.
+- *Cắt âm thanh:* cắt khi tải bằng ffmpeg có thể lệch vài giây, nên `add_channel_eval.py` tải cả bài rồi tự cắt đúng mẫu, và dịch mốc thời gian của câu theo.
+  Nhiều video có lồng tiếng tự động; lệnh tải luôn chọn luồng âm thanh gốc.
+- *Hạn chế:* podcast có hai người nói xen kẽ, và phụ đề tự động không cho biết câu nào của ai. Giọng của người dẫn và của khách cùng được tính là
+  "Trung Đông". Dev và test mới có thêm 1 người mỗi tập.
+
+**Giọng Ấn (người làm đề tài gửi link, đã kiểm phụ đề tự động).** Quy tắc: mỗi người nói một tập, mỗi người tối đa 1 video.
+Từ 14 link, có 7 người nói khác nhau:
+
+| Tập | Người nói | Phút lời nói | Nguồn nhãn |
+|---|---|---|---|
+| dev_v3 | Daulat (I am Daulat) | 5,3 | tự động |
+| dev_v3 | R. Madhavan | 16,1 | chủ kênh tải lên |
+| dev_v3 | Akshay Kumar | 9,2 | tự động |
+| test_v3 | người dẫn Aevy TV | 21,9 | chủ kênh tải lên |
+| test_v3 | Aamir Khan | 24,4 | chủ kênh tải lên |
+| test_v3 | Shah Rukh Khan | 23,6 | chủ kênh tải lên |
+| train (`train_extra`) | Priyanka Chopra | 17,1 | chủ kênh tải lên |
+
+- 6 video khác của Aevy TV không dùng: cùng một người với video đã lấy.
+- Bỏ `JU8dJK-EW80`: YouTube nhận video là tiếng Hindi, nên phụ đề "en" chỉ là bản máy dịch từ phụ đề Hindi, không phải lời tiếng Anh.
+  `add_channel_eval.py` giờ tự bỏ video không có phụ đề tự động gốc tiếng Anh (`en-orig`).
+- `train_extra` là danh sách train gán tay; `prep_ted.py` đọc thêm danh sách này, còn `make_split.py` bỏ qua mọi bài có tập gán tay (`eval_part`).
+- *Rủi ro cần nhớ khi đọc kết quả:* phụ đề tự động vẫn có chỗ nghi sai (vd. "I live in an ice commodity working room"). Lượng của **một** người
+  đã được giảm còn khoảng 28 phút, nhưng WER vẫn phải báo theo từng người nói.
+
+
+**Kiểm tra và chốt (`check_v3.py`).**
+- *Chất lượng nhãn:* Whisper base.en nghe lại từng câu của 16 bài mới và so với nhãn. 14 bài có WER 2,4–23,4%, mức bình thường với giọng không bản xứ
+  và một model nhỏ. **Hai bài HaVN-life cao bất thường** (`_IMkxvox3ZA` 41,4%, `4oLZ_O-8gX0` 41,7%, 53/142 câu nghi sai), nên chờ người làm đề tài nghe lại.
+  Các câu nghi sai (WER ≥ 0,5) ở sheet `cau_nghi_sai`, có link tua đúng giây.
+- *Rò rỉ người nói:* dò tên người nói giữa train, dev_v3 và test_v3. Tìm thấy 2 trường hợp, đã sửa:
+  - `BZ7v0wVrKDo` (Shah Rukh Khan, test_v3 mới) cùng người với bài dev cũ `0NV1KdWRHck`: bỏ bài mới (chuyển vào `_bi_loai`).
+  - Bài dev cũ `bGlgJ3iCG-w` (Hoang Huy Nguyen) có bài train `P7ZDi_2ngao`, lỗi đã ghi từ đợt 14: không đưa vào dev_v3 (v1, v2 giữ nguyên).
+  - Lỗi đầu do khi thêm bài mới chỉ dò tên trong các bài mới. Từ nay chạy `check_v3.py` sau mỗi lần thêm bài.
+- *Tập v3 lúc chốt* (dev_v3 = dev v2 + bài mới, test_v3 = test v2 + bài mới):
+
+| | dev v2 | dev_v3 | test v2 | test_v3 |
+|---|---|---|---|---|
+| Số bài / câu / phút | 11 / 1.392 / 139,0 | 18 / 1.942 / 211,0 | 18 / 2.219 / 214,6 | 25 / 3.165 / 322,1 |
+| Người nói: Việt Nam | 2 | 3 | 3 | 5 |
+| Ấn Độ | 1 | 4 | 1 | 3 |
+| Trung Quốc | 1 | 3 | 1 | 3 |
+| Nhật | 2 | 3 | 3 | 3 |
+| Hàn | 1 | 1 | 1 | 1 |
+| Trung Đông | 0 | 0 | 1 | 1 |
+
+- Các giọng khác (châu Phi, Ý, Anh, Mỹ, Pháp, Latin) giữ nguyên như v2. Hàn và Trung Đông vẫn thiếu người nói.
+
+**Phát hiện lỗi dữ liệu cũ: mã HTML trong phụ đề (`&nbsp;`).** Khi xem câu nghi sai của HaVN-life, thấy nhãn có chữ "nbsp".
+- *Nguyên nhân:* phụ đề do chủ kênh tải lên (không phải TED) hay chứa `&nbsp;`, và `build_dataset.cues` không đổi mã HTML thành ký tự.
+  Bước chuẩn hoá chữ biến nó thành từ "nbsp" trong nhãn. Dấu chấm câu đứng trước `&nbsp;` cũng không được nhận ra, nên câu bị gộp dài.
+- *Phạm vi:* 24 bài. Dev cũ không có bài nào bị ảnh hưởng, nên **các kết quả đo trên dev v2 trước đây vẫn đúng**. Test cũ có 1 câu (test chưa chạy lần nào).
+  **Train có 9 bài**, nặng nhất `hfmYqZUDv9Q` (72/103 câu), `Fzar4vb03TI` (69/93) và `zDsOI2mkFgo` (40/40). C3, C4, C4i đã train trên nhãn có lỗi này.
+  Bộ lọc WER > 0,3 của `score_train_labels` có thể đã bỏ bớt các câu đó, nhưng chưa kiểm.
+- *Sửa:* `cues()` gọi `html.unescape` và đổi dấu cách không ngắt thành dấu cách thường. Tạo lại `segments.jsonl` cho 24 bài (bản cũ lưu ở scratchpad).
+  Đã bỏ điểm chấm phụ đề của 9 bài train trong `label_scores.jsonl` vì số thứ tự câu đã đổi: **phải chấm lại 9 bài này trước lần train sau.**
+
+**Sửa nhãn HaVN-life và chuyển sang dev_v3** (quyết định của người làm đề tài, để dev giọng Việt có 4 người nói).
+`consensus_eval.py`: Whisper large-v3 nghe lại từng câu, chỉ giữ câu mà large-v3 và nhãn lệch không quá 20%, giống cách của đợt 13b.
+`_IMkxvox3ZA` giữ 47/67 câu (12,4 phút), `4oLZ_O-8gX0` giữ 68/142 câu (5,2 phút). Bản gốc lưu ở `segments_goc.jsonl`.
+Hạn chế: câu được giữ là câu large-v3 nghe đúng, nên phần còn lại dễ hơn một chút.
+Sau khi lọc, Whisper base.en vẫn lệch khoảng 32% trên 2 bài này (các bài khác 2–20%): nhãn còn lại đã đúng, chỉ là giọng khó với model nhỏ.
+
+**Sửa toàn bộ dữ liệu bị ảnh hưởng** (người làm đề tài yêu cầu, để bảo đảm dữ liệu đúng):
+- *Mã HTML:* sửa thêm mọi chỗ khác đọc phụ đề: `pseudo_label.py` (phụ đề người làm khi kiểm chứng, phụ đề tự động json3), `add_channel_eval.py`
+  và `pipeline_a/tools/compare_asr_precision.py`. Tạo lại câu cho cả 11 bài trong `_bi_loai`. Quét lại toàn bộ `segments.jsonl`: không còn mã HTML.
+  Có 1 file phụ đề tự động (`Ap_62ZM04hE`) có 2 mã HTML. File này chỉ dùng để so khớp; nhãn là lời large-v3 nên không bị ảnh hưởng.
+  9 bài kiểm chứng của đợt 13b không bài nào dính lỗi, nên các số kiểm chứng ở đợt 13b vẫn đúng.
+- *Chấm lại phụ đề train:* `score_train_labels.py` chấm lại 9 bài train đã tạo lại câu, cộng bài `train_extra`. Mọi bài train đều đã có điểm.
+  Một bài (`zDsOI2mkFgo`) có phụ đề không dấu câu nên câu dài 19–48 s; bước train vốn chỉ lấy câu 1–20 s, nên bài này gần như không vào train (như trước).
+- *Câu quá dài trong dev/test:* Whisper chỉ nghe được 30 s mỗi lần, nên câu dài hơn bị cắt đuôi và WER tăng giả. Dev cũ không có câu nào dài hơn 29 s,
+  nên các kết quả cũ không bị ảnh hưởng. 4 bài mới và bài test cũ `5CSQTPc0UFk` (8 câu, dài nhất 38 s) có câu như vậy.
+  `build_dataset.sentences` có thêm tham số `max_dur`, ngắt câu ở ranh giới dòng phụ đề (mặc định tắt để không đổi bài cũ).
+  Đã tách lại 7 bài mới có phụ đề chủ kênh tải lên (15 s) và bài `5CSQTPc0UFk` (20 s). Sau khi tách, câu dài nhất là 21 s.
+  `_IMkxvox3ZA` được tách lại rồi lọc đồng thuận lần nữa: giữ 66/108 câu.
+- *Kết quả sau khi sửa mã HTML* (Whisper base.en so với nhãn): `XaCLLUfOAT4` 19,1 → 6,1%, `fediDKQ5UMk` 22,2 → 12,1%.
+
+| Giọng Việt | Người nói | Câu | Phút |
+|---|---|---|---|
+| dev_v3 | Hân Gia Nguyễn Lê, Ha VN, Chang Normal Life, Mỹ: Life in Vietnam | 495 | 50,4 |
+| test_v3 | Teresa X. Nguyen, Lê Nam Thuận An, Do Minh Quan, Lanhraz | 441 | 42,8 |
+
+**Giọng Philippines (mới)** (`training/ted_accent/philipine.xlsx`; người làm đề tài nghe 28 bài TEDx/TED, đánh dấu đoạn giữ, đoạn cắt).
+28 bài là 28 người nói, nên đủ để chia cả train lẫn dev/test: dev_v3 4 người, test_v3 4 người (chỉ chọn bài không phải cắt gì), train 20 người.
+Mỗi bài lấy tối đa 20 phút theo các đoạn giữ (quyết định của người làm đề tài). Bỏ phần cuối có từ tục, nhạc, đoạn tiếng Tagalog, trích đoạn phim,
+và đoạn nhiễu 07:47–07:57 của bài Pepe Diokno. `add_channel_eval.py` nhận nhiều đoạn giữ cho một video.
+
+**The Mo Show thêm 26 tập (train)**: các tập có khách người Ả Rập và nói tiếng Anh, mỗi tập đoạn 3:00–28:00 (25 phút, quyết định của
+người làm đề tài). Thêm 26 khách khác nhau. Trong 19 tập ABtalks có khách người Ả Rập, chỉ 3 tập nói tiếng Anh; 3 tập này chờ người
+làm đề tài nghe xác nhận giọng.
+
+### Đợt 24 (29/12 – 30/12): train C5 trên dataset v3, chọn C5c
+
+**Lý do.** Dataset đã thêm dữ liệu cho Ấn, Trung Đông (train từ 0 lên khoảng 15 giờ), Philippines (giọng mới), và có dev v3 / test v3 với
+nhiều người nói hơn. Hạn: người làm đề tài cần app hoàn chỉnh (exe, nén zip) trước hết 01/01/2027.
+
+**Cách làm** (`training/ted_accent/run_c5_pipeline.py`, chạy tách khỏi phiên lệnh, qua đêm):
+1. Kiểm tra dữ liệu trước khi train, bước nào lỗi thì dừng: chuẩn hoá câu và giới hạn 15 phút mỗi bài mới ở dev/test (`cap_eval.py`),
+   chấm phụ đề phần train mới, gộp v3 và dò rò rỉ người nói (`check_v3.py`), kiểm tra toàn vẹn (`validate_dataset.py`).
+2. Hai bản, cùng công thức C4 (lr 0,002, 15 epoch, chọn epoch có loss thấp nhất, nhưng **trên dev v3**):
+   - **C5a**: không giới hạn phút mỗi giọng (như C4).
+   - **C5b**: mỗi giọng tối đa 300 phút, kiểm chứng quy tắc "cân bằng số giờ giữa các giọng" của đề tài. Lý do cần kiểm chứng: sau đợt này
+     train giọng Trung Đông khoảng 15 giờ, Việt khoảng 10 giờ, trong khi Ý, Anh, Hàn chỉ khoảng 0,5 giờ.
+3. Đo C4, C5a, C5b trên dev v2 (so với kết quả cũ), dev v3 (theo giọng) và PhoST (kiểm tra không quên giọng chuẩn).
+   Chọn bản tốt nhất trên dev v3, rồi chạy test v3 **một lần** cho bản được chọn.
+
+**Kết quả (30/12, 00:04–05:49).** Kiểm tra dữ liệu: 0 lỗi, không rò rỉ người nói. Train sau lọc: 22.131 câu, 36,6 giờ (C5a).
+Epoch chọn theo loss dev v3: C5a epoch 6 (0,218), C5b epoch 7 (0,221); sau đó loss tăng dần (quá khớp), giống C4.
+
+| WER % (thấp hơn là tốt) | C4 (app hiện tại) | C5a (không giới hạn) | C5b (≤ 300 phút/giọng) |
+|---|---|---|---|
+| **dev v3 (tổng)** | 20,93 | 20,25 | **20,09** |
+| dev v2 (bộ cũ) | 16,51 | 16,31 | **16,26** |
+| PhoST (giọng Việt, bộ ngoài) | 14,76 | 14,36 | **14,06** |
+| dev v3: Trung Đông | 29,39 | 27,63 | **26,95** |
+| dev v3: Philippines | 22,62 | **19,60** | 20,02 |
+| dev v3: Ấn Độ | 23,14 | 22,22 | **20,76** |
+| dev v3: Nhật | 20,39 | 19,73 | **19,36** |
+| dev v3: Trung Quốc | 16,01 | **15,99** | 16,78 |
+| dev v3: Hàn | **16,00** | 18,28 | 17,99 |
+| dev v3: **Việt Nam** | **21,74** | 23,41 | 23,85 |
+| dev v3: Anh / Mỹ / Phi / Ý | 8,86 / 18,78 / 22,17 / 18,21 | 8,18 / 18,25 / 21,29 / 17,89 | 7,64 / 17,76 / 21,39 / 17,48 |
+
+**Nhận xét.** C5b tốt nhất trên cả ba bộ tổng, xác nhận quy tắc cân bằng số giờ (C5b hơn C5a dù ít dữ liệu hơn). Các giọng có thêm dữ liệu
+(Trung Đông, Ấn, Philippines) giảm 2–3 điểm. Nhưng **giọng Việt trên dev v3 tệ đi khoảng 2 điểm ở cả C5a và C5b** (514 câu, vượt mức dao động
+±1,5 giữa các lần chạy), trong khi PhoST (cũng giọng Việt) lại tốt lên. Giả thuyết: C5b cắt giọng Việt từ 523 xuống 300 phút, và ở C5a giọng Việt
+bị dữ liệu Trung Đông (676 phút) lấn át. Hàn giảm 2 điểm nhưng chỉ có 78 câu, 1 người nói, nằm trong mức dao động.
+
+**Quyết định.** Chưa đưa C5b vào app ngay vì giọng Việt là ưu tiên số 1. Chạy thêm **C5c**: như C5b nhưng giọng Việt không bị giới hạn
+(giữ đủ 523 phút, biến `CAP_EXEMPT=vietnam` trong `prep_ted.py`). Chọn giữa C4, C5b, C5c trên dev v3 (ưu tiên tổng và giọng Việt), rồi chạy
+test v3 một lần cho bản được chọn.
+
+**C5c (30/12, 05:53–08:43).** Như C5b, nhưng giọng Việt giữ đủ 523,7 phút; train 18.266 câu, 30,3 giờ, chọn epoch 7 (loss dev v3 0,218).
+
+| WER % | C4 | C5b | **C5c** |
+|---|---|---|---|
+| **dev v3 (tổng)** | 20,93 | 20,09 | **19,89** |
+| dev v2 | 16,51 | 16,26 | **15,77** |
+| PhoST | 14,76 | **14,06** | 14,35 |
+| dev v3: Việt Nam | **21,74** | 23,85 | 22,49 |
+| dev v2: Việt Nam | 14,14 | 15,36 | **14,01** |
+| dev v3: Ấn / Trung Đông / Philippines | 23,14 / 29,39 / 22,62 | **20,76** / **26,95** / 20,02 | 21,25 / 28,31 / **19,85** |
+| dev v3: Nhật / Hàn / Trung Quốc | 20,39 / **16,00** / **16,01** | 19,36 / 17,99 / 16,78 | **19,11** / **16,00** / 16,84 |
+
+Giữ đủ dữ liệu Việt kéo giọng Việt về gần C4 trên dev v3 (kém 0,75 điểm, trong mức dao động) và tốt hơn C4 trên dev v2; Hàn về lại bằng C4;
+đổi lại Ấn và Trung Đông kém C5b khoảng 0,5–1,4 điểm nhưng vẫn hơn C4. **Chọn C5c** (tốt nhất trên dev v3 tổng và dev v2).
+
+**Test v3, chạy một lần (C4 so với C5c, 3.520 câu):**
+
+| WER % | Tổng | Việt | Ấn | Trung Đông | Philippines | Nhật | Trung | Hàn | Phi | Pháp | Anh | Ý | Latin | Mỹ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C4 | 20,91 | 12,75 | 29,38 | 17,57 | 18,44 | 24,77 | 26,13 | 12,38 | 13,71 | 31,09 | **13,81** | **20,11** | **13,50** | 34,65 |
+| **C5c** | **19,51** | **12,37** | **26,45** | **15,87** | **14,47** | **24,59** | **25,38** | **11,64** | **12,56** | **29,57** | 14,40 | 20,69 | 13,97 | **33,86** |
+
+C5c tốt hơn C4 ở 10/13 giọng trên test v3 (tổng giảm 1,4 điểm, Philippines giảm 4 điểm, Ấn giảm 2,9 điểm); Anh, Ý, Mỹ Latin kém 0,5–0,6 điểm
+(101–323 câu, 1–2 người nói, trong mức dao động; ba giọng này không có thêm dữ liệu ở C5). Giọng Mỹ ở test v3 cao (34%) ở cả hai model; chỉ có 1 người nói, chưa phân tích nguyên nhân.
+
+**Quyết định.** Đưa C5c vào app (`pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c5`; `pick_asr("ted")` và `"auto"` dùng C5c, thiếu thì
+quay về C4; `--asr ted_c4` vẫn chọn được C4). Đóng gói lại bằng `packaging/build_app.py`.
+Đã kiểm tra: 40/40 test pipeline A; bản đóng gói (1,27 GB, nén zip 955 MB) qua `packaging/check_engines.py` (ba engine ready trong 4,2 s),
+model C5c trong Python nhúng nhận dạng đúng câu mẫu; không kèm `appsettings.Local.json` và `backend/data`.
+
 ---
 
 ## 3b. Chia việc giữa máy và người trong pipeline dữ liệu, và cách kiểm chứng
@@ -1379,7 +1668,7 @@ chứng đều có lý do bằng số liệu: một lần máy đã sai ở đú
 | Pipeline | Cấu hình |
 |---|---|
 | Chung | Glossary G3 (1.102 mục) với cách áp "dịch thường trước", cho cả A, B, C (đợt 10) |
-| **A** | Silero VAD → tự cân bằng âm lượng (AGC, mục tiêu RMS 0,07, đợt 11) → Zipformer lớn **finetune TED theo giọng mở rộng (C4, đợt 14)** INT8 → đặt dấu câu → tách câu (≤ 24 từ) → bản tạm: chờ 4 từ, dịch lại mỗi 2 từ mới, bỏ 1 từ cuối, khoá phần trùng qua 2 bản dịch, Marian E7 beam 1 → bản chốt: Whisper small.en beam 3 (đệm 0,4 s), Marian E7 beam 4. Whisper chạy sớm: tắt. Giữ tên riêng: tắt |
+| **A** | Silero VAD → tự cân bằng âm lượng (AGC, mục tiêu RMS 0,07, đợt 11) → Zipformer lớn **finetune trên dataset v3 (C5c, đợt 24)** INT8 → đặt dấu câu → tách câu (≤ 24 từ) → bản tạm: chờ 4 từ, dịch lại mỗi 2 từ mới, bỏ 1 từ cuối, khoá phần trùng qua 2 bản dịch, Marian E7 beam 1 → bản chốt: Whisper small.en beam 3 (đệm 0,4 s), Marian E7 beam 4. Whisper chạy sớm: tắt. Giữ tên riêng: tắt |
 | **B** | PP-OCRv4 det + en_PP-OCRv5 rec, phóng ảnh tự động khi chữ < 22 px, gom dòng thành đoạn, chuẩn hoá chữ VIẾT HOA, Marian E7 + token, beam 4 |
 | **C** | Whisper small.en (có ngữ cảnh câu trước), câu ≤ 28 từ, Marian E7 + token, beam 4; base.en là lựa chọn cho máy yếu |
 

@@ -25,6 +25,8 @@ DS = ROOT / "dataset" / "ted_accent"
 sys.path.insert(0, str(ROOT / "pipeline_a"))
 from engine.asr import StreamingAsr          # noqa: E402
 from engine.config import pick_asr            # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training" / "ted_accent"))
+from layout import talk_dir  # noqa: E402
 
 PAD = 0.2        # Zipformer: đệm 0,2 s (giữ nguyên để so với C1)
 PAD_W = 0.4      # Whisper: như app (WhisperCfg.pad_s), rồi chỉ giữ từ có điểm giữa nằm trong câu (refine.select_words)
@@ -39,8 +41,8 @@ def norm(s: str) -> str:
 
 def clips(ids: list[str]):
     for tid in ids:
-        segs = [json.loads(x) for x in (DS / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
-        with wave.open(str(DS / tid / "audio.wav")) as w:
+        segs = [json.loads(x) for x in (talk_dir(tid) / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
+        with wave.open(str(talk_dir(tid) / "audio.wav")) as w:
             sr = w.getframerate()
             audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
         for s in segs:

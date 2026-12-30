@@ -2288,7 +2288,7 @@
   "channel": "TEDx Talks",
   "url": "https://www.youtube.com/watch?v=ctt5DGjzGqk",
   "duration_s": 915,
-  "sentences": 157,
+  "sentences": 160,
   "speech_min": 13.5,
   "wps": 2.2,
   "overlap": {
@@ -2736,8 +2736,8 @@
   "channel": "Oneworlditaliano",
   "url": "https://www.youtube.com/watch?v=5CSQTPc0UFk",
   "duration_s": 675,
-  "sentences": 64,
-  "speech_min": 10.8,
+  "sentences": 72,
+  "speech_min": 10.7,
   "wps": 1.55,
   "overlap": {
    "iwslt_train": 0.0,
@@ -2753,7 +2753,8 @@
   "check_wer": 0.558,
   "accent_guess": "italy",
   "review_note": "",
-  "drop_reason": ""
+  "drop_reason": "",
+  "max_sentence_s": 20
  },
  {
   "id": "woDpHC8Z1i8",
@@ -2793,7 +2794,7 @@
   "url": "https://www.youtube.com/watch?v=KBDKM859E28",
   "duration_s": 897,
   "sentences": 152,
-  "speech_min": 13.2,
+  "speech_min": 13.1,
   "wps": 2.61,
   "overlap": {
    "iwslt_train": 0.0,
@@ -3800,7 +3801,7 @@
   "channel": "IELTS Insider",
   "url": "https://www.youtube.com/watch?v=hfmYqZUDv9Q",
   "duration_s": 765,
-  "sentences": 103,
+  "sentences": 104,
   "speech_min": 11.5,
   "wps": 2.45,
   "overlap": {
@@ -4304,8 +4305,8 @@
   "channel": "BRAVE Southeast Asia Podcast",
   "url": "https://www.youtube.com/watch?v=jaeEyRF3doA",
   "duration_s": 2059,
-  "sentences": 512,
-  "speech_min": 32.6,
+  "sentences": 472,
+  "speech_min": 32.5,
   "wps": 3.72,
   "overlap": {
    "iwslt_train": 0.0,
@@ -4808,7 +4809,7 @@
   "channel": "TEDx Talks",
   "url": "https://www.youtube.com/watch?v=UqGwAlD5kkA",
   "duration_s": 600,
-  "sentences": 75,
+  "sentences": 74,
   "speech_min": 8.4,
   "wps": 2.44,
   "overlap": {
@@ -6124,7 +6125,7 @@
   "channel": "CNBC International",
   "url": "https://www.youtube.com/watch?v=Fzar4vb03TI",
   "duration_s": 929,
-  "sentences": 93,
+  "sentences": 113,
   "speech_min": 15.2,
   "wps": 2.4,
   "overlap": {
@@ -7362,8 +7363,8 @@
   "channel": "Teaching English with Suzi",
   "url": "https://www.youtube.com/watch?v=h6BbL81jA8Y",
   "duration_s": 442,
-  "sentences": 27,
-  "speech_min": 7.2,
+  "sentences": 34,
+  "speech_min": 7.1,
   "wps": 3.02,
   "overlap": {
    "iwslt_train": 0.0,
@@ -7437,8 +7438,8 @@
   "channel": "Yuuya Kato",
   "url": "https://www.youtube.com/watch?v=vmNWHoGirrk",
   "duration_s": 1371,
-  "sentences": 91,
-  "speech_min": 22.4,
+  "sentences": 94,
+  "speech_min": 22.3,
   "wps": 3.52,
   "overlap": {
    "iwslt_train": 0.0,
@@ -8337,8 +8338,8 @@
   "channel": "IELTS Insider",
   "url": "https://www.youtube.com/watch?v=gcS0TdFdR_o",
   "duration_s": 1114,
-  "sentences": 118,
-  "speech_min": 16.8,
+  "sentences": 121,
+  "speech_min": 16.7,
   "wps": 1.98,
   "overlap": {
    "iwslt_train": 0.0,
@@ -9277,5 +9278,2994 @@
   "review": "pending",
   "keep": false,
   "check_wer": 0.401
+ },
+ {
+  "id": "8jF-3ZUBXDc",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "Low Income Life in Vietnam 🇻🇳 | How a 22-Year-Old Vietnamese Girl Really Spends It",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=8jF-3ZUBXDc",
+  "duration_s": 1325,
+  "sentences": 211,
+  "speech_min": 14.0,
+  "wps": 2.23,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "1kE8lhVXtyM",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "Low-income Life in Vietnam 🇻🇳 | I Went Out at 2AM in Vietnam... It's a Different World",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=1kE8lhVXtyM",
+  "duration_s": 1448,
+  "sentences": 179,
+  "speech_min": 15.6,
+  "wps": 2.12,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "CgAHFo2Oo9s",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "What NORMAL Vietnamese Neighbourhood Looks Like 🇻🇳 | Real Life in Vietnam",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=CgAHFo2Oo9s",
+  "duration_s": 1317,
+  "sentences": 184,
+  "speech_min": 15.8,
+  "wps": 2.18,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "_IMkxvox3ZA",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "Resetting My Cluttered 8㎡ Tiny Room For $0 | A Realistic Low-income Life in Vietnam 🇻🇳",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=_IMkxvox3ZA",
+  "duration_s": 1124,
+  "sentences": 66,
+  "speech_min": 11.6,
+  "wps": 1.79,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "vietnam",
+  "sentences_goc": 108,
+  "label_filter": "đồng thuận large-v3, WER <= 0.2",
+  "max_sentence_s": 15
+ },
+ {
+  "id": "4oLZ_O-8gX0",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "I'm Leaving the City to Go Back to My Parents in RURAL Vietnam | Real Life in Vietnam 🇻🇳",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=4oLZ_O-8gX0",
+  "duration_s": 1021,
+  "sentences": 68,
+  "speech_min": 5.2,
+  "wps": 2.26,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "vietnam",
+  "sentences_goc": 142,
+  "label_filter": "đồng thuận large-v3, WER <= 0.2"
+ },
+ {
+  "id": "_g2iZouupPE",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "What Life in a Vietnamese Village Is REALLY Like | Real Life in Vietnam 🇻🇳",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=_g2iZouupPE",
+  "duration_s": 1119,
+  "sentences": 131,
+  "speech_min": 11.3,
+  "wps": 2.22,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "mF5VvcU62Po",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "My Last Day at Home: Preparing to Leave for Ho Chi Minh City | Real Life in Vietnam 🇻🇳",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=mF5VvcU62Po",
+  "duration_s": 1552,
+  "sentences": 191,
+  "speech_min": 17.8,
+  "wps": 2.33,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "qjzgIT0BPoo",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "What 1 Day's Pay Buys in Vietnam | Low-income Payday in Vietnam",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=qjzgIT0BPoo",
+  "duration_s": 1389,
+  "sentences": 197,
+  "speech_min": 13.2,
+  "wps": 2.13,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "B9l7MCo_qkA",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "Typical Vietnamese Apartment Tour (How People Really Live) | Real Life in Vietnam 🇻🇳",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=B9l7MCo_qkA",
+  "duration_s": 1244,
+  "sentences": 181,
+  "speech_min": 14.7,
+  "wps": 2.39,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "-SoMEHu3Snw",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "A Raw Look at Poor \"Lifestyle\"| 4 Jobs, 1 Payday, 2 Days Off in Vietnam | Real Life in Vietnam",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=-SoMEHu3Snw",
+  "duration_s": 1174,
+  "sentences": 178,
+  "speech_min": 14.6,
+  "wps": 2.22,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "_yf71IV4SUE",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "What 1 Day's Salary Buys in Vietnam 🇻🇳 | Low-income in Vietnam",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=_yf71IV4SUE",
+  "duration_s": 770,
+  "sentences": 111,
+  "speech_min": 8.4,
+  "wps": 2.22,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "LsWo05EiLtM",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "Living on a Low Income in Vietnam: How I Spend My Day Off",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=LsWo05EiLtM",
+  "duration_s": 1563,
+  "sentences": 178,
+  "speech_min": 15.6,
+  "wps": 2.39,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "4jTyVWkqYA8",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": false,
+  "label_source": "auto_verified",
+  "speaker": "Ha VN",
+  "source": "kênh https://www.youtube.com/@HaVN-life (người làm đề tài kiểm phụ đề)",
+  "title": "A Realistic Weekend at 22, Live in Vietnam's Largest City | Real Life in Vietnam",
+  "channel": "Ha VN",
+  "url": "https://www.youtube.com/watch?v=4jTyVWkqYA8",
+  "duration_s": 1421,
+  "sentences": 157,
+  "speech_min": 12.5,
+  "wps": 2.33,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "vietnam",
+  "drop_reason": "người làm đề tài chỉ giữ 2 video của HaVN-life (1 người nói)"
+ },
+ {
+  "id": "78tM83cyZu8",
+  "accent": "india",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Daulat (I am Daulat)",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "Low Income and Simple life in India of a 29 year old woman. #unmarried  #lifeinindia #struggling",
+  "channel": "I am Daulat",
+  "url": "https://www.youtube.com/watch?v=78tM83cyZu8",
+  "duration_s": 368,
+  "sentences": 81,
+  "speech_min": 5.3,
+  "wps": 2.42,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "india"
+ },
+ {
+  "id": "mK53d6aIG48",
+  "accent": "india",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "R. Madhavan",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "ENGLISH SPEECH | R. MADHAVAN: India in 2030 (English Subtitles)",
+  "channel": "English Speeches",
+  "url": "https://www.youtube.com/watch?v=mK53d6aIG48",
+  "duration_s": 1014,
+  "sentences": 102,
+  "speech_min": 14.9,
+  "wps": 2.81,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "india",
+  "max_sentence_s": 15,
+  "eval_cap_min": 15.0
+ },
+ {
+  "id": "mgWv-ezYxgU",
+  "accent": "india",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Akshay Kumar",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "ENGLISH SPEECH | AKSHAY KUMAR: Family First (English Subtitles)",
+  "channel": "English Speeches",
+  "url": "https://www.youtube.com/watch?v=mgWv-ezYxgU",
+  "duration_s": 607,
+  "sentences": 43,
+  "speech_min": 9.2,
+  "wps": 2.79,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "india"
+ },
+ {
+  "id": "Ky4d6rLbOKE",
+  "accent": "india",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "người dẫn Aevy TV",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "Yes, people are leaving Keralam, but the reason might surprise you",
+  "channel": "Aevy TV",
+  "url": "https://www.youtube.com/watch?v=Ky4d6rLbOKE",
+  "duration_s": 1423,
+  "sentences": 178,
+  "speech_min": 15.0,
+  "wps": 2.75,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "india",
+  "max_sentence_s": 15,
+  "eval_cap_min": 15.0
+ },
+ {
+  "id": "Hq7a4qvYQqI",
+  "accent": "india",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "Aamir Khan",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "ENGLISH SPEECH | AAMIR KHAN: For a Better India (English Subtitles)",
+  "channel": "English Speeches",
+  "url": "https://www.youtube.com/watch?v=Hq7a4qvYQqI",
+  "duration_s": 1493,
+  "sentences": 126,
+  "speech_min": 14.9,
+  "wps": 2.74,
+  "overlap": {
+   "iwslt_train": 0.006,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "india",
+  "max_sentence_s": 15,
+  "eval_cap_min": 15.0
+ },
+ {
+  "id": "BZ7v0wVrKDo",
+  "accent": "india",
+  "review": "dung",
+  "keep": false,
+  "label_source": "human_upload",
+  "speaker": "Shah Rukh Khan",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "ENGLISH SPEECH | SHAH RUKH KHAN: Freedom to Be Yourself (English Subtitles)",
+  "channel": "English Speeches",
+  "url": "https://www.youtube.com/watch?v=BZ7v0wVrKDo",
+  "duration_s": 1464,
+  "sentences": 224,
+  "speech_min": 23.6,
+  "wps": 2.75,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": null,
+  "accent_guess": "india",
+  "drop_reason": "Shah Rukh Khan đã có bài dev cũ 0NV1KdWRHck (rò rỉ người nói dev/test)"
+ },
+ {
+  "id": "aDG1T0kJnd4",
+  "accent": "india",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "Priyanka Chopra",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "ENGLISH SPEECH | PRIYANKA CHOPRA: Be Fearless (English Subtitles)",
+  "channel": "English Speeches",
+  "url": "https://www.youtube.com/watch?v=aDG1T0kJnd4",
+  "duration_s": 1069,
+  "sentences": 205,
+  "speech_min": 17.1,
+  "wps": 2.49,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "india"
+ },
+ {
+  "id": "z0ux1AY-5k4",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Chang Normal Life",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "Inside My Family's Slum House | The Raw of Low-Income Family's Reality in Vietnam ,(Low-income life)",
+  "channel": "Chang Normal Life",
+  "url": "https://www.youtube.com/watch?v=z0ux1AY-5k4",
+  "duration_s": 703,
+  "sentences": 97,
+  "speech_min": 9.7,
+  "wps": 2.23,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "vietnam"
+ },
+ {
+  "id": "HI-2E_8-qMc",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mỹ: Life in Vietnam",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "WAKE UP AT 3 AM TO WORK – THE REALITY OF LIVING ON A LOW INCOME IN VIETNAM",
+  "channel": "Mỹ: Life in Vietnam",
+  "url": "https://www.youtube.com/watch?v=HI-2E_8-qMc",
+  "duration_s": 991,
+  "sentences": 135,
+  "speech_min": 11.4,
+  "wps": 2.7,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "vietnam"
+ },
+ {
+  "id": "li3nAvpcd0o",
+  "accent": "vietnam",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Lanhraz",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "My Alone & Poor \"Lifestyle\" in Vietnam (No Parents, No Marriage)",
+  "channel": "Lanhraz",
+  "url": "https://www.youtube.com/watch?v=li3nAvpcd0o",
+  "duration_s": 1575,
+  "sentences": 108,
+  "speech_min": 7.4,
+  "wps": 2.81,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "vietnam"
+ },
+ {
+  "id": "Zy3kW5O9Ok0",
+  "accent": "china",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "kobo in china",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "Low income in China🇨🇳Living on $320 a Month at 36 & Unemployed",
+  "channel": "kobo in china",
+  "url": "https://www.youtube.com/watch?v=Zy3kW5O9Ok0",
+  "duration_s": 998,
+  "sentences": 95,
+  "speech_min": 8.8,
+  "wps": 2.01,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "china",
+  "max_sentence_s": 15
+ },
+ {
+  "id": "xZdvgYAv-64",
+  "accent": "china",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "marcy in china",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "What is the real life of low-income people in China like?| Real China Vlog 🇨🇳",
+  "channel": "marcy in china",
+  "url": "https://www.youtube.com/watch?v=xZdvgYAv-64",
+  "duration_s": 764,
+  "sentences": 126,
+  "speech_min": 12.1,
+  "wps": 2.53,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "china"
+ },
+ {
+  "id": "4Ra39BMkEmg",
+  "accent": "china",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Ni hao, It's Sasa",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "What Low-Income Life in China Really Looks Like",
+  "channel": " Ni hao, It’s Sasa",
+  "url": "https://www.youtube.com/watch?v=4Ra39BMkEmg",
+  "duration_s": 875,
+  "sentences": 156,
+  "speech_min": 12.8,
+  "wps": 3.06,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "china"
+ },
+ {
+  "id": "fediDKQ5UMk",
+  "accent": "china",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "Zhen Zhen in China",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "What Low-income Life in China Really Looks Like | Single & Living Alone in China 🇨🇳",
+  "channel": "Zhen Zhen in China",
+  "url": "https://www.youtube.com/watch?v=fediDKQ5UMk",
+  "duration_s": 876,
+  "sentences": 70,
+  "speech_min": 12.5,
+  "wps": 1.64,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "china",
+  "max_sentence_s": 15
+ },
+ {
+  "id": "XaCLLUfOAT4",
+  "accent": "japan",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "Daichi",
+  "source": "chọn tay (người làm đề tài chọn và kiểm phụ đề)",
+  "title": "How I Survive on a Low Salary in Japan: My $32 Grocery Haul ｜ Budget Life 🇯🇵",
+  "channel": "Daichi🇯🇵",
+  "url": "https://www.youtube.com/watch?v=XaCLLUfOAT4",
+  "duration_s": 739,
+  "sentences": 68,
+  "speech_min": 11.9,
+  "wps": 2.42,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "japan",
+  "max_sentence_s": 15
+ },
+ {
+  "id": "4T23VbA6xyU",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "HRH Prince Abdulaziz bin Turki Al-Faisal, Minister of Sport",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=4T23VbA6xyU",
+  "duration_s": 3415,
+  "sentences": 411,
+  "speech_min": 39.3,
+  "wps": 3.05,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   0.0,
+   2400.0
+  ]
+ },
+ {
+  "id": "ZjGet8kBkiU",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "Yara Alnamlah on Building a Saudi Beauty Empire & Defying Expectations",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=ZjGet8kBkiU",
+  "duration_s": 7552,
+  "sentences": 538,
+  "speech_min": 37.2,
+  "wps": 2.63,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   0.0,
+   2400.0
+  ]
+ },
+ {
+  "id": "W3PE7uGwqAI",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "H.E. Dr. Abdullah Al Rabeeah on The Kingdom's Untold Humanitarian Story",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=W3PE7uGwqAI",
+  "duration_s": 3472,
+  "sentences": 403,
+  "speech_min": 37.7,
+  "wps": 2.56,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   0.0,
+   2400.0
+  ]
+ },
+ {
+  "id": "icK10YINgSY",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "Mo Gawdat on War, Weapons & the Economics Behind Conflict",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=icK10YINgSY",
+  "duration_s": 356,
+  "sentences": 74,
+  "speech_min": 5.8,
+  "wps": 2.7,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": null
+ },
+ {
+  "id": "1dLa-6K368c",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "The Rise of Saudi Comedy, Cinema & The Kingdom’s Cultural Transformation",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=1dLa-6K368c",
+  "duration_s": 4952,
+  "sentences": 685,
+  "speech_min": 35.9,
+  "wps": 3.25,
+  "overlap": {
+   "iwslt_train": 0.002,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   120.0,
+   2520.0
+  ]
+ },
+ {
+  "id": "UqYkZd0FM-A",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "HRH Princess Reema bint Bandar Al-Saud, Saudi Ambassador to The U.S",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=UqYkZd0FM-A",
+  "duration_s": 3911,
+  "sentences": 556,
+  "speech_min": 38.6,
+  "wps": 2.97,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   120.0,
+   2520.0
+  ]
+ },
+ {
+  "id": "mS3Vepj6JgU",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "Saudi Homeownership: More Progress in the Last 10 Years Than the Previous 50 Combined",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=mS3Vepj6JgU",
+  "duration_s": 3758,
+  "sentences": 313,
+  "speech_min": 38.4,
+  "wps": 2.42,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   110.0,
+   2510.0
+  ]
+ },
+ {
+  "id": "Qpw_u9IJEeM",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "Freediving, Mental Strength & the Beauty of the Red Sea | Salma Shaker",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=Qpw_u9IJEeM",
+  "duration_s": 5218,
+  "sentences": 804,
+  "speech_min": 38.6,
+  "wps": 3.3,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   85.0,
+   2485.0
+  ]
+ },
+ {
+  "id": "g6UDM5xQsqA",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Omar Suleiman",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "Half of Knowledge is \"I Don't Know\" | Omar Suleiman at Qalam Seminary Alimiyyah Graduation",
+  "channel": "Omar Suleiman Personal",
+  "url": "https://www.youtube.com/watch?v=g6UDM5xQsqA",
+  "duration_s": 1064,
+  "sentences": 173,
+  "speech_min": 14.9,
+  "wps": 2.83,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "middle_east",
+  "window_s": null,
+  "eval_cap_min": 15.0
+ },
+ {
+  "id": "swj-cI6Iq1Y",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Anas Bukhash (#ABtalks)",
+  "source": "chọn tay (người làm đề tài chọn (Arab.xlsx) và kiểm phụ đề)",
+  "title": "Why Are You K*ll*ng Our Children? | #ABtalks Untold Stories with Mama Shamsa | Story 23",
+  "channel": "#ABtalks",
+  "url": "https://www.youtube.com/watch?v=swj-cI6Iq1Y",
+  "duration_s": 6916,
+  "sentences": 221,
+  "speech_min": 15.0,
+  "wps": 2.88,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "middle_east",
+  "window_s": [
+   70.0,
+   2470.0
+  ],
+  "eval_cap_min": 15.0,
+  "sentences_goc": 636,
+  "label_filter": "đồng thuận large-v3, WER <= 0.2"
+ },
+ {
+  "id": "01OM492LjmY",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Leticia Shahani",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Our Future as a Maritime Power: Leticia Shahani at TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=01OM492LjmY",
+  "duration_s": 1627,
+  "sentences": 56,
+  "speech_min": 14.9,
+  "wps": 2.35,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1200.0
+   ]
+  ],
+  "eval_cap_min": 15.0
+ },
+ {
+  "id": "MjlBVCuNJB0",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Dean Mejos",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Rethinking Traditional Parenting: Embracing Transcendental Approaches | Dean Mejos | TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=MjlBVCuNJB0",
+  "duration_s": 1525,
+  "sentences": 87,
+  "speech_min": 19.7,
+  "wps": 2.89,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1200.0
+   ]
+  ]
+ },
+ {
+  "id": "pQBawObMFOY",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Lyqa Maravilla",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Fostering growth by compounding resilience | Lyqa Maravilla | TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=pQBawObMFOY",
+  "duration_s": 1161,
+  "sentences": 50,
+  "speech_min": 15.0,
+  "wps": 2.08,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1161.0
+   ]
+  ],
+  "eval_cap_min": 15.0
+ },
+ {
+  "id": "VCknB3CTgGg",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mark Anthony Carpio",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Why music matters: Mark Anthony Carpio at TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=VCknB3CTgGg",
+  "duration_s": 1136,
+  "sentences": 165,
+  "speech_min": 16.5,
+  "wps": 2.49,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1136.0
+   ]
+  ]
+ },
+ {
+  "id": "HORFwoaIz2g",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Popo Lotilla",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Maps that matter: Popo Lotilla at TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=HORFwoaIz2g",
+  "duration_s": 1132,
+  "sentences": 51,
+  "speech_min": 15.0,
+  "wps": 1.9,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1132.0
+   ]
+  ],
+  "eval_cap_min": 15.0
+ },
+ {
+  "id": "2XLedtIU8TE",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Cathleen Caga-anan",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Why We Need Human Rights | Cathleen Caga-anan | TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=2XLedtIU8TE",
+  "duration_s": 1124,
+  "sentences": 186,
+  "speech_min": 17.5,
+  "wps": 2.78,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1124.0
+   ]
+  ]
+ },
+ {
+  "id": "nYzgoBVwG0A",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Jonathan Yabut",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "On grit and passion: Jonathan Yabut at TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=nYzgoBVwG0A",
+  "duration_s": 1094,
+  "sentences": 157,
+  "speech_min": 14.9,
+  "wps": 3.2,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1094.0
+   ]
+  ],
+  "eval_cap_min": 15.0
+ },
+ {
+  "id": "bhRooc33szU",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Boy Abunda",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Why can't we have a gay president? | Boy Abunda | TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=bhRooc33szU",
+  "duration_s": 1030,
+  "sentences": 225,
+  "speech_min": 15.2,
+  "wps": 2.45,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1030.0
+   ]
+  ]
+ },
+ {
+  "id": "7SkBEblNoAk",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Ted Te",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Kindling an Inextinguishable Fire: Ted Te at TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=7SkBEblNoAk",
+  "duration_s": 1005,
+  "sentences": 55,
+  "speech_min": 14.9,
+  "wps": 2.37,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1005.0
+   ]
+  ],
+  "eval_cap_min": 15.0
+ },
+ {
+  "id": "MOZ2Fo-TaPA",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Jose Javier Reyes",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "The Future of Media: Jose Javier Reyes at TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=MOZ2Fo-TaPA",
+  "duration_s": 1002,
+  "sentences": 57,
+  "speech_min": 16.0,
+  "wps": 2.26,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1002.0
+   ]
+  ]
+ },
+ {
+  "id": "XcTLzueNk4c",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Justine Danielle Reyes",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "How Gen Z’s ‘delulu’ culture impacts their reality | Justine Danielle Reyes | TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=XcTLzueNk4c",
+  "duration_s": 951,
+  "sentences": 172,
+  "speech_min": 14.9,
+  "wps": 2.8,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    951.0
+   ]
+  ]
+ },
+ {
+  "id": "PNLHK2SFmrQ",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Arnold Arre",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "From Panels to Pages | Arnold Arre | TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=PNLHK2SFmrQ",
+  "duration_s": 902,
+  "sentences": 59,
+  "speech_min": 14.4,
+  "wps": 2.57,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    902.0
+   ]
+  ]
+ },
+ {
+  "id": "nC06omD-0kA",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "Butch Dalisay",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Why We Write, And Why We Read | Butch Dalisay | TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=nC06omD-0kA",
+  "duration_s": 885,
+  "sentences": 123,
+  "speech_min": 13.5,
+  "wps": 2.37,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "dev_v3",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    885.0
+   ]
+  ]
+ },
+ {
+  "id": "BcBr4fdNGvI",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Marvic Leonen",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Why lawyers matter: Marvic Leonen at TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=BcBr4fdNGvI",
+  "duration_s": 845,
+  "sentences": 156,
+  "speech_min": 13.1,
+  "wps": 2.8,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    845.0
+   ]
+  ]
+ },
+ {
+  "id": "XTIx80w2Mjk",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Rica Bolipata-Santos",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Why books matter: Rica Bolipata-Santos at TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=XTIx80w2Mjk",
+  "duration_s": 828,
+  "sentences": 55,
+  "speech_min": 13.2,
+  "wps": 2.65,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": true,
+  "eval_part": "test_v3",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    828.0
+   ]
+  ]
+ },
+ {
+  "id": "vvsziU1cVHw",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Eddie Calasanz",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "The Most Important Thing Cannot be Said: Eddie Calasanz at TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=vvsziU1cVHw",
+  "duration_s": 787,
+  "sentences": 139,
+  "speech_min": 10.7,
+  "wps": 2.47,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    787.0
+   ]
+  ]
+ },
+ {
+  "id": "4BrdcDcMIrE",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Nanette Medved-Po",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Is it enough just to be profitable? | Nanette Medved-Po | TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=4BrdcDcMIrE",
+  "duration_s": 784,
+  "sentences": 46,
+  "speech_min": 12.6,
+  "wps": 2.13,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    784.0
+   ]
+  ]
+ },
+ {
+  "id": "I6xuJu7gLe0",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "France Villarta",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "The gender-fluid history of the Philippines | France Villarta",
+  "channel": "TED",
+  "url": "https://www.youtube.com/watch?v=I6xuJu7gLe0",
+  "duration_s": 652,
+  "sentences": 92,
+  "speech_min": 9.3,
+  "wps": 2.41,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    652.0
+   ]
+  ]
+ },
+ {
+  "id": "XHGM4vS-Y9g",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "Mary Lou Cunanan",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Pasalubong: A Promise That No Filipino Gets Left Behind | Mary Lou Cunanan | TEDxUPV Women",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=XHGM4vS-Y9g",
+  "duration_s": 513,
+  "sentences": 63,
+  "speech_min": 7.4,
+  "wps": 2.19,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    514.0
+   ]
+  ]
+ },
+ {
+  "id": "ik1j3FFBOXQ",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Paulo Alcazaren",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "PEDx - Sidewalks Are Worth Spreading | Paulo Alcazaren | TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=ik1j3FFBOXQ",
+  "duration_s": 1290,
+  "sentences": 78,
+  "speech_min": 19.1,
+  "wps": 2.46,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1198.0
+   ]
+  ]
+ },
+ {
+  "id": "zKwgR9IBovs",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Auraeus Solito",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "TEDxDiliman - Auraeus Solito - My Search for Magic",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=zKwgR9IBovs",
+  "duration_s": 1274,
+  "sentences": 202,
+  "speech_min": 16.9,
+  "wps": 2.78,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1072.0
+   ]
+  ]
+ },
+ {
+  "id": "LaMZUUw5qBU",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Leeroy New",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "How art made me an alien | Leeroy New | TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=LaMZUUw5qBU",
+  "duration_s": 1093,
+  "sentences": 142,
+  "speech_min": 14.6,
+  "wps": 2.66,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    1093.0
+   ]
+  ]
+ },
+ {
+  "id": "plNNkf90jUU",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Pepe Diokno",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Who Killed Philippine Cinema?: Pepe Diokno at TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=plNNkf90jUU",
+  "duration_s": 1054,
+  "sentences": 229,
+  "speech_min": 15.6,
+  "wps": 2.95,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    112.0
+   ],
+   [
+    169.0,
+    467.0
+   ],
+   [
+    477.0,
+    896.0
+   ],
+   [
+    902.0,
+    1054.0
+   ]
+  ]
+ },
+ {
+  "id": "YWzT_dleglw",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Felipe Jocano Jr.",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Life, learning and the Filipino martial arts | Felipe Jocano Jr. | TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=YWzT_dleglw",
+  "duration_s": 1004,
+  "sentences": 55,
+  "speech_min": 12.9,
+  "wps": 2.56,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    827.0
+   ]
+  ]
+ },
+ {
+  "id": "zvNuwmmRSrw",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Czarina Medina-Guce",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Our proof of concept: Czarina Medina-Guce at TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=zvNuwmmRSrw",
+  "duration_s": 959,
+  "sentences": 139,
+  "speech_min": 14.2,
+  "wps": 2.49,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    771.0
+   ],
+   [
+    784.0,
+    959.0
+   ]
+  ]
+ },
+ {
+  "id": "knQ4a3RmKao",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Rajo Laurel",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "A designer's journey: Rajo Laurel at TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=knQ4a3RmKao",
+  "duration_s": 949,
+  "sentences": 63,
+  "speech_min": 14.1,
+  "wps": 2.71,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    35.0,
+    949.0
+   ]
+  ]
+ },
+ {
+  "id": "spy78R6Dp-Y",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Gary Valenciano",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Redefining X: The Meaning of Music | Gary Valenciano | TEDxADMU",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=spy78R6Dp-Y",
+  "duration_s": 756,
+  "sentences": 53,
+  "speech_min": 12.3,
+  "wps": 2.82,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    756.0
+   ]
+  ]
+ },
+ {
+  "id": "Ho24yXp9knE",
+  "accent": "philippines",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Marina Cruz-Garcia",
+  "source": "chọn tay (philipine.xlsx (người làm đề tài nghe và đánh dấu đoạn giữ))",
+  "title": "Why adoptions matter: Marina Cruz-Garcia at TEDxDiliman",
+  "channel": "TEDx Talks",
+  "url": "https://www.youtube.com/watch?v=Ho24yXp9knE",
+  "duration_s": 692,
+  "sentences": 40,
+  "speech_min": 9.1,
+  "wps": 2.09,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "philippines",
+  "window_s": [
+   [
+    0.0,
+    610.0
+   ],
+   [
+    660.0,
+    692.0
+   ]
+  ]
+ },
+ {
+  "id": "cUQL6MrFE30",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "The Strategy Behind Saudi Arabia’s Push for Olympic Medals | Abdulaziz Baeshen",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=cUQL6MrFE30",
+  "duration_s": 3806,
+  "sentences": 276,
+  "speech_min": 24.4,
+  "wps": 3.39,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "1lRBD_j-Gvo",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "How Princess Noura Al Saud Took Saudi Fashion Global",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=1lRBD_j-Gvo",
+  "duration_s": 4700,
+  "sentences": 365,
+  "speech_min": 24.1,
+  "wps": 2.94,
+  "overlap": {
+   "iwslt_train": 0.004,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "0L8NJaqLMJc",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "From Borrowed Money to 70,000 Employees: Tarek Sultan on Building a Logistics Empire",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=0L8NJaqLMJc",
+  "duration_s": 2880,
+  "sentences": 221,
+  "speech_min": 24.2,
+  "wps": 2.93,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "mA6WmV6C4Pw",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "\"This Is How Saudi Arabia Went Fully Digital\" -H.E. Deemah AlYahya",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=mA6WmV6C4Pw",
+  "duration_s": 3617,
+  "sentences": 289,
+  "speech_min": 23.3,
+  "wps": 2.47,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "cQymzGPGBN4",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "A Conversation with Nada Baeshen & Ahd Kamel",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=cQymzGPGBN4",
+  "duration_s": 5239,
+  "sentences": 431,
+  "speech_min": 23.9,
+  "wps": 3.86,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "_Ck0NI6acWs",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "HRH Prince Faisal bin Bandar Al-Saud: Chairman of Saudi Esports Federation",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=_Ck0NI6acWs",
+  "duration_s": 4086,
+  "sentences": 308,
+  "speech_min": 23.7,
+  "wps": 3.18,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "VrytXuGebd8",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "When Art Becomes Therapy | Nourine Hammad on Motherhood and Healing",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=VrytXuGebd8",
+  "duration_s": 5279,
+  "sentences": 352,
+  "speech_min": 24.0,
+  "wps": 3.04,
+  "overlap": {
+   "iwslt_train": 0.004,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "MszlrHHv0rw",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "Storytelling: A Common Thread of Humanity | Fatima Al-Banawi 160",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=MszlrHHv0rw",
+  "duration_s": 7677,
+  "sentences": 294,
+  "speech_min": 23.5,
+  "wps": 2.84,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "tKIMg5iPzfA",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "\"Saudi Arabia Is Building for the Global AI Economy\" -Tareq Amin, CEO of HUMAIN",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=tKIMg5iPzfA",
+  "duration_s": 4734,
+  "sentences": 277,
+  "speech_min": 23.8,
+  "wps": 2.77,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "iJ699P7ZqLU",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "\"I’d rather make mistakes on a path I chose\" -Rakan Alireza | Olympic Cross-Country Skier (4K)",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=iJ699P7ZqLU",
+  "duration_s": 3405,
+  "sentences": 428,
+  "speech_min": 23.4,
+  "wps": 3.18,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "Db4XY_YpxUo",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "Certified Self-Development Trainer & Life Coach | Maha Turki Al-Subaie (4K)",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=Db4XY_YpxUo",
+  "duration_s": 6574,
+  "sentences": 267,
+  "speech_min": 22.6,
+  "wps": 2.39,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "1vbLeQ3d0iM",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "human_upload",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "The Photojournalist Who Exposed Gaza’s Genocide to The World | Motaz Azaiza (4K)",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=1vbLeQ3d0iM",
+  "duration_s": 5510,
+  "sentences": 335,
+  "speech_min": 21.9,
+  "wps": 2.79,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "mYJbw-uZ5l8",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "\"If You Dwell on the Past, You'll Stay There\" - Ziyad Almaayouf | Saudi Pro Boxer",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=mYJbw-uZ5l8",
+  "duration_s": 4567,
+  "sentences": 299,
+  "speech_min": 24.0,
+  "wps": 2.74,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "UXHDFLmeAAY",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "\"I Am Proof That It Can Be Done!\" Hana Basrawi 142 | Fitness Influencer & Wellness Advocate",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=UXHDFLmeAAY",
+  "duration_s": 6444,
+  "sentences": 117,
+  "speech_min": 24.5,
+  "wps": 3.05,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "O6flZVWQG6g",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "\"I Looked Down at My Arm and It Was Not in The Right Position\" -Sharifa Al-Sudairi | Alpine Skier",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=O6flZVWQG6g",
+  "duration_s": 4494,
+  "sentences": 322,
+  "speech_min": 22.9,
+  "wps": 3.01,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "P-g8BMdh_ew",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "Vice Minister of Municipalities and Housing: H.E Ihab Hashani",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=P-g8BMdh_ew",
+  "duration_s": 3946,
+  "sentences": 108,
+  "speech_min": 23.8,
+  "wps": 2.85,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "HUePpb46Y7Q",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "Navigating the Saudi Skies: Khaled Tash 136 on Saudi Airlines' Expansion Plans & Innovation",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=HUePpb46Y7Q",
+  "duration_s": 7592,
+  "sentences": 103,
+  "speech_min": 24.6,
+  "wps": 2.6,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "HxFjTJFwsRc",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "“Your Role Models Are Making You Miserable!” - The Hala 135",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=HxFjTJFwsRc",
+  "duration_s": 6458,
+  "sentences": 114,
+  "speech_min": 24.3,
+  "wps": 2.94,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "ahMc83S5dWM",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "\"35% of Your Life Will Be Spent Here\" Maha Taibah | Life Hacks, Wellbeing & Building Self-Confidence",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=ahMc83S5dWM",
+  "duration_s": 7795,
+  "sentences": 93,
+  "speech_min": 24.1,
+  "wps": 2.48,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "mXRTO0bTsVw",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "“How I build a life that I’m proud of!\" -Tracy Harmoush 131 | Entrepreneur & Speaker",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=mXRTO0bTsVw",
+  "duration_s": 6647,
+  "sentences": 127,
+  "speech_min": 24.3,
+  "wps": 3.42,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "J32aTeVwwjY",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "“Reading is to Your Brain What Working Out is to Your Body” - Maha Abouelenein 129",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=J32aTeVwwjY",
+  "duration_s": 4851,
+  "sentences": 434,
+  "speech_min": 22.9,
+  "wps": 3.5,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "VSmJne5jv3U",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "\"Saudi Needs to Communicate Better to The World!\" -Ali Shihabi",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=VSmJne5jv3U",
+  "duration_s": 3964,
+  "sentences": 234,
+  "speech_min": 23.1,
+  "wps": 2.73,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "zusj2gTkXrE",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "The Surgeon Behind The World First Robotic Heart Transplant | Dr. Feras Khaliel 126",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=zusj2gTkXrE",
+  "duration_s": 4878,
+  "sentences": 87,
+  "speech_min": 23.1,
+  "wps": 2.28,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "lMCPHiBgcMQ",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "Muay Thai, Building Mental Toughness & The Pressure of Representing A Country | Baraa Al-Amoudi 125",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=lMCPHiBgcMQ",
+  "duration_s": 4023,
+  "sentences": 106,
+  "speech_min": 23.8,
+  "wps": 2.76,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "HMljHJe9xfU",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "Venture Capital, AI, HealthTech & The Education System | Noor Sweid 123",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=HMljHJe9xfU",
+  "duration_s": 6002,
+  "sentences": 118,
+  "speech_min": 24.1,
+  "wps": 3.19,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
+ },
+ {
+  "id": "Lmui9YsSRck",
+  "accent": "middle_east",
+  "review": "dung",
+  "keep": true,
+  "label_source": "auto_verified",
+  "speaker": "Mo Islam (The Mo Show)",
+  "source": "chọn tay (The Mo Show, khách người Ả Rập (người làm đề tài chọn kênh))",
+  "title": "How Almosafer Became Saudi Arabia’s Travel Giant",
+  "channel": "The Mo Show | Presented by BSF",
+  "url": "https://www.youtube.com/watch?v=Lmui9YsSRck",
+  "duration_s": 3264,
+  "sentences": 377,
+  "speech_min": 24.0,
+  "wps": 3.53,
+  "overlap": {
+   "iwslt_train": 0.0,
+   "iwslt_test": 0.0,
+   "phost_eval": 0.0
+  },
+  "eval_leak": false,
+  "seen_by_marian": false,
+  "has_vi": false,
+  "batch": 4,
+  "eval_only": false,
+  "eval_part": "train_extra",
+  "accent_guess": "middle_east",
+  "window_s": [
+   [
+    180.0,
+    1680.0
+   ]
+  ]
  }
 ]

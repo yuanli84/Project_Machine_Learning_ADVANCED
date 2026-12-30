@@ -13,6 +13,9 @@ import json
 import random
 import wave
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training" / "ted_accent"))
+from layout import talk_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DS = ROOT / "dataset" / "ted_accent"
@@ -32,7 +35,7 @@ def main() -> None:
     for accent in sorted({t["accent"] for t in index}):
         pool = []
         for t in (x for x in index if x["accent"] == accent):
-            for k, ln in enumerate((DS / t["id"] / "segments.jsonl").read_text(encoding="utf-8").splitlines()):
+            for k, ln in enumerate((talk_dir(t["id"]) / "segments.jsonl").read_text(encoding="utf-8").splitlines()):
                 s = json.loads(ln)
                 if 3 <= len(s["en"].split()) <= 40:
                     pool.append((t, k, s))
@@ -40,7 +43,7 @@ def main() -> None:
             sid = f"{t['id']}_{k:04d}"
             dst = OUT / "audit" / f"{sid}.wav"
             dst.parent.mkdir(parents=True, exist_ok=True)
-            with wave.open(str(DS / t["id"] / "audio.wav")) as w:
+            with wave.open(str(talk_dir(t["id"]) / "audio.wav")) as w:
                 sr = w.getframerate()
                 start = max(0.0, s["start"] - PAD_S)
                 w.setpos(int(start * sr))

@@ -33,6 +33,8 @@ DS = ROOT / "dataset" / "ted_accent"
 RUNS = ROOT / "training" / "runs"
 sys.path.insert(0, str(HERE))
 from evaluate import CTX_SEP, comet_scores, load, translate   # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training" / "ted_accent"))
+from layout import talk_dir  # noqa: E402
 
 PREFIX = ">>vie<<"
 YOU = re.compile(r"\byou(r|rs|rself|rselves)?\b", re.I)
@@ -72,7 +74,7 @@ def main() -> None:
     for t in index:
         if not t.get("keep") or t.get("seen_by_marian") or t.get("eval_leak"):
             continue
-        segs = [json.loads(x) for x in (DS / t["id"] / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
+        segs = [json.loads(x) for x in (talk_dir(t["id"]) / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
         segs = [s for s in segs if s.get("en", "").strip() and s.get("vi", "").strip()]
         if len(segs) >= 10:
             talks.append([(s["en"].strip(), s["vi"].strip()) for s in segs])

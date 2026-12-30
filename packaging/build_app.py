@@ -15,8 +15,8 @@ Cấu trúc kết quả:
       models/             chỉ các model app đang dùng, ba engine dùng chung (một bản Marian, một bản Whisper)
 
 Chỉ đưa vào model mà cấu hình mặc định dùng tới (BAO_CAO_TONG_HOP.md mục 4):
-  Marian E7, Zipformer C4, đặt dấu câu (bản INT8), Silero VAD, Whisper small.en, OCR rec en_PP-OCRv5.
-Không đưa: Zipformer gốc/20M/C3, Marian gốc/E10, Whisper base.en, checkpoint train.
+  Marian E7, Zipformer C5c, đặt dấu câu (bản INT8), Silero VAD, Whisper small.en, OCR rec en_PP-OCRv5.
+Không đưa: Zipformer gốc/20M/C3/C4, Marian gốc/E10, Whisper base.en, checkpoint train.
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ PACKAGES = [
 M = ROOT / "pipeline_a" / "models"
 MODELS = [   # (nguồn, đích trong resources/models, chỉ lấy các file này hoặc None = cả thư mục)
     (M / "opus-mt-en-vi-ft-ct2", "opus-mt-en-vi-ft-ct2", None),
-    (M / "sherpa-onnx-streaming-zipformer-en-ted-c4", "sherpa-onnx-streaming-zipformer-en-ted-c4", None),
+    (M / "sherpa-onnx-streaming-zipformer-en-ted-c5", "sherpa-onnx-streaming-zipformer-en-ted-c5", None),
     (M / "sherpa-onnx-online-punct-en-2024-08-06", "sherpa-onnx-online-punct-en-2024-08-06", ["model.int8.onnx", "bpe.vocab"]),
     (M / "silero_vad.onnx", "silero_vad.onnx", None),
     (ROOT / "pipeline_b" / "models" / "ocr" / "en_v5", "ocr/en_v5", None),

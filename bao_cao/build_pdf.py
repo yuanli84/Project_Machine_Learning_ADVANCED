@@ -150,11 +150,13 @@ def main() -> None:
 
 SUB = {"BAO_CAO_TONG_HOP": "Ba pipeline (A: giọng nói trực tiếp, B: hình ảnh, C: video), các đợt thử nghiệm, bộ dữ liệu TED theo giọng "
                            "và quy trình kiểm chứng của người",
+       "BAO_CAO_DAY_DU": "Dữ liệu và cách chia tập, tối ưu ba pipeline, vấn đề và cách khắc phục, kết quả, hướng cải thiện và ý nghĩa của đề tài",
        "GIAI_THICH_BAO_CAO": "Giải thích từng mục của báo cáo nộp: khái niệm, lý do, cách đọc số liệu, và các câu hỏi thầy có thể hỏi"}
 
 
 FOOT = {"BAO_CAO_TONG_HOP": "Báo cáo tổng hợp: dịch Anh → Việt chạy local",
-        "GIAI_THICH_BAO_CAO": "Giải thích báo cáo nộp (tài liệu ôn tập, không nộp)"}
+        "GIAI_THICH_BAO_CAO": "Giải thích báo cáo nộp (tài liệu ôn tập, không nộp)",
+        "BAO_CAO_DAY_DU": "Báo cáo đầy đủ đề tài nhóm 11"}
 
 
 def _print(doc: str, html_path: Path, pdf: Path) -> None:

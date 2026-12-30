@@ -4,8 +4,8 @@
 
 - Âm thanh tiếng Anh: phụ đề tự động của YouTube có "en-orig" (YouTube chỉ tạo <ngôn ngữ>-orig cho đúng ngôn ngữ nghe được trong âm
   thanh). Kiểm được trước khi tải âm thanh.
-- Tải âm thanh 16 kHz + phụ đề tự động en-orig dạng json3 (mốc thời gian từng từ) → dataset/ted_accent_whisper_label/<id>/audio.wav, auto_en.json3.
-- Ghi vào dataset/ted_accent_whisper_label/index.json (thư mục riêng, tách khỏi dữ liệu phụ đề người làm): batch 3, label_source "pseudo", chờ người nghe xác nhận giọng.
+- Tải âm thanh 16 kHz + phụ đề tự động en-orig dạng json3 (mốc thời gian từng từ) → dataset/ted_accent/_cho_xac_nhan/accent_<giọng>/nhan_whisper/<id>/audio.wav, auto_en.json3 (bố cục ở layout.py).
+- Ghi vào dataset/ted_accent_whisper_label/index.json (danh sách riêng, tách khỏi dữ liệu phụ đề người làm): batch 3, label_source "pseudo", chờ người nghe xác nhận giọng.
 Bước 3–4 (Whisper large-v3 gán nhãn + lọc theo đồng thuận) ở pseudo_label.py.
 """
 import argparse
@@ -61,7 +61,7 @@ def main() -> None:
                 continue                         # âm thanh không phải tiếng Anh (hoặc YouTube không nhận ra)
             if bd.subs_keys(info)[0]:
                 continue                         # có phụ đề EN do người làm: thuộc đợt 2 (nhãn người), không tự gán nhãn
-            folder = OUTP / info["id"]
+            folder = bd.home({"id": info["id"], "accent": a.accent, "review": "pending"}, pseudo=True)
             try:
                 folder.mkdir(parents=True, exist_ok=True)
                 subprocess.run([bd.PY, "-m", "yt_dlp", "-q", "--no-warnings", "--skip-download", "--write-auto-subs",

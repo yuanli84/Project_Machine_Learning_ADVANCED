@@ -29,6 +29,8 @@ sys.path.insert(0, str(ROOT / "pipeline_a"))
 from engine.config import MtCfg                                   # noqa: E402
 from engine.glossary import Glossary, _is_source_term, _pattern, _source_pattern   # noqa: E402
 from engine.translate import Translator                          # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training" / "ted_accent"))
+from layout import talk_dir  # noqa: E402
 
 E7 = ROOT / "pipeline_a" / "models" / "opus-mt-en-vi-ft-ct2"
 
@@ -75,7 +77,7 @@ def ted_pairs(clean_only: bool) -> tuple[list[str], list[str]]:
     for t in json.loads((ds / "index.json").read_text(encoding="utf-8")):
         if not t.get("keep", True) or (clean_only and (t["seen_by_marian"] or t["eval_leak"])):
             continue
-        for ln in (ds / t["id"] / "segments.jsonl").read_text(encoding="utf-8").splitlines():
+        for ln in (talk_dir(t["id"]) / "segments.jsonl").read_text(encoding="utf-8").splitlines():
             s = json.loads(ln)
             en.append(s["en"]); vi.append(s["vi"])
     return en, vi

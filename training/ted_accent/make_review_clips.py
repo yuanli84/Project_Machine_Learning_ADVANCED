@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DS = ROOT / "dataset" / "ted_accent"
 OUT = DS / "_review"
 CLIP_S = 10.0
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from layout import home, organize, talk_dir  # noqa: E402
 
 
 def pick_start(segs: list[dict]) -> float:
@@ -45,10 +47,10 @@ def main() -> None:
         dp = DS.parent / "ted_accent_whisper_label"        # bài nhãn Whisper cũng cần người nghe xác nhận giọng
         if (dp / "index.json").exists():
             index += [dict(t, _root=dp) for t in json.loads((dp / "index.json").read_text(encoding="utf-8"))]
-        index = [t for t in index if t.get("review") == "pending" and (t["_root"] / t["id"] / "audio.wav").exists()]
+        index = [t for t in index if t.get("review") == "pending" and (talk_dir(t["id"]) / "audio.wav").exists()]
     rows = []
     for t in sorted(index, key=lambda x: (x["accent"], x["title"] or "")):
-        folder = t["_root"] / t["id"]
+        folder = talk_dir(t["id"])
         sp = folder / "segments.jsonl"
         segs = [json.loads(ln) for ln in sp.read_text(encoding="utf-8").splitlines()] if sp.exists() else []
         start = pick_start(segs) if segs else (t.get("duration_s") or 300) / 3   # chưa gán nhãn xong: lấy 1/3 bài

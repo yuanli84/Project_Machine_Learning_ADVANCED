@@ -90,7 +90,7 @@ export function SettingsTab({ current }: { current: Settings }) {
           <label htmlFor="asr" className="label">Model nhận dạng</label>
           <select id="asr" value={s.asr} onChange={(e) => set("asr", e.target.value as "ted" | "small")}
             style={{ gridColumn: "1 / -1" }}>
-            <option value="ted">Lớn, đã học giọng Việt, Nhật, Hàn... (mặc định)</option>
+            <option value="ted">Lớn, đã học giọng Việt, Nhật, Ấn, Trung Đông, Philippines... (mặc định)</option>
             <option value="small">Nhỏ: nhẹ CPU, máy yếu nên chọn</option>
           </select>
           <p className="hint" style={{ gridColumn: "1 / -1" }}>

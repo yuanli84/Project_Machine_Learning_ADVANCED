@@ -11,6 +11,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import soundfile as sf
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "training" / "ted_accent"))
+from layout import talk_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "bao_cao" / "hinh"
@@ -312,9 +315,9 @@ def f_c4data():
 def f_agc():
     ds = ROOT / "dataset" / "ted_accent"
     tid = "BZyFhHwbsMM"
-    seg = [json.loads(l) for l in (ds / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()][5]
+    seg = [json.loads(l) for l in (talk_dir(tid) / "segments.jsonl").read_text(encoding="utf-8").splitlines()][5]
     sr = 16000
-    a, _ = sf.read(ds / tid / "audio.wav", start=int(seg["start"] * sr), stop=int((seg["start"] + 8) * sr), dtype="float32")
+    a, _ = sf.read(talk_dir(tid) / "audio.wav", start=int(seg["start"] * sr), stop=int((seg["start"] + 8) * sr), dtype="float32")
     rms = float(np.sqrt(np.mean(a ** 2)))
     g = min(20.0, max(1.0, 0.07 / max(rms, 1e-6)))
     t = np.arange(len(a)) / sr
@@ -336,11 +339,11 @@ def f_agc():
 def f_segments():
     ds = ROOT / "dataset" / "ted_accent"
     tid = "arj7oStGLkU"
-    segs = [json.loads(l) for l in (ds / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
+    segs = [json.loads(l) for l in (talk_dir(tid) / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
     t0 = segs[10]["start"] - 0.5
     win = [s for s in segs if s["start"] >= t0 and s["end"] <= t0 + 22][:4]
     sr = 16000
-    a, _ = sf.read(ds / tid / "audio.wav", start=int(t0 * sr), stop=int((t0 + 22) * sr), dtype="float32")
+    a, _ = sf.read(talk_dir(tid) / "audio.wav", start=int(t0 * sr), stop=int((t0 + 22) * sr), dtype="float32")
     t = t0 + np.arange(len(a)) / sr
     fig, (ax, axt) = plt.subplots(2, 1, figsize=(7.4, 4.2), gridspec_kw={"height_ratios": [2.2, 1.3]})
     ax.plot(t, a, color=GRAY, lw=0.3)

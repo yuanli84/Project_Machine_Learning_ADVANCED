@@ -29,6 +29,8 @@ DP = ROOT / "dataset" / "ted_accent_whisper_label"
 OUT = DS / "_review" / "kiem_chung"
 sys.path.insert(0, str(HERE))
 from label_vn_names import plain, speaker   # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from layout import home, organize, talk_dir  # noqa: E402
 
 SEED, PAD = 42, 0.3
 
@@ -36,7 +38,7 @@ SEED, PAD = 42, 0.3
 def clip(root: Path, tid: str, start: float, end: float, name: str) -> str:
     dst = OUT / f"{name}.wav"
     dst.parent.mkdir(parents=True, exist_ok=True)
-    with wave.open(str(root / tid / "audio.wav")) as w:
+    with wave.open(str(talk_dir(tid) / "audio.wav")) as w:
         sr = w.getframerate()
         s = max(0.0, start - PAD)
         w.setpos(int(s * sr))
@@ -49,7 +51,7 @@ def clip(root: Path, tid: str, start: float, end: float, name: str) -> str:
 
 
 def segs(root: Path, tid: str) -> list[dict]:
-    p = root / tid / "segments.jsonl"
+    p = talk_dir(tid) / "segments.jsonl"
     return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
 
 

@@ -3,7 +3,8 @@
   python -I training/ted_accent/build_dataset.py              # mọi bài trong talks.json
   python -I training/ted_accent/build_dataset.py --only india # một nhóm giọng
 
-Mỗi bài ra dataset/ted_accent/<video_id>/: audio.wav (16 kHz mono), en.vtt, vi.vtt, segments.jsonl
+Mỗi bài ra dataset/ted_accent/accent_<giọng>/phu_de_nguoi/<video_id>/ (bố cục ở layout.py): audio.wav (16 kHz mono), en.vtt, vi.vtt,
+segments.jsonl
 (mỗi dòng: start, end, en, vi, wps). Tổng hợp ở dataset/ted_accent/index.json.
 
 Chỉ nhận video có phụ đề EN và VI do người làm (không dùng phụ đề tự động: đó là đầu ra của model khác).
@@ -11,6 +12,7 @@ Kiểm tra trùng: tỉ lệ câu của bài (>= 6 từ) trùng với IWSLT trai
 (tập đánh giá). Bài trùng tập đánh giá không được dùng để train; bài Marian đã học không được dùng làm test cho Marian.
 """
 import argparse
+import html
 import json
 import re
 import shutil
@@ -31,6 +33,8 @@ PY = sys.executable
 JS = ["--js-runtimes", "node"] if shutil.which("node") else []
 EN_KEYS = ("en", "en-US", "en-GB")
 MAX_WORDS = 40
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from layout import home, organize, talk_dir  # noqa: E402
 
 
 def norm(s: str) -> str:
@@ -121,7 +125,7 @@ def download_audio(info: dict, folder: Path, name: str = "audio", section: tuple
     for attempt in range(3):                     # YouTube thỉnh thoảng trả 403 ngẫu nhiên; thử lại sau ít giây
         if (folder / f"{name}.wav").exists():
             break
-        r = subprocess.run([PY, "-m", "yt_dlp", *JS, "-q", "--no-warnings", "-f", "bestaudio", "-x", "--audio-format", "wav",
+        r = subprocess.run([PY, "-m", "yt_dlp", *JS, "-q", "--no-warnings", "-f", "bestaudio[format_note*=original]/bestaudio", "-x", "--audio-format", "wav",
                             *extra, "--postprocessor-args", "ffmpeg:-ar 16000 -ac 1", "-o", str(folder / f"{name}.%(ext)s"),
                             info["webpage_url"]])
         if r.returncode and attempt == 2:
@@ -161,6 +165,7 @@ def cues(p: Path) -> list[tuple[float, float, str]]:
                 cur[2].append(line.strip())
             else:
                 text = re.sub(r"<[^>]+>", "", " ".join(cur[2]))
+                text = html.unescape(text).replace("\xa0", " ")     # phụ đề chủ kênh tải lên hay có &nbsp; (đợt 23 mới phát hiện)
                 text = re.sub(r"\([^)]*\)|\[[^\]]*\]|♫|♪", " ", text)
                 text = re.sub(r"\s+", " ", text).strip(" -")
                 if text:
@@ -169,9 +174,18 @@ def cues(p: Path) -> list[tuple[float, float, str]]:
     return out
 
 
-def sentences(en: list, vi: list) -> list[dict]:
+def sentences(en: list, vi: list, max_dur: float | None = None) -> list[dict]:
+    """Gom các dòng phụ đề thành câu: tới dấu chấm câu, hoặc MAX_WORDS từ. max_dur (giây): ngắt thêm ở ranh giới dòng phụ đề khi câu
+    sắp dài quá max_dur (phụ đề không có dấu câu tạo câu 20–50 s, quá cửa sổ 30 s của Whisper). Mặc định tắt để không đổi bài cũ."""
     out, buf = [], []
     for c in en:
+        if max_dur and buf and c[1] - buf[0][0] > max_dur:
+            s, e = buf[0][0], buf[-1][1]
+            v = " ".join(t for a, b, t in vi if s <= (a + b) / 2 <= e)
+            text = " ".join(x[2] for x in buf)
+            out.append({"start": round(s, 2), "end": round(e, 2), "en": text, "vi": v,
+                        "wps": round(len(text.split()) / max(0.1, e - s), 2)})
+            buf = []
         buf.append(c)
         words = sum(len(x[2].split()) for x in buf)
         if re.search(r"[.?!…][\"')\]]*$", c[2]) or words >= MAX_WORDS:
@@ -234,7 +248,9 @@ MAX_CHECK_WER = 0.6
 
 def process(info: dict, accent: str, speaker: str, source: str, index: dict, sets: dict, batch: int = 1,
             rejected: dict | None = None) -> dict | None:
-    folder = OUT / info["id"]
+    folder = talk_dir(info["id"])               # bài đã có (chạy lại) ở đâu thì dùng đó; bài mới vào đúng thư mục theo giọng
+    if not folder.exists():
+        folder = home({"id": info["id"], "accent": accent, "review": "pending" if batch > 1 else None}, pseudo=False)
     vi_path = folder / "vi.vtt"
     try:
         download_subs(info, folder)

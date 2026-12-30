@@ -76,7 +76,9 @@ Cần: Python 3.10+, .NET 10 SDK, Node.js 20+, **Git LFS**.
 
 **Model tự train có sẵn trong repo** (qua Git LFS), không phải train lại:
 - `*/models/opus-mt-en-vi-ft-ct2/`: Marian E7, lõi dịch của cả A, B, C.
-- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c4/`: Zipformer finetune trên bộ TED theo giọng mở rộng, 20,8 giờ (C4, bản tạm của A, app dùng mặc định).
+- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c5/`: Zipformer finetune trên dataset v3 theo giọng, 30,3 giờ (C5c, bản tạm của A, app dùng mặc định;
+  test v3 WER 19,51% so với 20,91% của C4).
+- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c4/`: bản trước (C4, 20,8 giờ), app tự dùng nếu thiếu C5c (`--asr ted_c4`).
 - `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c3/`: bản finetune trước (C3, 4 giờ), giữ để so (`--asr ted_c3`).
 
 ```
@@ -91,7 +93,10 @@ Các model công khai còn lại (Silero VAD, model dấu câu, Zipformer gốc,
 - IWSLT'15, PhoMT, PhoST, FLEURS: tải từ nguồn gốc vào `dataset/` (PhoST phải đăng ký với VinAI).
 - Bộ TED theo giọng tự dựng: nhãn giọng đã nghe xác nhận, cách chia tập và điểm phụ đề nằm ở `training/ted_accent/` (`review_accents.xlsx`,
   `manifest/`). Âm thanh và phụ đề TED (giấy phép CC BY-NC-ND) tải lại bằng `python -I training/ted_accent/build_dataset.py` rồi
-  `build_dataset.py --fill 60`, sau đó chép `manifest/*.json*` vào `dataset/ted_accent/`.
+  `build_dataset.py --fill 60`, sau đó chép `manifest/*.json*` vào `dataset/ted_accent/` và chạy
+  `python -I training/ted_accent/layout.py` để xếp bài theo giọng. Bố cục: `dataset/ted_accent/accent_<giọng>/phu_de_nguoi/<id>/`
+  (phụ đề người làm) và `accent_<giọng>/nhan_whisper/<id>/` (nhãn Whisper); bài chờ xác nhận ở `_cho_xac_nhan/`, bài bị loại ở `_bi_loai/`.
+  Script đọc bài qua `layout.talk_dir(id)`, không tự ghép đường dẫn.
 - Train lại Zipformer C3: `training/zipformer_ft/stage1.sh` → `stage2.sh` → `stage3.sh` trong Docker image `k2fsa/icefall:torch2.4.1-cuda12.4`
   (cách chạy ở `BAO_CAO_TONG_HOP.md`, đợt 12).
 
@@ -178,6 +183,6 @@ python packaging/check_marian_tok.py       # bộ tách từ gọn cho kết qu�
 ```
 
 Bản app gồm: Electron (giao diện), backend .NET tự chứa một file, Python 3.10 nhúng chỉ với thư viện engine cần (không torch,
-transformers, scipy), và đúng các model cấu hình mặc định dùng: Marian E7, Zipformer C4, đặt dấu câu INT8, Silero VAD,
+transformers, scipy), và đúng các model cấu hình mặc định dùng: Marian E7, Zipformer C5c, đặt dấu câu INT8, Silero VAD,
 Whisper small.en, OCR en_PP-OCRv5. Ba engine dùng chung một thư mục model (biến `TRANSLATOR_MODELS_DIR` do Electron đặt).
 Glossary G3 tự nạp ở lần mở đầu (`Glossary:SeedFile`). Whisper base.en/tiny.en tự tải khi người dùng chọn (cần mạng).

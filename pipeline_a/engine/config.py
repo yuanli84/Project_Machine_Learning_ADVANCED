@@ -59,16 +59,23 @@ BIG_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-2023-06-26",
 # Dev TED theo giọng WER 21,94 → 18,98% (mọi giọng đều tốt lên), PhoST dev 15,42 → 14,59% (không quên giọng chuẩn).
 TED_C3_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-ted-c3", suffix=BIG_ASR.suffix)
 # C4 (đợt 14): cùng công thức C3, dữ liệu 4,0 → 20,8 giờ. Dev v2 WER 18,73 → 16,51% (C3), PhoST dev 14,59 → 14,76%.
-TED_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-ted-c4", suffix=BIG_ASR.suffix)
+TED_C4_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-ted-c4", suffix=BIG_ASR.suffix)
+# C5c (đợt 24): dataset v3 (thêm Trung Đông, Philippines, Ấn), mỗi giọng ≤ 300 phút trừ giọng Việt (đủ 523 phút), 30,3 giờ.
+# Dev v3 WER 20,93 → 19,89% (C4), dev v2 16,51 → 15,77%, PhoST 14,76 → 14,35%.
+TED_ASR = AsrCfg(dir=MODELS / "sherpa-onnx-streaming-zipformer-en-ted-c5", suffix=BIG_ASR.suffix)
 
 
 def pick_asr(name: str = "auto") -> AsrCfg:
-    """"small" | "big" | "ted" (C4) | "ted_c3" | "auto" (ưu tiên bản finetune TED mới nhất có trên máy, rồi bản lớn gốc)."""
+    """"small" | "big" | "ted" (C5c, thiếu thì C4) | "ted_c4" | "ted_c3" | "auto" (bản finetune TED mới nhất có trên máy, rồi bản lớn gốc)."""
     have = lambda c: (c.dir / f"encoder-{c.suffix}.onnx").exists()
     if name == "ted_c3":
         return TED_C3_ASR
-    if name == "ted" or (name == "auto" and have(TED_ASR)):
+    if name == "ted_c4":
+        return TED_C4_ASR
+    if name in ("ted", "auto") and have(TED_ASR):
         return TED_ASR
+    if name == "ted" or (name == "auto" and have(TED_C4_ASR)):
+        return TED_C4_ASR
     if name == "auto" and have(TED_C3_ASR):
         return TED_C3_ASR
     if name == "big" or (name == "auto" and have(BIG_ASR)):

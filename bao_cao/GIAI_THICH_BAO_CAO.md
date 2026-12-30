@@ -150,6 +150,12 @@ lệch phụ đề quá 30%), câu có chữ số, câu quá ngắn hoặc quá 
 - *"Nhãn máy tạo có tin được không?"* → Đã kiểm chứng trên 12 bài có phụ đề người làm: sau lọc, lỗi nghe nhầm 2,90%; bộ lọc loại 58/62 đoạn lặp. Nhãn
   máy chỉ dùng để train, không dùng để chấm.
 - *"Sao không dùng model tự nhận diện giọng?"* → Đã thử CommonAccent: sai cả bài biết chắc nhãn, ví dụ người Nigeria bị đoán giọng Anh (theo nhật ký).
+- *"Video có phụ đề rồi sao còn gán nhãn bằng Whisper?"* → Phụ đề thấy trên YouTube thường là phụ đề tự động, tức là đầu ra của một model khác, và nó sai nhiều nhất
+  đúng ở giọng khó. Cả 10 video giọng Ấn chọn tay đều chỉ có loại này, nên chỉ giữ đoạn mà Whisper large-v3 và phụ đề tự động nghe gần giống nhau (lệch không quá 20%).
+  Bộ lọc khắt khe: 7,5 giờ âm thanh chỉ còn 25,8 phút (đợt 22).
+- *"Thêm dữ liệu giọng Ấn sao không tốt lên?"* → C4i chỉ thêm 18 phút, so với khoảng 500 phút đã giúp giọng Việt ở C4. Bộ lọc đồng thuận lại chỉ giữ đoạn mà
+  hai model đều nghe dễ, tức là đoạn Zipformer vốn đã nghe tốt. Chênh +0,16 điểm nằm trong mức dao động giữa hai lần train: ngay cả các giọng không
+  đổi dữ liệu cũng lệch tới 1,5 điểm (Anh −1,29, Hàn +1,52). Dev giọng Ấn cũng chỉ có một người nói.
 - *"Bộ dữ liệu có cân bằng giữa các giọng không?"* → Chưa. Việt và Nhật nhiều, châu Phi và Ấn ít. Mục 7 cho thấy hệ quả: giọng ít dữ liệu gần như
   không cải thiện.
 - *"Bản quyền?"* → TED là CC BY-NC-ND: dùng phi thương mại cho đồ án được, không phát tán lại; repo chỉ chia sẻ model tự train và script.
@@ -358,6 +364,8 @@ giọng thật 56,4 → 60,2. Kết luận: cần sửa nhận dạng.
 - Finetune: model gốc chỉ học LibriSpeech; icefall, RTX 4060, lr 0,002; xuất INT8 68 MB. C3 4,0 giờ, C4 20,8 giờ.
 - Bảng dev: 21,66 / 18,73 / **16,51**; Việt/Hàn/Nhật; PhoST 15,42 / 14,59 / 14,76 (Hình 3).
 - 8/9 giọng tốt lên; không quên giọng chuẩn; bỏ bài rò rỉ vẫn 16,79 so với 18,67; C4 vào app.
+- C5 (dev v3 / test v3 nhiều người nói hơn, thêm Trung Đông, Philippines, Ấn): C5a không giới hạn, C5b ≤ 300 phút mỗi giọng (Việt kém 2 điểm),
+  **C5c** ≤ 300 phút trừ giọng Việt → vào app. dev v3 20,93 → 19,89; dev v2 16,51 → 15,77; PhoST 14,76 → 14,35; test v3 (một lần) 20,91 → 19,51.
 - LoRA cho Whisper base.en: 6 lần thử, nguyên nhân lặp chữ là mẩu lời thiếu nhãn ở mép đoạn + sửa decoder; cấu hình đúng chỉ ngang gốc (14,63 so với
   14,37); không dùng.
 - Thử lại trên khoảng 20 giờ dữ liệu: lặp lại (WER 80%); giới hạn cỡ dữ liệu như cũ còn 18,65%, kém gốc 13,95. Train lâu (khoảng 1000 bước) làm decoder
@@ -428,7 +436,8 @@ trên GPU 8 GB, train xong gộp vào nên model vẫn cùng cỡ.
 - Hình 4: test trước/sau cả ba pipeline.
 - Bảng cần cải thiện theo giọng: châu Phi 22,17% (18 phút), Ấn 19,31% (28), Mỹ 18,78% (236), Nhật/Ý 18,22/18,21% (281/48), Mỹ Latin/Trung Đông chưa có trong
   dev (11/0 phút), Việt/Hàn/Anh/Trung đã tốt hơn rõ (14,14/16,00/8,86/6,00%).
-- Ngoài giọng: p95 bản chốt 6 s; C4 mới đo dev, test sau C5; dữ liệu TED không phát tán.
+- Bảng cần cải thiện theo C5c trên test v3: Mỹ 33,86% (1 người nói), Ấn 26,45%, Trung/Nhật 25,38/24,59%, Trung Đông/Philippines 15,87/14,47%.
+- Ngoài giọng: p95 bản chốt 6 s; dữ liệu TED và video YouTube không phát tán.
 
 **Giải thích.**
 - *Hình 4:* đo **trước** các cải tiến ở mục 6.5 (AGC, C3, C4), nên phản ánh tối ưu pipeline và lõi dịch, chưa gồm cải thiện giọng.
@@ -442,13 +451,17 @@ trên GPU 8 GB, train xong gộp vào nên model vẫn cùng cỡ.
 - *Mỹ có 236 phút mà vẫn 18,78%?* Lỗi chèn cao (model ra từ không có trong phụ đề), dấu hiệu phụ đề người làm đã lược bớt lời nói. Tức là một phần "lỗi"
   có thể nằm ở đáp án; điểm kiểm chứng phụ đề sẽ xác nhận.
 - *Mỹ Latin, Trung Đông:* quá ít bài sau khi người nghe xác nhận (đoán sai nhiều), chưa đủ để có bài dev, nên chưa đo được.
-- *C5:* đúng công thức C4, dữ liệu sửa theo kết quả người kiểm chứng (bỏ rò rỉ, sửa nhãn giọng mâu thuẫn, chỉnh ngưỡng lọc nếu cần). So C4 với C5 cho biết
-  công kiểm chứng đáng bao nhiêu điểm WER. Test chỉ chạy một lần sau C5, đúng quy tắc.
+- *C5:* đúng công thức C4 (lr 0,002, 15 epoch, chọn epoch theo loss dev v3), chỉ đổi dữ liệu. Ba bản cho thấy **cách cân bằng** quan trọng:
+  - C5a không giới hạn: Trung Đông 676 phút lấn át, giọng Việt dev v3 21,74 → 23,41.
+  - C5b mỗi giọng ≤ 300 phút: tổng tốt hơn C5a (cân bằng giờ có ích) nhưng cắt giọng Việt 523 → 300 phút, Việt còn 23,85.
+  - C5c như C5b nhưng giữ đủ giọng Việt: tốt nhất dev v3 (19,89) và dev v2 (15,77); Việt 22,49 trên dev v3 (trong mức dao động ±1,5), 14,01 trên dev v2.
+  - Chọn trên dev, test v3 chạy **một lần** cho C5c (kèm C4 làm mốc): 20,91 → 19,51, tốt hơn ở 10/13 giọng (Anh, Ý, Mỹ Latin kém 0,5–0,6, trong mức dao động).
 
 **Thầy có thể hỏi:**
-- *"Nếu có thêm thời gian em làm gì?"* → Thu thêm dữ liệu cho châu Phi, Ấn, Mỹ Latin, Trung Đông; hoàn tất kiểm chứng rồi train C5 và chạy test một lần;
+- *"Nếu có thêm thời gian em làm gì?"* → Thu thêm dữ liệu cho châu Phi, Ấn, Mỹ Latin, Trung Quốc; thêm người nói cho dev Trung Đông, Hàn, Anh;
   giảm độ trễ p95 bản chốt. (Đã thử lại LoRA với nhiều dữ liệu hơn: không cải thiện, đợt 20. Đã quét ngưỡng VAD: 7 cấu hình, chênh nhau dưới 0,4 BLEU,
-  giữ mặc định, đợt 21.)
+  giữ mặc định, đợt 21. Đã thêm 10 video giọng Ấn chọn tay, giữ được 25,8 phút nhãn Whisper,
+  train lại thành C4i nhưng không cải thiện: Ấn 19,31 → 19,47%, đợt 22. Cần phụ đề người làm, cỡ hàng giờ.)
 - *"Em học được gì nhất?"* → Số liệu chỉ đáng tin khi kiểm tra cả cách đo, và dữ liệu do máy làm cần người kiểm đúng chỗ. Ví dụ: đoán giọng sai 38%,
   giọng Nhật "khó" hoá ra là do âm lượng.
 
@@ -507,4 +520,5 @@ trên GPU 8 GB, train xong gộp vào nên model vẫn cùng cỡ.
 | Có quên giọng chuẩn? | PhoST 14,76, vẫn tốt hơn gốc 15,42 | 6.5 |
 | LoRA sao không dùng? | Hết lặp nhưng chỉ ngang gốc; thêm 20 giờ dữ liệu thì lặp lại (80%) hoặc kém gốc (18,65 so với 13,95) | 6.5 |
 | Cần cải thiện ở đâu? | Châu Phi, Ấn, Mỹ Latin, Trung Đông (ít dữ liệu); p95 bản chốt 6 s | 7 |
-| Có kết quả test của C4? | Chưa; test chạy một lần sau C5 | 7 |
+| Kết quả test của bản cuối? | C5c trên test v3: 19,51% (C4 20,91%), chạy một lần | 6.5, 7 |
+| Sao không dùng C5b? | Giọng Việt (ưu tiên số 1) kém 2 điểm vì bị cắt dữ liệu; C5c sửa được | 6.5 |

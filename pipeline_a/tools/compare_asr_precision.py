@@ -10,6 +10,7 @@ Chỉ số: WER so với bản ghi chuẩn, thời gian giải mã / độ dài 
 import argparse
 import gc
 import json
+import html
 import re
 import statistics
 import sys
@@ -42,7 +43,7 @@ def read_vtt(p: Path) -> str:
         line = line.strip()
         if not line or line == "WEBVTT" or "-->" in line or line.isdigit() or line.startswith(("Kind:", "Language:", "NOTE")):
             continue
-        line = re.sub(r"<[^>]+>", "", line)
+        line = html.unescape(re.sub(r"<[^>]+>", "", line)).replace("\xa0", " ")
         if not out or out[-1] != line:
             out.append(line)
     return " ".join(out)

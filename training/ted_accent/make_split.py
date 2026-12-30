@@ -12,6 +12,9 @@ Chọn bài test gần 12 phút lời nói nhất để các giọng có tập t
 """
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training" / "ted_accent"))
+from layout import talk_dir  # noqa: E402
 
 DS = Path(__file__).resolve().parents[2] / "dataset" / "ted_accent"
 TARGET_TEST_MIN = 12
@@ -28,10 +31,10 @@ def main_v2() -> None:
     old = json.loads((DS / "split.json").read_text(encoding="utf-8"))
     v1 = old.get("v1") or {k: old["split"][k] for k in ("train", "dev", "test")}
     human = [t for t in json.loads((DS / "index.json").read_text(encoding="utf-8"))
-             if t.get("keep", True) and t.get("review") != "pending"]
+             if t.get("keep", True) and t.get("review") != "pending" and not t.get("eval_part")]   # eval_part: tập đã gán tay (dev_v3/test_v3/train_extra)
     pseudo = [t for t in json.loads((DP / "index.json").read_text(encoding="utf-8"))
               if t.get("keep") and t.get("review") not in ("pending", None)
-              and (DP / t["id"] / "segments.jsonl").exists()] if (DP / "index.json").exists() else []
+              and (talk_dir(t["id"]) / "segments.jsonl").exists()] if (DP / "index.json").exists() else []
     stats_p = DP / "label_stats.json"          # số phút giữ lại sau lọc đồng thuận (ghi riêng khi gán nhãn)
     stats = json.loads(stats_p.read_text(encoding="utf-8")) if stats_p.exists() else {}
     for t in pseudo:
@@ -57,6 +60,8 @@ def main_v2() -> None:
                         "train_whisper_phut": round(sum(t.get("speech_min", 0) for t in ps), 1)}
         print(f"{acc:12} mới (nhãn người) {len(new):3} bài: +{len(add_dev)} dev, +{len(add_test)} test, "
               f"train +{summary[acc]['train_moi_phut']:6} phút | nhãn Whisper (chỉ train) {summary[acc]['train_whisper_phut']:6} phút")
+    for k, v in old["split"].items():          # giữ các tập khác (dev_v3, test_v3) do script khác tạo
+        split.setdefault(k, v)
     (DS / "split.json").write_text(json.dumps({"split": split, "v1": v1, "summary": summary, "summary_v1": old.get("summary_v1",
                                                 old.get("summary"))}, ensure_ascii=False, indent=1), encoding="utf-8")
 

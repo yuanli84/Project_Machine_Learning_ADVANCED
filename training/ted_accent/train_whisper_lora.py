@@ -40,6 +40,8 @@ DS = ROOT / "dataset" / "ted_accent"
 RUNS = ROOT / "training" / "runs"
 DP = ROOT / "dataset" / "ted_accent_whisper_label"
 SR, PAD, SEED = 16000, 0.2, 42
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from layout import home, organize, talk_dir  # noqa: E402
 
 
 def clean(s: str) -> str:
@@ -69,9 +71,9 @@ def load_part(ids: list[str], index: dict, cap_min: float | None, bad: set | Non
     rng = random.Random(SEED)
     by_acc: dict[str, list[dict]] = {}
     for tid in ids:
-        with wave.open(str(index[tid].get("_root", DS) / tid / "audio.wav")) as w:
+        with wave.open(str(talk_dir(tid) / "audio.wav")) as w:
             audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)      # giữ int16: nửa RAM
-        segs = [json.loads(ln) for ln in (index[tid].get("_root", DS) / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
+        segs = [json.loads(ln) for ln in (talk_dir(tid) / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
         groups = windows(segs) if clean_edges else [[k] for k in range(len(segs))]
         for g in groups:
             if bad and any((tid, k) in bad for k in g):

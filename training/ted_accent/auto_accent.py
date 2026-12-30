@@ -19,6 +19,8 @@ import soundfile as sf
 import torch
 from speechbrain.inference.classifiers import EncoderClassifier
 from speechbrain.utils.fetching import LocalStrategy
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training" / "ted_accent"))
+from layout import talk_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DS = ROOT / "dataset" / "ted_accent"
@@ -44,8 +46,8 @@ def main() -> None:
     rows = list(csv.DictReader(CSV.open(encoding="utf-8-sig")))
     for row in rows:
         t = index[row["id"]]
-        segs = [json.loads(ln) for ln in (DS / t["id"] / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
-        audio, sr = sf.read(str(DS / t["id"] / "audio.wav"), dtype="float32")
+        segs = [json.loads(ln) for ln in (talk_dir(t["id"]) / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
+        audio, sr = sf.read(str(talk_dir(t["id"]) / "audio.wav"), dtype="float32")
         probs = torch.zeros(len(labels))
         for s in windows(segs):
             clip = torch.from_numpy(audio[int(s * sr): int((s + 10) * sr)]).unsqueeze(0)

@@ -28,7 +28,8 @@ pipeline được tối ưu bằng các thực nghiệm có kiểm soát, trên 
 tăng từ 29,82 lên 32,26, còn COMET của C tăng từ 77,80 lên 82,09. Pipeline A tốn nhiều công sức nhất: nhóm phải sửa lại cách ngắt câu và cách dùng VAD,
 làm cho bản dịch tạm không bị nhảy, và thêm một lượt Whisper nghe lại từng câu. Để xử lý giọng không chuẩn, nhóm tự xây một bộ dữ liệu TED chia theo
 giọng người nói, rồi dùng nó để thêm bước tự cân bằng âm lượng và finetune Zipformer. Nhờ đó WER nhận dạng realtime theo giọng giảm từ 21,66% xuống
-16,51%, riêng giọng Việt giảm từ 22,66% xuống 14,14%.</div>
+16,51% (dev v2), riêng giọng Việt giảm từ 22,66% xuống 14,14%; bản cuối C5c, train thêm giọng Trung Đông, Philippines, Ấn, đạt 19,51% trên test v3
+(C4: 20,91%).</div>
 
 ## 1. Giới thiệu và kiến trúc
 
@@ -94,7 +95,10 @@ khoảng 10 giây để xác nhận, tổng cộng 402 bài (Hình 1).
 Riêng giọng Việt, rất ít video có phụ đề tiếng Anh do người làm, nên nhóm dùng thêm pseudo-labeling (tự gán nhãn). Whisper large-v3 chép lời cho các
 video chỉ có phụ đề tự động của YouTube; nhóm chỉ giữ những đoạn mà lời chép lệch không quá 20% so với phụ đề tự động, tức là hai hệ thống độc lập
 cùng nghe ra gần như một lời, và bỏ những đoạn có cụm từ lặp lại. Kiểm tra trên 12 bài có phụ đề người làm cho thấy bộ lọc loại được 58/62 đoạn bị
-vòng lặp chữ, và lỗi nghe nhầm trên các đoạn được giữ chỉ còn 2,90%. Nhãn tự sinh chỉ được dùng cho tập train; dev và test luôn là phụ đề người làm.
+vòng lặp chữ, và lỗi nghe nhầm trên các đoạn được giữ chỉ còn 2,90%. Nhãn tự sinh chỉ được dùng cho tập train; dev và test luôn là phụ đề người làm. Sau đó nhóm dùng cùng cách này cho 10 video giọng Ấn chọn tay (cả 10 chỉ có
+phụ đề tự động): từ khoảng 7,5 giờ âm thanh giữ được 25,8 phút. Dữ liệu được xếp theo giọng: `accent_<giọng>/phu_de_nguoi` và `accent_<giọng>/nhan_whisper`.
+Train lại Zipformer với phần này (C4i: giọng Ấn từ 27,7 lên 45,8 phút) không cải thiện: WER giọng Ấn trên dev 19,31% → 19,47%, chung 16,51% → 16,74%,
+đều trong mức dao động giữa hai lần train. Lý do có thể là lượng thêm quá ít, và bộ lọc đồng thuận chỉ giữ đoạn dễ nghe. App giữ C4 (sau đó thay bằng C5c, xem mục 6.5).
 
 Cuối cùng bộ dữ liệu có 161 bài phụ đề người làm (30,5 giờ) và 114 bài nhãn Whisper (1,6 giờ). Sau khi bỏ các câu có phụ đề lệch với lời nói, tập
 train dùng để finetune còn 20,8 giờ.
@@ -247,6 +251,18 @@ Thêm dữ liệu giúp WER giảm ở 8/9 giọng, giảm mạnh nhất ở nh�
 bản gốc). Khi đối chiếu tên người nói, nhóm phát hiện một bài dev giọng Việt có cùng người nói với 2 bài trong tập train. Bỏ bài đó ra thì C4 vẫn tốt
 hơn C3 (16,79% so với 18,67%), nên nhóm đưa C4 vào ứng dụng.
 
+Sau đó nhóm dựng dev v3 / test v3 nhiều người nói hơn (dev 18 bài, test 25 bài; mỗi người nói chỉ nằm ở một tập) và thêm dữ liệu train cho
+Trung Đông, Philippines, Ấn (lần C5). Không giới hạn số phút (C5a) thì giọng Trung Đông (676 phút) lấn át; giới hạn mỗi giọng 300 phút (C5b) tốt hơn
+nhưng làm giọng Việt kém đi 2 điểm vì bị cắt từ 523 xuống 300 phút. Bản **C5c** giới hạn 300 phút trừ giọng Việt (30,3 giờ) là tốt nhất trên dev và được
+đưa vào ứng dụng. Test v3 chỉ chạy một lần cho bản này:
+
+| WER % | dev v3 | dev v2 | PhoST | test v3 | test v3: Việt / Ấn / Trung Đông / Philippines |
+|---|---|---|---|---|---|
+| C4 | 20,93 | 16,51 | 14,76 | 20,91 | 12,75 / 29,38 / 17,57 / 18,44 |
+| C5c | **19,89** | **15,77** | **14,35** | **19,51** | **12,37 / 26,45 / 15,87 / 14,47** |
+
+Trên test v3, C5c tốt hơn C4 ở 10/13 giọng; Anh, Ý, Mỹ Latin kém 0,5–0,6 điểm, trong mức dao động giữa các lần train (khoảng ±1,5 điểm mỗi giọng).
+
 Với bản chốt, nhóm cũng thử finetune Whisper base.en bằng LoRA, nhằm cho bản chốt đến nhanh gấp đôi. Sau 6 lần thử, nhóm tìm ra nguyên nhân khiến
 Whisper bị lặp chữ: những mẩu lời thiếu nhãn ở mép đoạn train, cộng với việc sửa phần sinh chữ (decoder). Tuy nhiên cấu hình đúng cũng chỉ ngang bản gốc
 (14,63% so với 14,37%). Khi chạy lại trên khoảng 20 giờ dữ liệu mở rộng, vòng lặp quay lại (WER 80%). Giới hạn lại cỡ dữ liệu như cũ thì
@@ -262,19 +278,18 @@ sửa 7 lỗi trong cách đo); và dữ liệu đúng miền giúp nhiều hơn
 
 ![Hình 4. Kết quả trên tập test của ba pipeline, cấu hình ban đầu và sau tối ưu (đo trước các cải tiến nhận dạng ở mục 6.5).](hinh_nop/02_test_truoc_sau.png)
 
-Bảng dưới liệt kê những giọng còn cần cải thiện, sắp theo WER của C4 trên dev từ cao xuống thấp.
+Bảng dưới liệt kê những giọng còn cần cải thiện, theo WER của C5c trên test v3.
 
-| Giọng | WER C4 | Phút train | Nhận định | Hướng cải thiện |
+| Giọng | WER C5c (test v3) | Phút train | Nhận định | Hướng cải thiện |
 |---|---|---|---|---|
-| Châu Phi | 22,17% | 18 | Không đổi so với C3 | Thu thêm dữ liệu đúng giọng |
-| Ấn Độ | 19,31% | 28 | Giảm ít (−0,60) | Thu thêm dữ liệu |
-| Mỹ | 18,78% | 236 | Lỗi chèn cao, nghi phụ đề lược bớt lời | Kiểm chứng lại phụ đề (đang làm) |
-| Nhật / Ý | 18,22% / 18,21% | 281 / 48 | Còn cao dù đã giảm | Thêm dữ liệu, kiểm tra âm lượng bản thu |
-| Mỹ Latin, Trung Đông | chưa có trong dev | 11 / 0 | Quá ít bài để đo | Cần thu thập trước mới đánh giá được |
-| Việt / Hàn / Anh / Trung | 14,14 / 16,00 / 8,86 / 6,00% | | Đã tốt hơn rõ | Giữ nguyên |
+| Mỹ | 33,86% | 236 | Chỉ 1 người nói ở test, cả C4 và C5c đều cao | Thêm người nói vào test, kiểm chứng phụ đề |
+| Ấn Độ | 26,45% | 60 | Giảm 2,9 điểm nhưng còn cao | Thu thêm dữ liệu |
+| Trung / Nhật | 25,38% / 24,59% | 29 / 283 | Gần như không đổi so với C4 | Thêm dữ liệu giọng Trung; kiểm tra bài test Nhật |
+| Trung Đông / Philippines | 15,87% / 14,47% | 300 / 237 | Giảm 1,7 và 4 điểm nhờ dữ liệu mới | Thêm người nói cho dev Trung Đông |
+| Việt / Hàn / Phi / Anh | 12,37 / 11,64 / 12,56 / 14,40% | | Đã tốt | Hàn, Phi, Anh mới có 1 người nói ở dev |
 
-Ngoài giọng nói, độ trễ bản chốt ở p95 vẫn còn 6 s, nên cần một cấu hình nhẹ hơn cho máy yếu. Kết quả của C4 hiện mới đo trên dev; nhóm sẽ chỉ chạy tập
-test một lần cho cấu hình cuối, sau khi hoàn tất kiểm chứng dữ liệu và train lại (C5). Dữ liệu TED chỉ được dùng nội bộ cho đề tài và không phát tán lại.
+Ngoài giọng nói, độ trễ bản chốt ở p95 vẫn còn 6 s, nên cần một cấu hình nhẹ hơn cho máy yếu. Dữ liệu TED và video YouTube chỉ được dùng nội bộ cho
+đề tài và không phát tán lại.
 
 ## Tài liệu tham khảo
 

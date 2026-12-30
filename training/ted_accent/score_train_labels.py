@@ -16,6 +16,8 @@ import jiwer
 import numpy as np
 import torch
 from transformers import WhisperForConditionalGeneration, WhisperProcessor
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training" / "ted_accent"))
+from layout import talk_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DS = ROOT / "dataset" / "ted_accent"
@@ -36,12 +38,13 @@ def main() -> None:
     path = DS / "label_scores.jsonl"
     done = {json.loads(x)["id"] for x in path.read_text(encoding="utf-8").splitlines()} if path.exists() else set()
     out = path.open("a", encoding="utf-8")       # nối thêm: bài đã chấm ở lần trước giữ nguyên, chỉ chấm bài mới
-    for n, tid in enumerate(split["train"]):
+    talk_ids = split["train"] + split.get("train_extra", [])     # train_extra: bài train gán tay (đợt 23)
+    for n, tid in enumerate(talk_ids):
         if tid in done:
             continue
-        with wave.open(str(DS / tid / "audio.wav")) as w:
+        with wave.open(str(talk_dir(tid) / "audio.wav")) as w:
             audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-        segs = [json.loads(x) for x in (DS / tid / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
+        segs = [json.loads(x) for x in (talk_dir(tid) / "segments.jsonl").read_text(encoding="utf-8").splitlines()]
         items = [(k, s) for k, s in enumerate(segs) if norm(s["en"]) and 0.5 <= s["end"] - s["start"] <= 29]
         for b in range(0, len(items), BATCH):
             chunk = items[b:b + BATCH]
@@ -53,7 +56,7 @@ def main() -> None:
             for (k, s), h in zip(chunk, hyps):
                 r = norm(s["en"])
                 out.write(json.dumps({"id": tid, "k": k, "wer": round(jiwer.wer(r, norm(h) or "<trong>"), 3)}) + "\n")
-        print(f"  {n + 1}/{len(split['train'])} bài", flush=True)
+        print(f"  {n + 1}/{len(talk_ids)} bài", flush=True)
     out.close()
     print("XONG", flush=True)
 

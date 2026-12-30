@@ -11,6 +11,7 @@
    biết nhãn tự gán sai bao nhiêu, và bộ lọc đồng thuận có loại đúng nhãn sai không.
 """
 import argparse
+import html
 import json
 import re
 import subprocess
@@ -24,6 +25,8 @@ import torch
 from transformers import pipeline
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from layout import home, organize, talk_dir  # noqa: E402
 ROOT = HERE.parents[1]
 DS = ROOT / "dataset" / "ted_accent"                # phụ đề người làm (dùng khi --validate)
 DP = ROOT / "dataset" / "ted_accent_whisper_label"   # nhãn Whisper (thư mục riêng)
@@ -42,7 +45,7 @@ def auto_words(p: Path) -> list[tuple[float, str]]:
     for ev in json.loads(p.read_text(encoding="utf-8")).get("events", []):
         t0 = ev.get("tStartMs", 0)
         for sg in ev.get("segs") or []:
-            w = sg.get("utf8", "").strip()
+            w = html.unescape(sg.get("utf8", "")).replace("\xa0", " ").strip()
             if w and w != "\n":
                 out.append(((t0 + sg.get("tOffsetMs", 0)) / 1000, w))
     return out
@@ -61,7 +64,7 @@ def human_cues(p: Path) -> list[tuple[float, float, str]]:
             if line.strip():
                 cur[2].append(line.strip())
             else:
-                out.append((cur[0], cur[1], re.sub(r"<[^>]+>", "", " ".join(cur[2]))))
+                out.append((cur[0], cur[1], html.unescape(re.sub(r"<[^>]+>", "", " ".join(cur[2]))).replace("\xa0", " ")))
                 cur = None
     return out
 
@@ -116,7 +119,7 @@ def main() -> None:
                if t["accent"] == "vietnam" and (t.get("keep", True) or t.get("review") == "pending")][:a.validate]
         kept_pairs, drop_pairs, talk_pairs = [], [], []
         for t in idx:
-            folder = DS / t["id"]
+            folder = talk_dir(t["id"])
             if not (folder / "auto_en.json3").exists():
                 subprocess.run([PY310, "-m", "yt_dlp", "-q", "--no-warnings", "--skip-download", "--write-auto-subs",
                                 "--sub-langs", "en-orig", "--sub-format", "json3", "-o", str(folder / "auto"), t["url"]], check=False)
@@ -154,7 +157,7 @@ def main() -> None:
     stats_p = DP / "label_stats.json"
     stats = json.loads(stats_p.read_text(encoding="utf-8")) if stats_p.exists() else {}
     for t in pidx:
-        folder = DP / t["id"]
+        folder = talk_dir(t["id"])
         if (folder / "segments.jsonl").exists() or not (folder / "audio.wav").exists():
             continue
         # đọc lại danh sách mỗi lần: video người nghe đã loại (x / khac / bo) thì không gán nhãn, khỏi tốn GPU

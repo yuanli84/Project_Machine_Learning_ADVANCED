@@ -20,6 +20,8 @@ DS = HERE.parents[1] / "dataset" / "ted_accent"
 DP = DS.parent / "ted_accent_whisper_label"
 sys.path.insert(0, str(HERE))
 from make_review_clips import CODES   # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from layout import home, organize, talk_dir  # noqa: E402
 
 
 ALIASES = {"africa": "africa", "chau phi": "africa", "my": "us", "us": "us", "anh": "uk", "uk": "uk", "an do": "india",
@@ -92,6 +94,7 @@ def main() -> None:
     for root, ix in idx.items():
         (root / "index.json").write_text(json.dumps(list(ix.values()), ensure_ascii=False, indent=1), encoding="utf-8")
     print("đã áp:", dict(stat))
+    print(f"xếp lại thư mục theo giọng: chuyển {organize()} bài")
     for root, ix in idx.items():
         kept = Counter(t["accent"] for t in ix.values() if t.get("keep", True) and t.get("review") != "pending")
         print(f"  {root.name}: dùng được theo giọng {dict(sorted(kept.items()))}")

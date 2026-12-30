@@ -21,6 +21,7 @@ pipeline_a/models/*
 !pipeline_a/models/opus-mt-en-vi-ft-ct2/
 !pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c3/
 !pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c4/
+!pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c5/
 backend/pipeline_c/models/*
 !backend/pipeline_c/models/.gitkeep
 !backend/pipeline_c/models/opus-mt-en-vi-ft-ct2/
@@ -46,7 +47,7 @@ training/zipformer_ft/exp_*/
 training/zipformer_ft/onnx_*/
 training/zipformer_ft/pretrained/
 # đặc trưng fbank tính từ dữ liệu TED (nặng, không phát tán lại)
-training/zipformer_ft/data_c4/
+training/zipformer_ft/data_c*/
 # bản sao lưu file nhãn và HTML trung gian khi xuất PDF (có đường dẫn trên máy)
 training/ted_accent/*.backup.xlsx
 training/ted_accent/*truoc_khi_thay*.xlsx
@@ -59,5 +60,6 @@ packaging/_cache/
 # cấu hình riêng từng máy (đường dẫn Python)
 backend/TranslatorApi/appsettings.Local.json
 packaging/build.log
+packaging/_build*.log
 # bộ đệm kiểm glossary: chứa câu PhoMT kèm bản dịch, không phân phối lại
 glossary/_check_cache.json
