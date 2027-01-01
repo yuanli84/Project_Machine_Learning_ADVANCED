@@ -2,14 +2,26 @@
 
 Đồ án môn Học máy nâng cao, nhóm 11.
 
-Ứng dụng desktop dịch tiếng Anh sang tiếng Việt, xử lý hoàn toàn trên CPU của máy người dùng, không cần kết nối mạng và không gửi dữ liệu ra ngoài.
-Ba chức năng dùng chung một lõi dịch:
+Ứng dụng desktop dịch tiếng Anh sang tiếng Việt, xử lý hoàn toàn trên CPU của máy người dùng, không cần kết nối mạng và không gửi
+dữ liệu ra ngoài. Ba chức năng dùng chung một lõi dịch:
 
 | Pipeline | Chức năng | Đầu vào | Đầu ra |
 |---|---|---|---|
 | A | Dịch giọng nói trực tiếp | Âm thanh đang phát trên máy | Phụ đề nổi trên màn hình |
 | B | Dịch phụ đề, chữ trong ảnh | Ảnh, màn hình, phụ đề gắn cứng trong video, camera | Bản dịch phủ tại vị trí chữ gốc, phụ đề nổi |
 | C | Dịch tệp video | File video | Trình xem phụ đề song ngữ, file `.srt` |
+
+## Tải bản chạy ngay
+
+Bản đóng gói cho Windows nằm ở mục Releases:
+**[realtime_translate_app.zip, bản app-v2.0](https://github.com/yuanli84/Project_Machine_Learning_ADVANCED/releases/tag/app-v2.0)**, khoảng 954 MB.
+
+1. Tải `realtime_translate_app.zip`, giải nén toàn bộ, không chạy trực tiếp trong tệp zip.
+2. Mở thư mục `realtime_translate_app`, chạy `Dich ngon ngu thoi gian thuc.exe`.
+3. Lần mở đầu mất khoảng 20 đến 60 giây để nạp mô hình.
+
+Không cần cài Python, .NET hay Node.js, không cần mạng. Yêu cầu Windows 10 hoặc 11, 64-bit, RAM từ 8 GB.
+Bản này được đóng gói từ mã nguồn ở nhánh [`app_exe`](https://github.com/yuanli84/Project_Machine_Learning_ADVANCED/tree/app_exe).
 
 ## Tính năng
 
@@ -20,6 +32,7 @@ Ba chức năng dùng chung một lõi dịch:
   hai giây.
 - **Khoanh vùng màn hình** khi dịch chữ trên màn hình: ngoài cả khung và dải phụ đề, người dùng kéo chuột để chỉ đọc đúng chỗ có chữ.
 - **Ngữ cảnh**: gõ "Bạn đang xem gì?" ở các tab dịch hoặc ngay trên phụ đề nổi, app bật bảng thuật ngữ theo chủ đề cho cả ba pipeline.
+- **Bảng thuật ngữ**: một bảng chung và 38 bảng theo chủ đề như bóng đá, F1, esports, y tế; người dùng thêm từ riêng ở tab Thuật ngữ.
 - **Lịch sử**: khi bật, lưu câu đã dịch từ giọng nói và từ màn hình trên máy người dùng.
 - **Tab Hướng dẫn** trong app: danh sách phím tắt và mẹo dùng hiệu quả.
 
@@ -31,6 +44,18 @@ Ba chức năng dùng chung một lõi dịch:
 | `Ctrl+Alt+K` | Mở ô ngữ cảnh ngay trên phụ đề nổi, `Enter` để áp dụng, `Esc` để đóng |
 | `Ctrl+V` | Dán ảnh để dịch, ở tab Dịch hình ảnh |
 | `Esc` | Huỷ khoanh vùng màn hình |
+
+## Kết quả chính
+
+Kết quả trên tập test, mỗi tập chấm một lần sau khi chốt cấu hình trên tập dev. Số liệu chi tiết và biểu đồ trong [`ket_qua/`](ket_qua/).
+
+| Thành phần | Chỉ số | Ban đầu | Sau tối ưu |
+|---|---|---|---|
+| Lõi dịch, IWSLT tst2013 | BLEU / COMET | 36,79 / 86,18 | **37,49 / 86,60** |
+| Pipeline B, ảnh khó | BLEU | 29,82 | **32,26** |
+| Pipeline C, PhoST 28 bài | COMET | 77,80 | **82,09** |
+| Pipeline A, 5 bài PhoST chạy thời gian thực | BLEU | 34,49 | **35,73** |
+| Nhận dạng theo giọng, 13 giọng, 3.520 câu, so với bản tinh chỉnh vòng trước | WER | 20,91% | **19,51%** |
 
 ## Kiến trúc
 
@@ -44,6 +69,43 @@ Electron + React  ──REST / SignalR──►  ASP.NET Core .NET 10 + SQLite
 ```
 
 Mỗi pipeline chạy trong một tiến trình Python riêng; backend khởi chạy, giám sát và chuyển dữ liệu giữa giao diện và các pipeline.
+
+## Chạy từ mã nguồn
+
+Yêu cầu: Windows, Python 3.10, .NET 10 SDK, Node.js 20 trở lên, Git LFS.
+
+```
+git lfs install
+git clone https://github.com/yuanli84/Project_Machine_Learning_ADVANCED.git
+cd Project_Machine_Learning_ADVANCED
+
+cd pipeline_a && pip install -r requirements.txt && python tools/download_models.py && cd ..
+cd pipeline_b && pip install -r requirements.txt && python tools/download_models.py && cd ..
+cd backend/pipeline_c && pip install -r requirements.txt && cd ../..
+cd frontend && npm install && cd ..
+
+npm run dev:all                                   # backend + giao diện
+```
+
+Các lệnh `download_models.py` cần Internet một lần để tải mô hình công khai: Silero VAD, mô hình đặt dấu câu, Zipformer 20M,
+mô hình embedding MiniLM dùng cho khung ngữ cảnh, Whisper small.en và mô hình đọc chữ tiếng Anh. Pipeline C tự tải Whisper ở lần
+chạy đầu nếu chưa có. Các mô hình do nhóm tinh chỉnh được tải cùng repo qua Git LFS.
+
+Backend tìm Python theo thứ tự: biến môi trường `TRANSLATOR_PYTHON`, `.venv` ở thư mục gốc, `python` trong PATH. Có thể chỉ định
+riêng trong `backend/TranslatorApi/appsettings.Local.json`.
+
+Chạy riêng từng pipeline, không cần giao diện:
+
+```
+cd pipeline_a && python main.py --loopback
+cd pipeline_b && python main.py --image <ảnh> --out out.jpg
+cd backend/pipeline_c && python main.py <video> --srt both
+```
+
+Kiểm thử: `python -m pytest tests` trong từng thư mục pipeline.
+
+Đóng gói thành thư mục chạy ngay, không cần cài Python, .NET, Node: `python packaging/build_app.py`, kiểm tra bằng
+`python packaging/check_engines.py`.
 
 ## Nội dung repo
 
@@ -73,7 +135,8 @@ Các mô hình do nhóm tinh chỉnh nằm sẵn trong repo, lưu bằng Git LFS
 | Zipformer streaming tinh chỉnh theo giọng, bản cuối | `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c5/` | Nhận dạng bản tạm của pipeline A |
 | Zipformer, hai bản trước | `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c4/`, `-c3/` | Dự phòng và đối chiếu |
 
-Các mô hình công khai khác (Silero VAD, mô hình đặt dấu câu, Whisper, mô hình OCR) được tải bằng `tools/download_models.py` của từng pipeline.
+Các mô hình công khai khác được tải bằng `tools/download_models.py` của từng pipeline: Silero VAD, mô hình đặt dấu câu, Whisper,
+MiniLM chọn chủ đề và mô hình đọc chữ của PP-OCR.
 
 ## Dữ liệu
 
@@ -88,55 +151,6 @@ Repo chứa **metadata** của bộ dữ liệu tiếng Anh theo giọng ngườ
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/), không được dùng cho mục đích thương mại; các video YouTube khác
 thuộc bản quyền của chủ kênh. Bộ dữ liệu được dùng cho mục đích học tập, nhằm chứng minh tính khả thi của bài toán, không phục vụ mục đích
 thương mại.
-
-## Kết quả chính
-
-Kết quả trên tập test, mỗi tập chấm một lần sau khi chốt cấu hình trên tập dev. Số liệu chi tiết và biểu đồ trong [`ket_qua/`](ket_qua/).
-
-| Thành phần | Chỉ số | Ban đầu | Sau tối ưu |
-|---|---|---|---|
-| Lõi dịch, IWSLT tst2013 | BLEU / COMET | 36,79 / 86,18 | **37,49 / 86,60** |
-| Pipeline B, ảnh khó | BLEU | 29,82 | **32,26** |
-| Pipeline C, PhoST 28 bài | COMET | 77,80 | **82,09** |
-| Pipeline A, 5 bài PhoST chạy thời gian thực | BLEU | 34,49 | **35,73** |
-| Nhận dạng theo giọng, 13 giọng, 3.520 câu, so với bản tinh chỉnh vòng trước | WER | 20,91% | **19,51%** |
-
-## Cài đặt
-
-Yêu cầu: Windows, Python 3.10, .NET 10 SDK, Node.js 20 trở lên, Git LFS.
-
-```
-git lfs install
-git clone https://github.com/yuanli84/Project_Machine_Learning_ADVANCED.git
-cd Project_Machine_Learning_ADVANCED
-
-cd pipeline_a && pip install -r requirements.txt && python tools/download_models.py && cd ..
-cd pipeline_b && pip install -r requirements.txt && python tools/download_models.py && cd ..
-cd backend/pipeline_c && pip install -r requirements.txt && cd ../..
-cd frontend && npm install && cd ..
-```
-
-Backend tìm Python theo thứ tự: biến môi trường `TRANSLATOR_PYTHON`, `.venv` ở thư mục gốc, `python` trong PATH. Có thể chỉ định riêng trong
-`backend/TranslatorApi/appsettings.Local.json`.
-
-## Chạy
-
-```
-npm run dev:all                                   # backend + giao diện
-```
-
-Chạy riêng từng pipeline, không cần giao diện:
-
-```
-cd pipeline_a && python main.py --loopback
-cd pipeline_b && python main.py --image <ảnh> --out out.jpg
-cd backend/pipeline_c && python main.py <video> --srt both
-```
-
-Kiểm thử: `python -m pytest tests` trong từng thư mục pipeline.
-
-Đóng gói thành thư mục chạy ngay, không cần cài Python, .NET, Node: `python packaging/build_app.py`, kiểm tra bằng
-`python packaging/check_engines.py`.
 
 ## Mục đích sử dụng
 
