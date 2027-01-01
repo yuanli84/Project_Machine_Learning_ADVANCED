@@ -192,6 +192,8 @@ Quy tắc "cân bằng số giờ" được kiểm chứng bằng ba bản train
 C5b ít dữ liệu hơn C5a mà vẫn tốt hơn, nên cân bằng là có ích. Nhưng cắt giọng Việt, giọng của nhóm người dùng chính, làm giọng Việt kém đi; giữ đủ giọng
 Việt (C5c) cho kết quả tốt nhất cả ở tổng lẫn giọng Việt.
 
+![Hình 4. WER theo giọng trên dev v3 của C4 và ba cách cân bằng dữ liệu C5a, C5b, C5c.](hinh_nop/23_C5abc_dev_v3.png)
+
 ### 4.6 Lỗi dữ liệu đã phát hiện và sửa
 
 | Lỗi | Phát hiện thế nào | Sửa | Ảnh hưởng tới kết quả cũ |
@@ -278,7 +280,7 @@ từng câu và thay bản tạm bằng bản chốt. Tắt Whisper thì WER câ
 | Zipformer kém với giọng không chuẩn | model gốc chỉ học LibriSpeech (người Mỹ đọc sách) | finetune trên bộ dữ liệu theo giọng (mục 8.4) | test v3 20,91 → 19,51% (so với C4) |
 | Bản chốt trễ tới 6 s ở 5% câu chậm nhất trên máy yếu | Whisper small.en chiếm CPU | thêm chế độ Whisper base.en cho máy yếu | p95 trên máy 4 luồng 6,4 → 2,2 s, đổi lại BLEU −1,7 |
 
-![Hình 4. 8 giây của bài dev giọng Nhật trước và sau khi tự cân bằng âm lượng.](hinh_nop/13_agc_minh_hoa.png)
+![Hình 5. 8 giây của bài dev giọng Nhật trước và sau khi tự cân bằng âm lượng.](hinh_nop/13_agc_minh_hoa.png)
 
 Ngưỡng VAD được quét có kiểm soát (7 cấu hình trên 5 bài PhoST dev, chạy lại cấu hình mặc định để đo dao động): không cấu hình nào tốt hơn mặc định ở
 cả WER lẫn BLEU, chênh lệch đều dưới 0,4 BLEU, nên giữ mặc định.
@@ -302,7 +304,9 @@ thuộc), xuất lại INT8 cùng kích thước 68 MB, nên app không nặng t
 | PhoST dev (giọng chuẩn) | 15,42 (gốc) | 14,59 | 14,76 | **14,35** |
 | **test v3 (3.520 câu, chạy một lần)** | | | 20,91 | **19,51** |
 
-![Hình 5. WER theo giọng trên test v3 của C4 và C5c.](hinh_nop/21_C5c_test_v3.png)
+![Hình 6. WER của Zipformer qua mọi lần cải thiện, kể cả các bản không được chọn (C4i, C5a, C5b).](hinh_nop/22_zipformer_tien_trinh.png)
+
+![Hình 7. WER theo giọng trên test v3 của C4 và C5c.](hinh_nop/21_C5c_test_v3.png)
 
 **Đọc kết quả:**
 - **Thêm dữ liệu đúng giọng thì giọng đó tốt lên:** Philippines (giọng mới, 237 phút train) giảm 4,0 điểm, Ấn Độ (thêm người nói) 2,9, Trung Đông

@@ -1,188 +1,117 @@
-# Dịch Anh → Việt chạy local (đồ án Học máy nâng cao)
+# Ứng dụng dịch Anh → Việt thời gian thực chạy trên máy cá nhân
 
-Một ứng dụng, ba chức năng dùng chung backend, giao diện, lõi dịch và bảng thuật ngữ:
+Đồ án môn Học máy nâng cao, nhóm 11. Ứng dụng desktop dịch tiếng Anh sang tiếng Việt, chạy hoàn toàn trên **CPU**, không cần mạng,
+không gửi dữ liệu ra ngoài. Ba chức năng dùng chung một lõi dịch Marian đã tinh chỉnh:
 
-- **Pipeline A, Dịch trực tiếp:** dịch tiếng Anh đang phát trên máy (WASAPI loopback) thành phụ đề tiếng Việt nổi trên màn hình.
-- **Pipeline B, Dịch hình ảnh:** đọc chữ tiếng Anh (OCR) trong ảnh tải lên/dán, trên màn hình (phụ đề cứng, trang web, game)
-  hoặc qua camera, rồi dịch và phủ bản dịch đúng chỗ chữ gốc.
-- **Pipeline C, Dịch video:** tải video tiếng Anh lên, app chép lời, dịch, rồi phát lại với phụ đề song ngữ (bố cục 8:2) và xuất `.srt`.
+| Pipeline | Đầu vào | Cách làm | Đầu ra |
+|---|---|---|---|
+| **A. Dịch trực tiếp** | Âm thanh đang phát trên máy (loa) | VAD → cân bằng âm lượng → Zipformer streaming → đặt dấu câu → tách câu → **bản tạm**; Whisper nghe lại câu → **bản chốt** | Phụ đề nổi trên màn hình |
+| **B. Dịch hình ảnh** | Ảnh, màn hình, phụ đề cứng, camera | PP-OCRv4 dò chữ + en_PP-OCRv5 đọc chữ → gom dòng → chuẩn hoá chữ hoa → dịch | Bản dịch phủ đúng chỗ chữ gốc |
+| **C. Dịch video** | File video | Whisper small.en (thời gian từng từ) → gom câu → dịch | Trình xem phụ đề song ngữ, file `.srt` |
+
+## Kết quả chính (tập test, chạy một lần cho cấu hình cuối)
+
+| Thành phần | Chỉ số | Ban đầu | Cuối |
+|---|---|---|---|
+| Lõi dịch (IWSLT tst2013) | BLEU / COMET | 36,79 / 86,18 | **37,49 / 86,60** |
+| Pipeline B, ảnh khó | BLEU | 29,82 | **32,26** |
+| Pipeline C, PhoST 28 bài | COMET | 77,80 | **82,09** |
+| Pipeline A, 5 bài PhoST thời gian thực | BLEU | 34,49 | **35,73** |
+| Nhận dạng theo giọng (test v3, 13 giọng, 3.520 câu) | WER | 20,91% | **19,51%** |
+
+Điểm riêng của đề tài là **bộ dữ liệu tiếng Anh theo giọng người nói** nhóm tự xây: khoảng 46 giờ âm thanh, 13 nhóm giọng (Việt, Nhật,
+Ấn, Trung Đông, Philippines...). Giọng của từng bài được người nghe xác nhận, và dữ liệu được chia train/dev/test theo người nói, có
+công cụ tự dò rò rỉ người nói. Mô hình Zipformer tinh chỉnh trên bộ này, với cách cân bằng số giờ giữa các giọng nhưng giữ đủ dữ liệu
+giọng Việt, giảm WER ở 10/13 giọng (Philippines −4,0, Ấn −2,9, Trung Đông −1,7 điểm).
+
+## Kiến trúc
 
 ```
-Electron + React ── tab Dịch trực tiếp (+ overlay phụ đề) · Dịch hình ảnh · Dịch video (trình xem 8:2) · Thuật ngữ · Cài đặt · Lịch sử
-      │  REST + SignalR /hub
-ASP.NET Core (.NET 10) ─ SQLite (thuật ngữ, cài đặt, lịch sử, video, câu phụ đề)
-      │  ba tiến trình con, stdin/stdout, mỗi dòng một JSON
-      ├─ pipeline_a/engine_server.py          Zipformer streaming + VAD → dấu câu → tách câu → wait-k → Marian → Stabilizer
-      │                                       └ mỗi câu chốt: Whisper nghe lại → sửa thuật ngữ → Marian beam 4
-      ├─ pipeline_b/engine_server.py          (so khung) → PP-OCR det + rec tiếng Anh → gom dòng thành đoạn → Marian (bộ nhớ) → thuật ngữ
-      └─ backend/pipeline_c/engine_server.py  faster-whisper (thời gian từng từ) → gom câu → Marian → thuật ngữ
+Electron + React (tab Dịch trực tiếp, Dịch hình ảnh, Dịch video, Thuật ngữ, Cài đặt)
+      │ REST + SignalR
+ASP.NET Core .NET 10 (chỉ nghe 127.0.0.1, SQLite)
+      │ 3 tiến trình Python, JSON qua stdin/stdout
+      ├─ pipeline_a/engine_server.py
+      ├─ pipeline_b/engine_server.py
+      └─ backend/pipeline_c/engine_server.py      (cả ba dùng chung lõi dịch Marian INT8 + glossary)
 ```
 
 | Thư mục | Nội dung |
 |---|---|
-| `pipeline_a/` | Engine Pipeline A, bộ đo `tools/eval_stream.py` (xem `pipeline_a/README.md`) |
-| `pipeline_b/` | Engine Pipeline B, bộ dữ liệu tự sinh và bộ đo `tools/eval_ocr.py` (xem `pipeline_b/README.md`) |
-| `backend/pipeline_c/` | Engine Pipeline C (xem `backend/pipeline_c/README.md`) |
-| `backend/TranslatorApi/` | Backend .NET 10, chạy và tự khởi động lại cả hai engine |
-| `frontend/` | Electron + React + TypeScript (Vite) |
-| `training/` | Finetune Marian và đánh giá (xem `training/README.md`) |
-| `docs/` | Hỏi đáp đồ án, báo cáo tiến độ Pipeline C, hướng dẫn cài bản demo |
-| `glossary.csv` | ~1.170 thuật ngữ, nhập ở tab Thuật ngữ |
+| `pipeline_a/`, `pipeline_b/`, `backend/pipeline_c/` | Ba engine, mỗi thư mục có README, `tools/` (đo), `tests/` |
+| `backend/TranslatorApi/` | Backend, chạy và tự khởi động lại ba engine |
+| `frontend/` | Giao diện Electron + React + TypeScript |
+| `training/` | Tinh chỉnh Marian (`scripts/`), bộ dữ liệu theo giọng (`ted_accent/`), tinh chỉnh Zipformer (`zipformer_ft/`) |
+| `glossary/`, `glossary.csv` | Bảng thuật ngữ chung và 38 bảng theo chủ đề |
+| `packaging/` | Đóng gói thành app chạy ngay |
+| `bao_cao/`, `BAO_CAO_TONG_HOP.md` | Báo cáo và nhật ký 24 đợt thử nghiệm |
 
-Không có trong git (tải hoặc tạo lại được): `pipeline_a/models/`, `pipeline_b/models/`, `pipeline_b/samples/hardsub/`,
-`backend/pipeline_c/models/`, `dataset/`,
-`training/data/`, `training/runs/`, `training/.venv/`, `backend/TranslatorApi/data/` (SQLite và video đã tải lên), `node_modules/`.
+## Cài đặt
 
-## Train và test
-
-Toàn bộ quá trình thực nghiệm theo đúng thứ tự (dữ liệu → phân tích → baseline → thí nghiệm → test → phân tích lỗi → triển khai),
-kèm thông số từng thí nghiệm và bảng kết quả: **[quy_trinh/](quy_trinh/README.md)**.
-
-Hai file ở thư mục gốc:
-
-| file | làm gì | chạy bằng |
-|---|---|---|
-| `train.py` | finetune model dịch dùng chung (Marian opus-mt-en-vi), siêu tham số ghi ở đầu file | `training\.venv\Scripts\python train.py` |
-| `test.py` | chấm model dịch hoặc từng pipeline trên tập test | `training\.venv\Scripts\python test.py <mt\|a\|b\|c\|unit>` |
+Cần Python 3.10, .NET 10 SDK, Node.js 20+, **Git LFS** (các mô hình tự huấn luyện nằm trong repo qua LFS).
 
 ```
-training\.venv\Scripts\python train.py                         # Marian (~25 phút trên RTX 4060) -> training/runs/final_marian/best
-training\.venv\Scripts\python test.py mt --model training/runs/final_marian/best --prefix ">>vie<<"
-training\.venv\Scripts\python test.py a       # Pipeline A trên PhoST test (WER, BLEU, chrF++)
-training\.venv\Scripts\python test.py b       # Pipeline B trên bộ ảnh phụ đề (OCR + dịch)
-training\.venv\Scripts\python test.py c       # Pipeline C trên PhoST test
-training\.venv\Scripts\python test.py unit    # unit test
-```
-`train.py` và `test.py` là lối vào gọn cho người đọc; các thí nghiệm chi tiết (E1–E9, thử NLLB N1–N2 rồi bỏ, ablation từng pipeline) dùng các
-script trong `training/scripts/` và `pipeline_*/tools/`, mô tả trong báo cáo.
-
-## Kết quả thực nghiệm
-
-Toàn bộ quá trình tối ưu (mỗi thí nghiệm: lý do, tham số, kết quả, giữ hay bỏ) và bảng trước/sau trên tập test nằm ở
-**[BAO_CAO_THUC_NGHIEM.md](BAO_CAO_THUC_NGHIEM.md)**. App nhỏ, bật thường trực, nên cả ba pipeline chỉ dùng **Marian**
-(75 MB, CPU) cho lõi dịch; NLLB-600M đã thử nhưng nặng gấp 8, chậm gấp 4–8 lần mà chỉ hơn rất ít (báo cáo mục 8). Cấu hình đang dùng:
-
-| | nhận dạng / OCR | model dịch |
-|---|---|---|
-| A | Zipformer lớn + Whisper small.en beam 3 | Marian finetune E7 (`models/opus-mt-en-vi-ft-ct2`) |
-| B | PP-OCRv4 det + en_PP-OCRv5 rec, phóng ảnh tự động | Marian finetune E7 (`models/opus-mt-en-vi-ft-ct2`) |
-| C | Whisper small.en, dùng câu trước làm ngữ cảnh | Marian finetune E7 (`models/opus-mt-en-vi-ft-ct2`) |
-
-Model finetune tạo bằng `training/` (xem `training/README.md`), đưa vào app bằng `training/scripts/deploy_mt.py`. Không có model
-finetune thì mỗi pipeline tự dùng model gốc.
-
-## Cài đặt (làm một lần)
-Cần: Python 3.10+, .NET 10 SDK, Node.js 20+, **Git LFS**.
-
-**Model tự train có sẵn trong repo** (qua Git LFS), không phải train lại:
-- `*/models/opus-mt-en-vi-ft-ct2/`: Marian E7, lõi dịch của cả A, B, C.
-- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c5/`: Zipformer finetune trên dataset v3 theo giọng, 30,3 giờ (C5c, bản tạm của A, app dùng mặc định;
-  test v3 WER 19,51% so với 20,91% của C4).
-- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c4/`: bản trước (C4, 20,8 giờ), app tự dùng nếu thiếu C5c (`--asr ted_c4`).
-- `pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c3/`: bản finetune trước (C3, 4 giờ), giữ để so (`--asr ted_c3`).
-
-```
-git lfs install          # một lần trên máy, TRƯỚC khi clone
+git lfs install
 git clone https://github.com/yuanli84/Project_Machine_Learning_ADVANCED.git
-git lfs pull             # nếu đã clone trước khi cài LFS: tải các file model thật (không thì chỉ có file trỏ vài trăm byte)
+cd Project_Machine_Learning_ADVANCED
+
+cd pipeline_a && pip install -r requirements.txt && python tools/download_models.py && cd ..
+cd pipeline_b && pip install -r requirements.txt && python tools/download_models.py && cd ..
+cd backend/pipeline_c && pip install -r requirements.txt && cd ../..
+cd frontend && npm install && cd ..
 ```
 
-Các model công khai còn lại (Silero VAD, model dấu câu, Zipformer gốc, Whisper) do `download_models.py` tự tải, như bên dưới.
+`download_models.py` tải các mô hình công khai (Silero VAD, đặt dấu câu, Whisper, OCR). Mô hình tự huấn luyện có sẵn:
+Marian tinh chỉnh (`*/models/opus-mt-en-vi-ft-ct2/`) và Zipformer theo giọng
+(`pipeline_a/models/sherpa-onnx-streaming-zipformer-en-ted-c5/`, bản cuối; `-ted-c4/` là bản trước, dùng khi thiếu bản cuối).
 
-**Dữ liệu không nằm trong repo**, vì giấy phép không cho phát tán lại:
-- IWSLT'15, PhoMT, PhoST, FLEURS: tải từ nguồn gốc vào `dataset/` (PhoST phải đăng ký với VinAI).
-- Bộ TED theo giọng tự dựng: nhãn giọng đã nghe xác nhận, cách chia tập và điểm phụ đề nằm ở `training/ted_accent/` (`review_accents.xlsx`,
-  `manifest/`). Âm thanh và phụ đề TED (giấy phép CC BY-NC-ND) tải lại bằng `python -I training/ted_accent/build_dataset.py` rồi
-  `build_dataset.py --fill 60`, sau đó chép `manifest/*.json*` vào `dataset/ted_accent/` và chạy
-  `python -I training/ted_accent/layout.py` để xếp bài theo giọng. Bố cục: `dataset/ted_accent/accent_<giọng>/phu_de_nguoi/<id>/`
-  (phụ đề người làm) và `accent_<giọng>/nhan_whisper/<id>/` (nhãn Whisper); bài chờ xác nhận ở `_cho_xac_nhan/`, bài bị loại ở `_bi_loai/`.
-  Script đọc bài qua `layout.talk_dir(id)`, không tự ghép đường dẫn.
-- Train lại Zipformer C3: `training/zipformer_ft/stage1.sh` → `stage2.sh` → `stage3.sh` trong Docker image `k2fsa/icefall:torch2.4.1-cuda12.4`
-  (cách chạy ở `BAO_CAO_TONG_HOP.md`, đợt 12).
-
-```
-cd pipeline_a
-pip install -r requirements.txt
-python tools/download_models.py              # Silero VAD, ASR, dấu câu, Whisper small.en
-python tools/convert_mt.py --kind marian     # model dịch cho Pipeline A
-
-cd ..\pipeline_b
-pip install -r requirements.txt
-python tools/download_models.py              # model đọc chữ tiếng Anh (model dịch dùng chung với A nếu đã có)
-
-cd ..\backend\pipeline_c
-pip install -r requirements.txt
-python tools\convert_mt.py --kind marian     # model dịch gốc cho Pipeline C
-
-cd ..\..\frontend
-npm install
-```
-
-Python cho các engine: mặc định `"Python": "auto"` trong `backend/TranslatorApi/appsettings.json`, tự chọn theo thứ tự: biến môi
-trường `TRANSLATOR_PYTHON`, rồi `.venv\Scripts\python.exe` ở gốc repo, rồi `python` trong PATH. Máy cần chỉ định riêng thì tạo
-`backend/TranslatorApi/appsettings.Local.json` (không đưa lên git), ví dụ:
-```json
-{ "Engine": { "Python": "C:/Python310/python.exe" }, "VideoEngine": { "Python": "C:/Python310/python.exe" },
-  "ImageEngine": { "Python": "C:/Python310/python.exe" } }
-```
+Backend tự tìm Python theo thứ tự: biến `TRANSLATOR_PYTHON`, `.venv` ở gốc repo, `python` trong PATH. Máy cần chỉ định riêng thì tạo
+`backend/TranslatorApi/appsettings.Local.json` (không đưa lên git).
 
 ## Chạy
-Từ thư mục gốc:
-```
-npm run dev:all        # backend + Vite + Electron trong một terminal
-```
-Backend chạy cả ba engine. Góc trái dưới của app có ba đèn: "Trực tiếp", "Ảnh", "Video"; đợi đèn báo "Sẵn sàng".
-
-Chạy từng phần riêng:
-```
-cd backend\TranslatorApi && dotnet run -c Release --no-launch-profile     # http://127.0.0.1:5050
-cd frontend && npm run dev
-cd pipeline_a && python main.py --loopback                                # Pipeline A không cần giao diện
-cd pipeline_b && python main.py --image samples/sample.jpg --out out.jpg  # Pipeline B (hoặc --screen, --camera 0, --video x.mp4 --srt x.srt)
-cd backend\pipeline_c && python main.py video.mp4 --srt both              # Pipeline C không cần giao diện
-```
-
-Kiểm thử:
-```
-cd pipeline_a && python -m pytest tests
-cd pipeline_b && python -m pytest tests
-cd backend\pipeline_c && python -m pytest tests
-```
-
-## API backend
-| | |
-|---|---|
-| `GET /api/ping` | nhận diện backend của app (Electron dùng để không nhầm với chương trình khác chiếm port) |
-| `POST /api/engines/{a,b,c}/restart` | khởi động lại một engine (nút trên giao diện) |
-| `GET /api/health` | trạng thái engine Pipeline A |
-| `POST /api/session/start` `{source:"loopback"\|"wav", path?, realtime?}`, `POST /api/session/stop` | Pipeline A: bắt đầu/dừng phiên dịch |
-| `GET/PUT /api/settings`, `GET/DELETE /api/history` | Pipeline A: cài đặt, lịch sử |
-| `GET /api/image/health`, `GET /api/image/capabilities` | trạng thái engine Pipeline B; danh sách màn hình |
-| `POST /api/image/translate?name=&region=full\|subtitle` (thân = ảnh) | Pipeline B: dịch chữ trong ảnh, trả về các đoạn `{box, en, vi}` |
-| `POST /api/screen/start` `{monitor, region, fps}`, `POST /api/screen/stop` | Pipeline B: đọc màn hình liên tục |
-| `GET /api/video/health`, `GET /api/capabilities` | trạng thái engine Pipeline C; model Whisper và model dịch đang có |
-| `PUT /api/videos?name=`, `GET /api/videos`, `GET/DELETE /api/videos/{id}` | Pipeline C: tải lên, danh sách, chi tiết, xoá |
-| `GET /api/videos/{id}/file`, `POST /api/videos/{id}/process`, `POST /api/videos/{id}/cancel`, `GET /api/videos/{id}/export?lang=` | Pipeline C: phát, dịch, huỷ, xuất `.srt` |
-| `GET/POST /api/glossary`, `PUT/DELETE /api/glossary/{id}`, `POST /api/glossary/import` | thuật ngữ, dùng chung |
-| SignalR `/hub` | A: `state`, `event`, `settings`. B: `imageState`, `screen`, `screenStats`. C: `videoState`, `video`, `cue`, `videoDeleted` |
-
-## Giới hạn đã biết
-- Ba engine chạy song song và mỗi engine nạp model riêng, nên tốn RAM. Máy yếu thì chọn Whisper `base.en` trong tab Cài đặt.
-- Pipeline A đã đo trên giọng người thật: PhoST dev (bài TED, giọng người, cả pipeline realtime: BLEU 35,95, bản chốt trễ p50 1,76 s)
-  và bộ TED theo giọng (WER theo từng giọng: Việt, Nhật, Ấn, Trung...); số liệu trong `BAO_CAO_TONG_HOP.md`.
-- Log đầy đủ (gồm lỗi của engine Python) nằm ở `backend/TranslatorApi/data/logs/` (bản app: `resources/backend/data/logs/`).
-- Backend chỉ nghe `127.0.0.1`, không có xác thực. Không mở ra mạng.
-
-## Đóng gói thành app chạy ngay (không cần cài Python, .NET, Node)
 
 ```
-python packaging/build_app.py              # ra thư mục "../App dịch ngôn ngữ thời gian thực" (~1,4 GB)
-python packaging/build_app.py --skip-ui    # chỉ đổi engine/model: dùng lại phần Electron đã build
-python packaging/check_engines.py          # chạy thử ba engine bằng Python nhúng đi kèm
-python packaging/check_marian_tok.py       # bộ tách từ gọn cho kết quả giống hệt transformers
+npm run dev:all                                              # backend + giao diện, đợi ba đèn "Sẵn sàng"
+
+cd pipeline_a && python main.py --loopback                   # chạy riêng từng pipeline, không cần giao diện
+cd pipeline_b && python main.py --image samples/sample.jpg --out out.jpg
+cd backend/pipeline_c && python main.py video.mp4 --srt both
+
+python -m pytest tests                                       # trong từng thư mục pipeline
 ```
 
-Bản app gồm: Electron (giao diện), backend .NET tự chứa một file, Python 3.10 nhúng chỉ với thư viện engine cần (không torch,
-transformers, scipy), và đúng các model cấu hình mặc định dùng: Marian E7, Zipformer C5c, đặt dấu câu INT8, Silero VAD,
-Whisper small.en, OCR en_PP-OCRv5. Ba engine dùng chung một thư mục model (biến `TRANSLATOR_MODELS_DIR` do Electron đặt).
-Glossary G3 tự nạp ở lần mở đầu (`Glossary:SeedFile`). Whisper base.en/tiny.en tự tải khi người dùng chọn (cần mạng).
+Bản chạy ngay cho Windows (không cần cài Python, .NET, Node) được tạo bằng `python packaging/build_app.py`, kiểm tra bằng
+`python packaging/check_engines.py`; file nén khoảng 950 MB nên không đặt trên GitHub.
+
+## Dữ liệu
+
+Dữ liệu **không nằm trong repo** vì giấy phép không cho phân phối lại.
+
+- **IWSLT'15, PhoMT, PhoST:** tải từ nguồn gốc vào `dataset/` (PhoST cần đăng ký với VinAI).
+- **Bộ dữ liệu theo giọng:** repo chỉ chứa danh sách bài, nhãn giọng, cách chia tập và điểm phụ đề (`training/ted_accent/manifest/`, các file
+  `.xlsx`). Âm thanh và phụ đề được tải lại bằng `training/ted_accent/build_dataset.py` và `add_channel_eval.py`. Sau mỗi lần thêm bài, chạy
+  `check_v3.py` (dò rò rỉ người nói) và `validate_dataset.py` (kiểm tra toàn vẹn).
+
+## Huấn luyện và đánh giá
+
+```
+training/.venv/Scripts/python train.py                       # tinh chỉnh Marian (~25 phút trên RTX 4060)
+training/.venv/Scripts/python test.py mt|a|b|c|unit          # chấm lõi dịch hoặc từng pipeline trên tập test
+python -I training/ted_accent/run_c5_pipeline.py             # kiểm tra dữ liệu → train Zipformer (Docker icefall) → đo theo giọng
+python -I training/ted_accent/eval_asr_accent.py --parts dev_v3 --models zipformer_agc:<thư mục onnx>
+```
+
+Quy tắc thực nghiệm: chỉ chỉnh trên dev, test chạy một lần cho cấu hình cuối; mỗi lần đổi một yếu tố; đo đúng điều kiện triển khai
+(INT8, CPU). Kết quả đo lưu ở `training/runs/asr_accent/*.json`.
+
+## Tài liệu
+
+- [bao_cao/BAO_CAO_DAY_DU.md](bao_cao/BAO_CAO_DAY_DU.md): báo cáo đầy đủ (dữ liệu, tối ưu từng pipeline, vấn đề và cách khắc phục, kết quả).
+- [BAO_CAO_TONG_HOP.md](BAO_CAO_TONG_HOP.md): nhật ký 24 đợt thử nghiệm, mỗi đợt ghi lý do, cách làm, kết quả, giữ hay bỏ.
+- [quy_trinh/](quy_trinh/README.md): quy trình thực nghiệm theo thứ tự.
+
+## Giới hạn
+
+- Ba engine chạy song song nên tốn RAM; máy yếu nên chọn Whisper `base.en` trong Cài đặt (bản chốt nhanh gấp khoảng 3 lần, BLEU −1,7).
+- Giọng có ít dữ liệu (Hàn, Anh, châu Phi, Pháp, Mỹ Latin) gần như chưa được cải thiện.
+- Backend không có xác thực, chỉ dùng trên máy cục bộ.

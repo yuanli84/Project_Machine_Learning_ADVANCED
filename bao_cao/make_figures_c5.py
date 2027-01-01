@@ -82,7 +82,62 @@ def fig_test():
     fig.savefig(OUT / "21_C5c_test_v3.png", bbox_inches="tight", facecolor="white")
 
 
+VERS = ["Gốc + AGC", "C3\n4,0 giờ", "C4\n20,8 giờ", "C4i\n+18 phút Ấn", "C5a\n36,6 giờ", "C5b\n≤300 ph/giọng", "C5c\n30,3 giờ"]
+DEV2 = [21.66, 18.73, 16.51, 16.74, 16.31, 16.26, 15.77]
+DEV3 = [None, None, 20.93, None, 20.25, 20.09, 19.89]
+PHOST = [15.42, 14.59, 14.76, 14.63, 14.36, 14.06, 14.35]
+
+
+def fig_progress():
+    x = np.arange(len(VERS))
+    w = 0.26
+    fig, ax = plt.subplots(figsize=(10, 4.8))
+    for k, (vals, col, lab) in enumerate([(DEV2, S1, "dev v2 (1.392 câu)"), (DEV3, S2, "dev v3 (2.571 câu)"),
+                                          (PHOST, S3, "PhoST dev (giọng chuẩn)")]):
+        xs = [xi + (k - 1) * w for xi, v in zip(x, vals) if v is not None]
+        vs = [v for v in vals if v is not None]
+        ax.bar(xs, vs, width=w, color=col, label=lab, edgecolor="white", linewidth=1)
+        for xi, v in zip(xs, vs):
+            ax.text(xi, v + 0.25, f"{v:.2f}".replace(".", ","), ha="center", fontsize=7.5, color=TXT2)
+    ax.set_xticks(x, VERS, fontsize=9)
+    ax.set_ylabel("WER % (thấp hơn là tốt)")
+    ax.set_ylim(0, 24)
+    ax.set_title("WER của Zipformer qua từng lần cải thiện (Gốc = bản gốc; PhoST của bản gốc đo không có AGC)")
+    ax.legend(loc="upper right", ncol=3)
+    fig.tight_layout()
+    fig.savefig(OUT / "22_zipformer_tien_trinh.png", bbox_inches="tight", facecolor="white")
+
+
+ACC3 = ["Trung Đông", "Ấn Độ", "Philippines", "Việt Nam", "Châu Phi", "Nhật", "Mỹ", "Ý", "Hàn", "Trung Quốc", "Anh"]
+D3 = {  # dev v3, C5_do_dev.log và C5_do_dev_c5c.log
+    "C4": [29.39, 23.14, 22.62, 21.74, 22.17, 20.39, 18.78, 18.21, 16.00, 16.01, 8.86],
+    "C5a (không giới hạn)": [27.63, 22.22, 19.60, 23.41, 21.29, 19.73, 18.25, 17.89, 18.28, 15.99, 8.18],
+    "C5b (≤ 300 phút/giọng)": [26.95, 20.76, 20.02, 23.85, 21.39, 19.36, 17.76, 17.48, 17.99, 16.78, 7.64],
+    "C5c (≤ 300, giữ đủ giọng Việt)": [28.31, 21.25, 19.85, 22.49, 21.36, 19.11, 17.18, 17.12, 16.00, 16.84, 7.64],
+}
+
+
+def fig_c5abc():
+    names = ["Tổng"] + ACC3
+    tot = {"C4": 20.93, "C5a (không giới hạn)": 20.25, "C5b (≤ 300 phút/giọng)": 20.09, "C5c (≤ 300, giữ đủ giọng Việt)": 19.89}
+    cols = ["#a8a8a8", S3, S2, S1]
+    x = np.arange(len(names))
+    w = 0.2
+    fig, ax = plt.subplots(figsize=(11, 4.8))
+    for k, (lab, col) in enumerate(zip(D3, cols)):
+        ax.bar(x + (k - 1.5) * w, [tot[lab]] + D3[lab], width=w, color=col, label=lab, edgecolor="white", linewidth=0.8)
+    ax.set_xticks(x, names, fontsize=9)
+    ax.set_ylabel("WER % trên dev v3")
+    ax.set_title("Ba cách cân bằng dữ liệu khi train C5, so với C4 (dev v3, theo giọng)")
+    ax.legend(loc="upper right", ncol=2, fontsize=9)
+    ax.set_ylim(0, 34)
+    fig.tight_layout()
+    fig.savefig(OUT / "23_C5abc_dev_v3.png", bbox_inches="tight", facecolor="white")
+
+
 if __name__ == "__main__":
     fig_dataset()
     fig_test()
+    fig_progress()
+    fig_c5abc()
     print("xong")
