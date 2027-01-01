@@ -63,3 +63,15 @@ packaging/build.log
 packaging/_build*.log
 # bộ đệm kiểm glossary: chứa câu PhoMT kèm bản dịch, không phân phối lại
 glossary/_check_cache.json
+
+# báo cáo và nhật ký thử nghiệm: giữ trên máy, không đưa lên repo
+BAO_CAO_TONG_HOP.md
+BAO_CAO_THUC_NGHIEM.md
+bao_cao/
+docs/
+CLAUDE.md
+quy_trinh/ket_qua/
+quy_trinh/README.md
+training/reports/
+glossary/bao_cao_kq.tsv
+glossary/_*
