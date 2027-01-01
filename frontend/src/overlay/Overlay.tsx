@@ -1,21 +1,47 @@
-import { useEffect, useState } from "react";
-import { useEngine } from "../shared/useEngine";
-import { CaptionBar } from "../shared/CaptionBar";
+import { useEffect, useRef, useState } from "react";
+import { useEngine, type FinalLine } from "../shared/useEngine";
 import { CaptionStack } from "../shared/CaptionStack";
+import { OverlayContext } from "./OverlayContext";
 import { useHubEvent } from "../shared/hub";
-import type { ScreenEvent } from "../types";
+import type { Caption, ScreenEvent } from "../types";
 
 const IDLE_MS = 7000;   // sau chừng này mà không có chữ mới thì mờ dần
+const SCREEN_HISTORY = 30;
+
+/** So sánh hai câu đọc từ màn hình, bỏ qua khác biệt nhỏ về hoa thường, dấu câu, khoảng trắng do OCR. */
+const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 export function Overlay() {
   const { caption, liveSrc, finals, settings } = useEngine();
   const [idle, setIdle] = useState(true);
   const [locked, setLocked] = useState(true);   // ngoài Electron coi như đã khoá
-  // Pipeline B: chữ đọc được trên màn hình. Câu mới nhất (của A hoặc B) được hiện.
-  const [screen, setScreen] = useState<{ vi: string; en: string; at: number } | null>(null);
+
+  // Pipeline B: chữ đọc được trên màn hình. Mỗi lần chữ đổi sang câu mới thì câu cũ được đẩy lên trên,
+  // giống phụ đề nổi của pipeline A, để người xem đọc lại được câu trước và câu trước nữa.
+  const [screen, setScreen] = useState<Caption | null>(null);
+  const [screenHist, setScreenHist] = useState<FinalLine[]>([]);   // mới nhất đứng đầu
+  const [screenAt, setScreenAt] = useState(0);
+  const seq = useRef(0);
+  const screenRef = useRef<Caption | null>(null);
+  useHubEvent<ScreenEvent>("screen", (e) => {
+    if (!e.blocks.length) return;                // vùng đọc tạm hết chữ: giữ nguyên các câu đang hiện
+    const vi = e.blocks.map((b) => b.vi).join(" ");
+    const en = e.blocks.map((b) => b.en).join(" ");
+    const cur = screenRef.current;
+    if (!cur || norm(cur.src) !== norm(en)) {
+      if (cur) {
+        const old: FinalLine = { utt: cur.utt, vi: cur.stable, en: cur.src };
+        setScreenHist((h) => [old, ...h].slice(0, SCREEN_HISTORY));
+      }
+      seq.current += 1;
+      const next: Caption = { utt: seq.current, stable: vi, tail: "", final: true, src: en };
+      screenRef.current = next;
+      setScreen(next);
+    }
+    setScreenAt(Date.now());                     // chữ còn trên màn hình thì overlay không mờ đi
+  });
+
   const [captionAt, setCaptionAt] = useState(0);
-  useHubEvent<ScreenEvent>("screen", (e) => setScreen(e.blocks.length
-    ? { vi: e.blocks.map((b) => b.vi).join(" "), en: e.blocks.map((b) => b.en).join(" "), at: Date.now() } : null));
   useEffect(() => { if (caption) setCaptionAt(Date.now()); }, [caption]);
 
   useEffect(() => {
@@ -30,23 +56,26 @@ export function Overlay() {
   useEffect(() => {
     if (!caption && !screen) return;
     setIdle(false);
-    if (screen) return;                          // chữ trên màn hình còn đó thì không làm mờ
     const t = setTimeout(() => setIdle(true), IDLE_MS);
     return () => clearTimeout(t);
-  }, [caption, screen]);
-  const fromScreen = screen && screen.at >= captionAt;
+  }, [caption, screen, screenAt]);
+  const fromScreen = !!screen && screenAt >= captionAt;
 
   const unlocked = !locked;
+  const [ctxOpen, setCtxOpen] = useState(false);
 
   return (
-    <div className="ov" data-idle={idle && !unlocked} data-unlocked={unlocked}>
-      <div className="ov-hint">Kéo để di chuyển, kéo mép để đổi cỡ. Ctrl+Alt+L để khoá.</div>
+    <div className="ov" data-idle={idle && !unlocked && !ctxOpen} data-unlocked={unlocked}>
+      <div className="ov-hint">Kéo để di chuyển, kéo mép để đổi cỡ. Ctrl+Alt+L để khoá, Ctrl+Alt+K để đổi ngữ cảnh.</div>
+      <OverlayContext unlocked={unlocked} onOpenChange={setCtxOpen} />
       {fromScreen ? (
-        <CaptionBar
-          caption={{ utt: -1, stable: screen.vi, tail: "", final: true, src: screen.en }}
+        <CaptionStack
+          caption={screen}
+          finals={screenHist}
           fontSize={settings.fontSize}
           opacity={settings.opacity}
           showSource={settings.showSource}
+          showInfo={unlocked}
         />
       ) : (caption || unlocked) && (
         <CaptionStack

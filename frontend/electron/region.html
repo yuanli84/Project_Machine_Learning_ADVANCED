@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Chọn vùng cần dịch</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; cursor: crosshair; user-select: none;
+    font-family: "Segoe UI", sans-serif; }
+  body { background: rgba(0, 0, 0, 0.35); }
+  #hint { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); padding: 10px 18px; border-radius: 8px;
+    background: rgba(20, 24, 28, 0.9); color: #fff; font-size: 15px; pointer-events: none; }
+  #box { position: fixed; display: none; border: 2px solid #4da3ff; background: rgba(77, 163, 255, 0.12);
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.25); }
+  #size { position: absolute; right: 0; bottom: -26px; padding: 2px 8px; border-radius: 4px; background: #4da3ff;
+    color: #fff; font-size: 12px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="hint">Kéo chuột để khoanh vùng chữ cần dịch. Esc để huỷ.</div>
+<div id="box"><span id="size"></span></div>
+<script src="region.js"></script>
+</body>
+</html>

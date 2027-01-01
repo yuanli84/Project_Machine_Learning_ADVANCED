@@ -151,10 +151,22 @@ function ScreenMode({ state, caps, screen }: { state: EngineState; caps: ImageCa
   const monitors = caps.monitors ?? [];
   const [monitor, setMonitor] = useState(1);
   const [region, setRegion] = useState<ImageRegion>("subtitle");
+  // Vùng người dùng tự khoanh, theo tỉ lệ 0..1; có thì dùng thay cho lựa chọn có sẵn.
+  const [custom, setCustom] = useState<number[] | null>(null);
   const [fps, setFps] = useState(2);
   const [error, setError] = useState("");
   const running = state.state === "running";
   const overlay = window.electronAPI?.overlay;
+  const picker = window.electronAPI?.region;
+
+  const pick = async () => {
+    setError("");
+    try {
+      const r = await picker?.pick(monitors.find((m) => m.index === monitor) ?? null);
+      if (r) setCustom(r);
+    } catch (e) { setError(msg(e)); }
+  };
+  const pct = (v: number) => `${Math.round(v * 100)}%`;
 
   const act = async (f: () => Promise<void>) => {
     setError("");
@@ -166,13 +178,25 @@ function ScreenMode({ state, caps, screen }: { state: EngineState; caps: ImageCa
       <section className="card">
         <div className="row-opts">
           <label className="field" htmlFor="scr-mon">Màn hình
-            <select id="scr-mon" className="input" value={monitor} disabled={running} onChange={(e) => setMonitor(+e.target.value)}>
+            <select id="scr-mon" className="input" value={monitor} disabled={running} onChange={(e) => { setMonitor(+e.target.value); setCustom(null); }}>
               {(monitors.length ? monitors : [{ index: 1, width: 0, height: 0, left: 0, top: 0 }]).map((m) => (
                 <option key={m.index} value={m.index}>Màn hình {m.index}{m.width ? ` (${m.width}×${m.height})` : ""}</option>
               ))}
             </select>
           </label>
-          <RegionSelect id="scr-region" value={region} onChange={setRegion} />
+          {custom
+            ? <div className="field">Vùng đọc
+                <div className="row">
+                  <span className="hint">Vùng tự khoanh: ngang {pct(custom[0])}–{pct(custom[2])}, dọc {pct(custom[1])}–{pct(custom[3])}</span>
+                  <button className="btn" disabled={running} onClick={() => setCustom(null)}>Bỏ vùng tự khoanh</button>
+                </div>
+              </div>
+            : <RegionSelect id="scr-region" value={region} onChange={setRegion} />}
+          {picker && (
+            <div className="field">&nbsp;
+              <button className="btn" disabled={running} onClick={() => void pick()}>Khoanh vùng trên màn hình</button>
+            </div>
+          )}
           <label className="field" htmlFor="scr-fps">Tốc độ đọc
             <select id="scr-fps" className="input" value={fps} disabled={running} onChange={(e) => setFps(+e.target.value)}>
               <option value={1}>1 lần/giây (nhẹ máy)</option>
@@ -184,12 +208,13 @@ function ScreenMode({ state, caps, screen }: { state: EngineState; caps: ImageCa
         <div className="row">
           {running
             ? <button className="btn primary" onClick={() => act(api.screenStop)}>Dừng đọc màn hình</button>
-            : <button className="btn primary" disabled={!state.ready} onClick={() => act(() => api.screenStart({ monitor, region, fps }))}>Bắt đầu đọc màn hình</button>}
+            : <button className="btn primary" disabled={!state.ready} onClick={() => act(() => api.screenStart({ monitor, region: custom ?? region, fps }))}>Bắt đầu đọc màn hình</button>}
           {overlay && <button className="btn" onClick={() => void overlay.setVisible(true)}>Hiện cửa sổ phụ đề nổi</button>}
         </div>
         <p className="hint">
           App chụp màn hình vài lần mỗi giây, chỉ đọc lại khi hình thay đổi và chỉ dịch câu mới. Bản dịch hiện ở dưới và
-          trên cửa sổ phụ đề nổi. "Dải phụ đề" dùng cho video có phụ đề cứng; "Cả khung" cho trang web, tài liệu, game.
+          trên cửa sổ phụ đề nổi. "Dải phụ đề" dùng cho video có phụ đề cứng; "Cả khung" cho trang web, tài liệu, game;
+          "Khoanh vùng trên màn hình" để chỉ đọc đúng chỗ có chữ cần dịch, vùng càng nhỏ thì đọc càng nhanh.
           Nên đặt cửa sổ phụ đề nổi ngoài vùng đọc để app không đọc lại chính bản dịch.
         </p>
         {error && <div className="alert" role="alert">{error}</div>}

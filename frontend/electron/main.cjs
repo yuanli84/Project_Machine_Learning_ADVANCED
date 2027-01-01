@@ -156,6 +156,76 @@ ipcMain.handle("overlay:setLocked", (_e, v) => {
   overlayState.locked = v; applyLock(); saveState(); broadcast();
 });
 
+// ---------- nhập ngữ cảnh ngay trên overlay ----------
+// Overlay bình thường cho chuột bấm xuyên qua và không nhận phím. Khi người dùng muốn gõ ngữ cảnh ("đang xem F1"),
+// tạm cho overlay nhận chuột và bàn phím, gõ xong thì trả lại trạng thái khoá như cũ.
+let ctxOpen = false;
+function openContext() {
+  if (!overlay || overlay.isDestroyed()) return;
+  ctxOpen = true;
+  if (!overlay.isVisible()) overlay.showInactive();
+  overlay.setIgnoreMouseEvents(false);
+  overlay.setFocusable(true);
+  overlay.focus();
+  overlay.webContents.send("overlay:context");
+}
+ipcMain.handle("overlay:contextOpen", () => openContext());
+ipcMain.handle("overlay:contextDone", () => {
+  if (!ctxOpen || !overlay || overlay.isDestroyed()) return;
+  ctxOpen = false;
+  applyLock();
+  overlay.blur();            // trả focus về cửa sổ phía sau (video, trình duyệt...)
+  if (!overlayState.visible) overlay.hide();
+});
+
+// ---------- chọn vùng màn hình cần dịch (pipeline B) ----------
+// mon: màn hình theo engine (toạ độ điểm ảnh thật). Trả về [x0, y0, x1, y1] theo tỉ lệ 0..1, hoặc null nếu huỷ.
+function displayFor(mon) {
+  const all = screen.getAllDisplays();
+  if (mon && typeof screen.dipToScreenRect === "function") {
+    const hit = all.find((d) => {
+      const r = screen.dipToScreenRect(null, d.bounds);
+      return Math.abs(r.x - mon.left) < 8 && Math.abs(r.y - mon.top) < 8;
+    });
+    if (hit) return hit;
+  }
+  return screen.getPrimaryDisplay();
+}
+
+let picking = null;
+ipcMain.handle("region:pick", (_e, mon) => {
+  if (picking) return picking;
+  const d = displayFor(mon);
+  const win = new BrowserWindow({
+    ...d.bounds, frame: false, transparent: true, hasShadow: false, resizable: false, movable: false,
+    alwaysOnTop: true, skipTaskbar: true, fullscreenable: false, backgroundColor: "#00000000",
+    webPreferences: { preload: path.join(__dirname, "region-preload.cjs"), contextIsolation: true, nodeIntegration: false },
+  });
+  win.setAlwaysOnTop(true, "screen-saver");
+  // Thu nhỏ cửa sổ điều khiển để người dùng thấy nội dung cần khoanh phía sau.
+  const hidPanel = panel && !panel.isDestroyed() && panel.isVisible() && !panel.isMinimized();
+  if (hidPanel) panel.minimize();
+  picking = new Promise((resolve) => {
+    let done = false;
+    const finish = (r) => {
+      if (done) return;
+      done = true;
+      ipcMain.removeListener("region:done", onDone);
+      if (!win.isDestroyed()) win.close();
+      if (hidPanel && panel && !panel.isDestroyed()) panel.restore();
+      picking = null;
+      resolve(r);
+    };
+    const onDone = (ev, r) => { if (ev.sender === win.webContents) finish(r); };
+    ipcMain.on("region:done", onDone);
+    win.on("closed", () => finish(null));
+    win.on("blur", () => win.focus());
+  });
+  win.loadFile(path.join(__dirname, "region.html"));
+  win.once("ready-to-show", () => win.focus());
+  return picking;
+});
+
 app.whenReady().then(async () => {
   loadState();
   await ensureBackend();
@@ -165,6 +235,8 @@ app.whenReady().then(async () => {
   globalShortcut.register("CommandOrControl+Alt+L", () => {
     overlayState.locked = !overlayState.locked; applyLock(); saveState(); broadcast();
   });
+  // Mở ô "Bạn đang xem gì?" trên overlay mà không cần chuyển sang cửa sổ app.
+  globalShortcut.register("CommandOrControl+Alt+K", () => openContext());
 });
 
 app.on("will-quit", () => {

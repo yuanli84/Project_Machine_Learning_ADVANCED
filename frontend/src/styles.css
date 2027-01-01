@@ -155,6 +155,17 @@ html.overlay, html.overlay body { background: transparent; overflow: hidden; }
 .ov[data-unlocked="true"] { opacity: 1; outline: 2px dashed rgba(255,255,255,.55); outline-offset: -2px; border-radius: 16px; background: rgba(16,22,32,.28); -webkit-app-region: drag; }
 .ov[data-unlocked="true"] .ov-hint { display: block; }
 .ov-hint { display: none; position: absolute; top: 10px; left: 0; right: 0; text-align: center; color: #fff; font-size: 12px; opacity: .8; pointer-events: none; }
+/* Ô ngữ cảnh trên overlay: không kéo cửa sổ khi bấm vào ô nhập hay nút */
+.ov-ctx, .ov-ctx-bar { -webkit-app-region: no-drag; margin: 26px 0 6px; }
+.ov-ctx { background: rgba(16,22,32,.88); border-radius: 12px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+.ov-ctx-in { width: 100%; box-sizing: border-box; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; font: inherit; font-size: 15px; padding: 8px 10px; outline: none; }
+.ov-ctx-in:focus { border-color: #4da3ff; }
+.ov-ctx-in::placeholder { color: rgba(255,255,255,.55); }
+.ov-ctx-note { color: rgba(255,255,255,.8); font-size: 12px; margin-top: 6px; }
+.ov-ctx-bar { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.ov-ctx-chip { background: rgba(16,22,32,.8); color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+.ov-ctx-btn { background: #2b7de9; color: #fff; border: 0; border-radius: 999px; font-size: 12px; padding: 4px 12px; cursor: pointer; }
+.ov-ctx-btn:hover { background: #1f6ad0; }
 
 @media (prefers-reduced-motion: reduce) { .lamp { animation: none !important; } }
 
@@ -251,3 +262,11 @@ kbd { font: inherit; font-size: 12px; padding: 1px 5px; border: 1px solid var(--
 .chip-x:hover { color: var(--ink); }
 .chip-pick { width: auto; padding: 3px 8px; font-size: 13px; border-radius: 999px; }
 .gl-topic { width: auto; min-width: 220px; }
+
+/* ===== Hướng dẫn ===== */
+.help-keys { width: 100%; border-collapse: collapse; font-size: 14px; }
+.help-keys th, .help-keys td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.help-keys th { font-weight: 600; color: var(--muted, #667); }
+.help-keys .nowrap { white-space: nowrap; }
+.help-tips { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; line-height: 1.55; }
+.card h3 { margin: 4px 0 -6px; font-size: 15px; }

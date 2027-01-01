@@ -20,7 +20,7 @@ export function HistoryTab({ saving }: { saving: boolean }) {
     <div className="page">
       <div className="page-head">
         <h1>Lịch sử</h1>
-        <p className="muted">Các câu đã dịch xong, lưu trên máy này.</p>
+        <p className="muted">Các câu đã dịch xong từ giọng nói trực tiếp và từ chữ đọc trên màn hình, lưu trên máy này.</p>
       </div>
       {!saving && (
         <div className="card">
@@ -41,6 +41,9 @@ export function HistoryTab({ saving }: { saving: boolean }) {
               <div className="line" key={h.id}>
                 <div className="row">
                   <div className="grow">
+                    <span className="chip fixed" title={h.utt < 0 ? "Đọc chữ trên màn hình" : "Dịch giọng nói trực tiếp"}>
+                      {h.utt < 0 ? "Màn hình" : "Giọng nói"}
+                    </span>
                     <div className="vi">{h.vietnamese}</div>
                     <div className="en">{h.source}</div>
                   </div>

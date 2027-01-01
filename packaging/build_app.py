@@ -186,8 +186,11 @@ Cách dùng
 Ba chức năng
 - Dịch trực tiếp: dịch âm thanh đang phát trên máy (video, cuộc gọi, livestream), phụ đề hiện trên cửa sổ trong suốt nổi trên màn hình.
   Ctrl + Alt + L: khoá/mở khoá cửa sổ phụ đề (khoá thì chuột bấm xuyên qua được).
-- Dịch hình ảnh: ảnh tải lên, dán ảnh, chụp màn hình, phụ đề cứng.
+  Ctrl + Alt + K: đổi ngữ cảnh ("Bạn đang xem gì?") ngay trên cửa sổ phụ đề, không cần mở app.
+- Dịch hình ảnh: ảnh tải lên, dán ảnh, chụp màn hình, phụ đề cứng. Chế độ Màn hình có nút "Khoanh vùng trên màn hình"
+  để chỉ đọc đúng chỗ có chữ; bản dịch hiện trên cửa sổ phụ đề nổi, câu cũ được đẩy lên trên.
 - Dịch video: tải video lên, xem phụ đề song ngữ, xuất file .srt.
+Danh sách đầy đủ phím tắt và mẹo dùng app hiệu quả: tab Hướng dẫn trong app.
 
 Yêu cầu máy
 - Windows 10/11 64-bit, RAM từ 8 GB. Chạy hoàn toàn trên CPU, không cần mạng, không gửi dữ liệu ra ngoài.

@@ -80,4 +80,4 @@ export interface ScreenEvent extends ImageResult { seq: number }
 export interface Monitor { index: number; left: number; top: number; width: number; height: number }
 export interface ImageCaps { monitors?: Monitor[]; regions?: Record<string, number[]> }
 export type ImageRegion = "full" | "subtitle";
-export interface ScreenStartRequest { monitor: number; region: ImageRegion; fps: number }
+export interface ScreenStartRequest { monitor: number; region: ImageRegion | number[]; fps: number }

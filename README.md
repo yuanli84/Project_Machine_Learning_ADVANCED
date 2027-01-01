@@ -8,8 +8,29 @@ Ba chức năng dùng chung một lõi dịch:
 | Pipeline | Chức năng | Đầu vào | Đầu ra |
 |---|---|---|---|
 | A | Dịch giọng nói trực tiếp | Âm thanh đang phát trên máy | Phụ đề nổi trên màn hình |
-| B | Dịch phụ đề, chữ trong ảnh | Ảnh, màn hình, phụ đề gắn cứng trong video, camera | Bản dịch phủ tại vị trí chữ gốc |
+| B | Dịch phụ đề, chữ trong ảnh | Ảnh, màn hình, phụ đề gắn cứng trong video, camera | Bản dịch phủ tại vị trí chữ gốc, phụ đề nổi |
 | C | Dịch tệp video | File video | Trình xem phụ đề song ngữ, file `.srt` |
+
+## Tính năng
+
+- **Phụ đề nổi** dùng chung cho dịch giọng nói và dịch chữ trên màn hình: cửa sổ trong suốt luôn nằm trên cùng, kéo để di chuyển,
+  kéo dãn theo chiều dọc để hiện nhiều dòng; câu mới hiện ở dòng dưới, câu cũ được đẩy lên để đọc lại câu trước. Khi khoá, chuột
+  bấm xuyên qua phụ đề xuống video phía sau.
+- **Bản tạm và bản chốt** khi dịch giọng nói: bản tạm hiện khi câu có khoảng bốn, năm từ, bản chốt của Whisper thay vào sau khoảng
+  hai giây.
+- **Khoanh vùng màn hình** khi dịch chữ trên màn hình: ngoài cả khung và dải phụ đề, người dùng kéo chuột để chỉ đọc đúng chỗ có chữ.
+- **Ngữ cảnh**: gõ "Bạn đang xem gì?" ở các tab dịch hoặc ngay trên phụ đề nổi, app bật bảng thuật ngữ theo chủ đề cho cả ba pipeline.
+- **Lịch sử**: khi bật, lưu câu đã dịch từ giọng nói và từ màn hình trên máy người dùng.
+- **Tab Hướng dẫn** trong app: danh sách phím tắt và mẹo dùng hiệu quả.
+
+## Phím tắt
+
+| Phím | Tác dụng |
+|---|---|
+| `Ctrl+Alt+L` | Khoá hoặc mở khoá phụ đề nổi |
+| `Ctrl+Alt+K` | Mở ô ngữ cảnh ngay trên phụ đề nổi, `Enter` để áp dụng, `Esc` để đóng |
+| `Ctrl+V` | Dán ảnh để dịch, ở tab Dịch hình ảnh |
+| `Esc` | Huỷ khoanh vùng màn hình |
 
 ## Kiến trúc
 

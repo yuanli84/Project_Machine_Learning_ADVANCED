@@ -13,6 +13,7 @@ import { SettingsTab } from "./SettingsTab";
 import { HistoryTab } from "./HistoryTab";
 import { ContextChat } from "./ContextChat";
 import { EngineAlert } from "./EngineAlert";
+import { HelpTab } from "./HelpTab";
 
 const TABS = [
   { id: "session", label: "Dịch trực tiếp" },   // Pipeline A
@@ -21,6 +22,7 @@ const TABS = [
   { id: "glossary", label: "Thuật ngữ" },
   { id: "settings", label: "Cài đặt" },
   { id: "history", label: "Lịch sử" },
+  { id: "help", label: "Hướng dẫn" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -78,6 +80,7 @@ export function Panel() {
         {tab === "glossary" && <GlossaryTab />}
         {tab === "settings" && <SettingsTab current={engine.settings} />}
         {tab === "history" && <HistoryTab saving={engine.settings.saveHistory} />}
+        {tab === "help" && <HelpTab />}
       </main>
     </div>
   );
