@@ -1,0 +1,5 @@
+﻿cau_hinh,tap,so_bai,che_do,wer,bleu,chrf++,ban_tam_p50_ms,ban_chot_p50_ms
+Ban đầu,test,28,nhanh,5.42,31.87,57.01,,
+Cấu hình cuối,test,28,nhanh,5.15,32.55,58.04,,
+Ban đầu,test,5,thời gian thực,5.14,34.49,59.28,58.8,1723.4
+Cấu hình cuối,test,5,thời gian thực,4.68,35.73,60.76,80.2,2219.0

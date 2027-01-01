@@ -38,6 +38,7 @@ Mỗi pipeline chạy trong một tiến trình Python riêng; backend khởi ch
 | `training/zipformer_ft/` | Tinh chỉnh mô hình nhận dạng Zipformer |
 | `training/ted_accent/` | Công cụ xây dựng bộ dữ liệu theo giọng và metadata của bộ dữ liệu |
 | `quy_trinh/` | Script chạy thí nghiệm theo thứ tự và cấu hình tham số |
+| `ket_qua/` | Điểm đánh giá trên tập test và biểu đồ |
 | `packaging/` | Đóng gói ứng dụng thành thư mục chạy ngay |
 | `train.py`, `test.py` | Lối vào huấn luyện lõi dịch và chấm từng pipeline |
 
@@ -69,7 +70,7 @@ thương mại.
 
 ## Kết quả chính
 
-Kết quả trên tập test, chạy một lần cho cấu hình cuối:
+Kết quả trên tập test, mỗi tập chấm một lần sau khi chốt cấu hình trên tập dev. Số liệu chi tiết và biểu đồ trong [`ket_qua/`](ket_qua/).
 
 | Thành phần | Chỉ số | Ban đầu | Sau tối ưu |
 |---|---|---|---|
@@ -77,7 +78,7 @@ Kết quả trên tập test, chạy một lần cho cấu hình cuối:
 | Pipeline B, ảnh khó | BLEU | 29,82 | **32,26** |
 | Pipeline C, PhoST 28 bài | COMET | 77,80 | **82,09** |
 | Pipeline A, 5 bài PhoST chạy thời gian thực | BLEU | 34,49 | **35,73** |
-| Nhận dạng theo giọng, 13 giọng, 3.520 câu | WER | 20,91% | **19,51%** |
+| Nhận dạng theo giọng, 13 giọng, 3.520 câu, so với bản tinh chỉnh vòng trước | WER | 20,91% | **19,51%** |
 
 ## Cài đặt
 

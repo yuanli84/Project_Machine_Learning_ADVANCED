@@ -1,0 +1,3 @@
+﻿cau_hinh,so_anh,cer_ocr,wer_ocr,gom_dong_dung_%,bleu,chrf++,comet
+Cấu hình ban đầu,200,8.32,13.15,94.0,29.82,46.53,
+Cấu hình cuối,200,5.48,10.72,96.0,32.26,49.17,81.04

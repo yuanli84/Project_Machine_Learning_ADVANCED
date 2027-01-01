@@ -1,0 +1,5 @@
+﻿mo_hinh,tap_test,so_cau,bleu,chrf++,comet
+Marian gốc,IWSLT'15 tst2013,1268,36.79,54.58,86.18
+Marian gốc,PhoMT test,19151,33.68,51.71,83.69
+Marian tinh chỉnh,IWSLT'15 tst2013,1268,37.49,55.46,86.60
+Marian tinh chỉnh,PhoMT test,19151,36.22,54.04,84.18
