@@ -8,6 +8,7 @@ transformers
 sentencepiece
 sacremoses
 faster-whisper             # Whisper chốt câu (lượt hai)
+av<17                      # faster-whisper đọc âm thanh qua PyAV; av 17+ chưa tương thích
 # chỉ cần khi chạy convert_mt.py:
 torch
 # chỉ Windows, để thu âm thanh hệ thống:

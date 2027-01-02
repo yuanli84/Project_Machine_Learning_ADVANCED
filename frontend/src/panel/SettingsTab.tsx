@@ -58,7 +58,7 @@ export function SettingsTab({ current }: { current: Settings }) {
         <h2>Sửa lỗi nghe nhầm</h2>
         <div className="slider">
           <label htmlFor="whisper" className="label">Whisper chốt câu</label>
-          <select id="whisper" value={s.whisper} onChange={(e) => set("whisper", e.target.value as WhisperModel)}
+          <select id="whisper" className="input" value={s.whisper} onChange={(e) => set("whisper", e.target.value as WhisperModel)}
             style={{ gridColumn: "1 / -1" }}>
             <option value="off">Tắt (chỉ dùng bản nhận dạng nhanh)</option>
             <option value="tiny.en">tiny.en: nhanh nhất, sửa được ít</option>
@@ -72,7 +72,7 @@ export function SettingsTab({ current }: { current: Settings }) {
         </div>
         <div className="slider">
           <label htmlFor="beam" className="label">Độ kỹ khi chốt câu (beam)</label>
-          <select id="beam" value={s.whisperBeam} onChange={(e) => set("whisperBeam", Number(e.target.value) as 1 | 3 | 4)}
+          <select id="beam" className="input" value={s.whisperBeam} onChange={(e) => set("whisperBeam", Number(e.target.value) as 1 | 3 | 4)}
             style={{ gridColumn: "1 / -1" }}>
             <option value={1}>1: nhanh nhất, máy yếu nên chọn</option>
             <option value={3}>3: cân bằng (mặc định)</option>
@@ -88,7 +88,7 @@ export function SettingsTab({ current }: { current: Settings }) {
         <h2>Nhận dạng nhanh (bản tạm)</h2>
         <div className="slider">
           <label htmlFor="asr" className="label">Model nhận dạng</label>
-          <select id="asr" value={s.asr} onChange={(e) => set("asr", e.target.value as "ted" | "small")}
+          <select id="asr" className="input" value={s.asr} onChange={(e) => set("asr", e.target.value as "ted" | "small")}
             style={{ gridColumn: "1 / -1" }}>
             <option value="ted">Lớn, đã học giọng Việt, Nhật, Ấn, Trung Đông, Philippines... (mặc định)</option>
             <option value="small">Nhỏ: nhẹ CPU, máy yếu nên chọn</option>

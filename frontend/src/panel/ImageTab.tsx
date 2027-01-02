@@ -60,10 +60,10 @@ function Blocks({ result, empty }: { result: ImageResult | null; empty: string }
 
 function RegionSelect({ value, onChange, id }: { value: ImageRegion; onChange: (r: ImageRegion) => void; id: string }) {
   return (
-    <label className="field" htmlFor={id}>Vùng đọc
+    <label className="field" htmlFor={id}>Dịch chữ ở đâu
       <select id={id} className="input" value={value} onChange={(e) => onChange(e.target.value as ImageRegion)}>
-        <option value="full">Cả khung</option>
-        <option value="subtitle">Chỉ dải phụ đề phía dưới (nhanh hơn)</option>
+        <option value="full">Toàn bộ ảnh</option>
+        <option value="subtitle">Chỉ dải phụ đề phía dưới ảnh</option>
       </select>
     </label>
   );
@@ -150,8 +150,10 @@ function ImageMode({ ready }: { ready: boolean }) {
 function ScreenMode({ state, caps, screen }: { state: EngineState; caps: ImageCaps; screen: ScreenEvent | null }) {
   const monitors = caps.monitors ?? [];
   const [monitor, setMonitor] = useState(1);
-  const [region, setRegion] = useState<ImageRegion>("subtitle");
-  // Vùng người dùng tự khoanh, theo tỉ lệ 0..1; có thì dùng thay cho lựa chọn có sẵn.
+  const picker0 = window.electronAPI?.region;
+  // Dịch chữ ở đâu: trong vùng tự khoanh (mặc định khi chạy trong app), dải phụ đề phía dưới, hoặc toàn bộ màn hình.
+  const [where, setWhere] = useState<"custom" | ImageRegion>(picker0 ? "custom" : "subtitle");
+  // Vùng người dùng tự khoanh, theo tỉ lệ 0..1 của màn hình.
   const [custom, setCustom] = useState<number[] | null>(null);
   const [fps, setFps] = useState(2);
   const [error, setError] = useState("");
@@ -166,6 +168,11 @@ function ScreenMode({ state, caps, screen }: { state: EngineState; caps: ImageCa
       if (r) setCustom(r);
     } catch (e) { setError(msg(e)); }
   };
+  const chooseWhere = (w: "custom" | ImageRegion) => {
+    setWhere(w);
+    if (w === "custom" && !custom) void pick();     // chọn khoanh vùng mà chưa có khung: mở màn hình khoanh luôn
+  };
+  const region: ImageRegion | number[] | null = where === "custom" ? custom : where;
   const pct = (v: number) => `${Math.round(v * 100)}%`;
 
   const act = async (f: () => Promise<void>) => {
@@ -184,19 +191,14 @@ function ScreenMode({ state, caps, screen }: { state: EngineState; caps: ImageCa
               ))}
             </select>
           </label>
-          {custom
-            ? <div className="field">Vùng đọc
-                <div className="row">
-                  <span className="hint">Vùng tự khoanh: ngang {pct(custom[0])}–{pct(custom[2])}, dọc {pct(custom[1])}–{pct(custom[3])}</span>
-                  <button className="btn" disabled={running} onClick={() => setCustom(null)}>Bỏ vùng tự khoanh</button>
-                </div>
-              </div>
-            : <RegionSelect id="scr-region" value={region} onChange={setRegion} />}
-          {picker && (
-            <div className="field">&nbsp;
-              <button className="btn" disabled={running} onClick={() => void pick()}>Khoanh vùng trên màn hình</button>
-            </div>
-          )}
+          <label className="field" htmlFor="scr-where">Dịch chữ ở đâu
+            <select id="scr-where" className="input" value={where} disabled={running}
+              onChange={(e) => chooseWhere(e.target.value as "custom" | ImageRegion)}>
+              {picker && <option value="custom">Chỉ trong vùng tôi khoanh trên màn hình</option>}
+              <option value="subtitle">Dải phụ đề phía dưới màn hình</option>
+              <option value="full">Toàn bộ màn hình</option>
+            </select>
+          </label>
           <label className="field" htmlFor="scr-fps">Tốc độ đọc
             <select id="scr-fps" className="input" value={fps} disabled={running} onChange={(e) => setFps(+e.target.value)}>
               <option value={1}>1 lần/giây (nhẹ máy)</option>
@@ -205,23 +207,39 @@ function ScreenMode({ state, caps, screen }: { state: EngineState; caps: ImageCa
             </select>
           </label>
         </div>
+        <div className="where-note">
+          {where === "custom" && (custom ? (
+            <>
+              <span>Chỉ chữ nằm trong khung đã khoanh được dịch, chữ ngoài khung được bỏ qua. Khung đang chọn: ngang
+                {" "}{pct(custom[0])} đến {pct(custom[2])}, dọc {pct(custom[1])} đến {pct(custom[3])} màn hình.</span>
+              <button className="btn small" disabled={running} onClick={() => void pick()}>Khoanh lại</button>
+            </>
+          ) : (
+            <>
+              <span>Chưa khoanh vùng. Bấm nút bên cạnh rồi kéo chuột quanh chỗ có chữ cần dịch; chỉ chữ trong khung đó được dịch.</span>
+              <button className="btn small primary" disabled={running} onClick={() => void pick()}>Khoanh vùng trên màn hình</button>
+            </>
+          ))}
+          {where === "subtitle" && <span>Chỉ đọc dải phía dưới màn hình, chỗ phụ đề gắn cứng của video thường xuất hiện; chữ ở phần trên màn hình được bỏ qua.</span>}
+          {where === "full" && <span>Đọc và dịch mọi chữ trên cả màn hình, hợp với trang web, tài liệu, game; chậm hơn và dễ dịch cả chữ không cần thiết.</span>}
+        </div>
         <div className="row">
           {running
             ? <button className="btn primary" onClick={() => act(api.screenStop)}>Dừng đọc màn hình</button>
-            : <button className="btn primary" disabled={!state.ready} onClick={() => act(() => api.screenStart({ monitor, region: custom ?? region, fps }))}>Bắt đầu đọc màn hình</button>}
+            : <button className="btn primary" disabled={!state.ready || !region} title={!region ? "Khoanh vùng trước khi bắt đầu" : undefined}
+                onClick={() => region && act(() => api.screenStart({ monitor, region, fps }))}>Bắt đầu đọc màn hình</button>}
           {overlay && <button className="btn" onClick={() => void overlay.setVisible(true)}>Hiện cửa sổ phụ đề nổi</button>}
         </div>
         <p className="hint">
           App chụp màn hình vài lần mỗi giây, chỉ đọc lại khi hình thay đổi và chỉ dịch câu mới. Bản dịch hiện ở dưới và
-          trên cửa sổ phụ đề nổi. "Dải phụ đề" dùng cho video có phụ đề cứng; "Cả khung" cho trang web, tài liệu, game;
-          "Khoanh vùng trên màn hình" để chỉ đọc đúng chỗ có chữ cần dịch, vùng càng nhỏ thì đọc càng nhanh.
-          Nên đặt cửa sổ phụ đề nổi ngoài vùng đọc để app không đọc lại chính bản dịch.
+          trên cửa sổ phụ đề nổi. Khung khoanh càng sát chỗ có chữ thì đọc càng nhanh; nên đặt cửa sổ phụ đề nổi ra ngoài
+          khung để app không đọc lại chính bản dịch.
         </p>
         {error && <div className="alert" role="alert">{error}</div>}
       </section>
       <section className="card" aria-live="polite">
         <h2>{running ? "Đang đọc màn hình" : "Chữ đọc được"}</h2>
-        <Blocks result={screen} empty={running ? "Chưa thấy chữ tiếng Anh trong vùng đọc." : "Bấm Bắt đầu để đọc màn hình."} />
+        <Blocks result={screen} empty={running ? "Chưa thấy chữ tiếng Anh trong vùng đã chọn." : "Bấm Bắt đầu để đọc màn hình."} />
       </section>
     </div>
   );
