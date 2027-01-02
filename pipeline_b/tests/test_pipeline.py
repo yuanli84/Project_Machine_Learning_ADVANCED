@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import numpy as np
 from engine.config import Cfg
 from engine.ocr import TextLine
-from engine.pipeline import ImagePipeline, ScreenSession, crop
+from engine.pipeline import ImagePipeline, ScreenSession, StaticText, crop
 from engine.translate import CachedTranslator
 from engine.glossary import Glossary
 
@@ -97,3 +97,101 @@ def test_screen_session_emits_only_on_change_and_clears():
     # phụ đề biến mất, màn hình đứng yên: cổng chỉ OCR khung 160 một lần, nhưng 2 khung trống liên tiếp vẫn xoá phụ đề
     assert got == [(1, ["First subtitle line here"]), (2, ["Second subtitle line now"]), (3, [])]
     assert s.stats["ocr_runs"] == 3
+
+
+def test_static_text_drops_logo_but_keeps_changing_subtitles():
+    """Logo "AnDinh" luôn trên màn hình, phụ đề đổi câu mỗi 3 giây, đọc 2 lần mỗi giây trong 40 giây."""
+    st = StaticText(after=10.0)
+    subs_dropped, logo_dropped_at = set(), None
+    for i in range(80):
+        now = i * 0.5
+        sub = f"subtitle number {int(now // 3)} is on screen"
+        static = st.update([sub, "AnDinh"], now)
+        if "andinh" in static and logo_dropped_at is None:
+            logo_dropped_at = now
+        subs_dropped |= {s for s in static if s.startswith("subtitle")}
+    assert logo_dropped_at == 10.0          # sau đúng 10 giây liên tục thì logo bị coi là chữ nền
+    assert not subs_dropped                 # không câu phụ đề nào bị bỏ
+
+
+def test_static_text_tolerates_one_missed_read_and_is_off_when_zero():
+    st = StaticText(after=2.0, gap=1.5)
+    for now, seen in [(0, True), (0.5, True), (1.0, False), (1.5, True), (2.0, True)]:
+        st.update(["Channel Name"] if seen else [], now)
+    assert "channel name" in st.static      # đọc sót một khung vẫn tính là liên tục
+    assert StaticText(after=0).update(["x y z"], 100.0) == set()
+
+
+def test_process_skips_static_lines():
+    lines = [TextLine(10, 20, 300, 50, "What is our search for our generation,", 0.95),
+             TextLine(10, 200, 120, 230, "AnDinh", 0.95)]
+    pipe, _ = make({3: lines})
+    all_text = " ".join(b.en for b in pipe.process(frame(3)).blocks)
+    kept = " ".join(b.en for b in pipe.process(frame(3), skip={"andinh"}).blocks)
+    assert "AnDinh" in all_text and "AnDinh" not in kept and "generation" in kept
+
+
+def test_default_static_after_is_4s_and_shown_subtitle_is_not_lost():
+    """Với ngưỡng mặc định 4 giây: logo bị bỏ sau 4 giây; câu phụ đề vẫn được dịch ở lần đọc đầu tiên."""
+    cfg = Cfg()
+    assert cfg.screen.static_after == 4.0
+    st = StaticText(cfg.screen.static_after)
+    logo_at = None
+    for i in range(20):
+        now = i * 0.5
+        if "tedxtandinh" in st.update(["TEDxTanDinh", f"line {int(now // 3)} of the talk"], now) and logo_at is None:
+            logo_at = now
+    assert logo_at == 4.0
+    assert not {s for s in st.static if s.startswith("line")}
+
+
+def test_short_text_flashing_in_and_out_is_background_even_with_ocr_variants():
+    """Camera đổi góc: logo chỉ lọt vào khung khoảng 1 giây sau mỗi 8 giây, mỗi lần OCR đọc một kiểu khác."""
+    st = StaticText.from_cfg(Cfg().screen)
+    variants = ["DXTanDinh", "TanDinh", "AnDinh", "TEDxTanDinh", "DXTanDinh", "AnDinh"]
+    seen_static_at = None
+    for i in range(0, 120):                       # 60 giây, đọc 2 lần mỗi giây
+        now = i * 0.5
+        texts = [f"sentence number {i // 6} of the talk"]            # phụ đề đổi câu mỗi 3 giây
+        k = int(now // 8)
+        if now % 8 < 1.0 and k < len(variants):
+            texts.append(variants[k])
+        if i in (20, 80):
+            texts.append("Thank you.")                                  # câu ngắn có thật, chỉ 2 lần
+        st.update(texts, now)
+        if seen_static_at is None and st.is_static("TanDinh"):
+            seen_static_at = now
+    assert seen_static_at is not None and seen_static_at <= 17.0   # lần thứ ba lọt vào khung là bị coi là chữ nền
+    for v in set(variants):
+        assert st.is_static(v), v                                   # mọi cách đọc đều bị bỏ
+    assert not st.is_static("Thank you.")
+    assert not any(st.is_static(f"sentence number {n} of the talk") for n in range(20))
+
+
+def test_screen_session_drops_flashing_logo_from_translation():
+    """Chạy qua ScreenSession thật: sau khi logo lọt vào khung lần thứ ba, bản dịch không còn chữ logo."""
+    import engine.pipeline as P
+    table, frames = {}, []
+    for n in range(8):
+        code = 10 + n
+        lines = [TextLine(10, 20, 400, 50, f"Subtitle sentence number {n} here", 0.95)]
+        if n % 2 == 0:
+            lines.append(TextLine(10, 300, 120, 330, "DXTanDinh", 0.95))
+        table[code] = lines
+        frames.append(code)
+    pipe, _ = make(table)
+    out = []
+    sess = ScreenSession(pipe.cfg, pipe, grab=lambda: None, on_result=lambda r, s: out.append(r))
+    clock = [0.0]
+    P.time.monotonic, real = (lambda: clock[0]), P.time.monotonic
+    try:
+        for code in frames:
+            clock[0] += 3.0                         # mỗi câu 3 giây, logo lọt vào ở câu 0, 2, 4, 6
+            sess.gate.should_run = lambda img: True
+            sess.step(frame(code))
+    finally:
+        P.time.monotonic = real
+    texts = [" ".join(b.en for b in r.blocks) for r in out]
+    assert "DXTanDinh" in texts[0]                  # lần đầu chưa biết là chữ nền
+    assert all("DXTanDinh" not in x for x in texts[5:])
+    assert all("Subtitle sentence" in x for x in texts)

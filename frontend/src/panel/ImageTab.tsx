@@ -173,6 +173,18 @@ function ScreenMode({ state, caps, screen }: { state: EngineState; caps: ImageCa
     if (w === "custom" && !custom) void pick();     // chọn khoanh vùng mà chưa có khung: mở màn hình khoanh luôn
   };
   const region: ImageRegion | number[] | null = where === "custom" ? custom : where;
+
+  const start = async () => {
+    if (!region) return;
+    await window.electronAPI?.capture?.exclude(true);   // không đọc lại chữ của chính cửa sổ app
+    await api.screenStart({ monitor, region, fps });
+  };
+  const stop = async () => {
+    await api.screenStop();
+    await window.electronAPI?.capture?.exclude(false);
+  };
+  // Engine dừng hoặc lỗi thì cho chụp lại cửa sổ app như bình thường.
+  useEffect(() => { if (!running) void window.electronAPI?.capture?.exclude(false); }, [running]);
   const pct = (v: number) => `${Math.round(v * 100)}%`;
 
   const act = async (f: () => Promise<void>) => {
@@ -225,15 +237,15 @@ function ScreenMode({ state, caps, screen }: { state: EngineState; caps: ImageCa
         </div>
         <div className="row">
           {running
-            ? <button className="btn primary" onClick={() => act(api.screenStop)}>Dừng đọc màn hình</button>
+            ? <button className="btn primary" onClick={() => act(stop)}>Dừng đọc màn hình</button>
             : <button className="btn primary" disabled={!state.ready || !region} title={!region ? "Khoanh vùng trước khi bắt đầu" : undefined}
-                onClick={() => region && act(() => api.screenStart({ monitor, region, fps }))}>Bắt đầu đọc màn hình</button>}
+                onClick={() => act(start)}>Bắt đầu đọc màn hình</button>}
           {overlay && <button className="btn" onClick={() => void overlay.setVisible(true)}>Hiện cửa sổ phụ đề nổi</button>}
         </div>
         <p className="hint">
           App chụp màn hình vài lần mỗi giây, chỉ đọc lại khi hình thay đổi và chỉ dịch câu mới. Bản dịch hiện ở dưới và
-          trên cửa sổ phụ đề nổi. Khung khoanh càng sát chỗ có chữ thì đọc càng nhanh; nên đặt cửa sổ phụ đề nổi ra ngoài
-          khung để app không đọc lại chính bản dịch.
+          trên cửa sổ phụ đề nổi, câu cũ được đẩy lên trên để đọc lại. Khung khoanh càng sát chỗ có chữ thì đọc càng nhanh.
+          Đặt cửa sổ phụ đề nổi ra ngoài khung để app không đọc lại chính bản dịch.
         </p>
         {error && <div className="alert" role="alert">{error}</div>}
       </section>

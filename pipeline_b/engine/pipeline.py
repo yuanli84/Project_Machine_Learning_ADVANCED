@@ -11,7 +11,7 @@ from typing import Callable
 import numpy as np
 from .config import Cfg
 from .gate import FrameGate
-from .layout import Block, group, merge_same_line, normalize_case, split_sentences
+from .layout import Block, english_like, group, merge_same_line, normalize_case, split_sentences
 
 
 @dataclass
@@ -51,6 +51,76 @@ class _Identity:
         return text
 
 
+def norm_text(s: str) -> str:
+    """Khoá so sánh một dòng chữ: bỏ khác biệt hoa thường, dấu câu, khoảng trắng do OCR."""
+    return " ".join("".join(c if c.isalnum() else " " for c in s.lower()).split())
+
+
+class StaticText:
+    """Nhận ra chữ nền khi đọc màn hình liên tục, theo hai cách:
+
+    1. Dòng chữ có mặt liên tục từ `after` giây trở lên: logo, tên kênh, watermark đứng yên (phụ đề đổi câu sau vài giây).
+    2. Dòng ngắn, tối đa `repeat_words` từ, xuất hiện riêng rẽ từ `repeat_times` lần trở lên trong `repeat_window` giây:
+       chữ nền chỉ thoáng qua từng lúc vì camera di chuyển, đổi góc. Các cách OCR đọc khác nhau của cùng một chữ ngắn,
+       chữ này nằm trong chữ kia (andinh, tandinh, dxtandinh), được gom về một khoá.
+    Một dòng vắng mặt quá `gap` giây thì tính là một lần xuất hiện mới (OCR đôi khi đọc sót một khung).
+    """
+
+    def __init__(self, after: float, gap: float = 1.5, forget: float = 60.0,
+                 repeat_words: int = 2, repeat_times: int = 0, repeat_window: float = 120.0):
+        self.after, self.gap, self.forget = after, gap, forget
+        self.repeat_words, self.repeat_times, self.repeat_window = repeat_words, repeat_times, repeat_window
+        self._first: dict[str, float] = {}
+        self._last: dict[str, float] = {}
+        self._episodes: dict[str, list[float]] = {}
+        self.static: set[str] = set()
+
+    @classmethod
+    def from_cfg(cls, sc) -> "StaticText":
+        return cls(sc.static_after, repeat_words=sc.repeat_words, repeat_times=sc.repeat_times,
+                   repeat_window=sc.repeat_window)
+
+    def _short(self, key: str) -> bool:
+        return len(key.split()) <= self.repeat_words
+
+    def canon(self, key: str) -> str:
+        """Khoá chung cho các cách đọc khác nhau của cùng một chữ ngắn."""
+        if key in self._last or not self._short(key) or len(key.replace(" ", "")) < 5:
+            return key
+        flat = key.replace(" ", "")
+        for k in self._last:
+            kf = k.replace(" ", "")
+            if self._short(k) and len(kf) >= 5 and (flat in kf or kf in flat):
+                return k
+        return key
+
+    def is_static(self, text: str) -> bool:
+        key = norm_text(text)
+        return bool(key) and self.canon(key) in self.static
+
+    def update(self, texts, now: float) -> set[str]:
+        if self.after <= 0 and self.repeat_times <= 0:
+            return self.static
+        for t in {self.canon(norm_text(x)) for x in texts} - {""}:
+            new_episode = t not in self._first or now - self._last[t] > self.gap
+            if new_episode:
+                self._first[t] = now
+                eps = [e for e in self._episodes.get(t, []) if now - e <= self.repeat_window]
+                eps.append(now)
+                self._episodes[t] = eps
+            self._last[t] = now
+            if self.after > 0 and now - self._first[t] >= self.after:
+                self.static.add(t)
+            if self.repeat_times > 0 and self._short(t) and len(self._episodes[t]) >= self.repeat_times:
+                self.static.add(t)
+        keep = max(self.forget, self.repeat_window)
+        for t in [t for t, s in self._last.items() if now - s > keep]:
+            for d in (self._first, self._last, self._episodes):
+                d.pop(t, None)
+            self.static.discard(t)
+        return self.static
+
+
 def crop(bgr: np.ndarray, region: tuple[float, float, float, float] | None) -> tuple[np.ndarray, int, int]:
     """Cắt theo vùng tỉ lệ (x0, y0, x1, y1). Trả về ảnh cắt và độ lệch (dx, dy) để quy đổi toạ độ."""
     if not region or tuple(region) == (0.0, 0.0, 1.0, 1.0):
@@ -83,16 +153,22 @@ class ImagePipeline:
             i += len(p)
         return out
 
-    def process(self, bgr: np.ndarray, region=None, translate: bool = True) -> FrameResult:
+    def process(self, bgr: np.ndarray, region=None, translate: bool = True,
+                skip: "set[str] | StaticText | None" = None) -> FrameResult:
+        """skip: chữ nền cần bỏ qua, là một StaticText (khi đọc màn hình) hoặc tập khoá norm_text."""
         t0 = time.perf_counter()
         img, dx, dy = crop(bgr, region)
         with self._lock:
             t1 = time.perf_counter()
             lines = self.ocr(img)
+            if self.cfg.layout.english_only:
+                lines = [l for l in lines if english_like(l.text)]
             t2 = time.perf_counter()
-            self.last_lines = merge_same_line(lines, self.cfg.layout)   # cho bộ đo (tools/eval_ocr.py)
+            self.last_lines = merge_same_line(lines, self.cfg.layout)   # cho bộ đo (tools/eval_ocr.py) và StaticText
             self.last_offset = (dx, dy)
-            blocks = group(lines, self.cfg.layout)
+            kept = ([l for l in self.last_lines if not skip.is_static(l.text)] if isinstance(skip, StaticText)
+                    else [l for l in self.last_lines if norm_text(l.text) not in skip] if skip else self.last_lines)
+            blocks = group(kept, self.cfg.layout)
             srcs = [self.source_text(b) for b in blocks]
             t3 = time.perf_counter()
             vis = self._translate(srcs) if translate else [""] * len(srcs)
@@ -127,6 +203,7 @@ class ScreenSession:
         self._last_key: str | None = None
         self._empty = 0
         self._seq = 0
+        self.static = StaticText.from_cfg(cfg.screen)
 
     def start(self) -> None:
         self._thread = threading.Thread(target=self._run, daemon=True)
@@ -149,7 +226,8 @@ class ScreenSession:
             # khung không đổi: nếu lần đọc trước không thấy chữ thì khung này cũng trống (để còn xoá phụ đề cũ)
             return self._on_empty(None) if self._empty else None
         self.stats["ocr_runs"] += 1
-        r = self.pipe.process(frame, self.region)
+        r = self.pipe.process(frame, self.region, skip=self.static)
+        self.static.update([l.text for l in getattr(self.pipe, "last_lines", [])], time.monotonic())
         key = r.text_key
         if not r.blocks:
             return self._on_empty(r)

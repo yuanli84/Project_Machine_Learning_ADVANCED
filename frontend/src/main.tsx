@@ -9,8 +9,6 @@ import { Overlay } from "./overlay/Overlay";
 import { Panel } from "./panel/Panel";
 
 // Một bản build, hai cửa sổ: #/overlay là phụ đề nổi, còn lại là bảng điều khiển.
-const isOverlay = window.location.hash.startsWith("#/overlay");
+const view = window.location.hash.startsWith("#/overlay") ? <Overlay /> : <Panel />;
 
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>{isOverlay ? <Overlay /> : <Panel />}</React.StrictMode>,
-);
+createRoot(document.getElementById("root")!).render(<React.StrictMode>{view}</React.StrictMode>);

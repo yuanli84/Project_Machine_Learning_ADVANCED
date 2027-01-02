@@ -192,6 +192,17 @@ function displayFor(mon) {
   return screen.getPrimaryDisplay();
 }
 
+// ---------- không để pipeline B đọc lại chữ của chính app ----------
+// Trong lúc đọc màn hình, cửa sổ app được loại khỏi ảnh chụp màn hình để app không đọc lại bản dịch và dòng trạng thái
+// của chính nó. Chỉ áp dụng được cho cửa sổ app: Windows vẫn chụp cửa sổ trong suốt như phụ đề nổi dù đã bật
+// setContentProtection (đã thử), nên phụ đề nổi cần đặt ngoài vùng đọc; engine còn bỏ dòng chữ tiếng Việt.
+// Dừng đọc thì bật lại, để vẫn quay màn hình được.
+let captureExcluded = false;
+function applyCaptureExclusion() {
+  if (panel && !panel.isDestroyed()) panel.setContentProtection(captureExcluded);
+}
+ipcMain.handle("capture:exclude", (_e, on) => { captureExcluded = !!on; applyCaptureExclusion(); });
+
 let picking = null;
 ipcMain.handle("region:pick", (_e, mon) => {
   if (picking) return picking;

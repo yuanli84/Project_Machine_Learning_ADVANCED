@@ -28,12 +28,18 @@ export function Overlay() {
     const vi = e.blocks.map((b) => b.vi).join(" ");
     const en = e.blocks.map((b) => b.en).join(" ");
     const cur = screenRef.current;
-    if (!cur || norm(cur.src) !== norm(en)) {
-      if (cur) {
+    const a = cur ? norm(cur.src) : "", n = norm(en);
+    // Lần đọc mới chỉ là một phần của dòng đang hiện (vd. còn mỗi chữ nền): giữ nguyên dòng đang hiện.
+    const partOfCurrent = !!cur && n.length > 0 && a !== n && a.includes(n);
+    if (!partOfCurrent && (!cur || a !== n)) {
+      // Cùng câu nhưng đọc thêm vài chữ (phụ đề hiện dần, chữ nền lọt vào khung): cập nhật dòng hiện tại,
+      // không đẩy thành một dòng mới, để phụ đề nổi không lặp lại cùng một câu.
+      const sameSentence = !!cur && a.length > 0 && n.includes(a);
+      if (cur && !sameSentence) {
         const old: FinalLine = { utt: cur.utt, vi: cur.stable, en: cur.src };
         setScreenHist((h) => [old, ...h].slice(0, SCREEN_HISTORY));
       }
-      seq.current += 1;
+      if (!sameSentence) seq.current += 1;
       const next: Caption = { utt: seq.current, stable: vi, tail: "", final: true, src: en };
       screenRef.current = next;
       setScreen(next);

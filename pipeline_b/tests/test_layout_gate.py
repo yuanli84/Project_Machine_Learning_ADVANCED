@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import numpy as np
 from engine.config import LayoutCfg, GateCfg
 from engine.gate import FrameGate
-from engine.layout import group, join_lines, merge_same_line, normalize_case, split_sentences
+from engine.layout import english_like, group, join_lines, merge_same_line, normalize_case, split_sentences
 from engine.ocr import TextLine, clean
 
 
@@ -77,3 +77,21 @@ def test_gate_skips_static_frames():
     assert g.should_run(b)
     runs = sum(g.should_run(b) for _ in range(10))
     assert runs == 2                         # không đổi: chỉ chạy lại định kỳ mỗi 5 khung
+
+
+def test_english_like_keeps_english_and_drops_vietnamese_and_noise():
+    assert english_like("In terror, all the soldiers, the servants,")
+    assert english_like("I love the café downtown.")          # một chữ có dấu trong từ mượn vẫn giữ
+    assert english_like("Yes.")
+    assert not english_like("Ngui giúp vic dang chqy góc phân Everv, Bác si")   # chữ tiếng Việt bị đọc sai
+    assert not english_like("11 N")                            # số lượt thích, không có từ nào
+
+
+def test_line_barely_touching_subtitle_is_not_merged():
+    cfg = LayoutCfg()
+    sub1 = L(205, 86, 761, 119, "In terror, all the soldiers, the servants,")
+    sub2 = L(197, 123, 771, 163, "the maid were running in every corner,")
+    side = L(0, 166, 210, 190, "on I Huu Tri Nguyen I TI")      # lệch sang trái, chỉ chạm mép phụ đề
+    blocks = group([sub1, sub2, side], cfg)
+    assert len(blocks) == 2
+    assert blocks[0].text.startswith("In terror") and "Huu" not in blocks[0].text
