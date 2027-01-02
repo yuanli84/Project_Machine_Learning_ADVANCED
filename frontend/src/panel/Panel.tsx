@@ -14,6 +14,7 @@ import { HistoryTab } from "./HistoryTab";
 import { ContextChat } from "./ContextChat";
 import { EngineAlert } from "./EngineAlert";
 import { HelpTab } from "./HelpTab";
+import { OverlaySwitch } from "./OverlaySwitch";
 
 const TABS = [
   { id: "session", label: "Dịch trực tiếp" },   // Pipeline A
@@ -62,6 +63,7 @@ export function Panel() {
           ))}
         </div>
         <div className="rail-foot">
+          <OverlaySwitch />
           <div><span className="lamp" data-s={live.lamp} /> Trực tiếp: {live.text}</div>
           <div><span className="lamp" data-s={img.lamp} /> Ảnh: {image.state.state === "running" ? "Đang đọc màn hình" : img.text}</div>
           <div><span className="lamp" data-s={vid.lamp} /> Video: {vid.text}</div>

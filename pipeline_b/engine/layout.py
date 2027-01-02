@@ -90,7 +90,9 @@ def group(lines: list[TextLine], cfg: LayoutCfg) -> list[Block]:
             gap = l.y0 - last.y1
             hr = max(l.h, last.h) / max(1e-6, min(l.h, last.h))
             h_overlap = min(l.x1, last.x1) - max(l.x0, last.x0)
-            if -0.5 * last.h <= gap < cfg.para_gap * last.h and hr <= cfg.para_height_ratio and h_overlap > 0:
+            narrow = max(1e-6, min(l.x1 - l.x0, last.x1 - last.x0))
+            if (-0.5 * last.h <= gap < cfg.para_gap * last.h and hr <= cfg.para_height_ratio
+                    and h_overlap > 0 and h_overlap >= cfg.para_min_overlap * narrow):
                 if best is None or gap < best[0]:
                     best = (gap, b)
         if best:
@@ -130,3 +132,15 @@ def normalize_case(text: str) -> str:
 _ACRONYMS = {"AI", "USA", "UK", "EU", "UN", "NASA", "FBI", "CIA", "CEO", "TV", "PC", "OK", "DNA", "GPS", "USB",
              "API", "CPU", "GPU", "PDF", "URL", "VIP", "BBC", "CNN", "NBA", "FIFA"}
 # không đưa vào: IT, WHO, US, ID... vì trùng với từ thường ("it", "who", "us", "id") hay gặp hơn nhiều trong câu viết hoa
+
+
+_WORD2 = re.compile(r"[A-Za-z]{2,}")
+
+
+def english_like(text: str) -> bool:
+    """Dòng OCR có đáng dịch không: có ít nhất một từ tiếng Anh 2 chữ cái và không mang nhiều chữ cái có dấu."""
+    if not _WORD2.search(text):
+        return False
+    letters = [c for c in text if c.isalpha()]
+    accented = sum(1 for c in letters if ord(c) > 127)
+    return not (accented >= 2 and accented >= 0.03 * len(letters))

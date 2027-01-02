@@ -25,4 +25,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
   region: {
     pick: (monitor) => ipcRenderer.invoke("region:pick", monitor || null),
   },
+  // Loại cửa sổ app khỏi ảnh chụp màn hình trong lúc pipeline B đọc màn hình.
+  capture: {
+    exclude: (on) => ipcRenderer.invoke("capture:exclude", !!on),
+  },
 });

@@ -16,6 +16,9 @@ declare global {
       region?: {
         pick(monitor: Monitor | null): Promise<number[] | null>;
       };
+      capture?: {
+        exclude(on: boolean): Promise<void>;
+      };
     };
   }
 }

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { api, ApiError } from "../api";
 import type { EngineView } from "../shared/useEngine";
 import { CaptionBar } from "../shared/CaptionBar";
-import type { OverlayState } from "../types";
 import { EngineAlert } from "./EngineAlert";
 
 const STAGES: { key: string; label: string }[] = [
@@ -18,7 +17,6 @@ export function SessionTab({ engine }: { engine: EngineView }) {
   const [path, setPath] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [overlay, setOverlay] = useState<OverlayState | null>(null);
 
   const running = state.state === "running";
   // Đang chạy mà hơn 5 giây không nghe thấy tiếng nào thì gợi ý kiểm tra.
@@ -32,13 +30,6 @@ export function SessionTab({ engine }: { engine: EngineView }) {
   useEffect(() => { if (running) setRunStart(Date.now()); }, [running]);
   const quiet = running && now - Math.max(heardAt, runStart) > 5000;
   const canStart = link === "connected" && state.ready && !running && !busy;
-
-  useEffect(() => {
-    const o = window.electronAPI?.overlay;
-    if (!o) return;
-    void o.get().then(setOverlay);
-    return o.onChange(setOverlay);
-  }, []);
 
   const toggle = async () => {
     setBusy(true); setError("");
@@ -109,18 +100,6 @@ export function SessionTab({ engine }: { engine: EngineView }) {
         {state.state === "error" && <EngineAlert engine="a" message={state.message} />}
         {error && <div className="alert" role="alert">{error}</div>}
 
-        {overlay && (
-          <div className="row">
-            <button className="btn" onClick={() => window.electronAPI!.overlay.setVisible(!overlay.visible)}>
-              {overlay.visible ? "Ẩn phụ đề nổi" : "Hiện phụ đề nổi"}
-            </button>
-            <button className="btn" onClick={() => window.electronAPI!.overlay.setLocked(!overlay.locked)}
-              disabled={!overlay.visible}>
-              {overlay.locked ? "Mở khoá để kéo phụ đề" : "Khoá vị trí phụ đề"}
-            </button>
-            <span className="hint">Phím tắt Ctrl+Alt+L để khoá hoặc mở khoá.</span>
-          </div>
-        )}
       </section>
 
       <div className="split">

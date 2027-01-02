@@ -41,7 +41,7 @@ export function HelpTab() {
         <h3>Dịch hình ảnh</h3>
         <p>Với ảnh, kéo thả, dán bằng <K k="Ctrl+V" /> hoặc chọn tệp. Với chữ trên màn hình, chọn chế độ Màn hình, bấm
           "Khoanh vùng trên màn hình" rồi kéo chuột quanh chỗ có chữ cần dịch, sau đó bấm "Bắt đầu đọc màn hình". Bản dịch hiện trên
-          cửa sổ phụ đề nổi, câu cũ được đẩy lên trên để đọc lại.</p>
+          cửa sổ phụ đề nổi, câu cũ được đẩy lên trên để đọc lại; đặt phụ đề nổi ra ngoài khung đã khoanh.</p>
         <h3>Dịch video</h3>
         <p>Kéo tệp video vào tab Dịch video. App chép lời và dịch toàn bộ video; bấm "Xem" để mở trình xem với phụ đề song ngữ.
           Bấm vào một câu trong danh sách để tua tới đoạn đó; nút "Xuất phụ đề" lưu tệp .srt tiếng Anh, tiếng Việt hoặc song ngữ.</p>

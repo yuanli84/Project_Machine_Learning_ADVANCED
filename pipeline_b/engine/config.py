@@ -47,7 +47,13 @@ class LayoutCfg:
     same_line_gap: float = 1.2             # ... và cách nhau theo chiều ngang < 1,2 lần chiều cao dòng
     para_gap: float = 0.9                  # dòng kế tiếp cùng đoạn nếu khoảng trống dọc < 0,9 lần chiều cao dòng
     para_height_ratio: float = 1.6         # ... và chiều cao chữ không chênh quá 1,6 lần
+    para_min_overlap: float = 0.3          # ... và chồng nhau theo chiều ngang ≥ 30% bề rộng dòng ngắn hơn (chữ lệch hẳn sang
+                                           # một bên như tên kênh, nút bấm thì không gộp vào phụ đề)
     min_chars: int = 2                     # bỏ đoạn quá ngắn (thường là rác: icon, số trang)
+    # Chỉ dịch dòng trông giống tiếng Anh: bỏ dòng có từ 2 chữ cái có dấu trở lên (chữ tiếng Việt, trong đó có chính bản
+    # dịch hiện trên màn hình, bị model đọc chữ tiếng Anh đọc thành chuỗi vô nghĩa) và dòng không có từ nào dài từ 2 chữ cái
+    # (số lượt thích, biểu tượng). Một chữ có dấu vẫn giữ (café, naïve).
+    english_only: bool = True
     max_words: int = 60                    # đoạn dài hơn thì tách câu rồi dịch từng câu
 
 
@@ -87,6 +93,15 @@ class ScreenCfg:
         "subtitle": (0.05, 0.62, 0.95, 0.98),
     })
     clear_after: int = 3                   # không thấy chữ trong 3 lần đọc liên tiếp thì xoá phụ đề
+    # Chữ nền: dòng chữ hiện liên tục quá số giây này mà không đổi (logo, tên kênh, watermark, nút bấm) thì không dịch nữa.
+    # Phụ đề thường đổi câu sau 2 đến 4 giây; câu nào hiện lâu hơn thì đã kịp dịch và lên phụ đề nổi trước đó. 0 = tắt.
+    static_after: float = 4.0
+    # Chữ nền lọt vào khung từng lúc khi camera di chuyển hay đổi góc: dòng ngắn (tối đa `repeat_words` từ) xuất hiện riêng rẽ
+    # từ `repeat_times` lần trở lên trong `repeat_window` giây thì cũng coi là chữ nền. Các cách đọc sai của cùng một chữ
+    # (AnDinh, TanDinh, DXTanDinh, TEDxTanDinh) được gom làm một. repeat_times = 0 để tắt.
+    repeat_words: int = 2
+    repeat_times: int = 3
+    repeat_window: float = 120.0
 
 
 @dataclass
